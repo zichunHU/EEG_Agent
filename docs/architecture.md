@@ -1,0 +1,60 @@
+# EEG Agent Harness Architecture
+
+## Runtime
+
+```mermaid
+flowchart LR
+    UI["React Web UI"] --> API["FastAPI / SSE"]
+    API --> Manager["RunManager"]
+    Manager --> Engine["RunEngine"]
+    Engine --> Model["Mock / OpenAI-compatible"]
+    Engine --> Skills["Project SkillRegistry"]
+    Engine --> Permission["PermissionManager"]
+    Engine --> Executor["ToolExecutor"]
+    Executor --> Results["Result Table Parser"]
+    Executor --> MATLAB["Audited MATLAB Runner"]
+    Engine --> Repository["SQLite Repository"]
+    Executor --> Workspace["Run Workspace"]
+```
+
+模型只能选择四种动作：激活 Skill、调用 Tool、追问用户或请求完成。SkillRegistry
+启动时只扫描仓库的 `skills/<name>/SKILL.md`；列表上下文只暴露名称、描述和允许
+工具，激活后才注入正文。Tool 的 `required_skill` 和 Skill 的 `allowed-tools` 在加载与
+执行时分别校验。
+
+## State machine
+
+```mermaid
+stateDiagram-v2
+    [*] --> created
+    created --> queued: continue
+    interrupted --> queued: continue
+    queued --> running
+    running --> need_permission
+    need_permission --> queued: approve or reject
+    running --> need_user_input
+    need_user_input --> queued: answer
+    running --> interrupted: step boundary or restart
+    running --> completed
+    running --> failed
+    running --> max_turns_reached
+    created --> cancelled
+    running --> cancelled
+```
+
+完成不仅依赖模型 Verifier。确定性门禁要求 Markdown Artifact；原始 EEG 输入还要求
+EEGLAB JSON 摘要，统计表输入还要求结构化结果 JSON。
+
+## MATLAB boundary
+
+Python 以 `create_subprocess_exec` 启动配置的 MATLAB，只传固定 `-batch` 入口。输入、
+输出、EEGLAB 和脚本路径通过环境变量传递，避免把用户文件名拼进 MATLAB 表达式。
+MATLAB 脚本只读导入 `.set` 或 `.vhdr`，输出元数据 JSON。首次工具调用必须确认，
+批准可限定为一次或当前 Run。
+
+## Deferred capabilities
+
+RAG、视觉分析、模型微调和 PDF 导出只通过 `/api/capabilities` 报告为 unavailable。
+它们不会注册返回演示数据的假 Tool，后续实现可沿用 ToolSpec、Observation 和 Artifact
+契约接入，而无需改变核心 Engine。
+

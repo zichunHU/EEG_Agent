@@ -1,0 +1,96 @@
+function eeg_agent_inspect_from_env
+%EEG_AGENT_INSPECT_FROM_ENV Audited, non-interactive EEGLAB dataset inspection.
+% Paths are supplied by the Python harness through environment variables. This
+% entrypoint never modifies the source dataset and writes one JSON summary.
+
+inputPath = getenv('EEG_AGENT_EEG_INPUT');
+outputPath = getenv('EEG_AGENT_EEG_OUTPUT');
+eeglabRoot = getenv('EEG_AGENT_EEGLAB_ROOT');
+
+if isempty(inputPath) || isempty(outputPath) || isempty(eeglabRoot)
+    error('EEGAgent:MissingEnvironment', ...
+        'EEG input, output, and EEGLAB root environment variables are required.');
+end
+if ~isfile(inputPath)
+    error('EEGAgent:MissingInput', 'EEG input does not exist: %s', inputPath);
+end
+if ~isfile(fullfile(eeglabRoot, 'eeglab.m'))
+    error('EEGAgent:MissingEEGLAB', 'EEGLAB root is invalid: %s', eeglabRoot);
+end
+
+addpath(eeglabRoot);
+eeglab('nogui');
+[inputDir, inputName, extension] = fileparts(inputPath);
+
+switch lower(extension)
+    case '.set'
+        EEG = pop_loadset('filename', [inputName extension], ...
+            'filepath', inputDir, 'loadmode', 'info');
+    case '.vhdr'
+        EEG = pop_loadbv(inputDir, [inputName extension], [], []);
+    otherwise
+        error('EEGAgent:UnsupportedFormat', ...
+            'Only EEGLAB SET and BrainVision VHDR are supported.');
+end
+
+channelNames = strings(1, EEG.nbchan);
+for index = 1:EEG.nbchan
+    if isfield(EEG.chanlocs(index), 'labels')
+        channelNames(index) = string(EEG.chanlocs(index).labels);
+    else
+        channelNames(index) = "channel_" + index;
+    end
+end
+
+eventTypes = strings(1, numel(EEG.event));
+for index = 1:numel(EEG.event)
+    value = EEG.event(index).type;
+    if isnumeric(value)
+        eventTypes(index) = string(value);
+    else
+        eventTypes(index) = string(value);
+    end
+end
+eventTypes = unique(eventTypes, 'stable');
+
+reference = "unknown";
+if isfield(EEG, 'ref') && ~isempty(EEG.ref)
+    if ischar(EEG.ref) || isstring(EEG.ref)
+        reference = string(EEG.ref);
+    elseif isnumeric(EEG.ref)
+        reference = strjoin(string(EEG.ref), ',');
+    end
+end
+
+datasetName = string(EEG.setname);
+if strlength(datasetName) == 0
+    datasetName = string(inputName);
+end
+
+summary = struct( ...
+    'dataset_name', datasetName, ...
+    'file_format', erase(lower(extension), '.'), ...
+    'sampling_rate', double(EEG.srate), ...
+    'channel_count', double(EEG.nbchan), ...
+    'channel_names', {cellstr(channelNames)}, ...
+    'point_count', double(EEG.pnts), ...
+    'trial_count', double(EEG.trials), ...
+    'time_min_seconds', double(EEG.xmin), ...
+    'time_max_seconds', double(EEG.xmax), ...
+    'duration_seconds', double(EEG.pnts * max(EEG.trials, 1) / EEG.srate), ...
+    'event_count', double(numel(EEG.event)), ...
+    'event_types', {cellstr(eventTypes)}, ...
+    'declared_bad_channels', {{}}, ...
+    'reference', reference, ...
+    'eeglab_version', string(eeg_getversion), ...
+    'matlab_version', string(version), ...
+    'warnings', {{}});
+
+encoded = jsonencode(summary, PrettyPrint=true);
+fileId = fopen(outputPath, 'w', 'n', 'UTF-8');
+if fileId < 0
+    error('EEGAgent:OutputOpenFailed', 'Unable to open output: %s', outputPath);
+end
+cleanup = onCleanup(@() fclose(fileId)); %#ok<NASGU>
+fwrite(fileId, encoded, 'char');
+end

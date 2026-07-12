@@ -1,0 +1,70 @@
+"""Application configuration loaded from environment variables."""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+from pydantic import Field, SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+
+class Settings(BaseSettings):
+    """Runtime settings for the local, single-user harness."""
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_prefix="EEG_AGENT_",
+        extra="ignore",
+    )
+
+    model_provider: Literal["mock", "openai_compatible"] = "mock"
+    model_base_url: str = "http://127.0.0.1:8000/v1"
+    model_api_key: SecretStr | None = None
+    model_name: str = "local-model"
+    model_timeout_seconds: float = Field(default=60.0, gt=0)
+    model_retries: int = Field(default=3, ge=1, le=10)
+
+    data_dir: Path = Path(".data")
+    host: Literal["127.0.0.1", "localhost"] = "127.0.0.1"
+    port: int = Field(default=8010, ge=1, le=65535)
+    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    max_upload_bytes: int = Field(default=1_073_741_824, gt=0)
+    max_run_upload_bytes: int = Field(default=5_368_709_120, gt=0)
+    sse_heartbeat_seconds: float = Field(default=15.0, gt=0)
+    sse_poll_seconds: float = Field(default=0.25, gt=0)
+    matlab_executable: Path = Path("/Applications/MATLAB_R2025b.app/bin/matlab")
+    eeglab_root: Path | None = None
+    matlab_timeout_seconds: float = Field(default=120.0, gt=0)
+
+    @property
+    def database_path(self) -> Path:
+        return self.data_dir / "eeg_agent.db"
+
+    @property
+    def runs_dir(self) -> Path:
+        return self.data_dir / "runs"
+
+    @property
+    def parsed_cors_origins(self) -> list[str]:
+        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    @property
+    def skills_dir(self) -> Path:
+        return PROJECT_ROOT / "skills"
+
+    @property
+    def frontend_dist(self) -> Path:
+        return PROJECT_ROOT / "frontend" / "dist"
+
+    @property
+    def matlab_scripts_dir(self) -> Path:
+        return PROJECT_ROOT / "matlab"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
