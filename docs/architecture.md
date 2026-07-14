@@ -43,18 +43,19 @@ stateDiagram-v2
 ```
 
 完成不仅依赖模型 Verifier。确定性门禁要求 Markdown Artifact；原始 EEG 输入还要求
-EEGLAB JSON 摘要，统计表输入还要求结构化结果 JSON。
+EEGLAB JSON 摘要，统计表输入还要求结构化结果 JSON。连续预处理 Tool 还必须引用同一路径的
+成功检查 Observation，并且不能继承 Run 级授权。
 
 ## MATLAB boundary
 
 Python 以 `create_subprocess_exec` 启动配置的 MATLAB，只传固定 `-batch` 入口。输入、
-输出、EEGLAB 和脚本路径通过环境变量传递，避免把用户文件名拼进 MATLAB 表达式。
-MATLAB 脚本只读导入 `.set` 或 `.vhdr`，输出元数据 JSON。首次工具调用必须确认，
-批准可限定为一次或当前 Run。
+输出、EEGLAB、Clean Rawdata 和脚本路径通过环境变量传递，避免把用户文件名拼进 MATLAB
+表达式。检查入口只读导入 `.set` 或 `.vhdr` 并输出元数据 JSON；预处理入口仅接受 Python
+写入的已校验 JSON 配置，在隔离暂存目录生成 `continuous-qc-v1` 的派生 SET/FDT、溯源与 QC。
+预处理前后都会校验源包哈希，且每一次预处理调用都必须单独确认。
 
 ## Deferred capabilities
 
 RAG、视觉分析、模型微调和 PDF 导出只通过 `/api/capabilities` 报告为 unavailable。
 它们不会注册返回演示数据的假 Tool，后续实现可沿用 ToolSpec、Observation 和 Artifact
 契约接入，而无需改变核心 Engine。
-

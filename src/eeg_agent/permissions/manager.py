@@ -60,8 +60,32 @@ class PermissionManager:
         if level is PermissionLevel.AUTO:
             return PermissionCheck(PermissionCheckKind.ALLOW)
 
-        has_grant = tool.spec.name in run.auto_allow_tools or await self.repository.has_tool_grant(
-            run.run_id, tool.spec.name
+        if tool.spec.required_successful_tool:
+            expected_path = decision.tool_input.get("path")
+            steps = await self.repository.list_steps(run.run_id)
+            prerequisite_met = any(
+                step.plan.tool_name == tool.spec.required_successful_tool
+                and step.plan.tool_input.get("path") == expected_path
+                and step.observation is not None
+                and step.observation.status is ObservationStatus.SUCCESS
+                for step in steps
+            )
+            if not prerequisite_met:
+                return PermissionCheck(
+                    PermissionCheckKind.DENY,
+                    observation=Observation(
+                        status=ObservationStatus.ERROR,
+                        error_code="tool_prerequisite_required",
+                        message=(
+                            f"Tool {tool.spec.name} requires a successful "
+                            f"{tool.spec.required_successful_tool} observation for this path"
+                        ),
+                    ),
+                )
+
+        has_grant = not tool.spec.always_confirm and (
+            tool.spec.name in run.auto_allow_tools
+            or await self.repository.has_tool_grant(run.run_id, tool.spec.name)
         )
         if has_grant and level in {PermissionLevel.CONFIGURABLE, PermissionLevel.CONFIRM}:
             return PermissionCheck(PermissionCheckKind.ALLOW)

@@ -10,10 +10,15 @@ from eeg_agent.config import Settings
 
 def test_doctor_reports_project_runtime_dependencies(tmp_path: Path) -> None:
     matlab = tmp_path / "matlab"
-    matlab.write_text("fake", encoding="utf-8")
+    matlab.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    matlab.chmod(0o755)
     eeglab = tmp_path / "eeglab"
     eeglab.mkdir()
     (eeglab / "eeglab.m").write_text("% fake", encoding="utf-8")
+    clean_rawdata = tmp_path / "clean_rawdata"
+    clean_rawdata.mkdir()
+    (clean_rawdata / "pop_clean_rawdata.m").write_text("% fake", encoding="utf-8")
+    (clean_rawdata / "eegplugin_clean_rawdata.m").write_text("vers = '2.91';\n", encoding="utf-8")
     scripts = tmp_path / "scripts"
     scripts.mkdir()
     (scripts / "eeg_agent_inspect_from_env.m").write_text("% fake", encoding="utf-8")
@@ -23,6 +28,7 @@ def test_doctor_reports_project_runtime_dependencies(tmp_path: Path) -> None:
         data_dir=tmp_path / ".data",
         matlab_executable=matlab,
         eeglab_root=eeglab,
+        clean_rawdata_root=clean_rawdata,
     )
 
     report = doctor_report(settings)
@@ -32,6 +38,9 @@ def test_doctor_reports_project_runtime_dependencies(tmp_path: Path) -> None:
         "matlab_executable": True,
         "eeglab_root": True,
         "matlab_entrypoint": True,
+        "matlab_preprocess_entrypoint": True,
+        "clean_rawdata_root": True,
+        "matlab_preprocess_runtime": True,
         "skills_directory": True,
         "model_configuration": True,
     }
@@ -41,10 +50,15 @@ def test_doctor_cli_prints_json_and_returns_success(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     matlab = tmp_path / "matlab"
-    matlab.write_text("fake", encoding="utf-8")
+    matlab.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    matlab.chmod(0o755)
     eeglab = tmp_path / "eeglab"
     eeglab.mkdir()
     (eeglab / "eeglab.m").write_text("% fake", encoding="utf-8")
+    clean_rawdata = tmp_path / "clean_rawdata"
+    clean_rawdata.mkdir()
+    (clean_rawdata / "pop_clean_rawdata.m").write_text("% fake", encoding="utf-8")
+    (clean_rawdata / "eegplugin_clean_rawdata.m").write_text("vers = '2.91';\n", encoding="utf-8")
     scripts = tmp_path / "scripts"
     scripts.mkdir()
     (scripts / "eeg_agent_inspect_from_env.m").write_text("% fake", encoding="utf-8")
@@ -53,6 +67,7 @@ def test_doctor_cli_prints_json_and_returns_success(
     settings = Settings(
         matlab_executable=matlab,
         eeglab_root=eeglab,
+        clean_rawdata_root=clean_rawdata,
     )
     monkeypatch.setattr(cli, "get_settings", lambda: settings)
     monkeypatch.setattr(sys, "argv", ["eeg-agent", "doctor", "--json"])

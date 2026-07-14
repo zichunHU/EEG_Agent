@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path, PurePath
 
 ALLOWED_UPLOAD_EXTENSIONS = {
@@ -28,7 +29,7 @@ ALLOWED_UPLOAD_EXTENSIONS = {
 }
 
 READABLE_TEXT_EXTENSIONS = {".csv", ".json", ".md", ".tsv", ".txt", ".vhdr", ".vmrk"}
-WRITABLE_ARTIFACT_EXTENSIONS = {".json", ".md", ".txt"}
+WRITABLE_ARTIFACT_EXTENSIONS = {".fdt", ".json", ".md", ".png", ".set", ".txt"}
 
 
 class WorkspaceError(ValueError):
@@ -45,6 +46,7 @@ class WorkspaceManager:
         run_dir = self.run_dir(run_id)
         (run_dir / "uploads").mkdir(parents=True, exist_ok=True)
         (run_dir / "artifacts").mkdir(parents=True, exist_ok=True)
+        (run_dir / "staging").mkdir(parents=True, exist_ok=True)
         return run_dir
 
     def run_dir(self, run_id: str) -> Path:
@@ -76,6 +78,14 @@ class WorkspaceManager:
         )
         run_dir = self.ensure_run(run_id)
         return self._confined(run_dir, Path("artifacts") / safe_name)
+
+    def staging_path(self, run_id: str, name: str) -> Path:
+        """Return a project-owned, run-confined temporary working directory."""
+
+        if not re.fullmatch(r"[A-Za-z0-9_.-]{1,200}", name):
+            raise WorkspaceError("Invalid staging directory name")
+        run_dir = self.ensure_run(run_id)
+        return self._confined(run_dir, Path("staging") / name)
 
     def resolve_relative(self, run_id: str, relative_path: str) -> Path:
         run_dir = self.ensure_run(run_id)

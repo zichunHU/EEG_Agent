@@ -10,6 +10,7 @@ from .builtins import (
 )
 from .executor import ToolExecutor
 from .matlab import InspectEegDatasetTool, MatlabRunner
+from .preprocessing import PreprocessContinuousEegTool
 from .registry import DuplicateToolError, ToolRegistry
 from .results import ParseResultTableTool
 
@@ -20,6 +21,7 @@ __all__ = [
     "ListWorkspaceTool",
     "MatlabRunner",
     "ParseResultTableTool",
+    "PreprocessContinuousEegTool",
     "ReadFileTool",
     "ToolContext",
     "ToolExecutor",

@@ -32,3 +32,12 @@ _Avoid_: Model claim, Interpretation
 系统向用户声明的能力及其 `available`、`unconfigured` 或 `unavailable` 状态。
 _Avoid_: Placeholder tool, Mock feature
 
+**Preprocessing Profile**:
+一个经审查的、固定范围的派生数据处理契约，定义允许的算法、参数边界、前置条件与
+禁止项；当前仅有 `continuous-qc-v1`，不等同于任意 EEGLAB 工作流。
+_Avoid_: Pipeline, Default cleaning
+
+**Derived Dataset Version**:
+由某个 Run 的单个预处理步骤生成的、带步骤 ID、哈希、溯源清单和关联 QC Artifact 的
+不可覆盖 SET/FDT 输出；它始终不同于原始上传数据。
+_Avoid_: Updated raw data, Replacement dataset

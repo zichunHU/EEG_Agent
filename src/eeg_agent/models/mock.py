@@ -58,6 +58,10 @@ class MockModelClient:
             ),
             None,
         )
+        preprocessing_requested = raw_eeg is not None and any(
+            trigger in context.run.goal.goal.lower()
+            for trigger in ("预处理", "preprocess", "resting-state", "continuous eeg")
+        )
         if raw_eeg is not None:
             if (
                 "eeglab-dataset-inspection" in catalog
@@ -77,6 +81,125 @@ class MockModelClient:
                     tool_input={"path": raw_eeg.relative_path},
                     expected_observation="生成结构化 EEG 数据集摘要。",
                     risk_level=RiskLevel.MEDIUM,
+                )
+            if preprocessing_requested:
+                if (
+                    "eeglab-continuous-preprocessing" in catalog
+                    and "eeglab-continuous-preprocessing" not in active_skills
+                ):
+                    return PlannerDecision(
+                        reasoning_summary="连续 EEG 预处理需要专用受控指南。",
+                        action=PlanAction.ACTIVATE_SKILL,
+                        skill_name="eeglab-continuous-preprocessing",
+                        risk_level=RiskLevel.LOW,
+                    )
+                if "preprocess_continuous_eeg" not in tool_names:
+                    answered = [
+                        request
+                        for request in context.user_requests
+                        if request.status is UserInputStatus.ANSWERED
+                    ]
+                    if not answered:
+                        return PlannerDecision(
+                            reasoning_summary="预处理前需要确认默认 profile 或提供结构化覆盖参数。",
+                            action=PlanAction.ASK_USER,
+                            question=(
+                                "回复 default 使用 continuous-qc-v1，或提供 JSON 覆盖参数（例如 "
+                                '{"highpass_hz": 0.5, "reference_mode": "keep_existing"}）。'
+                            ),
+                            expected_observation="获得受控预处理参数。",
+                            risk_level=RiskLevel.LOW,
+                        )
+                    answer = (answered[-1].answer or "").strip()
+                    overrides: dict[str, object] = {}
+                    if answer.lower() != "default":
+                        try:
+                            parsed = json.loads(answer)
+                        except json.JSONDecodeError:
+                            return PlannerDecision(
+                                reasoning_summary="Mock 只能接受 default 或 JSON 参数覆盖。",
+                                action=PlanAction.ASK_USER,
+                                question="请回复 default，或提供一个合法 JSON 对象作为参数覆盖。",
+                                risk_level=RiskLevel.LOW,
+                            )
+                        if not isinstance(parsed, dict):
+                            return PlannerDecision(
+                                reasoning_summary="参数覆盖必须是 JSON 对象。",
+                                action=PlanAction.ASK_USER,
+                                question="请回复 default，或提供一个 JSON 对象作为参数覆盖。",
+                                risk_level=RiskLevel.LOW,
+                            )
+                        overrides = parsed
+                    return PlannerDecision(
+                        reasoning_summary="调用固定 MATLAB 入口生成可追溯的连续 EEG 派生产物。",
+                        action=PlanAction.TOOL,
+                        tool_name="preprocess_continuous_eeg",
+                        tool_input={"path": raw_eeg.relative_path, **overrides},
+                        expected_observation="生成不可覆盖的 SET/FDT、QC 和溯源 Artifact。",
+                        risk_level=RiskLevel.MEDIUM,
+                    )
+                preprocessing_step = next(
+                    step
+                    for step in context.steps
+                    if step.plan.tool_name == "preprocess_continuous_eeg"
+                )
+                preprocessing = (
+                    preprocessing_step.observation.content
+                    if preprocessing_step.observation
+                    and isinstance(preprocessing_step.observation.content, dict)
+                    else {}
+                )
+                if "markdown-report-authoring" in catalog and (
+                    "markdown-report-authoring" not in active_skills
+                ):
+                    return PlannerDecision(
+                        reasoning_summary="为受控预处理产物激活 Markdown 报告规范。",
+                        action=PlanAction.ACTIVATE_SKILL,
+                        skill_name="markdown-report-authoring",
+                        risk_level=RiskLevel.LOW,
+                    )
+                if not any(
+                    step.plan.tool_name == "write_markdown_report"
+                    and step.plan.tool_input.get("name") == "summary.md"
+                    for step in context.steps
+                ):
+                    artifact_paths = [
+                        item.get("path")
+                        for item in preprocessing.get("artifacts", [])
+                        if isinstance(item, dict) and isinstance(item.get("path"), str)
+                    ]
+                    report = [
+                        "# 连续 EEG 预处理摘要",
+                        "",
+                        "已生成 `continuous-qc-v1` 派生数据版本。自动坏通道处理和 QC 图是处理观察，"
+                        "不是脑区、伪迹来源或科学效应的结论。",
+                        "",
+                        "## 受控产物",
+                        "",
+                        *(f"- `{path}`" for path in artifact_paths),
+                        "",
+                        "## 限制",
+                        "",
+                        "- 未执行 ASR、时间窗剔除、ICA、epoch、ERP 或时频分析。",
+                    ]
+                    return PlannerDecision(
+                        reasoning_summary="将成功预处理 Observation 引用为受控 Markdown 摘要。",
+                        action=PlanAction.TOOL,
+                        tool_name="write_markdown_report",
+                        tool_input={
+                            "name": "summary.md",
+                            "content": "\n".join(report) + "\n",
+                            "description": "Mock 生成的连续 EEG 预处理摘要",
+                        },
+                        expected_observation="生成引用派生产物的 Markdown 摘要。",
+                        risk_level=RiskLevel.MEDIUM,
+                    )
+                return PlannerDecision(
+                    reasoning_summary="连续 EEG 预处理和其引用摘要均已完成。",
+                    action=PlanAction.FINISH,
+                    final_response="连续 EEG 预处理已完成；请下载并审阅派生数据集与 QC Artifact。",
+                    expected_observation="Verifier 确认预处理 Run 完成。",
+                    risk_level=RiskLevel.LOW,
                 )
 
         result_table = next(

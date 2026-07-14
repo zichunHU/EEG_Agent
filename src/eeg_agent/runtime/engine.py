@@ -6,6 +6,8 @@ import asyncio
 import json
 from pathlib import Path
 
+from pydantic import ValidationError
+
 from eeg_agent.domain import (
     TERMINAL_RUN_STATUSES,
     AgentStep,
@@ -14,6 +16,7 @@ from eeg_agent.domain import (
     ObservationStatus,
     PermissionStatus,
     PlanAction,
+    PlannerDecision,
     RunStatus,
     VerificationDecision,
     VerificationStatus,
@@ -26,7 +29,7 @@ from eeg_agent.permissions import (
 )
 from eeg_agent.skills import SkillRegistry
 from eeg_agent.storage import Repository
-from eeg_agent.tools import ToolContext, ToolExecutor, ToolRegistry
+from eeg_agent.tools import HarnessTool, ToolContext, ToolExecutor, ToolRegistry
 from eeg_agent.workspace import WorkspaceManager
 
 
@@ -143,10 +146,11 @@ class RunEngine:
             return await self._verify_and_route(step, observation)
 
         run = await self.repository.get_run(step.run_id)
+        permission_decision = self._permission_decision(tool, step.plan)
         permission = await self.permissions.check(
             run=run,
             step_id=step.step_id,
-            decision=step.plan,
+            decision=permission_decision,
             tool=tool,
         )
         if permission.kind is PermissionCheckKind.PENDING:
@@ -203,7 +207,11 @@ class RunEngine:
     async def _resume_permission(self, request_id: str) -> bool:
         request = await self.repository.get_permission(request_id)
         step = await self.repository.get_step(request.step_id)
-        if request.input_hash != hash_tool_input(step.plan.tool_input):
+        tool = self.registry.get(request.tool_name)
+        expected_input = (
+            self._permission_decision(tool, step.plan).tool_input if tool else step.plan.tool_input
+        )
+        if request.input_hash != hash_tool_input(expected_input):
             await self.repository.mark_permission_processed(request_id)
             await self.repository.set_run_status(
                 request.run_id,
@@ -236,6 +244,20 @@ class RunEngine:
                 self._tool_context(step),
             )
         return await self._verify_and_route(step, observation)
+
+    @staticmethod
+    def _permission_decision(tool: HarnessTool, decision: PlannerDecision) -> PlannerDecision:
+        """Normalize opted-in Tool inputs so the confirmation card shows all defaults."""
+
+        if not tool.spec.include_defaults_in_permission:
+            return decision
+        try:
+            tool_input = tool.input_model.model_validate(decision.tool_input).model_dump(
+                mode="json"
+            )
+        except ValidationError:
+            return decision
+        return decision.model_copy(update={"tool_input": tool_input})
 
     async def _verify_and_route(
         self,

@@ -10,3 +10,6 @@ and an execution summary. Clearly label model interpretation. Cite Artifact path
 facts. Do not say that RAG, visual analysis, preprocessing, ERP, or TFR ran unless a successful tool
 observation proves it. Use `write_markdown_report`; never overwrite an existing artifact.
 
+When `preprocess_continuous_eeg` succeeds, cite its immutable SET/FDT, JSON, Markdown, and QC Artifact
+paths. State the resolved profile and parameters, retain the Tool-reported limitations, and do not treat
+the preprocessing report as a scientific result.

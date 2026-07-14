@@ -191,6 +191,9 @@ class ToolSpec(DomainModel):
     max_result_size: int = Field(default=20_000, ge=1)
     timeout_seconds: float = Field(default=60.0, gt=0)
     required_skill: str | None = None
+    always_confirm: bool = False
+    required_successful_tool: str | None = None
+    include_defaults_in_permission: bool = False
 
 
 class SkillSpec(DomainModel):

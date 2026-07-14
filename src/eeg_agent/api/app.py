@@ -23,6 +23,7 @@ from eeg_agent.domain import (
 )
 from eeg_agent.models import ModelClient
 from eeg_agent.storage import NotFoundError, StateConflictError
+from eeg_agent.tools.matlab import clean_rawdata_root_is_supported
 from eeg_agent.uploads import UploadLimitError
 from eeg_agent.workspace import WorkspaceError
 
@@ -102,13 +103,23 @@ def _install_exception_handlers(app: FastAPI) -> None:
 
 
 def _install_routes(app: FastAPI, container: AppContainer) -> None:
-    def matlab_configured() -> bool:
+    def matlab_inspection_configured() -> bool:
         settings = container.settings
         return bool(
             settings.matlab_executable.is_file()
             and settings.eeglab_root
             and (settings.eeglab_root / "eeglab.m").is_file()
             and (settings.matlab_scripts_dir / "eeg_agent_inspect_from_env.m").is_file()
+        )
+
+    def matlab_preprocessing_configured() -> bool:
+        settings = container.settings
+        return bool(
+            matlab_inspection_configured()
+            and clean_rawdata_root_is_supported(settings.clean_rawdata_root)
+            and (
+                settings.matlab_scripts_dir / "eeg_agent_preprocess_continuous_from_env.m"
+            ).is_file()
         )
 
     @app.get("/health", response_model=HealthResponse)
@@ -243,7 +254,12 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
     async def list_capabilities() -> list[CapabilityStatus]:
         matlab_status = (
             CapabilityAvailability.AVAILABLE
-            if matlab_configured()
+            if matlab_inspection_configured()
+            else CapabilityAvailability.UNCONFIGURED
+        )
+        preprocessing_status = (
+            CapabilityAvailability.AVAILABLE
+            if matlab_preprocessing_configured()
             else CapabilityAvailability.UNCONFIGURED
         )
         available = [
@@ -262,8 +278,20 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
                 status=matlab_status,
                 detail=(
                     "Audited SET and BrainVision inspection is ready."
-                    if matlab_configured()
+                    if matlab_inspection_configured()
                     else "Configure MATLAB executable and EEGLAB root."
+                ),
+            ),
+            CapabilityStatus(
+                name="matlab_eeglab_continuous_preprocessing",
+                status=preprocessing_status,
+                detail=(
+                    "Audited continuous preprocessing with Clean Rawdata is ready."
+                    if matlab_preprocessing_configured()
+                    else (
+                        "Configure MATLAB, EEGLAB, Clean Rawdata, and the audited "
+                        "continuous-preprocessing entrypoint."
+                    )
                 ),
             ),
         ]
@@ -300,9 +328,13 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
     async def matlab_status() -> dict[str, object]:
         settings = container.settings
         return {
-            "configured": matlab_configured(),
+            "configured": matlab_inspection_configured(),
+            "preprocessing_configured": matlab_preprocessing_configured(),
             "executable": str(settings.matlab_executable),
             "eeglab_root": str(settings.eeglab_root) if settings.eeglab_root else None,
+            "clean_rawdata_root": (
+                str(settings.clean_rawdata_root) if settings.clean_rawdata_root else None
+            ),
             "scripts_dir": str(settings.matlab_scripts_dir),
         }
 

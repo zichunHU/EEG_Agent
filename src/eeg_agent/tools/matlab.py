@@ -7,6 +7,7 @@ import hashlib
 import os
 import re
 from pathlib import Path
+from typing import Literal
 from uuid import uuid4
 
 from pydantic import BaseModel, Field
@@ -17,6 +18,42 @@ from eeg_agent.workspace import WorkspaceError
 
 from .base import ToolContext
 from .builtins import ToolInput
+
+
+def clean_rawdata_version_at_least(version: str) -> bool:
+    """Compare Clean Rawdata's historical `2.91` label as the 2.9.1 maintenance release."""
+
+    pieces = version.split(".")
+    if len(pieces) not in {2, 3} or any(not piece.isdigit() for piece in pieces):
+        return False
+    numbers = tuple(int(piece) for piece in pieces)
+    normalized: tuple[int, int, int]
+    if len(numbers) == 2 and numbers == (2, 91):
+        normalized = (2, 9, 1)
+    elif len(numbers) == 2:
+        normalized = (numbers[0], numbers[1], 0)
+    else:
+        normalized = (numbers[0], numbers[1], numbers[2])
+    return normalized >= (2, 9, 1)
+
+
+def clean_rawdata_root_is_supported(root: Path | None) -> bool:
+    """Return whether a plugin root contains a supported, identifiable Clean Rawdata release."""
+
+    if root is None or not (root / "pop_clean_rawdata.m").is_file():
+        return False
+    entrypoint = root / "eegplugin_clean_rawdata.m"
+    if not entrypoint.is_file():
+        return False
+    try:
+        contents = entrypoint.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return False
+    match = re.search(
+        r"(?m)^\s*vers\s*=\s*['\"]v?(\d+(?:\.\d+){1,2})['\"]",
+        contents,
+    )
+    return bool(match and clean_rawdata_version_at_least(match.group(1)))
 
 
 class EegDatasetSummary(BaseModel):
@@ -33,6 +70,8 @@ class EegDatasetSummary(BaseModel):
     event_count: int = Field(ge=0)
     event_types: list[str]
     declared_bad_channels: list[str]
+    channel_location_status: Literal["complete", "partial", "missing", "invalid"] = "missing"
+    channels_without_valid_locations: list[str] = Field(default_factory=list)
     reference: str | None = None
     eeglab_version: str
     matlab_version: str
@@ -44,6 +83,9 @@ class MatlabRunner:
     """Run one fixed, project-owned MATLAB entrypoint with paths supplied via env."""
 
     _batch_command = "addpath(getenv('EEG_AGENT_MATLAB_SCRIPTS')); eeg_agent_inspect_from_env"
+    _preprocess_batch_command = (
+        "addpath(getenv('EEG_AGENT_MATLAB_SCRIPTS')); eeg_agent_preprocess_continuous_from_env"
+    )
 
     def __init__(
         self,
@@ -51,31 +93,75 @@ class MatlabRunner:
         executable: Path,
         eeglab_root: Path | None,
         scripts_dir: Path,
+        clean_rawdata_root: Path | None = None,
         timeout_seconds: float = 120,
         extra_environment: dict[str, str] | None = None,
     ) -> None:
         self.executable = executable
         self.eeglab_root = eeglab_root
+        self.clean_rawdata_root = clean_rawdata_root
         self.scripts_dir = scripts_dir
         self.timeout_seconds = timeout_seconds
         self.extra_environment = extra_environment or {}
 
     async def inspect(self, source: Path, destination: Path) -> EegDatasetSummary:
+        environment = self._environment(
+            {
+                "EEG_AGENT_EEG_INPUT": str(source),
+                "EEG_AGENT_EEG_OUTPUT": str(destination),
+            }
+        )
+        await self._run(self._batch_command, environment)
+        output_is_regular = await asyncio.to_thread(
+            lambda: destination.is_file() and not destination.is_symlink()
+        )
+        if not output_is_regular:
+            raise RuntimeError("MATLAB completed without producing the required JSON summary")
+        try:
+            output_text = await asyncio.to_thread(destination.read_text, encoding="utf-8")
+            return EegDatasetSummary.model_validate_json(output_text)
+        except (OSError, ValueError) as exc:
+            raise RuntimeError(f"MATLAB produced an invalid EEG summary: {exc}") from exc
+
+    async def preprocess(self, source: Path, config_path: Path, staging_dir: Path) -> Path:
+        """Run the fixed continuous-preprocessing entrypoint and return its control JSON."""
+
+        result_path = staging_dir / "preprocess_result.json"
+        environment = self._environment(
+            {
+                "EEG_AGENT_EEG_INPUT": str(source),
+                "EEG_AGENT_PREPROCESS_CONFIG": str(config_path),
+                "EEG_AGENT_PREPROCESS_STAGING": str(staging_dir),
+                "EEG_AGENT_PREPROCESS_RESULT": str(result_path),
+            }
+        )
+        await self._run(self._preprocess_batch_command, environment)
+        output_is_regular = await asyncio.to_thread(
+            lambda: result_path.is_file() and not result_path.is_symlink()
+        )
+        if not output_is_regular:
+            raise RuntimeError("MATLAB completed without producing the preprocessing result JSON")
+        return result_path
+
+    def _environment(self, values: dict[str, str]) -> dict[str, str]:
         environment = os.environ.copy()
         environment.update(self.extra_environment)
         environment.update(
             {
-                "EEG_AGENT_EEG_INPUT": str(source),
-                "EEG_AGENT_EEG_OUTPUT": str(destination),
                 "EEG_AGENT_EEGLAB_ROOT": str(self.eeglab_root or ""),
+                "EEG_AGENT_CLEANRAWDATA_ROOT": str(self.clean_rawdata_root or ""),
                 "EEG_AGENT_MATLAB_SCRIPTS": str(self.scripts_dir),
             }
         )
+        environment.update(values)
+        return environment
+
+    async def _run(self, batch_command: str, environment: dict[str, str]) -> None:
         try:
             process = await asyncio.create_subprocess_exec(
                 str(self.executable),
                 "-batch",
-                self._batch_command,
+                batch_command,
                 stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.PIPE,
                 env=environment,
@@ -93,16 +179,6 @@ class MatlabRunner:
         if process.returncode != 0:
             detail = (stderr or stdout).decode("utf-8", errors="replace")[-4_000:]
             raise RuntimeError(f"MATLAB exited with code {process.returncode}: {detail}")
-        output_is_regular = await asyncio.to_thread(
-            lambda: destination.is_file() and not destination.is_symlink()
-        )
-        if not output_is_regular:
-            raise RuntimeError("MATLAB completed without producing the required JSON summary")
-        try:
-            output_text = await asyncio.to_thread(destination.read_text, encoding="utf-8")
-            return EegDatasetSummary.model_validate_json(output_text)
-        except (OSError, ValueError) as exc:
-            raise RuntimeError(f"MATLAB produced an invalid EEG summary: {exc}") from exc
 
 
 class InspectEegDatasetInput(ToolInput):

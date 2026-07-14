@@ -86,6 +86,7 @@ export interface ToolSpec {
   description: string
   permission_level: string
   required_skill: string | null
+  always_confirm: boolean
 }
 
 export interface SkillSpec {

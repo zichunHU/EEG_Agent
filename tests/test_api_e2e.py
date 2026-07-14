@@ -12,6 +12,17 @@ from eeg_agent.config import Settings
 from eeg_agent.domain import PlanAction, PlannerDecision, RunStatus
 from eeg_agent.models import MockModelClient
 
+_PREPROCESS_OUTPUT_MANIFEST = (
+    '[{"name":"continuous_preprocessed.set","sha256":"'
+    '6ee0eb490ff832101cf82a3d387c35f29e4230be786978f7acf9e811febf6723","size_bytes":3},'
+    '{"name":"continuous_preprocessed.fdt","sha256":"'
+    'c6c86208efe7d8fd17cff27acb9c075fc6b9fe9757a4058b6c73a180e6abeda5","size_bytes":3},'
+    '{"name":"pre_post_psd.png","sha256":"'
+    '8f8cbb7dcf46e0bc7d53265749a6c17d116093a6ba95e442764060c76fd4a86c","size_bytes":3},'
+    '{"name":"bad_channels_topography.png","sha256":"'
+    '8f8cbb7dcf46e0bc7d53265749a6c17d116093a6ba95e442764060c76fd4a86c","size_bytes":3}]'
+)
+
 
 def test_health_and_tool_discovery(client: TestClient) -> None:
     health = client.get("/health")
@@ -31,6 +42,7 @@ def test_health_and_tool_discovery(client: TestClient) -> None:
         "write_markdown_report",
         "parse_result_table",
         "inspect_eeg_dataset",
+        "preprocess_continuous_eeg",
     }
     assert client.get("/api/tools/write_artifact").json()["permission_level"] == "configurable"
     assert client.get("/api/tools/missing").status_code == 404
@@ -40,6 +52,7 @@ def test_health_and_tool_discovery(client: TestClient) -> None:
         "web_harness": "available",
         "result_table_analysis": "available",
         "matlab_eeglab_inspection": "unconfigured",
+        "matlab_eeglab_continuous_preprocessing": "unconfigured",
         "rag": "unavailable",
         "vision_analysis": "unavailable",
         "model_fine_tuning": "unavailable",
@@ -292,6 +305,137 @@ def test_mock_completes_audited_eeg_path(tmp_path: Path) -> None:
             "artifacts/eeg_dataset_summary.json",
             "artifacts/summary.md",
         }
+
+
+def test_mock_completes_confirmed_continuous_preprocessing_path(tmp_path: Path) -> None:
+    summary = json.dumps(
+        {
+            "dataset_name": "resting",
+            "file_format": "set",
+            "sampling_rate": 500,
+            "channel_count": 5,
+            "channel_names": ["Fp1", "Cz", "Pz", "Oz", "M1"],
+            "point_count": 1000,
+            "trial_count": 1,
+            "time_min_seconds": 0,
+            "time_max_seconds": 1.998,
+            "duration_seconds": 2,
+            "event_count": 0,
+            "event_types": [],
+            "declared_bad_channels": [],
+            "channel_location_status": "complete",
+            "channels_without_valid_locations": [],
+            "reference": "unknown",
+            "eeglab_version": "test",
+            "matlab_version": "test",
+            "warnings": [],
+        }
+    )
+    fake_matlab = tmp_path / "matlab"
+    fake_matlab.write_text(
+        "#!/bin/sh\n"
+        'if [ -n "$EEG_AGENT_PREPROCESS_RESULT" ]; then\n'
+        '  stage="$EEG_AGENT_PREPROCESS_STAGING"\n'
+        '  printf set > "$stage/continuous_preprocessed.set"\n'
+        '  printf fdt > "$stage/continuous_preprocessed.fdt"\n'
+        '  printf png > "$stage/pre_post_psd.png"\n'
+        '  printf png > "$stage/bad_channels_topography.png"\n'
+        "  cat > \"$EEG_AGENT_PREPROCESS_RESULT\" <<'JSON'\n"
+        '{"source_format":"set","sampling_rate":500,"before_channel_count":5,'
+        '"after_cleaning_channel_count":4,"removed_channels":["Fp1"],'
+        '"interpolated_channels":["Fp1"],"reference":"average",'
+        '"channel_location_status":"complete","matlab_version":"test",'
+        '"eeglab_version":"test","clean_rawdata_version":"2.91",'
+        '"output_manifest":' + _PREPROCESS_OUTPUT_MANIFEST + "}\n"
+        "JSON\n"
+        "else\n"
+        f"  printf '%s' '{summary}' > \"$EEG_AGENT_EEG_OUTPUT\"\n"
+        "fi\n",
+        encoding="utf-8",
+    )
+    fake_matlab.chmod(0o755)
+    eeglab_root = tmp_path / "eeglab"
+    eeglab_root.mkdir()
+    (eeglab_root / "eeglab.m").write_text("% fake", encoding="utf-8")
+    clean_rawdata_root = tmp_path / "clean_rawdata"
+    clean_rawdata_root.mkdir()
+    (clean_rawdata_root / "pop_clean_rawdata.m").write_text("% fake", encoding="utf-8")
+    (clean_rawdata_root / "eegplugin_clean_rawdata.m").write_text(
+        "vers = '2.91';\n", encoding="utf-8"
+    )
+    settings = Settings(
+        data_dir=tmp_path / ".data",
+        matlab_executable=fake_matlab,
+        eeglab_root=eeglab_root,
+        clean_rawdata_root=clean_rawdata_root,
+    )
+
+    with TestClient(create_app(settings)) as test_client:
+        capabilities = {
+            item["name"]: item["status"] for item in test_client.get("/api/capabilities").json()
+        }
+        assert capabilities["matlab_eeglab_continuous_preprocessing"] == "available"
+        assert test_client.get("/api/system/matlab").json()["preprocessing_configured"] is True
+        detail = create_run(test_client, goal="预处理这份 continuous EEG 并提供 QC")
+        run_id = detail["run"]["run_id"]
+        test_client.post(
+            f"/api/runs/{run_id}/uploads",
+            files=[
+                ("files", ("resting.set", b"fixture", "application/octet-stream")),
+                ("files", ("resting.fdt", b"fixture data", "application/octet-stream")),
+            ],
+        )
+        test_client.post(f"/api/runs/{run_id}/continue", json={})
+        inspection = wait_for_status(test_client, run_id, RunStatus.NEED_PERMISSION)
+        assert inspection["pending_permission"]["tool_name"] == "inspect_eeg_dataset"
+        test_client.post(
+            f"/api/permissions/{inspection['pending_permission']['request_id']}",
+            json={"decision": "approve", "scope": "run"},
+        )
+        parameters = wait_for_status(test_client, run_id, RunStatus.NEED_USER_INPUT)
+        assert "continuous-qc-v1" in parameters["pending_user_input"]["question"]
+        test_client.post(
+            f"/api/runs/{run_id}/input",
+            json={
+                "request_id": parameters["pending_user_input"]["request_id"],
+                "answer": "default",
+            },
+        )
+        preprocessing = wait_for_status(test_client, run_id, RunStatus.NEED_PERMISSION)
+        assert preprocessing["pending_permission"]["tool_name"] == "preprocess_continuous_eeg"
+        assert preprocessing["pending_permission"]["tool_input"] == {
+            "path": "uploads/resting.set",
+            "profile": "continuous-qc-v1",
+            "highpass_hz": 1.0,
+            "lowpass_hz": 45.0,
+            "reference_mode": "average",
+            "reference_channels": [],
+            "flatline_max_seconds": 5.0,
+            "channel_correlation_min": 0.8,
+            "line_noise_criterion": 4.0,
+        }
+        test_client.post(
+            f"/api/permissions/{preprocessing['pending_permission']['request_id']}",
+            json={"decision": "approve", "scope": "run"},
+        )
+        report = wait_for_status(test_client, run_id, RunStatus.NEED_PERMISSION)
+        assert report["pending_permission"]["tool_name"] == "write_markdown_report"
+        test_client.post(
+            f"/api/permissions/{report['pending_permission']['request_id']}",
+            json={"decision": "approve", "scope": "run"},
+        )
+        completed = wait_for_status(test_client, run_id, RunStatus.COMPLETED)
+        paths = {artifact["relative_path"] for artifact in completed["artifacts"]}
+        assert "artifacts/eeg_dataset_summary.json" in paths
+        assert "artifacts/summary.md" in paths
+        assert len([path for path in paths if "_continuous_" in path]) == 6
+        preprocessing_steps = [
+            step
+            for step in completed["steps"]
+            if step["plan"]["tool_name"] == "preprocess_continuous_eeg"
+        ]
+        assert len(preprocessing_steps) == 1
+        assert preprocessing_steps[0]["observation"]["status"] == "success"
 
 
 def test_once_permission_requires_second_approval(client: TestClient) -> None:

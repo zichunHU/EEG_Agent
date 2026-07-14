@@ -104,7 +104,7 @@ export default function ToolsPage() {
       <div className="card-title">/{skill.name}</div><p>{skill.description}</p><small>允许工具：{skill.allowed_tools.join('、') || '无'}</small></div>)}</div>
       <div><h3 className="section-title">注册 Tools</h3>{tools.map(tool => <div className="card compact-card" key={tool.name}>
         <div className="card-title">{tool.name}<span className="badge badge-info">{tool.permission_level}</span></div>
-        <p>{tool.description}</p><small>{tool.required_skill ? `需要 Skill：${tool.required_skill}` : '核心工具，无前置 Skill'}</small></div>)}</div></div>
+        <p>{tool.description}</p><small>{tool.required_skill ? `需要 Skill：${tool.required_skill}` : '核心工具，无前置 Skill'}{tool.always_confirm ? ' · 每次执行均需确认' : ''}</small></div>)}</div></div>
     <details className="system-details"><summary>MATLAB 系统信息（已脱敏）</summary><pre className="json-block">{JSON.stringify(matlab, null, 2)}</pre></details>
   </div>
 }

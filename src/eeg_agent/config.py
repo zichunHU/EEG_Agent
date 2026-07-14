@@ -38,6 +38,7 @@ class Settings(BaseSettings):
     sse_poll_seconds: float = Field(default=0.25, gt=0)
     matlab_executable: Path = Path("/Applications/MATLAB_R2025b.app/bin/matlab")
     eeglab_root: Path | None = None
+    clean_rawdata_root: Path | None = None
     matlab_timeout_seconds: float = Field(default=120.0, gt=0)
 
     @property

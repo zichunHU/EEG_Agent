@@ -6,7 +6,31 @@ import pytest
 from eeg_agent.domain import PermissionLevel, PlanAction, PlannerDecision, RunGoal
 from eeg_agent.storage import Repository
 from eeg_agent.tools import InspectEegDatasetTool, MatlabRunner, ToolContext
+from eeg_agent.tools.matlab import (
+    clean_rawdata_root_is_supported,
+    clean_rawdata_version_at_least,
+)
 from eeg_agent.workspace import WorkspaceManager
+
+
+def test_clean_rawdata_version_check_accepts_maintenance_and_newer_labels() -> None:
+    assert clean_rawdata_version_at_least("2.91")
+    assert clean_rawdata_version_at_least("2.9.1")
+    assert clean_rawdata_version_at_least("2.11")
+    assert not clean_rawdata_version_at_least("2.9")
+    assert not clean_rawdata_version_at_least("unknown")
+
+
+def test_clean_rawdata_root_requires_plugin_metadata(tmp_path: Path) -> None:
+    root = tmp_path / "clean_rawdata"
+    root.mkdir()
+    assert not clean_rawdata_root_is_supported(root)
+    (root / "pop_clean_rawdata.m").write_text("% fake", encoding="utf-8")
+    assert not clean_rawdata_root_is_supported(root)
+    (root / "eegplugin_clean_rawdata.m").write_text("vers = '2.9';", encoding="utf-8")
+    assert not clean_rawdata_root_is_supported(root)
+    (root / "eegplugin_clean_rawdata.m").write_text("vers = '2.11';", encoding="utf-8")
+    assert clean_rawdata_root_is_supported(root)
 
 
 @pytest.mark.asyncio
@@ -153,3 +177,28 @@ async def test_matlab_runner_reports_process_and_output_failures(tmp_path: Path)
     )
     with pytest.raises(RuntimeError, match="invalid EEG summary"):
         await runner.inspect(source, tmp_path / "invalid.json")
+
+    no_output = tmp_path / "no-output-matlab"
+    no_output.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    no_output.chmod(0o755)
+    runner = MatlabRunner(
+        executable=no_output,
+        eeglab_root=tmp_path / "eeglab",
+        scripts_dir=scripts,
+        timeout_seconds=2,
+    )
+    config = tmp_path / "config.json"
+    config.write_text("{}", encoding="utf-8")
+    staging = tmp_path / "staging"
+    staging.mkdir()
+    with pytest.raises(RuntimeError, match="preprocessing result JSON"):
+        await runner.preprocess(source, config, staging)
+
+    missing_runner = MatlabRunner(
+        executable=tmp_path / "missing-matlab",
+        eeglab_root=tmp_path / "eeglab",
+        scripts_dir=scripts,
+        timeout_seconds=2,
+    )
+    with pytest.raises(RuntimeError, match="executable not found"):
+        await missing_runner.inspect(source, tmp_path / "never.json")

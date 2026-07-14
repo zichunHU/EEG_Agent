@@ -766,40 +766,51 @@ class Repository:
         return int(row["total"]) if row else 0
 
     async def add_artifact(self, artifact: Artifact) -> Artifact:
+        await self.add_artifacts([artifact])
+        return artifact
+
+    async def add_artifacts(self, artifacts: list[Artifact]) -> list[Artifact]:
+        """Register an artifact bundle and its events in one SQLite transaction."""
+
+        if not artifacts:
+            return []
         async with self._connect() as db:
             try:
-                await db.execute(
-                    """
-                    INSERT INTO artifacts(
-                        artifact_id, run_id, artifact_type, relative_path, created_by_step,
-                        description, size_bytes, sha256, created_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    (
-                        artifact.artifact_id,
+                for artifact in artifacts:
+                    await db.execute(
+                        """
+                        INSERT INTO artifacts(
+                            artifact_id, run_id, artifact_type, relative_path, created_by_step,
+                            description, size_bytes, sha256, created_at
+                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        """,
+                        (
+                            artifact.artifact_id,
+                            artifact.run_id,
+                            artifact.artifact_type,
+                            artifact.relative_path,
+                            artifact.created_by_step,
+                            artifact.description,
+                            artifact.size_bytes,
+                            artifact.sha256,
+                            artifact.created_at.isoformat(),
+                        ),
+                    )
+                for artifact in artifacts:
+                    await self._insert_event(
+                        db,
                         artifact.run_id,
-                        artifact.artifact_type,
-                        artifact.relative_path,
-                        artifact.created_by_step,
-                        artifact.description,
-                        artifact.size_bytes,
-                        artifact.sha256,
+                        EventType.ARTIFACT_CREATED,
+                        artifact.model_dump(mode="json"),
                         artifact.created_at.isoformat(),
-                    ),
-                )
+                    )
             except sqlite3.IntegrityError as exc:
+                await db.rollback()
                 raise StateConflictError(
-                    f"Artifact already exists in run: {artifact.relative_path}"
+                    "Artifact already exists in run while registering an artifact bundle"
                 ) from exc
-            await self._insert_event(
-                db,
-                artifact.run_id,
-                EventType.ARTIFACT_CREATED,
-                artifact.model_dump(mode="json"),
-                artifact.created_at.isoformat(),
-            )
             await db.commit()
-        return artifact
+        return artifacts
 
     async def list_artifacts(self, run_id: str) -> list[Artifact]:
         async with self._connect() as db:

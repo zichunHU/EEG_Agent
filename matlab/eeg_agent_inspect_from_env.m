@@ -41,6 +41,7 @@ for index = 1:EEG.nbchan
         channelNames(index) = "channel_" + index;
     end
 end
+[channelLocationStatus, channelsWithoutValidLocations] = channel_location_status(EEG, channelNames);
 
 eventTypes = strings(1, numel(EEG.event));
 for index = 1:numel(EEG.event)
@@ -81,6 +82,8 @@ summary = struct( ...
     'event_count', double(numel(EEG.event)), ...
     'event_types', {cellstr(eventTypes)}, ...
     'declared_bad_channels', {{}}, ...
+    'channel_location_status', channelLocationStatus, ...
+    'channels_without_valid_locations', {cellstr(channelsWithoutValidLocations)}, ...
     'reference', reference, ...
     'eeglab_version', string(eeg_getversion), ...
     'matlab_version', string(version), ...
@@ -93,4 +96,35 @@ if fileId < 0
 end
 cleanup = onCleanup(@() fclose(fileId)); %#ok<NASGU>
 fwrite(fileId, encoded, 'char');
+end
+
+function [status, missingLabels] = channel_location_status(EEG, channelNames)
+%CHANNEL_LOCATION_STATUS Report whether spherical interpolation is safely available.
+
+valid = false(1, EEG.nbchan);
+invalid = false(1, EEG.nbchan);
+for index = 1:EEG.nbchan
+    location = EEG.chanlocs(index);
+    hasCoordinates = isfield(location, 'X') && isfield(location, 'Y') && isfield(location, 'Z');
+    if ~hasCoordinates || isempty(location.X) || isempty(location.Y) || isempty(location.Z)
+        continue;
+    end
+    coordinates = [location.X, location.Y, location.Z];
+    if isnumeric(coordinates) && all(isfinite(double(coordinates)))
+        valid(index) = true;
+    else
+        invalid(index) = true;
+    end
+end
+
+missingLabels = channelNames(~valid);
+if all(valid)
+    status = "complete";
+elseif any(invalid)
+    status = "invalid";
+elseif any(valid)
+    status = "partial";
+else
+    status = "missing";
+end
 end

@@ -52,6 +52,9 @@ class RunManager:
         run = await self.repository.get_run(request.run_id)
         if run.status is not RunStatus.NEED_PERMISSION:
             raise StateConflictError(f"Run {run.run_id} is not waiting for permission")
+        tool = self.engine.registry.get(request.tool_name)
+        if tool is not None and tool.spec.always_confirm:
+            scope = PermissionScope.ONCE
         decided = await self.repository.decide_permission(
             request_id,
             decision=decision,

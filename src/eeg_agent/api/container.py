@@ -19,6 +19,7 @@ from eeg_agent.tools import (
     InspectEegDatasetTool,
     MatlabRunner,
     ParseResultTableTool,
+    PreprocessContinuousEegTool,
     ToolExecutor,
     ToolRegistry,
     build_builtin_tools,
@@ -49,6 +50,7 @@ def build_container(settings: Settings, model: ModelClient | None = None) -> App
         executable=settings.matlab_executable,
         eeglab_root=settings.eeglab_root,
         scripts_dir=settings.matlab_scripts_dir,
+        clean_rawdata_root=settings.clean_rawdata_root,
         timeout_seconds=settings.matlab_timeout_seconds,
     )
     registry = ToolRegistry(
@@ -56,6 +58,7 @@ def build_container(settings: Settings, model: ModelClient | None = None) -> App
             *build_builtin_tools(),
             ParseResultTableTool(),
             InspectEegDatasetTool(matlab_runner),
+            PreprocessContinuousEegTool(matlab_runner),
         ]
     )
     skills = SkillRegistry.load(

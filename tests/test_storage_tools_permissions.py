@@ -7,6 +7,7 @@ import pytest
 from pydantic import BaseModel, ConfigDict
 
 from eeg_agent.domain import (
+    Artifact,
     ObservationStatus,
     PermissionDecision,
     PermissionLevel,
@@ -19,6 +20,7 @@ from eeg_agent.domain import (
     RunStatus,
     ToolSpec,
 )
+from eeg_agent.domain.models import utc_now
 from eeg_agent.permissions import PermissionCheckKind, PermissionManager, hash_tool_input
 from eeg_agent.storage import NotFoundError, Repository, StateConflictError
 from eeg_agent.tools import (
@@ -60,6 +62,12 @@ class ConfigurableTool:
 class DeniedTool(ConfigurableTool):
     spec = ConfigurableTool.spec.model_copy(
         update={"name": "denied_tool", "permission_level": PermissionLevel.DENY}
+    )
+
+
+class AlwaysConfirmTool(ConfigurableTool):
+    spec = ConfigurableTool.spec.model_copy(
+        update={"name": "always_confirm_tool", "always_confirm": True}
     )
 
 
@@ -158,6 +166,28 @@ async def test_repository_lifecycle_and_restart(repository: Repository) -> None:
 
 
 @pytest.mark.asyncio
+async def test_artifact_bundle_registration_is_atomic(repository: Repository) -> None:
+    run = await make_run(repository)
+    first = Artifact(
+        artifact_id="artifact_first",
+        run_id=run.run_id,
+        artifact_type="json",
+        relative_path="artifacts/duplicate.json",
+        created_by_step="step_test",
+        description="first",
+        size_bytes=1,
+        sha256="a" * 64,
+        created_at=utc_now(),
+    )
+    duplicate = first.model_copy(update={"artifact_id": "artifact_second"})
+
+    with pytest.raises(StateConflictError, match="Artifact already exists"):
+        await repository.add_artifacts([first, duplicate])
+
+    assert await repository.list_artifacts(run.run_id) == []
+
+
+@pytest.mark.asyncio
 async def test_permission_levels_and_run_grant(repository: Repository) -> None:
     run = await make_run(repository)
     step = await repository.create_step(run.run_id, plan("configurable_tool"))
@@ -199,6 +229,37 @@ async def test_permission_levels_and_run_grant(repository: Repository) -> None:
     )
     assert deny_check.kind is PermissionCheckKind.DENY
     assert deny_check.observation is not None
+
+
+@pytest.mark.asyncio
+async def test_always_confirm_tool_cannot_inherit_run_grants(repository: Repository) -> None:
+    run = await make_run(repository, {"always_confirm_tool"})
+    step = await repository.create_step(run.run_id, plan("always_confirm_tool"))
+    manager = PermissionManager(repository)
+    tool = AlwaysConfirmTool()
+
+    first = await manager.check(
+        run=run,
+        step_id=step.step_id,
+        decision=step.plan,
+        tool=tool,
+    )
+    assert first.kind is PermissionCheckKind.PENDING
+    assert first.request is not None
+    await repository.decide_permission(
+        first.request.request_id,
+        decision=PermissionDecision.APPROVE,
+        scope=PermissionScope.RUN,
+        feedback=None,
+    )
+
+    second = await manager.check(
+        run=await repository.get_run(run.run_id),
+        step_id=step.step_id,
+        decision=step.plan,
+        tool=tool,
+    )
+    assert second.kind is PermissionCheckKind.PENDING
 
 
 @pytest.mark.asyncio
