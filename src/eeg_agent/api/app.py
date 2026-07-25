@@ -56,9 +56,7 @@ class SpaStaticFiles(StaticFiles):
 
     async def get_response(self, path: str, scope: Scope) -> Response:
         normalized = path.replace("\\", "/").lstrip("/")
-        is_client_route = (
-            not normalized.startswith("api/") and "." not in Path(normalized).name
-        )
+        is_client_route = not normalized.startswith("api/") and "." not in Path(normalized).name
         try:
             response = await super().get_response(path, scope)
         except StarletteHTTPException as exc:

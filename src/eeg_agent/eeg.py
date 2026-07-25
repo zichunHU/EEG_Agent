@@ -168,9 +168,7 @@ def read_eeg_window(
         source.close()
 
 
-def _open_source(
-    path: Path, fallback_metadata: dict[str, Any] | None = None
-) -> _EegSource:
+def _open_source(path: Path, fallback_metadata: dict[str, Any] | None = None) -> _EegSource:
     if not path.is_file() or path.is_symlink():
         raise EegParseError("EEG source file is missing or is not a regular file")
     suffix = path.suffix.lower()
@@ -241,8 +239,7 @@ def _open_external_fdt(path: Path, metadata: dict[str, Any]) -> _EegSource:
     expected_bytes = channel_count * sample_count * np.dtype("<f4").itemsize
     if data_path.stat().st_size != expected_bytes:
         raise EegParseError(
-            f"External FDT size does not match {channel_count} channels × "
-            f"{sample_count} samples"
+            f"External FDT size does not match {channel_count} channels × {sample_count} samples"
         )
     return _ExternalFdtSource(data_path, channel_names, sampling_rate, sample_count)
 

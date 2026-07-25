@@ -43,6 +43,7 @@ def test_health_and_tool_discovery(client: TestClient) -> None:
         "parse_result_table",
         "inspect_eeg_dataset",
         "preprocess_continuous_eeg",
+        "analyze_erp",
     }
     assert client.get("/api/tools/write_artifact").json()["permission_level"] == "configurable"
     assert client.get("/api/tools/missing").status_code == 404
@@ -53,6 +54,7 @@ def test_health_and_tool_discovery(client: TestClient) -> None:
         "result_table_analysis": "available",
         "matlab_eeglab_inspection": "unconfigured",
         "matlab_eeglab_continuous_preprocessing": "unconfigured",
+        "event_related_potential_analysis": "available",
         "rag": "unavailable",
         "vision_analysis": "unavailable",
         "model_fine_tuning": "unavailable",

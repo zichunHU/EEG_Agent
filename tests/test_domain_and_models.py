@@ -61,6 +61,7 @@ def test_settings_properties(tmp_path: Path) -> None:
 def test_settings_supports_deepseek_environment_variable_names() -> None:
     settings = Settings.model_validate(
         {
+            "model_provider": "deepseek",
             "DEEPSEEK_API_KEY": "test-key",
             "BASE_URL": "https://api.deepseek.com",
             "MODEL_NAME": "deepseek-v4-pro",

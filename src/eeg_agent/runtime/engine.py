@@ -333,10 +333,7 @@ class RunEngine:
                 step.run_id,
                 RunStatus.FAILED,
                 reason="repeated_identical_failure",
-                error=(
-                    "The same tool action failed three consecutive times: "
-                    f"{repeated_failure}"
-                ),
+                error=(f"The same tool action failed three consecutive times: {repeated_failure}"),
             )
             return False
         return True

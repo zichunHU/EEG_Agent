@@ -455,11 +455,9 @@ def _render_inspection_report(summary: dict[str, Any], source_name: str) -> str:
             "- 事件类型：" + ("、".join(f"`{item}`" for item in event_types) or "未报告"),
             "",
             "## 5. 通道名称、参考方式与坏通道",
-            "- 通道名称："
-            + ("、".join(f"`{item}`" for item in channel_names) or "未报告"),
+            "- 通道名称：" + ("、".join(f"`{item}`" for item in channel_names) or "未报告"),
             f"- 参考方式：{summary.get('reference') or '未知'}",
-            "- 已声明坏通道："
-            + ("、".join(f"`{item}`" for item in bad_channels) or "无"),
+            "- 已声明坏通道：" + ("、".join(f"`{item}`" for item in bad_channels) or "无"),
             "",
             "## 6. 警告",
             *(f"- {item}" for item in warnings),

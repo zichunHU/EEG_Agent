@@ -136,14 +136,11 @@ def test_user_analysis_failure_is_terminal_without_permission_wait(tmp_path: Pat
         assert failed["pending_permission"] is None
         assert "three consecutive" in failed["run"]["error"]
         failed_steps = [
-            step
-            for step in failed["steps"]
-            if step["plan"]["tool_name"] == "inspect_eeg_dataset"
+            step for step in failed["steps"] if step["plan"]["tool_name"] == "inspect_eeg_dataset"
         ]
         assert len(failed_steps) == 3
         assert all(
-            step["observation"]["error_code"] == "tool_execution_error"
-            for step in failed_steps
+            step["observation"]["error_code"] == "tool_execution_error" for step in failed_steps
         )
         events = client.get(f"/api/runs/{run_id}/events", params={"follow": "false"})
         assert "event: permission.auto_granted" in events.text

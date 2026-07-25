@@ -108,7 +108,11 @@ class ToolExecutor:
                 await context.repository.append_event(
                     context.run_id,
                     EventType.TOOL_FAILED,
-                    {"step_id": context.step_id, "tool_name": tool_name, "observation": observation},
+                    {
+                        "step_id": context.step_id,
+                        "tool_name": tool_name,
+                        "observation": observation,
+                    },
                 )
                 return observation
 

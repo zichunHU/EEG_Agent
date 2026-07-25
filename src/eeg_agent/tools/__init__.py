@@ -8,8 +8,8 @@ from .builtins import (
     WriteMarkdownReportTool,
     build_builtin_tools,
 )
-from .executor import ToolExecutor
 from .erp import ErpAnalysisTool
+from .executor import ToolExecutor
 from .matlab import InspectEegDatasetTool, MatlabRunner
 from .preprocessing import PreprocessContinuousEegTool
 from .registry import DuplicateToolError, ToolRegistry

@@ -22,7 +22,7 @@ from .base import ToolContext
 from .builtins import ToolInput
 
 matplotlib.use("Agg")
-from matplotlib import pyplot as plt  # noqa: E402
+from matplotlib import pyplot as plt
 
 
 class ErpAnalysisInput(ToolInput):
@@ -169,7 +169,11 @@ class ErpAnalysisTool:
         cls,
         source: Path,
         request: ErpAnalysisInput,
-    ) -> tuple[ErpAnalysisOutput, np.ndarray[Any, np.dtype[np.float64]], np.ndarray[Any, np.dtype[np.float64]]]:
+    ) -> tuple[
+        ErpAnalysisOutput,
+        np.ndarray[Any, np.dtype[np.float64]],
+        np.ndarray[Any, np.dtype[np.float64]],
+    ]:
         epochs, event_name, event_code, event_latencies = cls._epochs_from_source(source, request)
         if len(epochs) == 0:
             raise WorkspaceError("No valid epochs remain after event-locked segmentation")
@@ -199,7 +203,10 @@ class ErpAnalysisTool:
             accepted_epochs=accepted_epochs,
             rejected_epochs=max(0, detected_events - accepted_epochs),
             event_latencies=event_latencies,
-            epoch_window_ms=[request.epoch_start_seconds * 1_000, request.epoch_end_seconds * 1_000],
+            epoch_window_ms=[
+                request.epoch_start_seconds * 1_000,
+                request.epoch_end_seconds * 1_000,
+            ],
             baseline_window_ms=[
                 request.baseline_start_seconds * 1_000,
                 request.baseline_end_seconds * 1_000,
@@ -209,8 +216,7 @@ class ErpAnalysisTool:
             latency=float(times_ms[peak_index]),
             amplitude=float(waveform_uv[peak_index]),
             confidence=(
-                "未进行统计置信度估计；此描述性峰值基于 "
-                f"{accepted_epochs} 个接受的 epoch。"
+                f"未进行统计置信度估计；此描述性峰值基于 {accepted_epochs} 个接受的 epoch。"
             ),
         )
         return output, times_ms, waveform_uv
@@ -289,12 +295,19 @@ class ErpAnalysisTool:
             ) from exc
         if request.epoch_start_seconds < epochs.tmin or request.epoch_end_seconds > epochs.tmax:
             raise WorkspaceError(
-                "Pre-epoched SET does not cover the requested ERP epoch window; ERP was not executed"
+                "Pre-epoched SET does not cover the requested ERP epoch window; "
+                "ERP was not executed"
             )
-        event_name, event_code = cls._select_event(epochs.event_id, epochs.events, request.event_type)
-        selected = epochs[event_name].copy().crop(
-            tmin=request.epoch_start_seconds,
-            tmax=request.epoch_end_seconds,
+        event_name, event_code = cls._select_event(
+            epochs.event_id, epochs.events, request.event_type
+        )
+        selected = (
+            epochs[event_name]
+            .copy()
+            .crop(
+                tmin=request.epoch_start_seconds,
+                tmax=request.epoch_end_seconds,
+            )
         )
         event_latencies = [
             EventLatency(
@@ -323,7 +336,9 @@ class ErpAnalysisTool:
         counts = {
             name: int(np.count_nonzero(events[:, 2] == code)) for name, code in event_id.items()
         }
-        candidates = [(count, name, code) for name, code in event_id.items() if (count := counts[name])]
+        candidates = [
+            (count, name, code) for name, code in event_id.items() if (count := counts[name])
+        ]
         if not candidates:
             raise WorkspaceError("No usable event markers were found for ERP analysis")
         count, name, code = sorted(candidates, key=lambda item: (-item[0], item[1]))[0]
@@ -337,11 +352,11 @@ class ErpAnalysisTool:
             match = by_folded_name.get(requested.casefold())
             if match is None:
                 raise WorkspaceError(f"Unknown ERP channel {requested!r}")
-            return match
+            return str(match)
         for preferred in ("Pz", "Cz", "Fz"):
             match = by_folded_name.get(preferred.casefold())
             if match:
-                return match
+                return str(match)
         eeg_picks = mne.pick_types(epochs.info, eeg=True, exclude="bads")
         if len(eeg_picks):
             return str(epochs.ch_names[int(eeg_picks[0])])
@@ -349,7 +364,9 @@ class ErpAnalysisTool:
 
     @staticmethod
     def _write_json(path: Path, payload: dict[str, Any]) -> None:
-        ErpAnalysisTool._atomic_write(path, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+        ErpAnalysisTool._atomic_write(
+            path, json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+        )
 
     @staticmethod
     def _write_report(path: Path, result: ErpAnalysisOutput) -> None:
