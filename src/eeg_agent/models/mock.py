@@ -1,9 +1,13 @@
 """Deterministic offline model used for tests and local demonstrations."""
 
+# ruff: noqa: E501
+
 from __future__ import annotations
 
 import json
 from collections.abc import Iterable
+from pathlib import Path
+from typing import Any
 
 from eeg_agent.domain import (
     Observation,
@@ -29,215 +33,185 @@ class MockModelClient:
         if self._scripted_plans:
             return self._scripted_plans.pop(0)
 
-        active_skills = {skill.name for skill in context.active_skills}
-        catalog = {skill.name for skill in context.skill_catalog}
-        if "input-triage" in catalog and "input-triage" not in active_skills:
+        raw_eeg = _first_file(context, (".set", ".vhdr"))
+        if raw_eeg is not None:
+            if _preprocessing_requested(context.run.goal.goal):
+                return self._plan_preprocessing_run(context, raw_eeg)
+            return self._plan_inspection_run(context, raw_eeg)
+
+        result_table = _first_file(context, (".csv", ".tsv", ".xlsx", ".json"))
+        if result_table is not None:
+            return self._plan_result_table_run(context, result_table)
+
+        return self._plan_generic_run(context)
+
+    def _plan_inspection_run(self, context: ModelContext, raw_eeg: Any) -> PlannerDecision:
+        active = _active_skills(context)
+        catalog = _skill_catalog(context)
+
+        if "eeglab-dataset-inspection" in catalog and "eeglab-dataset-inspection" not in active:
             return PlannerDecision(
-                reasoning_summary="先激活输入分流指南，再检查上传材料。",
+                reasoning_summary="Activating eeglab-dataset-inspection before the audited dataset check.",
+                action=PlanAction.ACTIVATE_SKILL,
+                skill_name="eeglab-dataset-inspection",
+                risk_level=RiskLevel.LOW,
+            )
+        if not _successful_tool(context, "inspect_eeg_dataset"):
+            return PlannerDecision(
+                reasoning_summary=f"Calling inspect_eeg_dataset on {raw_eeg.original_name} to obtain dataset metadata.",
+                action=PlanAction.TOOL,
+                tool_name="inspect_eeg_dataset",
+                tool_input={"path": raw_eeg.relative_path},
+                expected_observation="A structured EEG dataset summary is generated.",
+                risk_level=RiskLevel.MEDIUM,
+            )
+        if "markdown-report-authoring" in catalog and "markdown-report-authoring" not in active:
+            return PlannerDecision(
+                reasoning_summary="Activating markdown-report-authoring to generate the required inspection report.",
+                action=PlanAction.ACTIVATE_SKILL,
+                skill_name="markdown-report-authoring",
+                risk_level=RiskLevel.LOW,
+            )
+        if not _has_markdown_report(context):
+            summary = _inspection_summary(context)
+            dataset_name = _safe_report_stem(
+                str(summary.get("dataset_name") or Path(raw_eeg.original_name).stem)
+            )
+            return PlannerDecision(
+                reasoning_summary="Generating a Markdown inspection report grounded in eeg_dataset_summary.json.",
+                action=PlanAction.TOOL,
+                tool_name="write_markdown_report",
+                tool_input={
+                    "name": f"{dataset_name}_inspection_report.md",
+                    "content": _render_inspection_report(summary, raw_eeg.original_name),
+                    "description": f"{dataset_name} 的 EEG 数据集只读检查报告",
+                },
+                expected_observation="已生成可下载的中文 Markdown 检查报告。",
+                risk_level=RiskLevel.MEDIUM,
+            )
+        return PlannerDecision(
+            reasoning_summary="Dataset inspection summary and Markdown report have both been generated.",
+            action=PlanAction.FINISH,
+            final_response=(
+                "EEG 数据集只读检查已完成，已生成结构化 summary JSON 和 Markdown 检查报告。"
+            ),
+            risk_level=RiskLevel.LOW,
+        )
+
+    def _plan_preprocessing_run(self, context: ModelContext, raw_eeg: Any) -> PlannerDecision:
+        active = _active_skills(context)
+        catalog = _skill_catalog(context)
+
+        if "eeglab-dataset-inspection" in catalog and "eeglab-dataset-inspection" not in active:
+            return PlannerDecision(
+                reasoning_summary="Inspecting the uploaded EEG dataset before controlled preprocessing.",
+                action=PlanAction.ACTIVATE_SKILL,
+                skill_name="eeglab-dataset-inspection",
+                risk_level=RiskLevel.LOW,
+            )
+        if not _successful_tool(context, "inspect_eeg_dataset"):
+            return PlannerDecision(
+                reasoning_summary="Running the audited read-only EEG dataset inspection first.",
+                action=PlanAction.TOOL,
+                tool_name="inspect_eeg_dataset",
+                tool_input={"path": raw_eeg.relative_path},
+                risk_level=RiskLevel.MEDIUM,
+            )
+        if (
+            "eeglab-continuous-preprocessing" in catalog
+            and "eeglab-continuous-preprocessing" not in active
+        ):
+            return PlannerDecision(
+                reasoning_summary="Activating the controlled continuous EEG preprocessing skill.",
+                action=PlanAction.ACTIVATE_SKILL,
+                skill_name="eeglab-continuous-preprocessing",
+                risk_level=RiskLevel.LOW,
+            )
+        if not _successful_tool(context, "preprocess_continuous_eeg"):
+            answered = [
+                request
+                for request in context.user_requests
+                if request.status is UserInputStatus.ANSWERED
+            ]
+            if not answered:
+                return PlannerDecision(
+                    reasoning_summary="Preprocessing requires confirmation of the default profile or JSON overrides.",
+                    action=PlanAction.ASK_USER,
+                    question=(
+                        "回复 default 使用 continuous-qc-v1，或提供 JSON 参数覆盖，"
+                        '例如 {"highpass_hz": 0.5, "reference_mode": "keep_existing"}。'
+                    ),
+                    risk_level=RiskLevel.LOW,
+                )
+            overrides = _parse_overrides(answered[-1].answer or "default")
+            return PlannerDecision(
+                reasoning_summary="Running the fixed MATLAB continuous preprocessing entrypoint.",
+                action=PlanAction.TOOL,
+                tool_name="preprocess_continuous_eeg",
+                tool_input={"path": raw_eeg.relative_path, **overrides},
+                risk_level=RiskLevel.MEDIUM,
+            )
+        if "markdown-report-authoring" in catalog and "markdown-report-authoring" not in active:
+            return PlannerDecision(
+                reasoning_summary="Activating markdown-report-authoring for preprocessing provenance.",
+                action=PlanAction.ACTIVATE_SKILL,
+                skill_name="markdown-report-authoring",
+                risk_level=RiskLevel.LOW,
+            )
+        if not _has_markdown_report(context):
+            return PlannerDecision(
+                reasoning_summary="Writing a Markdown summary of the controlled preprocessing artifacts.",
+                action=PlanAction.TOOL,
+                tool_name="write_markdown_report",
+                tool_input={
+                    "name": "summary.md",
+                    "content": _render_preprocessing_report(context),
+                    "description": "Controlled continuous EEG preprocessing summary",
+                },
+                risk_level=RiskLevel.MEDIUM,
+            )
+        return PlannerDecision(
+            reasoning_summary="Controlled preprocessing artifacts and Markdown summary are complete.",
+            action=PlanAction.FINISH,
+            final_response="连续 EEG 预处理已完成；请下载并审阅派生数据集与 QC artifacts。",
+            risk_level=RiskLevel.LOW,
+        )
+
+    def _plan_result_table_run(self, context: ModelContext, result_table: Any) -> PlannerDecision:
+        active = _active_skills(context)
+        catalog = _skill_catalog(context)
+        tool_names = _tool_names(context)
+
+        if "input-triage" in catalog and "input-triage" not in active:
+            return PlannerDecision(
+                reasoning_summary="Activating input-triage before parsing the uploaded table.",
                 action=PlanAction.ACTIVATE_SKILL,
                 skill_name="input-triage",
                 risk_level=RiskLevel.LOW,
             )
-
-        tool_names = [step.plan.tool_name for step in context.steps]
-        if "list_workspace" not in tool_names:
+        if not _successful_tool(context, "parse_result_table"):
             return PlannerDecision(
-                reasoning_summary="先检查运行目录中的可用材料。",
-                action=PlanAction.TOOL,
-                tool_name="list_workspace",
-                tool_input={},
-                expected_observation="获得上传文件与已有产物清单。",
-                risk_level=RiskLevel.LOW,
-            )
-
-        raw_eeg = next(
-            (
-                file
-                for file in context.files
-                if file.original_name.lower().endswith((".set", ".vhdr"))
-            ),
-            None,
-        )
-        preprocessing_requested = raw_eeg is not None and any(
-            trigger in context.run.goal.goal.lower()
-            for trigger in ("预处理", "preprocess", "resting-state", "continuous eeg")
-        )
-        if raw_eeg is not None:
-            if (
-                "eeglab-dataset-inspection" in catalog
-                and "eeglab-dataset-inspection" not in active_skills
-            ):
-                return PlannerDecision(
-                    reasoning_summary="原始 EEG 需要通过受审的 EEGLAB 检查指南处理。",
-                    action=PlanAction.ACTIVATE_SKILL,
-                    skill_name="eeglab-dataset-inspection",
-                    risk_level=RiskLevel.LOW,
-                )
-            if "inspect_eeg_dataset" not in tool_names:
-                return PlannerDecision(
-                    reasoning_summary="调用只读 MATLAB/EEGLAB 入口生成数据集元信息。",
-                    action=PlanAction.TOOL,
-                    tool_name="inspect_eeg_dataset",
-                    tool_input={"path": raw_eeg.relative_path},
-                    expected_observation="生成结构化 EEG 数据集摘要。",
-                    risk_level=RiskLevel.MEDIUM,
-                )
-            if preprocessing_requested:
-                if (
-                    "eeglab-continuous-preprocessing" in catalog
-                    and "eeglab-continuous-preprocessing" not in active_skills
-                ):
-                    return PlannerDecision(
-                        reasoning_summary="连续 EEG 预处理需要专用受控指南。",
-                        action=PlanAction.ACTIVATE_SKILL,
-                        skill_name="eeglab-continuous-preprocessing",
-                        risk_level=RiskLevel.LOW,
-                    )
-                if "preprocess_continuous_eeg" not in tool_names:
-                    answered = [
-                        request
-                        for request in context.user_requests
-                        if request.status is UserInputStatus.ANSWERED
-                    ]
-                    if not answered:
-                        return PlannerDecision(
-                            reasoning_summary="预处理前需要确认默认 profile 或提供结构化覆盖参数。",
-                            action=PlanAction.ASK_USER,
-                            question=(
-                                "回复 default 使用 continuous-qc-v1，或提供 JSON 覆盖参数（例如 "
-                                '{"highpass_hz": 0.5, "reference_mode": "keep_existing"}）。'
-                            ),
-                            expected_observation="获得受控预处理参数。",
-                            risk_level=RiskLevel.LOW,
-                        )
-                    answer = (answered[-1].answer or "").strip()
-                    overrides: dict[str, object] = {}
-                    if answer.lower() != "default":
-                        try:
-                            parsed = json.loads(answer)
-                        except json.JSONDecodeError:
-                            return PlannerDecision(
-                                reasoning_summary="Mock 只能接受 default 或 JSON 参数覆盖。",
-                                action=PlanAction.ASK_USER,
-                                question="请回复 default，或提供一个合法 JSON 对象作为参数覆盖。",
-                                risk_level=RiskLevel.LOW,
-                            )
-                        if not isinstance(parsed, dict):
-                            return PlannerDecision(
-                                reasoning_summary="参数覆盖必须是 JSON 对象。",
-                                action=PlanAction.ASK_USER,
-                                question="请回复 default，或提供一个 JSON 对象作为参数覆盖。",
-                                risk_level=RiskLevel.LOW,
-                            )
-                        overrides = parsed
-                    return PlannerDecision(
-                        reasoning_summary="调用固定 MATLAB 入口生成可追溯的连续 EEG 派生产物。",
-                        action=PlanAction.TOOL,
-                        tool_name="preprocess_continuous_eeg",
-                        tool_input={"path": raw_eeg.relative_path, **overrides},
-                        expected_observation="生成不可覆盖的 SET/FDT、QC 和溯源 Artifact。",
-                        risk_level=RiskLevel.MEDIUM,
-                    )
-                preprocessing_step = next(
-                    step
-                    for step in context.steps
-                    if step.plan.tool_name == "preprocess_continuous_eeg"
-                )
-                preprocessing = (
-                    preprocessing_step.observation.content
-                    if preprocessing_step.observation
-                    and isinstance(preprocessing_step.observation.content, dict)
-                    else {}
-                )
-                if "markdown-report-authoring" in catalog and (
-                    "markdown-report-authoring" not in active_skills
-                ):
-                    return PlannerDecision(
-                        reasoning_summary="为受控预处理产物激活 Markdown 报告规范。",
-                        action=PlanAction.ACTIVATE_SKILL,
-                        skill_name="markdown-report-authoring",
-                        risk_level=RiskLevel.LOW,
-                    )
-                if not any(
-                    step.plan.tool_name == "write_markdown_report"
-                    and step.plan.tool_input.get("name") == "summary.md"
-                    for step in context.steps
-                ):
-                    artifact_paths = [
-                        item.get("path")
-                        for item in preprocessing.get("artifacts", [])
-                        if isinstance(item, dict) and isinstance(item.get("path"), str)
-                    ]
-                    report = [
-                        "# 连续 EEG 预处理摘要",
-                        "",
-                        "已生成 `continuous-qc-v1` 派生数据版本。自动坏通道处理和 QC 图是处理观察，"
-                        "不是脑区、伪迹来源或科学效应的结论。",
-                        "",
-                        "## 受控产物",
-                        "",
-                        *(f"- `{path}`" for path in artifact_paths),
-                        "",
-                        "## 限制",
-                        "",
-                        "- 未执行 ASR、时间窗剔除、ICA、epoch、ERP 或时频分析。",
-                    ]
-                    return PlannerDecision(
-                        reasoning_summary="将成功预处理 Observation 引用为受控 Markdown 摘要。",
-                        action=PlanAction.TOOL,
-                        tool_name="write_markdown_report",
-                        tool_input={
-                            "name": "summary.md",
-                            "content": "\n".join(report) + "\n",
-                            "description": "Mock 生成的连续 EEG 预处理摘要",
-                        },
-                        expected_observation="生成引用派生产物的 Markdown 摘要。",
-                        risk_level=RiskLevel.MEDIUM,
-                    )
-                return PlannerDecision(
-                    reasoning_summary="连续 EEG 预处理和其引用摘要均已完成。",
-                    action=PlanAction.FINISH,
-                    final_response="连续 EEG 预处理已完成；请下载并审阅派生数据集与 QC Artifact。",
-                    expected_observation="Verifier 确认预处理 Run 完成。",
-                    risk_level=RiskLevel.LOW,
-                )
-
-        result_table = next(
-            (
-                file
-                for file in context.files
-                if file.original_name.lower().endswith((".csv", ".tsv", ".xlsx", ".json"))
-            ),
-            None,
-        )
-        if result_table is not None and "parse_result_table" not in tool_names:
-            return PlannerDecision(
-                reasoning_summary="将用户提供的统计结果标准化为证据事实。",
+                reasoning_summary="Parsing the uploaded statistical result table into structured evidence.",
                 action=PlanAction.TOOL,
                 tool_name="parse_result_table",
                 tool_input={"path": result_table.relative_path},
-                expected_observation="生成标准化统计事实和 JSON Artifact。",
                 risk_level=RiskLevel.LOW,
             )
-
-        if not any(
-            step.plan.tool_name == "write_artifact"
-            and step.plan.tool_input.get("name") == "analysis_notes.md"
-            for step in context.steps
-        ):
+        if "write_artifact" not in tool_names:
             return PlannerDecision(
-                reasoning_summary="记录一份可审计的初始分析说明，以验证产物写入权限。",
+                reasoning_summary="Writing an auditable note after parsing the result table.",
                 action=PlanAction.TOOL,
                 tool_name="write_artifact",
                 tool_input={
                     "name": "analysis_notes.md",
-                    "content": f"# 初始分析说明\n\nRun 目标：{context.run.goal.goal}\n",
-                    "description": "Mock 模型生成的初始分析说明",
+                    "content": (
+                        "# 统计表解析说明\n\n"
+                        "`parse_result_table` 已生成 `artifacts/parsed_results.json`。\n"
+                    ),
+                    "description": "Result-table parsing note",
                 },
-                expected_observation="创建初始 Markdown 产物。",
                 risk_level=RiskLevel.MEDIUM,
             )
-
         answered = [
             request
             for request in context.user_requests
@@ -245,66 +219,111 @@ class MockModelClient:
         ]
         if not answered:
             return PlannerDecision(
-                reasoning_summary="在形成最终摘要前需要用户补充期望的分析重点。",
+                reasoning_summary="Requesting the user's preferred interpretation focus before the final report.",
                 action=PlanAction.ASK_USER,
-                question="请补充本次演示最希望强调的分析重点。",
-                expected_observation="获得用户补充信息。",
+                question="请补充本次统计结果摘要希望强调的分析重点。",
                 risk_level=RiskLevel.LOW,
             )
-
         if "evidence-bounded-interpretation" in catalog and (
-            "evidence-bounded-interpretation" not in active_skills
+            "evidence-bounded-interpretation" not in active
         ):
             return PlannerDecision(
-                reasoning_summary="激活证据约束，避免把演示信息误写成科学结论。",
+                reasoning_summary="Activating evidence-bounded interpretation before report writing.",
                 action=PlanAction.ACTIVATE_SKILL,
                 skill_name="evidence-bounded-interpretation",
                 risk_level=RiskLevel.LOW,
             )
-
-        if "markdown-report-authoring" in catalog and (
-            "markdown-report-authoring" not in active_skills
-        ):
+        if "markdown-report-authoring" in catalog and "markdown-report-authoring" not in active:
             return PlannerDecision(
-                reasoning_summary="激活 Markdown 报告规范以生成最终产物。",
+                reasoning_summary="Activating markdown-report-authoring for the final report.",
                 action=PlanAction.ACTIVATE_SKILL,
                 skill_name="markdown-report-authoring",
                 risk_level=RiskLevel.LOW,
             )
-
-        if not any(
-            step.plan.tool_name == "write_markdown_report"
-            and step.plan.tool_input.get("name") == "summary.md"
-            for step in context.steps
-        ):
-            answer = answered[-1].answer or "未提供"
-            summary = {
-                "goal": context.run.goal.goal,
-                "audience": context.run.goal.audience,
-                "focus": answer,
-                "files": [file.original_name for file in context.files],
-                "note": "这是 harness 的 Mock 演示产物，不代表真实 EEG 分析。",
-            }
+        if not _has_markdown_report(context):
             return PlannerDecision(
-                reasoning_summary="材料与用户补充信息已齐全，可以生成演示摘要。",
+                reasoning_summary="Writing a concise report grounded in parsed result-table evidence.",
                 action=PlanAction.TOOL,
                 tool_name="write_markdown_report",
                 tool_input={
                     "name": "summary.md",
-                    "content": "# Harness 演示摘要\n\n```json\n"
-                    + json.dumps(summary, ensure_ascii=False, indent=2)
-                    + "\n```\n",
-                    "description": "Mock 模型生成的最终演示摘要",
+                    "content": "# 统计结果摘要\n\n结构化统计事实已保存到 `artifacts/parsed_results.json`。\n",
+                    "description": "Parsed statistical evidence summary",
                 },
-                expected_observation="生成最终 Markdown 演示产物。",
                 risk_level=RiskLevel.MEDIUM,
             )
-
         return PlannerDecision(
-            reasoning_summary="演示所需步骤和产物均已完成。",
+            reasoning_summary="Parsed evidence and Markdown report are complete.",
+            action=PlanAction.FINISH,
+            final_response="统计结果解析与 Markdown 报告已完成。",
+            risk_level=RiskLevel.LOW,
+        )
+
+    def _plan_generic_run(self, context: ModelContext) -> PlannerDecision:
+        active = _active_skills(context)
+        catalog = _skill_catalog(context)
+        tool_names = _tool_names(context)
+
+        if "list_workspace" not in tool_names:
+            return PlannerDecision(
+                reasoning_summary="Listing uploaded files and existing artifacts before planning outputs.",
+                action=PlanAction.TOOL,
+                tool_name="list_workspace",
+                tool_input={},
+                risk_level=RiskLevel.LOW,
+            )
+        if "write_artifact" not in tool_names:
+            return PlannerDecision(
+                reasoning_summary="Writing an initial auditable note for the generic harness path.",
+                action=PlanAction.TOOL,
+                tool_name="write_artifact",
+                tool_input={
+                    "name": "analysis_notes.md",
+                    "content": f"# 初始分析说明\n\nRun 目标：{context.run.goal.goal}\n",
+                    "description": "Generic initial analysis note",
+                },
+                risk_level=RiskLevel.MEDIUM,
+            )
+        answered = [
+            request
+            for request in context.user_requests
+            if request.status is UserInputStatus.ANSWERED
+        ]
+        if not answered:
+            return PlannerDecision(
+                reasoning_summary="Requesting the user's preferred focus before writing the final report.",
+                action=PlanAction.ASK_USER,
+                question="请补充本次演示最希望强调的分析重点。",
+                risk_level=RiskLevel.LOW,
+            )
+        if "markdown-report-authoring" in catalog and "markdown-report-authoring" not in active:
+            return PlannerDecision(
+                reasoning_summary="Activating markdown-report-authoring for a grounded harness report.",
+                action=PlanAction.ACTIVATE_SKILL,
+                skill_name="markdown-report-authoring",
+                risk_level=RiskLevel.LOW,
+            )
+        if not _has_markdown_report(context):
+            return PlannerDecision(
+                reasoning_summary="Writing a minimal Markdown report for the provided materials.",
+                action=PlanAction.TOOL,
+                tool_name="write_markdown_report",
+                tool_input={
+                    "name": "summary.md",
+                    "content": (
+                        "# Harness 摘要\n\n"
+                        f"Run 目标：{context.run.goal.goal}\n\n"
+                        f"用户强调重点：{answered[-1].answer}\n\n"
+                        "当前没有可执行的 EEG 检查或统计表解析输入。\n"
+                    ),
+                    "description": "Generic harness summary",
+                },
+                risk_level=RiskLevel.MEDIUM,
+            )
+        return PlannerDecision(
+            reasoning_summary="Generic Markdown report is complete.",
             action=PlanAction.FINISH,
             final_response="Harness 演示已完成，产物 summary.md 已生成。",
-            expected_observation="Verifier 确认 Run 完成。",
             risk_level=RiskLevel.LOW,
         )
 
@@ -318,19 +337,185 @@ class MockModelClient:
         if decision.action is PlanAction.FINISH:
             return VerificationDecision(
                 status=VerificationStatus.COMPLETE,
-                reasoning_summary="Planner 已提交最终响应，演示产物已在先前步骤生成。",
+                reasoning_summary="Planner submitted a final response after required artifacts were produced.",
                 final_response=decision.final_response,
             )
         if observation and observation.status is ObservationStatus.ERROR:
             return VerificationDecision(
                 status=VerificationStatus.CONTINUE,
-                reasoning_summary="工具失败，允许 Planner 根据结构化错误更换策略。",
-                missing_requirements=[observation.message or "工具执行失败"],
+                reasoning_summary="Tool failed; planner can revise based on the structured error.",
+                missing_requirements=[observation.message or "Tool execution failed"],
             )
         return VerificationDecision(
             status=VerificationStatus.CONTINUE,
-            reasoning_summary="当前步骤有效推进 Run，但尚未达到完成条件。",
+            reasoning_summary="Current step advanced the run, but completion requirements are not yet satisfied.",
         )
 
     async def close(self) -> None:
         return None
+
+
+def _active_skills(context: ModelContext) -> set[str]:
+    return {skill.name for skill in context.active_skills}
+
+
+def _skill_catalog(context: ModelContext) -> set[str]:
+    return {skill.name for skill in context.skill_catalog}
+
+
+def _tool_names(context: ModelContext) -> list[str | None]:
+    return [step.plan.tool_name for step in context.steps]
+
+
+def _first_file(context: ModelContext, suffixes: tuple[str, ...]) -> Any | None:
+    return next(
+        (file for file in context.files if file.original_name.lower().endswith(suffixes)),
+        None,
+    )
+
+
+def _preprocessing_requested(goal: str) -> bool:
+    lowered = goal.lower()
+    return any(
+        trigger in lowered
+        for trigger in ("预处理", "preprocess", "resting-state", "continuous eeg", "qc")
+    )
+
+
+def _successful_tool(context: ModelContext, tool_name: str) -> bool:
+    return any(
+        step.plan.tool_name == tool_name
+        and step.observation is not None
+        and step.observation.status is ObservationStatus.SUCCESS
+        for step in context.steps
+    )
+
+
+def _has_markdown_report(context: ModelContext) -> bool:
+    return any(
+        step.plan.tool_name == "write_markdown_report"
+        and isinstance(step.plan.tool_input.get("name"), str)
+        and step.observation is not None
+        and step.observation.status is ObservationStatus.SUCCESS
+        for step in context.steps
+    )
+
+
+def _inspection_summary(context: ModelContext) -> dict[str, Any]:
+    for step in context.steps:
+        if (
+            step.plan.tool_name == "inspect_eeg_dataset"
+            and step.observation is not None
+            and isinstance(step.observation.content, dict)
+        ):
+            return step.observation.content
+    return {}
+
+
+def _safe_report_stem(value: str) -> str:
+    cleaned = "".join(ch if ch.isalnum() or ch in {"-", "_"} else "_" for ch in value.strip())
+    return cleaned or "eeg_dataset"
+
+
+def _list_value(mapping: dict[str, Any], key: str) -> list[Any]:
+    value = mapping.get(key)
+    return value if isinstance(value, list) else []
+
+
+def _render_inspection_report(summary: dict[str, Any], source_name: str) -> str:
+    dataset = summary.get("dataset_name") or Path(source_name).stem
+    channel_names = _list_value(summary, "channel_names")
+    event_types = _list_value(summary, "event_types")
+    bad_channels = _list_value(summary, "declared_bad_channels")
+    warnings = _list_value(summary, "warnings")
+    return "\n".join(
+        [
+            f"# EEG 数据集检查报告：{dataset}",
+            "",
+            "## 检查背景",
+            f"- 源文件：`{source_name}`",
+            "- 方法：通过 `inspect_eeg_dataset` 调用 MATLAB/EEGLAB 进行只读检查。",
+            "- 本次检查未执行滤波、重参考、ICA、分段或伪迹剔除。",
+            "",
+            "## 1. 数据集格式",
+            f"- 格式：{summary.get('file_format', '未知')}",
+            "",
+            "## 2. 采样率与通道数量",
+            f"- 采样率：{summary.get('sampling_rate', '未知')} Hz",
+            f"- 通道数：{summary.get('channel_count', len(channel_names))}",
+            "",
+            "## 3. 数据点、试次与时长",
+            f"- 总数据点数：{summary.get('point_count', '未知')}",
+            f"- 试次数：{summary.get('trial_count', '未知')}",
+            f"- 总时长：{summary.get('duration_seconds', '未知')} 秒",
+            f"- 时间范围：{summary.get('time_min_seconds', '未知')}–{summary.get('time_max_seconds', '未知')} 秒",
+            "",
+            "## 4. 事件数量与类型",
+            f"- 事件数：{summary.get('event_count', '未知')}",
+            "- 事件类型：" + ("、".join(f"`{item}`" for item in event_types) or "未报告"),
+            "",
+            "## 5. 通道名称、参考方式与坏通道",
+            "- 通道名称："
+            + ("、".join(f"`{item}`" for item in channel_names) or "未报告"),
+            f"- 参考方式：{summary.get('reference') or '未知'}",
+            "- 已声明坏通道："
+            + ("、".join(f"`{item}`" for item in bad_channels) or "无"),
+            "",
+            "## 6. 警告",
+            *(f"- {item}" for item in warnings),
+            *([] if warnings else ["- 检查工具未返回警告。"]),
+            "",
+            "## 执行环境",
+            f"- EEGLAB 版本：{summary.get('eeglab_version', '未知')}",
+            f"- MATLAB 版本：{summary.get('matlab_version', '未知')}",
+            "- 结构化产物：`artifacts/eeg_dataset_summary.json`",
+            "",
+            "## 限制",
+            "- 本报告基于受审计检查工具返回的元数据。",
+            "- 本次 Run 未对信号进行清理、校正，也未将结果解释为科学效应。",
+            "- 事件编码的含义必须结合实验设计说明进行解释。",
+            "",
+        ]
+    )
+
+
+def _parse_overrides(answer: str) -> dict[str, object]:
+    if answer.strip().lower() == "default":
+        return {}
+    parsed = json.loads(answer)
+    if not isinstance(parsed, dict):
+        raise ValueError("Preprocessing overrides must be a JSON object")
+    return parsed
+
+
+def _render_preprocessing_report(context: ModelContext) -> str:
+    preprocessing_step = next(
+        step for step in context.steps if step.plan.tool_name == "preprocess_continuous_eeg"
+    )
+    content = (
+        preprocessing_step.observation.content
+        if preprocessing_step.observation
+        and isinstance(preprocessing_step.observation.content, dict)
+        else {}
+    )
+    artifacts = _list_value(content, "artifacts")
+    paths = [
+        item.get("path")
+        for item in artifacts
+        if isinstance(item, dict) and isinstance(item.get("path"), str)
+    ]
+    lines = [
+        "# 连续 EEG 预处理摘要",
+        "",
+        "已通过受控 MATLAB 入口生成派生数据与 QC artifact。",
+        "",
+        "## 产物",
+        "",
+        *(f"- `{path}`" for path in paths),
+        "",
+        "## 限制",
+        "",
+        "- 预处理产物用于质量控制与后续分析准备，不构成科学结论。",
+        "",
+    ]
+    return "\n".join(lines)

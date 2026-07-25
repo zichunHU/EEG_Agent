@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 from pathlib import Path
 
 from pydantic import ValidationError
@@ -54,6 +55,7 @@ class RunEngine:
         self.permissions = permissions
         self.model = model
         self.skills = skills
+        self._logger = logging.getLogger(__name__)
 
     async def run(self, run_id: str, *, max_steps: int | None = None) -> None:
         processed_steps = 0
@@ -92,7 +94,19 @@ class RunEngine:
                     return
 
                 context = await self._model_context(run_id)
+                await self._record_model_invocation(
+                    run_id,
+                    self._planner_phase(context),
+                )
                 decision = await self.model.plan(context)
+                self._logger.info(
+                    "planner decision run_id=%s action=%s skill=%s tool=%s input=%s",
+                    run_id,
+                    decision.action,
+                    decision.skill_name,
+                    decision.tool_name,
+                    json.dumps(decision.tool_input, ensure_ascii=False, sort_keys=True),
+                )
                 step = await self.repository.create_step(run_id, decision)
                 processed_steps += 1
 
@@ -125,6 +139,7 @@ class RunEngine:
                 )
             raise
         except Exception as exc:
+            self._logger.exception("run failed run_id=%s exception=%s", run_id, exc)
             run = await self.repository.get_run(run_id)
             if run.status not in TERMINAL_RUN_STATUSES:
                 await self.repository.set_run_status(
@@ -138,6 +153,13 @@ class RunEngine:
         tool_name = step.plan.tool_name or ""
         tool = self.registry.get(tool_name)
         if tool is None:
+            self._logger.error(
+                "planner selected unknown tool run_id=%s step_id=%s tool=%s input=%s",
+                step.run_id,
+                step.step_id,
+                tool_name,
+                json.dumps(step.plan.tool_input, ensure_ascii=False, sort_keys=True),
+            )
             observation = await self.executor.execute(
                 tool_name,
                 step.plan.tool_input,
@@ -197,6 +219,13 @@ class RunEngine:
                 },
             )
         except KeyError as exc:
+            self._logger.error(
+                "planner selected unknown skill run_id=%s step_id=%s skill=%s exception=%s",
+                step.run_id,
+                step.step_id,
+                name,
+                exc,
+            )
             observation = Observation(
                 status=ObservationStatus.ERROR,
                 error_code="unknown_skill",
@@ -267,6 +296,7 @@ class RunEngine:
         if observation is not None:
             step = await self.repository.update_step(step.step_id, observation=observation)
         context = await self._model_context(step.run_id)
+        await self._record_model_invocation(step.run_id, "verifier")
         verification = await self.model.verify(context, step.plan, observation)
         if verification.status is VerificationStatus.COMPLETE:
             gaps = await self._completion_gaps(step.run_id)
@@ -297,12 +327,16 @@ class RunEngine:
         if verification.status is VerificationStatus.ASK_USER:
             await self._ask_user(step, verification.question or "请补充信息。")
             return False
-        if await self._has_repeated_failure(step.run_id):
+        repeated_failure = await self._repeated_failure_message(step.run_id)
+        if repeated_failure:
             await self.repository.set_run_status(
                 step.run_id,
                 RunStatus.FAILED,
                 reason="repeated_identical_failure",
-                error="The same tool action failed three consecutive times",
+                error=(
+                    "The same tool action failed three consecutive times: "
+                    f"{repeated_failure}"
+                ),
             )
             return False
         return True
@@ -333,6 +367,12 @@ class RunEngine:
         return gaps
 
     async def _ask_user(self, step: AgentStep, question: str) -> None:
+        self._logger.info(
+            "run waiting for user input run_id=%s step_id=%s question=%s",
+            step.run_id,
+            step.step_id,
+            question,
+        )
         request = await self.repository.create_user_request(
             run_id=step.run_id,
             step_id=step.step_id,
@@ -356,6 +396,40 @@ class RunEngine:
             active_skills=[self.skills.activate(name) for name in active_names],
         )
 
+    @staticmethod
+    def _planner_phase(context: ModelContext) -> str:
+        """Distinguish report authoring from an ordinary next-action plan in audit logs."""
+
+        active_skills = {skill.name for skill in context.active_skills}
+        has_grounded_tool_output = any(
+            step.plan.action is PlanAction.TOOL
+            and step.observation is not None
+            and step.observation.status is ObservationStatus.SUCCESS
+            for step in context.steps
+        )
+        if "markdown-report-authoring" in active_skills and has_grounded_tool_output:
+            return "report_authoring"
+        return "planner"
+
+    async def _record_model_invocation(self, run_id: str, phase: str) -> None:
+        """Persist provider/model evidence without storing prompts, outputs, or credentials."""
+
+        status = getattr(self.model, "status", None)
+        provider = getattr(status, "provider", "custom")
+        model_name = getattr(status, "model", "custom")
+        self._logger.info(
+            "model invoked run_id=%s provider=%s model=%s phase=%s",
+            run_id,
+            provider,
+            model_name,
+            phase,
+        )
+        await self.repository.append_event(
+            run_id,
+            EventType.MODEL_INVOKED,
+            {"provider": provider, "model": model_name, "phase": phase},
+        )
+
     def _tool_context(self, step: AgentStep) -> ToolContext:
         return ToolContext(
             run_id=step.run_id,
@@ -364,17 +438,17 @@ class RunEngine:
             workspace=self.workspace,
         )
 
-    async def _has_repeated_failure(self, run_id: str) -> bool:
+    async def _repeated_failure_message(self, run_id: str) -> str | None:
         steps = await self.repository.list_steps(run_id)
         if len(steps) < 3:
-            return False
+            return None
         recent = steps[-3:]
         if not all(
             step.observation is not None
             and step.observation.status in {ObservationStatus.ERROR, ObservationStatus.DENIED}
             for step in recent
         ):
-            return False
+            return None
         signatures = {
             json.dumps(
                 {"tool": step.plan.tool_name, "input": step.plan.tool_input},
@@ -383,4 +457,9 @@ class RunEngine:
             )
             for step in recent
         }
-        return len(signatures) == 1
+        if len(signatures) != 1:
+            return None
+        observation = recent[-1].observation
+        if observation is None:
+            return None
+        return observation.message or observation.error_code or "Unknown error"

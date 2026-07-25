@@ -4,15 +4,19 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 from dataclasses import dataclass
 from enum import StrEnum
 from uuid import uuid4
 
 from eeg_agent.domain import (
+    EventType,
     Observation,
     ObservationStatus,
+    PermissionDecision,
     PermissionLevel,
     PermissionRequest,
+    PermissionScope,
     PlannerDecision,
     RunRecord,
 )
@@ -47,6 +51,8 @@ def hash_tool_input(tool_input: dict[str, object]) -> str:
 class PermissionManager:
     def __init__(self, repository: Repository) -> None:
         self.repository = repository
+
+    _logger = logging.getLogger(__name__)
 
     async def check(
         self,
@@ -83,13 +89,6 @@ class PermissionManager:
                     ),
                 )
 
-        has_grant = not tool.spec.always_confirm and (
-            tool.spec.name in run.auto_allow_tools
-            or await self.repository.has_tool_grant(run.run_id, tool.spec.name)
-        )
-        if has_grant and level in {PermissionLevel.CONFIGURABLE, PermissionLevel.CONFIRM}:
-            return PermissionCheck(PermissionCheckKind.ALLOW)
-
         if level is PermissionLevel.DENY:
             return PermissionCheck(
                 PermissionCheckKind.DENY,
@@ -99,6 +98,54 @@ class PermissionManager:
                     message=f"Tool is hard-denied by policy: {tool.spec.name}",
                 ),
             )
+
+        if _auto_permission_enabled(run):
+            request = PermissionRequest(
+                request_id=f"permission_{uuid4().hex}",
+                run_id=run.run_id,
+                step_id=step_id,
+                tool_name=tool.spec.name,
+                tool_input=decision.tool_input,
+                input_hash=hash_tool_input(decision.tool_input),
+                reason=decision.reasoning_summary,
+                risk_level=decision.risk_level,
+                created_at=utc_now(),
+            )
+            await self.repository.create_permission(request)
+            await self.repository.decide_permission(
+                request.request_id,
+                decision=PermissionDecision.APPROVE,
+                scope=PermissionScope.RUN,
+                feedback="permission granted automatically (permission_mode=auto)",
+            )
+            await self.repository.append_event(
+                run.run_id,
+                EventType.PERMISSION_AUTO_GRANTED,
+                {
+                    "request_id": request.request_id,
+                    "tool_name": tool.spec.name,
+                    "message": "permission granted automatically",
+                },
+            )
+            # The current engine invocation executes the approved call immediately;
+            # marking it handled prevents a later resume from running it twice.
+            await self.repository.mark_permission_processed(request.request_id)
+            # Use warning level so this audit-relevant line remains visible with
+            # Uvicorn's standard development logging configuration.
+            self._logger.warning(
+                "permission granted automatically run_id=%s tool=%s input=%s",
+                run.run_id,
+                tool.spec.name,
+                json.dumps(decision.tool_input, ensure_ascii=False, sort_keys=True),
+            )
+            return PermissionCheck(PermissionCheckKind.ALLOW)
+
+        has_grant = not tool.spec.always_confirm and (
+            tool.spec.name in run.auto_allow_tools
+            or await self.repository.has_tool_grant(run.run_id, tool.spec.name)
+        )
+        if has_grant and level in {PermissionLevel.CONFIGURABLE, PermissionLevel.CONFIRM}:
+            return PermissionCheck(PermissionCheckKind.ALLOW)
 
         request = PermissionRequest(
             request_id=f"permission_{uuid4().hex}",
@@ -113,3 +160,9 @@ class PermissionManager:
         )
         await self.repository.create_permission(request)
         return PermissionCheck(PermissionCheckKind.PENDING, request=request)
+
+
+def _auto_permission_enabled(run: RunRecord) -> bool:
+    """Return whether this persisted run explicitly chose user-facing auto approval."""
+
+    return run.goal.constraints.get("permission_mode") == "auto"

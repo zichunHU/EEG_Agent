@@ -68,20 +68,24 @@ def test_web_can_configure_and_reset_runtime_model_without_echoing_secret(
     configured = client.put(
         "/api/system/model",
         json={
-            "provider": "openai_compatible",
+            "provider": "deepseek",
             "base_url": "https://models.example.test/v1",
             "model": "demo-model",
             "api_key": "super-secret-key",
+            "temperature": 0.4,
+            "max_tokens": 1234,
         },
     )
 
     assert configured.status_code == 200
     assert configured.json() == {
-        "provider": "openai_compatible",
+        "provider": "deepseek",
         "model": "demo-model",
         "base_url": "https://models.example.test/v1",
         "configured": True,
         "has_api_key": True,
+        "temperature": 0.4,
+        "max_tokens": 1234,
         "persistence": "memory_only",
     }
     assert "super-secret-key" not in configured.text
@@ -90,7 +94,7 @@ def test_web_can_configure_and_reset_runtime_model_without_echoing_secret(
     invalid = client.put(
         "/api/system/model",
         json={
-            "provider": "openai_compatible",
+            "provider": "deepseek",
             "base_url": "file:///tmp/model",
             "model": "bad",
             "api_key": "secret",
@@ -106,6 +110,8 @@ def test_web_can_configure_and_reset_runtime_model_without_echoing_secret(
         "base_url": None,
         "configured": True,
         "has_api_key": False,
+        "temperature": None,
+        "max_tokens": None,
         "persistence": "memory_only",
     }
 
@@ -177,6 +183,11 @@ def test_complete_mock_lifecycle_with_sse_replay(client: TestClient) -> None:
         "artifacts/analysis_notes.md",
         "artifacts/summary.md",
     }
+
+    model_usage = client.get(f"/api/runs/{run_id}/model-usage")
+    assert model_usage.status_code == 200
+    phases = {item["payload"]["phase"] for item in model_usage.json()}
+    assert {"planner", "report_authoring", "verifier"} <= phases
 
     artifacts = client.get(f"/api/runs/{run_id}/artifacts").json()
     summary = next(item for item in artifacts if item["relative_path"].endswith("summary.md"))
@@ -267,6 +278,7 @@ def test_mock_completes_audited_eeg_path(tmp_path: Path) -> None:
     fake_matlab.chmod(0o755)
     settings = Settings(
         data_dir=tmp_path / ".data",
+        model_provider="mock",
         matlab_executable=fake_matlab,
         eeglab_root=tmp_path / "eeglab",
     )
@@ -284,18 +296,8 @@ def test_mock_completes_audited_eeg_path(tmp_path: Path) -> None:
             f"/api/permissions/{inspect_state['pending_permission']['request_id']}",
             json={"decision": "approve", "scope": "run"},
         )
-        write_state = wait_for_status(test_client, run_id, RunStatus.NEED_PERMISSION)
-        assert write_state["pending_permission"]["tool_name"] == "write_artifact"
-        test_client.post(
-            f"/api/permissions/{write_state['pending_permission']['request_id']}",
-            json={"decision": "approve", "scope": "run"},
-        )
-        question = wait_for_status(test_client, run_id, RunStatus.NEED_USER_INPUT)
-        test_client.post(
-            f"/api/runs/{run_id}/input",
-            json={"request_id": question["pending_user_input"]["request_id"], "answer": "metadata"},
-        )
         report_state = wait_for_status(test_client, run_id, RunStatus.NEED_PERMISSION)
+        assert report_state["pending_permission"]["tool_name"] == "write_markdown_report"
         test_client.post(
             f"/api/permissions/{report_state['pending_permission']['request_id']}",
             json={"decision": "approve", "scope": "run"},
@@ -303,7 +305,7 @@ def test_mock_completes_audited_eeg_path(tmp_path: Path) -> None:
         completed = wait_for_status(test_client, run_id, RunStatus.COMPLETED)
         assert {artifact["relative_path"] for artifact in completed["artifacts"]} >= {
             "artifacts/eeg_dataset_summary.json",
-            "artifacts/summary.md",
+            "artifacts/sample_inspection_report.md",
         }
 
 
@@ -365,6 +367,7 @@ def test_mock_completes_confirmed_continuous_preprocessing_path(tmp_path: Path) 
     )
     settings = Settings(
         data_dir=tmp_path / ".data",
+        model_provider="mock",
         matlab_executable=fake_matlab,
         eeglab_root=eeglab_root,
         clean_rawdata_root=clean_rawdata_root,

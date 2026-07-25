@@ -101,10 +101,12 @@ class CapabilityAvailability(StrEnum):
 class EventType(StrEnum):
     RUN_CREATED = "run.created"
     RUN_STATUS_CHANGED = "run.status_changed"
+    MODEL_INVOKED = "model.invoked"
     PLAN_CREATED = "plan.created"
     SKILL_ACTIVATED = "skill.activated"
     PERMISSION_REQUESTED = "permission.requested"
     PERMISSION_DECIDED = "permission.decided"
+    PERMISSION_AUTO_GRANTED = "permission.auto_granted"
     TOOL_STARTED = "tool.started"
     TOOL_COMPLETED = "tool.completed"
     TOOL_FAILED = "tool.failed"

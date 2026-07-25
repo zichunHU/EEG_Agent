@@ -21,7 +21,12 @@ from eeg_agent.domain import (
     VerificationDecision,
     VerificationStatus,
 )
-from eeg_agent.models import ModelClientError, ModelContext, OpenAICompatibleModelClient
+from eeg_agent.models import (
+    DeepSeekModelClient,
+    ModelClientError,
+    ModelContext,
+    OpenAICompatibleModelClient,
+)
 
 
 def run_record() -> RunRecord:
@@ -53,6 +58,21 @@ def test_settings_properties(tmp_path: Path) -> None:
         Settings(host="0.0.0.0")  # noqa: S104 - verifies public binding is rejected
 
 
+def test_settings_supports_deepseek_environment_variable_names() -> None:
+    settings = Settings.model_validate(
+        {
+            "DEEPSEEK_API_KEY": "test-key",
+            "BASE_URL": "https://api.deepseek.com",
+            "MODEL_NAME": "deepseek-v4-pro",
+        }
+    )
+    assert settings.model_provider == "deepseek"
+    assert settings.model_base_url == "https://api.deepseek.com"
+    assert settings.model_name == "deepseek-v4-pro"
+    assert settings.model_api_key is not None
+    assert settings.model_api_key.get_secret_value() == "test-key"
+
+
 @pytest.mark.parametrize(
     ("payload", "message"),
     [
@@ -77,10 +97,12 @@ def test_verifier_requires_question() -> None:
 @pytest.mark.asyncio
 async def test_openai_compatible_json_response_and_secret_header() -> None:
     seen_authorization = ""
+    seen_body: dict[str, object] = {}
 
     def handler(request: httpx.Request) -> httpx.Response:
-        nonlocal seen_authorization
+        nonlocal seen_authorization, seen_body
         seen_authorization = request.headers["Authorization"]
+        seen_body = json.loads(request.content)
         content = PlannerDecision(
             reasoning_summary="inspect files",
             action=PlanAction.TOOL,
@@ -98,12 +120,63 @@ async def test_openai_compatible_json_response_and_secret_header() -> None:
         base_url="http://model.test/v1",
         api_key=SecretStr("top-secret"),
         model="test-model",
+        temperature=0.4,
+        max_tokens=1234,
         retries=1,
         client=http_client,
     )
     decision = await model.plan(ModelContext(run=run_record()))
     assert decision.tool_name == "list_workspace"
     assert seen_authorization == "Bearer top-secret"
+    assert seen_body["temperature"] == 0.4
+    assert seen_body["max_tokens"] == 1234
+    await model.close()
+    await http_client.aclose()
+
+
+@pytest.mark.asyncio
+async def test_deepseek_provider_uses_v4_chat_completions_contract() -> None:
+    seen_url = ""
+    seen_body: dict[str, object] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal seen_url, seen_body
+        seen_url = str(request.url)
+        seen_body = json.loads(request.content)
+        return httpx.Response(
+            200,
+            json={
+                "choices": [
+                    {
+                        "message": {
+                            "content": PlannerDecision(
+                                reasoning_summary="inspect files",
+                                action=PlanAction.TOOL,
+                                tool_name="list_workspace",
+                            ).model_dump_json()
+                        }
+                    }
+                ]
+            },
+        )
+
+    http_client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    model = DeepSeekModelClient(
+        base_url="https://api.deepseek.com",
+        api_key=SecretStr("test-key"),
+        model="deepseek-v4-pro",
+        temperature=0.2,
+        max_tokens=8000,
+        timeout_seconds=10,
+        retries=1,
+        client=http_client,
+    )
+    result = await model.plan(ModelContext(run=run_record()))
+
+    assert result.tool_name == "list_workspace"
+    assert seen_url == "https://api.deepseek.com/chat/completions"
+    assert seen_body["model"] == "deepseek-v4-pro"
+    assert seen_body["max_tokens"] == 8000
     await model.close()
     await http_client.aclose()
 

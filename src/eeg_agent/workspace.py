@@ -7,6 +7,7 @@ from pathlib import Path, PurePath
 
 ALLOWED_UPLOAD_EXTENSIONS = {
     ".bdf",
+    ".cnt",
     ".csv",
     ".docx",
     ".edf",
@@ -16,6 +17,7 @@ ALLOWED_UPLOAD_EXTENSIONS = {
     ".jpeg",
     ".jpg",
     ".json",
+    ".mat",
     ".md",
     ".pdf",
     ".png",

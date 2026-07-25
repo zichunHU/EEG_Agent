@@ -9,12 +9,15 @@ MATLAB/EEGLAB 检查、受控连续数据预处理和 Markdown 产物。RAG、�
 
 - `Planner → Skill Activation / Permission → Tool → Observation → Verifier` 闭环。
 - SQLite 持久化 Run、步骤、事件、授权、用户追问、上传和 Artifact。
-- OpenAI-compatible 模型适配器，可连接 DeepSeek、Qwen、vLLM 或 SGLang。
+- DeepSeek V4 Provider：Planner、Verifier 与基于 JSON Artifact 的 Markdown 报告规划均走真实 DeepSeek Chat Completions；Mock 仅用于显式测试模式。
 - 五个仅位于本项目 `skills/` 的 Web Agent Skill；不会读取全局 Codex/Claude Skills。
 - CSV、TSV、XLSX、JSON 统计结果标准化，并生成可追溯 JSON Artifact。
 - 通过固定 MATLAB 入口检查 `.set/.fdt` 与 `.vhdr/.vmrk/.eeg` 数据集，并可在每次确认后
   以 `continuous-qc-v1` 生成可追溯的连续 EEG 派生版本。
 - React Web UI：创建 Run、上传、SSE 轨迹、授权、追问、Skills 和 Artifact 下载。
+- 基于 MNE、SciPy、NumPy 的真实 EEG 浏览链路：读取 CNT、EDF、BrainVision VHDR、
+  EEGLAB SET 和 MAT，返回
+  通道名、采样率、记录时长以及指定时间窗的 `channels × samples` 原始信号。
 
 ## 初始化
 
@@ -27,26 +30,39 @@ uv sync --all-groups
 pnpm --dir frontend install --frozen-lockfile
 ```
 
-默认使用确定性 Mock 模型。接入通用模型时配置：
+默认使用 DeepSeek V4 Pro；请在项目根目录 `.env` 中配置（API Key 不要提交到仓库）：
 
 ```dotenv
-EEG_AGENT_MODEL_PROVIDER=openai_compatible
-EEG_AGENT_MODEL_BASE_URL=https://your-endpoint.example/v1
-EEG_AGENT_MODEL_API_KEY=your-key
-EEG_AGENT_MODEL_NAME=your-model-id
+EEG_AGENT_MODEL_PROVIDER=deepseek
+DEEPSEEK_API_KEY=your-key
+BASE_URL=https://api.deepseek.com
+MODEL_NAME=deepseek-v4-pro
+EEG_AGENT_MODEL_TEMPERATURE=0.2
+EEG_AGENT_MODEL_MAX_TOKENS=8000
 ```
 
-模型名完全由服务商决定；示例中的 DeepSeek V4 不被写死在代码中。
-也可以在网页的“模型与能力”页面直接添加 OpenAI-compatible API。网页配置只在
-当前后端进程的内存中生效，API Key 不会被接口回显或写入数据库；服务重启后恢复
-环境变量配置（若未配置则使用 Mock）。
+也可以在网页的“模型与项目能力”页面切换 DeepSeek V4 Pro / V4 Flash、修改
+`temperature` 与 `max_tokens`。网页配置只在当前后端进程的内存中生效，API Key
+不会被接口回显或写入数据库；服务重启后会恢复 `.env` 配置。未设置 Key 时 Run
+会明确失败并提示配置，而不会静默回退到 Mock；Mock 仅可在该页面显式切换用于测试。
+
+验证某个 Run 的实际模型调用（不返回提示词、模型输出或 Key）：
+
+```text
+GET /api/system/model
+GET /api/runs/{run_id}/model-usage
+```
+
+第一条应返回 `provider: "deepseek"` 和 `configured: true`；第二条会返回该 Run 的
+`model.invoked` 审计事件，包含 `provider`、`model` 及 `planner`、`report_authoring` 或
+`verifier` 阶段。
 
 MATLAB/EEGLAB 配置：
 
 ```dotenv
 EEG_AGENT_MATLAB_EXECUTABLE=/Applications/MATLAB_R2025b.app/bin/matlab
 EEG_AGENT_EEGLAB_ROOT=/absolute/path/to/eeglab2026.0.0
-EEG_AGENT_CLEANRAWDATA_ROOT=/absolute/path/to/eeglab/plugins/clean_rawdata2.91
+EEG_AGENT_CLEAN_RAWDATA_ROOT=/absolute/path/to/eeglab/plugins/clean_rawdata2.91
 ```
 
 检查环境：
@@ -77,6 +93,32 @@ uv run eeg-agent serve
 ```
 
 打开 `http://127.0.0.1:8010`。
+
+## 测试真实 EEG 波形
+
+1. 打开“数据上传”，选择 `.cnt`、`.edf`、`.set`、`.mat` 或 `.vhdr` 文件。若 EEGLAB SET
+   使用外置数据，同时选择对应的 `.fdt`；BrainVision 数据需同时选择 `.vhdr`、`.vmrk`
+   和 `.eeg`。
+2. 等待右侧显示后端读取的通道数、采样率和记录时长，然后进入“分析工作台”。
+3. 切换到“信号分析”，可查看全部真实通道，或选择单个电极；使用时间窗控件浏览前后区段，
+   使用 `− / +` 调整振幅缩放。后端始终以 `µV` 返回数据。
+
+MAT 没有统一 EEG schema。解析器会优先识别 `data/eeg/signal/signals/raw/x` 信号键，
+`channel_names/ch_names/channels/labels/chanlocs` 通道键，以及
+`sampling_rate/sample_rate/sfreq/srate/fs` 采样率键；二维矩阵可为
+`channels × samples` 或 `samples × channels`。MATLAB v7.3/HDF5 和 v7.2 文件均支持；
+未声明单位时按 `µV` 解释，建议在 `unit` 或 `units` 中明确写入 `V`、`mV`、`µV` 或 `nV`。
+
+波形 API 使用上传后返回的 Run 和文件标识：
+
+```text
+GET /api/eeg/info?run_id=run_...&file_id=file_...
+GET /api/eeg/raw?run_id=run_...&file_id=file_...&start=0&end=10
+GET /api/eeg/raw?run_id=run_...&file_id=file_...&start=10&end=20&channels=Fp1&channels=Cz
+```
+
+默认单次最多读取 60 秒、返回 500 万个数值，可通过
+`EEG_AGENT_EEG_MAX_WINDOW_SECONDS` 与 `EEG_AGENT_EEG_MAX_RESPONSE_VALUES` 调整。
 
 ## 质量门禁
 

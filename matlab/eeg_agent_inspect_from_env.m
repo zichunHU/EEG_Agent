@@ -27,6 +27,7 @@ switch lower(extension)
         EEG = pop_loadset('filename', [inputName extension], ...
             'filepath', inputDir, 'loadmode', 'info');
     case '.vhdr'
+        ensure_brainvision_loader(eeglabRoot);
         EEG = pop_loadbv(inputDir, [inputName extension], [], []);
     otherwise
         error('EEGAgent:UnsupportedFormat', ...
@@ -89,13 +90,43 @@ summary = struct( ...
     'matlab_version', string(version), ...
     'warnings', {{}});
 
-encoded = jsonencode(summary, PrettyPrint=true);
+encoded = jsonencode(summary);
 fileId = fopen(outputPath, 'w', 'n', 'UTF-8');
 if fileId < 0
     error('EEGAgent:OutputOpenFailed', 'Unable to open output: %s', outputPath);
 end
 cleanup = onCleanup(@() fclose(fileId)); %#ok<NASGU>
 fwrite(fileId, encoded, 'char');
+end
+
+function ensure_brainvision_loader(eeglabRoot)
+%ENSURE_BRAINVISION_LOADER Add the installed BVA-io plugin in no-GUI mode.
+%
+% EEGLAB 2019.1 returns before scanning plugins when started with
+% eeglab('nogui'), so BrainVision's pop_loadbv must be added explicitly.
+
+if exist('pop_loadbv', 'file') == 2
+    return;
+end
+
+pluginCandidates = dir(fullfile(eeglabRoot, 'plugins', 'bva*'));
+for index = 1:numel(pluginCandidates)
+    candidate = pluginCandidates(index);
+    if ~candidate.isdir || strcmp(candidate.name, '.') || strcmp(candidate.name, '..')
+        continue;
+    end
+    candidatePath = fullfile(candidate.folder, candidate.name);
+    if isfile(fullfile(candidatePath, 'pop_loadbv.m'))
+        addpath(candidatePath);
+        break;
+    end
+end
+
+if exist('pop_loadbv', 'file') ~= 2
+    error('EEGAgent:MissingBrainVisionLoader', ...
+        ['BrainVision inspection requires the EEGLAB BVA-io plugin. ' ...
+         'Install it under the EEGLAB plugins directory.']);
+end
 end
 
 function [status, missingLabels] = channel_location_status(EEG, channelNames)

@@ -26,6 +26,7 @@ def test_doctor_reports_project_runtime_dependencies(tmp_path: Path) -> None:
     skills.mkdir()
     settings = Settings(
         data_dir=tmp_path / ".data",
+        model_provider="mock",
         matlab_executable=matlab,
         eeglab_root=eeglab,
         clean_rawdata_root=clean_rawdata,
@@ -65,6 +66,7 @@ def test_doctor_cli_prints_json_and_returns_success(
     skills = tmp_path / "skills"
     skills.mkdir()
     settings = Settings(
+        model_provider="mock",
         matlab_executable=matlab,
         eeglab_root=eeglab,
         clean_rawdata_root=clean_rawdata,

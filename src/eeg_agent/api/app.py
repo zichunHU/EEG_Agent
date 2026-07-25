@@ -7,20 +7,28 @@ import json
 import time
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from typing import Annotated
+from pathlib import Path
+from typing import Annotated, Any
 
 from fastapi import FastAPI, File, Header, HTTPException, Query, Request, UploadFile, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
+from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.responses import Response
+from starlette.types import Scope
 
 from eeg_agent.config import Settings, get_settings
 from eeg_agent.domain import (
     CapabilityAvailability,
     CapabilityStatus,
+    EventType,
     PermissionLevel,
     RunStatus,
+    UploadedFile,
 )
+from eeg_agent.eeg import EegParseError, read_eeg_info, read_eeg_window
 from eeg_agent.models import ModelClient
 from eeg_agent.storage import NotFoundError, StateConflictError
 from eeg_agent.tools.matlab import clean_rawdata_root_is_supported
@@ -31,6 +39,8 @@ from .container import AppContainer, build_container
 from .schemas import (
     AcceptedResponse,
     ContinueRequest,
+    EegInfoResponse,
+    EegRawResponse,
     HealthResponse,
     PermissionDecisionRequest,
     RunCreateRequest,
@@ -39,6 +49,25 @@ from .schemas import (
     UploadResponse,
     UserInputAnswer,
 )
+
+
+class SpaStaticFiles(StaticFiles):
+    """Serve the React entry point for client-side routes without masking API 404s."""
+
+    async def get_response(self, path: str, scope: Scope) -> Response:
+        normalized = path.replace("\\", "/").lstrip("/")
+        is_client_route = (
+            not normalized.startswith("api/") and "." not in Path(normalized).name
+        )
+        try:
+            response = await super().get_response(path, scope)
+        except StarletteHTTPException as exc:
+            if exc.status_code != 404 or not is_client_route:
+                raise
+            return await super().get_response("index.html", scope)
+        if response.status_code == 404 and is_client_route:
+            return await super().get_response("index.html", scope)
+        return response
 
 
 def create_app(settings: Settings | None = None, model: ModelClient | None = None) -> FastAPI:
@@ -74,7 +103,7 @@ def create_app(settings: Settings | None = None, model: ModelClient | None = Non
     if resolved_settings.frontend_dist.is_dir():
         app.mount(
             "/",
-            StaticFiles(directory=resolved_settings.frontend_dist, html=True),
+            SpaStaticFiles(directory=resolved_settings.frontend_dist, html=True),
             name="frontend",
         )
     return app
@@ -100,6 +129,11 @@ def _install_exception_handlers(app: FastAPI) -> None:
     async def upload_limit_handler(request: Request, exc: UploadLimitError) -> JSONResponse:
         del request
         return JSONResponse(status_code=413, content={"detail": str(exc)})
+
+    @app.exception_handler(EegParseError)
+    async def eeg_parse_handler(request: Request, exc: EegParseError) -> JSONResponse:
+        del request
+        return JSONResponse(status_code=422, content={"detail": str(exc)})
 
 
 def _install_routes(app: FastAPI, container: AppContainer) -> None:
@@ -180,6 +214,74 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
             finally:
                 await upload.close()
         return UploadResponse(files=uploaded)
+
+    @app.get("/api/eeg/info", response_model=EegInfoResponse)
+    async def eeg_info(
+        run_id: Annotated[str, Query(min_length=5)],
+        file_id: Annotated[str, Query(min_length=6)],
+    ) -> EegInfoResponse:
+        uploaded, path = await _resolve_eeg_upload(container, run_id, file_id)
+        fallback_metadata = await _inspection_metadata(container, run_id, uploaded)
+        info = await run_in_threadpool(read_eeg_info, path, fallback_metadata)
+        return EegInfoResponse(
+            run_id=run_id,
+            file_id=file_id,
+            file_name=uploaded.original_name,
+            channel_names=info.channel_names,
+            channel_count=info.channel_count,
+            sampling_rate=info.sampling_rate,
+            duration=info.duration,
+            sample_count=info.sample_count,
+        )
+
+    @app.get("/api/eeg/raw", response_model=EegRawResponse)
+    async def eeg_raw(
+        run_id: Annotated[str, Query(min_length=5)],
+        file_id: Annotated[str, Query(min_length=6)],
+        start: Annotated[float, Query(ge=0)] = 0.0,
+        end: Annotated[float, Query(gt=0)] = 10.0,
+        channels: Annotated[list[str] | None, Query()] = None,
+    ) -> EegRawResponse:
+        if end <= start:
+            raise HTTPException(422, detail="end must be greater than start")
+        if end - start > container.settings.eeg_max_window_seconds:
+            raise HTTPException(
+                422,
+                detail=(
+                    "Requested EEG window exceeds the configured maximum of "
+                    f"{container.settings.eeg_max_window_seconds:g} seconds"
+                ),
+            )
+        uploaded, path = await _resolve_eeg_upload(container, run_id, file_id)
+        fallback_metadata = await _inspection_metadata(container, run_id, uploaded)
+        info = await run_in_threadpool(read_eeg_info, path, fallback_metadata)
+        selected_count = len(channels) if channels else info.channel_count
+        estimated_samples = int((end - start) * info.sampling_rate) + 1
+        if selected_count * estimated_samples > container.settings.eeg_max_response_values:
+            raise HTTPException(
+                413,
+                detail=(
+                    "Requested EEG window contains too many values; select fewer channels or time"
+                ),
+            )
+        window = await run_in_threadpool(
+            read_eeg_window,
+            path,
+            start=start,
+            end=end,
+            channels=channels,
+            fallback_metadata=fallback_metadata,
+        )
+        return EegRawResponse(
+            run_id=run_id,
+            file_id=file_id,
+            channel_names=window.channel_names,
+            sampling_rate=window.sampling_rate,
+            start=window.start,
+            end=window.end,
+            sample_count=window.data.shape[1],
+            data=window.json_data(),
+        )
 
     @app.post(
         "/api/runs/{run_id}/continue",
@@ -294,6 +396,14 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
                     )
                 ),
             ),
+            CapabilityStatus(
+                name="event_related_potential_analysis",
+                status=CapabilityAvailability.AVAILABLE,
+                detail=(
+                    "Event detection, epoching, baseline correction, ERP averaging, "
+                    "descriptive peak detection, and traceable ERP artifacts are enabled."
+                ),
+            ),
         ]
         deferred = [
             CapabilityStatus(
@@ -309,12 +419,25 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
     async def model_status() -> dict[str, object]:
         return container.model.status.model_dump()
 
+    @app.get("/api/runs/{run_id}/model-usage")
+    async def model_usage(run_id: str) -> list[dict[str, object]]:
+        """Development-facing proof of provider/model calls for one persisted run."""
+
+        await container.repository.get_run(run_id)
+        return [
+            event.model_dump(mode="json")
+            for event in await container.repository.list_events(run_id)
+            if event.event_type is EventType.MODEL_INVOKED
+        ]
+
     @app.put("/api/system/model")
     async def configure_model(request: RuntimeModelUpdate) -> dict[str, object]:
-        configured = await container.model.configure_openai_compatible(
+        configured = await container.model.configure_deepseek(
             base_url=request.base_url,
             api_key=request.api_key,
             model=request.model,
+            temperature=request.temperature,
+            max_tokens=request.max_tokens,
             timeout_seconds=request.timeout_seconds,
             retries=request.retries,
         )
@@ -408,6 +531,62 @@ async def _run_detail(container: AppContainer, run_id: str) -> RunDetail:
         active_skills=await container.repository.list_active_skills(run_id),
         steps=await container.repository.list_steps(run_id),
     )
+
+
+async def _resolve_eeg_upload(
+    container: AppContainer, run_id: str, file_id: str
+) -> tuple[UploadedFile, Path]:
+    await container.repository.get_run(run_id)
+    uploaded = next(
+        (
+            item
+            for item in await container.repository.list_uploaded_files(run_id)
+            if item.file_id == file_id
+        ),
+        None,
+    )
+    if uploaded is None:
+        raise NotFoundError(f"Uploaded file not found in run: {file_id}")
+    if not uploaded.original_name.lower().endswith((".cnt", ".edf", ".vhdr", ".set", ".mat")):
+        raise EegParseError(
+            "Only .cnt, .edf, .vhdr, .set, and .mat uploads can be used as EEG datasets"
+        )
+    path = container.workspace.resolve_relative(run_id, uploaded.relative_path)
+    return uploaded, path
+
+
+async def _inspection_metadata(
+    container: AppContainer, run_id: str, uploaded: UploadedFile
+) -> dict[str, Any] | None:
+    """Return summary metadata only when it came from inspecting this exact upload."""
+
+    steps = await container.repository.list_steps(run_id)
+    artifacts = await container.repository.list_artifacts(run_id)
+    summary = next(
+        (
+            artifact
+            for artifact in artifacts
+            if artifact.relative_path.endswith("/eeg_dataset_summary.json")
+            and artifact.created_by_step
+            and any(
+                step.step_id == artifact.created_by_step
+                and step.plan.tool_name == "inspect_eeg_dataset"
+                and step.plan.tool_input.get("path") == uploaded.relative_path
+                for step in steps
+            )
+        ),
+        None,
+    )
+    if summary is None:
+        return None
+    path = container.workspace.resolve_relative(run_id, summary.relative_path)
+    if not path.is_file() or path.is_symlink():
+        return None
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return payload if isinstance(payload, dict) else None
 
 
 app = create_app()

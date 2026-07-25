@@ -9,6 +9,7 @@ from .builtins import (
     build_builtin_tools,
 )
 from .executor import ToolExecutor
+from .erp import ErpAnalysisTool
 from .matlab import InspectEegDatasetTool, MatlabRunner
 from .preprocessing import PreprocessContinuousEegTool
 from .registry import DuplicateToolError, ToolRegistry
@@ -16,6 +17,7 @@ from .results import ParseResultTableTool
 
 __all__ = [
     "DuplicateToolError",
+    "ErpAnalysisTool",
     "HarnessTool",
     "InspectEegDatasetTool",
     "ListWorkspaceTool",

@@ -7,7 +7,7 @@ flowchart LR
     UI["React Web UI"] --> API["FastAPI / SSE"]
     API --> Manager["RunManager"]
     Manager --> Engine["RunEngine"]
-    Engine --> Model["Mock / OpenAI-compatible"]
+    Engine --> Model["DeepSeek V4 Provider / explicit test Mock"]
     Engine --> Skills["Project SkillRegistry"]
     Engine --> Permission["PermissionManager"]
     Engine --> Executor["ToolExecutor"]
