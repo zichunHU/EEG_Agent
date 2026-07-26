@@ -19,13 +19,14 @@ class Settings(BaseSettings):
         env_file=".env",
         env_prefix="EEG_AGENT_",
         extra="ignore",
+        populate_by_name=True,
     )
 
-    # DeepSeek is the production default.  Mock remains available only when it is
-    # explicitly selected (for example, in deterministic tests).
-    model_provider: Literal["mock", "deepseek"] = "deepseek"
+    # ``deepseek`` remains accepted only so an existing .env can be imported
+    # once into the provider-neutral profile store.
+    model_provider: Literal["mock", "openai_compatible", "deepseek"] = "mock"
     model_base_url: str = Field(
-        default="https://api.deepseek.com",
+        default="https://api.openai.com/v1",
         validation_alias=AliasChoices("BASE_URL", "EEG_AGENT_MODEL_BASE_URL"),
     )
     model_api_key: SecretStr | None = Field(
@@ -33,7 +34,7 @@ class Settings(BaseSettings):
         validation_alias=AliasChoices("DEEPSEEK_API_KEY", "EEG_AGENT_MODEL_API_KEY"),
     )
     model_name: str = Field(
-        default="deepseek-v4-pro",
+        default="gpt-4.1-mini",
         validation_alias=AliasChoices("MODEL_NAME", "EEG_AGENT_MODEL_NAME"),
     )
     model_temperature: float = Field(default=0.2, ge=0, le=2)
@@ -63,6 +64,10 @@ class Settings(BaseSettings):
     @property
     def runs_dir(self) -> Path:
         return self.data_dir / "runs"
+
+    @property
+    def model_profiles_path(self) -> Path:
+        return self.data_dir / "model-profiles.json"
 
     @property
     def parsed_cors_origins(self) -> list[str]:

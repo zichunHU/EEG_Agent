@@ -65,12 +65,10 @@ def doctor_report(settings: Settings) -> dict[str, Any]:
         "clean_rawdata_root": clean_rawdata_root_is_supported(settings.clean_rawdata_root),
         "matlab_preprocess_runtime": preprocessing_runtime_ready(settings),
         "skills_directory": settings.skills_dir.is_dir(),
-        "model_configuration": settings.model_provider == "mock"
-        or bool(
-            settings.model_base_url
-            and settings.model_name
-            and settings.model_api_key
-            and settings.model_api_key.get_secret_value()
+        "model_configuration": (
+            settings.model_profiles_path.is_file()
+            or settings.model_provider == "mock"
+            or bool(settings.model_base_url and settings.model_name)
         ),
     }
     return {"ok": all(checks.values()), "checks": checks}

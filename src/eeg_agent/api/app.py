@@ -29,7 +29,12 @@ from eeg_agent.domain import (
     UploadedFile,
 )
 from eeg_agent.eeg import EegParseError, read_eeg_info, read_eeg_window
-from eeg_agent.models import ModelClient
+from eeg_agent.models import (
+    UNSET_API_KEY,
+    ModelClient,
+    ModelClientError,
+    OpenAICompatibleModelClient,
+)
 from eeg_agent.storage import NotFoundError, StateConflictError
 from eeg_agent.tools.matlab import clean_rawdata_root_is_supported
 from eeg_agent.uploads import UploadLimitError
@@ -42,10 +47,17 @@ from .schemas import (
     EegInfoResponse,
     EegRawResponse,
     HealthResponse,
+    ModelConnectionTestResponse,
+    ModelListResponse,
+    ModelProfileActivation,
+    ModelProfileCatalog,
+    ModelProfilePublic,
+    ModelProfileWrite,
     PermissionDecisionRequest,
     RunCreateRequest,
+    RunDeleteRequest,
+    RunDeleteResponse,
     RunDetail,
-    RuntimeModelUpdate,
     UploadResponse,
     UserInputAnswer,
 )
@@ -77,7 +89,9 @@ def create_app(settings: Settings | None = None, model: ModelClient | None = Non
         del app
         resolved_settings.data_dir.mkdir(parents=True, exist_ok=True)
         await container.repository.initialize()
+        await container.history.recover_staged_deletions()
         await container.repository.mark_active_runs_interrupted()
+        await container.initialize_model()
         try:
             yield
         finally:
@@ -133,8 +147,25 @@ def _install_exception_handlers(app: FastAPI) -> None:
         del request
         return JSONResponse(status_code=422, content={"detail": str(exc)})
 
+    @app.exception_handler(ModelClientError)
+    async def model_client_handler(request: Request, exc: ModelClientError) -> JSONResponse:
+        del request
+        return JSONResponse(status_code=502, content={"detail": str(exc)})
+
 
 def _install_routes(app: FastAPI, container: AppContainer) -> None:
+    async def model_catalog() -> ModelProfileCatalog:
+        profiles = await container.model_profiles.list_profiles()
+        active_id = container.model_profiles.active_profile_id
+        return ModelProfileCatalog(
+            active_profile_id=active_id,
+            runtime=container.model.status.model_dump(),
+            profiles=[
+                ModelProfilePublic.model_validate(profile.public_dict(active_profile_id=active_id))
+                for profile in profiles
+            ],
+        )
+
     def matlab_inspection_configured() -> bool:
         settings = container.settings
         return bool(
@@ -194,6 +225,19 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
     async def list_runs() -> list[dict[str, object]]:
         return [run.model_dump(mode="json") for run in await container.repository.list_runs()]
 
+    @app.post("/api/runs/delete", response_model=RunDeleteResponse)
+    async def delete_runs(request: RunDeleteRequest) -> RunDeleteResponse:
+        result = await container.manager.delete_runs(
+            container.history,
+            None if request.mode == "all" else request.run_ids,
+        )
+        return RunDeleteResponse(
+            deleted_run_ids=result.deleted_run_ids,
+            deleted_count=result.deleted_count,
+            reclaimed_bytes=result.reclaimed_bytes,
+            warnings=result.warnings,
+        )
+
     @app.get("/api/runs/{run_id}", response_model=RunDetail)
     async def get_run(run_id: str) -> RunDetail:
         return await _run_detail(container, run_id)
@@ -226,7 +270,11 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
             file_id=file_id,
             file_name=uploaded.original_name,
             channel_names=info.channel_names,
+            channel_types=info.channel_types,
+            channel_units=info.channel_units,
             channel_count=info.channel_count,
+            eeg_channel_count=info.eeg_channel_count,
+            auxiliary_channel_count=info.auxiliary_channel_count,
             sampling_rate=info.sampling_rate,
             duration=info.duration,
             sample_count=info.sample_count,
@@ -274,6 +322,8 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
             run_id=run_id,
             file_id=file_id,
             channel_names=window.channel_names,
+            channel_types=window.channel_types,
+            channel_units=window.channel_units,
             sampling_rate=window.sampling_rate,
             start=window.start,
             end=window.end,
@@ -348,6 +398,7 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
             "name": skill.name,
             "description": skill.description,
             "allowed_tools": skill.allowed_tools,
+            "instructions": skill.instructions,
         }
 
     @app.get("/api/capabilities")
@@ -413,10 +464,6 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
         ]
         return [*available, *deferred]
 
-    @app.get("/api/system/model")
-    async def model_status() -> dict[str, object]:
-        return container.model.status.model_dump()
-
     @app.get("/api/runs/{run_id}/model-usage")
     async def model_usage(run_id: str) -> list[dict[str, object]]:
         """Development-facing proof of provider/model calls for one persisted run."""
@@ -428,22 +475,118 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
             if event.event_type is EventType.MODEL_INVOKED
         ]
 
-    @app.put("/api/system/model")
-    async def configure_model(request: RuntimeModelUpdate) -> dict[str, object]:
-        configured = await container.model.configure_deepseek(
+    @app.get("/api/model-profiles", response_model=ModelProfileCatalog)
+    async def list_model_profiles() -> ModelProfileCatalog:
+        return await model_catalog()
+
+    @app.post(
+        "/api/model-profiles",
+        response_model=ModelProfilePublic,
+        status_code=status.HTTP_201_CREATED,
+    )
+    async def create_model_profile(request: ModelProfileWrite) -> ModelProfilePublic:
+        profile = await container.model_profiles.create(
+            name=request.name,
             base_url=request.base_url,
-            api_key=request.api_key,
             model=request.model,
+            api_key=request.api_key,
             temperature=request.temperature,
             max_tokens=request.max_tokens,
             timeout_seconds=request.timeout_seconds,
             retries=request.retries,
         )
-        return configured.model_dump()
+        return ModelProfilePublic.model_validate(
+            profile.public_dict(active_profile_id=container.model_profiles.active_profile_id)
+        )
 
-    @app.post("/api/system/model/reset")
-    async def reset_model() -> dict[str, object]:
-        return (await container.model.reset()).model_dump()
+    @app.put("/api/model-profiles/active", response_model=ModelProfileCatalog)
+    async def activate_model_profile(request: ModelProfileActivation) -> ModelProfileCatalog:
+        if request.profile_id == container.model_profiles.active_profile_id:
+            return await model_catalog()
+
+        async def activate() -> ModelProfileCatalog:
+            profile = await container.model_profiles.set_active(request.profile_id)
+            await container.model.activate(profile)
+            return await model_catalog()
+
+        return await container.manager.apply_model_change(activate)
+
+    @app.put("/api/model-profiles/{profile_id}", response_model=ModelProfilePublic)
+    async def update_model_profile(
+        profile_id: str,
+        request: ModelProfileWrite,
+    ) -> ModelProfilePublic:
+        api_key = request.api_key if "api_key" in request.model_fields_set else UNSET_API_KEY
+
+        async def update() -> ModelProfilePublic:
+            profile = await container.model_profiles.update(
+                profile_id,
+                name=request.name,
+                base_url=request.base_url,
+                model=request.model,
+                api_key=api_key,
+                temperature=request.temperature,
+                max_tokens=request.max_tokens,
+                timeout_seconds=request.timeout_seconds,
+                retries=request.retries,
+            )
+            if profile_id == container.model_profiles.active_profile_id:
+                await container.model.activate(profile)
+            return ModelProfilePublic.model_validate(
+                profile.public_dict(active_profile_id=container.model_profiles.active_profile_id)
+            )
+
+        if profile_id == container.model_profiles.active_profile_id:
+            return await container.manager.apply_model_change(update)
+        return await update()
+
+    @app.delete("/api/model-profiles/{profile_id}", status_code=status.HTTP_204_NO_CONTENT)
+    async def delete_model_profile(profile_id: str) -> Response:
+        await container.model_profiles.delete(profile_id)
+        return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+    @app.post(
+        "/api/model-profiles/{profile_id}/test",
+        response_model=ModelConnectionTestResponse,
+    )
+    async def test_model_profile(profile_id: str) -> ModelConnectionTestResponse:
+        profile = await container.model_profiles.get(profile_id)
+        client = OpenAICompatibleModelClient(
+            base_url=profile.base_url,
+            api_key=profile.api_key,
+            model=profile.model,
+            temperature=profile.temperature,
+            max_tokens=profile.max_tokens,
+            timeout_seconds=profile.timeout_seconds,
+            retries=profile.retries,
+        )
+        try:
+            result = await client.test_connection()
+        finally:
+            await client.close()
+        return ModelConnectionTestResponse(
+            model=result.model,
+            latency_ms=result.latency_ms,
+            token_parameter=result.token_parameter,
+        )
+
+    @app.get("/api/model-profiles/{profile_id}/models", response_model=ModelListResponse)
+    async def list_profile_models(profile_id: str) -> ModelListResponse:
+        profile = await container.model_profiles.get(profile_id)
+        client = OpenAICompatibleModelClient(
+            base_url=profile.base_url,
+            api_key=profile.api_key,
+            model=profile.model,
+            temperature=profile.temperature,
+            max_tokens=profile.max_tokens,
+            timeout_seconds=profile.timeout_seconds,
+            retries=profile.retries,
+        )
+        try:
+            models = await client.list_models()
+        finally:
+            await client.close()
+        return ModelListResponse(models=models)
 
     @app.get("/api/system/matlab")
     async def matlab_status() -> dict[str, object]:

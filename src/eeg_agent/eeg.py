@@ -21,12 +21,22 @@ class EegParseError(ValueError):
 @dataclass(frozen=True, slots=True)
 class EegInfo:
     channel_names: list[str]
+    channel_types: list[str]
+    channel_units: list[str]
     sampling_rate: float
     sample_count: int
 
     @property
     def channel_count(self) -> int:
         return len(self.channel_names)
+
+    @property
+    def eeg_channel_count(self) -> int:
+        return sum(channel_type == "eeg" for channel_type in self.channel_types)
+
+    @property
+    def auxiliary_channel_count(self) -> int:
+        return self.channel_count - self.eeg_channel_count
 
     @property
     def duration(self) -> float:
@@ -36,6 +46,8 @@ class EegInfo:
 @dataclass(frozen=True, slots=True)
 class EegWindow:
     channel_names: list[str]
+    channel_types: list[str]
+    channel_units: list[str]
     sampling_rate: float
     start: float
     end: float
@@ -59,17 +71,43 @@ class _EegSource(Protocol):
 
 
 class _MneSource:
-    def __init__(self, raw: Any) -> None:
+    def __init__(self, raw: Any, source_units: dict[str, str] | None = None) -> None:
         self.raw = raw
+        channel_names = list(raw.ch_names)
+        get_channel_types = getattr(raw, "get_channel_types", None)
+        channel_types = (
+            [str(item).casefold() for item in get_channel_types()]
+            if callable(get_channel_types)
+            else ["eeg"] * len(channel_names)
+        )
+        original_units = getattr(raw, "_orig_units", {})
+        self._scales = np.asarray(
+            [1_000_000.0 if _is_voltage_channel(item) else 1.0 for item in channel_types],
+            dtype=np.float64,
+        )
+        channel_units = [
+            (
+                "µV"
+                if _is_voltage_channel(channel_type)
+                else _normalise_unit(
+                    (source_units or {}).get(name)
+                    or (original_units.get(name) if isinstance(original_units, dict) else None)
+                )
+            )
+            for name, channel_type in zip(channel_names, channel_types, strict=True)
+        ]
         self.info = EegInfo(
-            channel_names=list(raw.ch_names),
+            channel_names=channel_names,
+            channel_types=channel_types,
+            channel_units=channel_units,
             sampling_rate=float(raw.info["sfreq"]),
             sample_count=int(raw.n_times),
         )
 
     def read(self, picks: list[int], start: int, stop: int) -> NDArray[np.float64]:
         data = self.raw.get_data(picks=picks, start=start, stop=stop)
-        return np.asarray(data, dtype=np.float64) * 1_000_000.0
+        scales = self._scales[np.asarray(picks, dtype=np.int64), np.newaxis]
+        return np.asarray(data, dtype=np.float64) * scales
 
     def close(self) -> None:
         self.raw.close()
@@ -86,6 +124,8 @@ class _ArraySource:
         self.data = np.asarray(data, dtype=np.float64) * unit_scale_to_uv
         self.info = EegInfo(
             channel_names=channel_names,
+            channel_types=["eeg"] * len(channel_names),
+            channel_units=["µV"] * len(channel_names),
             sampling_rate=sampling_rate,
             sample_count=int(self.data.shape[1]),
         )
@@ -111,6 +151,8 @@ class _ExternalFdtSource:
         self.matrix = self.data.reshape((len(channel_names), sample_count), order="F")
         self.info = EegInfo(
             channel_names=channel_names,
+            channel_types=["eeg"] * len(channel_names),
+            channel_units=["µV"] * len(channel_names),
             sampling_rate=sampling_rate,
             sample_count=sample_count,
         )
@@ -141,7 +183,7 @@ def read_eeg_window(
     channels: list[str] | None = None,
     fallback_metadata: dict[str, Any] | None = None,
 ) -> EegWindow:
-    """Read a channels-by-samples time window and convert amplitudes to microvolts."""
+    """Read a channels-by-samples time window while preserving per-channel units."""
 
     if not math.isfinite(start) or not math.isfinite(end) or start < 0 or end <= start:
         raise EegParseError("The EEG time window must satisfy 0 <= start < end")
@@ -159,6 +201,8 @@ def read_eeg_window(
         data = source.read(picks, start_sample, stop_sample)
         return EegWindow(
             channel_names=selected_names,
+            channel_types=[info.channel_types[index] for index in picks],
+            channel_units=[info.channel_units[index] for index in picks],
             sampling_rate=info.sampling_rate,
             start=start_sample / info.sampling_rate,
             end=stop_sample / info.sampling_rate,
@@ -178,7 +222,10 @@ def _open_source(path: Path, fallback_metadata: dict[str, Any] | None = None) ->
         if suffix == ".edf":
             return _MneSource(mne.io.read_raw_edf(path, preload=False, verbose="ERROR"))
         if suffix == ".vhdr":
-            return _MneSource(mne.io.read_raw_brainvision(path, preload=False, verbose="ERROR"))
+            return _MneSource(
+                mne.io.read_raw_brainvision(path, preload=False, verbose="ERROR"),
+                _brainvision_channel_units(path),
+            )
         if suffix == ".set":
             try:
                 return _open_set(path)
@@ -193,6 +240,53 @@ def _open_source(path: Path, fallback_metadata: dict[str, Any] | None = None) ->
     except Exception as exc:
         raise EegParseError(f"Could not parse {path.name}: {exc}") from exc
     raise EegParseError("Only .cnt, .edf, .vhdr, .set, and .mat EEG files are supported")
+
+
+_VOLTAGE_CHANNEL_TYPES = frozenset(
+    {"eeg", "eog", "ecg", "emg", "seeg", "ecog", "dbs", "bio"}
+)
+
+
+def _is_voltage_channel(channel_type: str) -> bool:
+    return channel_type.casefold() in _VOLTAGE_CHANNEL_TYPES
+
+
+def _normalise_unit(value: object) -> str:
+    if not isinstance(value, str):
+        return "a.u."
+    unit = value.strip()
+    if not unit or unit.casefold() in {"n/a", "na", "none", "unknown"}:
+        return "a.u."
+    if unit.casefold() in {"uv", "µv", "μv"}:
+        return "µV"
+    return unit
+
+
+def _brainvision_channel_units(path: Path) -> dict[str, str]:
+    """Read channel units from the BrainVision header without touching the signal."""
+
+    payload = path.read_bytes()
+    text = ""
+    for encoding in ("utf-8-sig", "cp1252", "latin-1"):
+        try:
+            text = payload.decode(encoding)
+            break
+        except UnicodeDecodeError:
+            continue
+    units: dict[str, str] = {}
+    in_channel_infos = False
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if line.startswith("[") and line.endswith("]"):
+            in_channel_infos = line.casefold() == "[channel infos]"
+            continue
+        if not in_channel_infos or not line.casefold().startswith("ch") or "=" not in line:
+            continue
+        _key, value = line.split("=", 1)
+        fields = [item.strip() for item in value.split(",")]
+        if len(fields) >= 4 and fields[0]:
+            units[fields[0]] = _normalise_unit(fields[3])
+    return units
 
 
 def _open_set(path: Path) -> _EegSource:

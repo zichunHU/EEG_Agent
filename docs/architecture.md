@@ -7,7 +7,7 @@ flowchart LR
     UI["React Web UI"] --> API["FastAPI / SSE"]
     API --> Manager["RunManager"]
     Manager --> Engine["RunEngine"]
-    Engine --> Model["DeepSeek V4 Provider / explicit test Mock"]
+    Engine --> Model["OpenAI-compatible Profiles / Mock"]
     Engine --> Skills["Project SkillRegistry"]
     Engine --> Permission["PermissionManager"]
     Engine --> Executor["ToolExecutor"]
@@ -15,6 +15,8 @@ flowchart LR
     Executor --> MATLAB["Audited MATLAB Runner"]
     Engine --> Repository["SQLite Repository"]
     Executor --> Workspace["Run Workspace"]
+    API --> Profiles["0600 Model Profile Store"]
+    API --> History["Transactional History Deletion"]
 ```
 
 模型只能选择四种动作：激活 Skill、调用 Tool、追问用户或请求完成。SkillRegistry

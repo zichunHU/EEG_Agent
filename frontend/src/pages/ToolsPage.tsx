@@ -1,11 +1,15 @@
 import {
-  Activity, CheckCircle2, FileSearch, KeyRound, RefreshCw, Save, Server,
-  Settings2, ShieldCheck, SlidersHorizontal, Sparkles,
+  Activity, CheckCircle2, FileSearch, KeyRound, Pencil, Play, Plus, RefreshCw,
+  Save, Server, Settings2, ShieldCheck, Sparkles, Trash2, Wifi, X,
 } from 'lucide-react'
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react'
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 import {
-  Capability, configureModel, listCapabilities, listSkills, listTools, matlabStatus,
-  modelStatus, RuntimeModelStatus, SkillSpec, ToolSpec,
+  activateModelProfile, Capability, createModelProfile, deleteModelProfile,
+  fetchProfileModels, getSkill, listCapabilities, listModelProfiles, listSkills, listTools,
+  matlabStatus, ModelProfile, ModelProfileCatalog, ModelProfileWrite, SkillDetail, SkillSpec,
+  testModelProfile, ToolSpec, updateModelProfile,
 } from '../api'
 import PageHeader from '../components/PageHeader'
 
@@ -55,6 +59,16 @@ const skillCopy: Record<string, { title: string; description: string }> = {
   'markdown-report-authoring': { title: '结构化报告生成', description: '将真实工具观察整理为可下载、可追溯的 Markdown 报告。' },
 }
 
+const emptyForm: ModelProfileWrite = {
+  name: '',
+  base_url: 'http://127.0.0.1:11434/v1',
+  model: '',
+  temperature: 0.2,
+  max_tokens: 8000,
+  timeout_seconds: 60,
+  retries: 3,
+}
+
 function stateLabel(state: CapabilityState | undefined) {
   if (state === 'available') return '可用'
   if (state === 'unconfigured') return '待配置'
@@ -65,39 +79,45 @@ function friendlyToolName(name: string) {
   return toolCopy[name]?.title ?? '受控分析工具'
 }
 
+function schemaFields(schema: Record<string, unknown>) {
+  const properties = schema.properties
+  if (!properties || typeof properties !== 'object') return []
+  return Object.entries(properties as Record<string, Record<string, unknown>>).map(([name, field]) => ({
+    name,
+    type: String(field.type ?? field.title ?? 'any'),
+    description: String(field.description ?? '未提供字段说明'),
+  }))
+}
+
 export default function ToolsPage() {
   const [tools, setTools] = useState<ToolSpec[]>([])
   const [skills, setSkills] = useState<SkillSpec[]>([])
   const [capabilities, setCapabilities] = useState<Capability[]>([])
-  const [model, setModel] = useState<RuntimeModelStatus | null>(null)
+  const [catalog, setCatalog] = useState<ModelProfileCatalog | null>(null)
   const [matlab, setMatlab] = useState<Record<string, unknown>>({})
-  const [baseUrl, setBaseUrl] = useState('https://api.deepseek.com')
-  const [modelName, setModelName] = useState('deepseek-v4-pro')
+  const [editing, setEditing] = useState<ModelProfile | 'new' | null>(null)
+  const [form, setForm] = useState<ModelProfileWrite>(emptyForm)
   const [apiKey, setApiKey] = useState('')
-  const [temperature, setTemperature] = useState(0.2)
-  const [maxTokens, setMaxTokens] = useState(8000)
-  const [timeoutSeconds, setTimeoutSeconds] = useState(60)
-  const [retries, setRetries] = useState(3)
-  const [busy, setBusy] = useState(false)
+  const [clearKey, setClearKey] = useState(false)
+  const [modelOptions, setModelOptions] = useState<string[]>([])
+  const [busy, setBusy] = useState('')
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+  const [selectedTool, setSelectedTool] = useState<ToolSpec | null>(null)
+  const [selectedSkill, setSelectedSkill] = useState<SkillDetail | null>(null)
+  const [detailBusy, setDetailBusy] = useState(false)
 
   const load = useCallback(async () => {
+    setError('')
     try {
-      const [nextTools, nextSkills, nextCapabilities, nextModel, nextMatlab] = await Promise.all([
-        listTools(), listSkills(), listCapabilities(), modelStatus(), matlabStatus(),
+      const [nextTools, nextSkills, nextCapabilities, nextCatalog, nextMatlab] = await Promise.all([
+        listTools(), listSkills(), listCapabilities(), listModelProfiles(), matlabStatus(),
       ])
       setTools(nextTools)
       setSkills(nextSkills)
       setCapabilities(nextCapabilities)
-      setModel(nextModel)
+      setCatalog(nextCatalog)
       setMatlab(nextMatlab)
-      if (nextModel.provider === 'deepseek') {
-        setBaseUrl(nextModel.base_url ?? '')
-        setModelName(nextModel.model)
-        setTemperature(nextModel.temperature ?? 0.2)
-        setMaxTokens(nextModel.max_tokens ?? 8000)
-      }
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : '系统状态加载失败')
     }
@@ -109,122 +129,182 @@ export default function ToolsPage() {
     () => new Map(capabilities.map(item => [item.name, item])),
     [capabilities],
   )
+  const runtime = catalog?.runtime
+  const activeProfile = catalog?.profiles.find(profile => profile.profile_id === catalog.active_profile_id)
+  const inspection = capabilityByName.get('matlab_eeglab_inspection')
+  const preprocessing = capabilityByName.get('matlab_eeglab_continuous_preprocessing')
 
-  const save = async (event: FormEvent) => {
+  const openNew = () => {
+    setEditing('new')
+    setForm({ ...emptyForm })
+    setApiKey('')
+    setClearKey(false)
+    setModelOptions([])
+    setError('')
+    setMessage('')
+  }
+
+  const openEdit = (profile: ModelProfile) => {
+    setEditing(profile)
+    setForm({
+      name: profile.name,
+      base_url: profile.base_url,
+      model: profile.model,
+      temperature: profile.temperature,
+      max_tokens: profile.max_tokens,
+      timeout_seconds: profile.timeout_seconds,
+      retries: profile.retries,
+    })
+    setApiKey('')
+    setClearKey(false)
+    setModelOptions([])
+    setError('')
+    setMessage('')
+  }
+
+  const saveProfile = async (event: FormEvent) => {
     event.preventDefault()
-    setBusy(true)
+    setBusy('save')
     setError('')
     setMessage('')
     try {
-      const next = await configureModel({
-        provider: 'deepseek',
-        base_url: baseUrl.trim(),
-        model: modelName.trim(),
-        temperature,
-        max_tokens: maxTokens,
-        timeout_seconds: timeoutSeconds,
-        retries,
-        ...(apiKey ? { api_key: apiKey } : {}),
-      })
-      setModel(next)
-      setApiKey('')
-      if (!next.configured) throw new Error('未检测到 API Key。请填写 DEEPSEEK_API_KEY 后重新保存。')
-      setMessage('DeepSeek 配置已更新；新的 Planner 与报告生成将使用此设置。')
+      const payload: ModelProfileWrite = {
+        ...form,
+        ...(apiKey.trim() ? { api_key: apiKey.trim() } : {}),
+        ...(editing !== 'new' && clearKey ? { api_key: null } : {}),
+      }
+      if (editing === 'new') await createModelProfile(payload)
+      else if (editing) await updateModelProfile(editing.profile_id, payload)
+      await load()
+      setEditing(null)
+      setMessage(editing === 'new' ? '模型配置已保存，可在列表中测试并激活。' : '模型配置已更新。')
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : '模型配置失败')
+      setError(caught instanceof Error ? caught.message : '模型配置保存失败')
     } finally {
-      setBusy(false)
+      setBusy('')
     }
   }
 
-  const connected = model?.provider === 'deepseek' && model.configured
-  const inspection = capabilityByName.get('matlab_eeglab_inspection')
-  const preprocessing = capabilityByName.get('matlab_eeglab_continuous_preprocessing')
+  const activate = async (profileId: string | null) => {
+    setBusy(`activate:${profileId ?? 'mock'}`)
+    setError('')
+    setMessage('')
+    try {
+      const next = await activateModelProfile(profileId)
+      setCatalog(next)
+      setMessage(profileId ? '已切换活跃模型配置。' : '已切换到本地 Mock 模型。')
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : '切换模型失败')
+    } finally {
+      setBusy('')
+    }
+  }
+
+  const test = async (profile: ModelProfile) => {
+    setBusy(`test:${profile.profile_id}`)
+    setError('')
+    setMessage('')
+    try {
+      const result = await testModelProfile(profile.profile_id)
+      setMessage(`连接成功：${result.model} · ${result.latency_ms} ms · ${result.token_parameter}`)
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : '连接测试失败')
+    } finally {
+      setBusy('')
+    }
+  }
+
+  const fetchModels = async (profile: ModelProfile) => {
+    setBusy(`models:${profile.profile_id}`)
+    setError('')
+    setMessage('')
+    try {
+      const result = await fetchProfileModels(profile.profile_id)
+      setModelOptions(result.models)
+      openEdit(profile)
+      setModelOptions(result.models)
+      setMessage(`已获取 ${result.models.length} 个模型；仍可自由输入模型 ID。`)
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : '获取模型列表失败')
+    } finally {
+      setBusy('')
+    }
+  }
+
+  const remove = async (profile: ModelProfile) => {
+    if (!globalThis.confirm(`永久删除模型配置“${profile.name}”？`)) return
+    setBusy(`delete:${profile.profile_id}`)
+    setError('')
+    setMessage('')
+    try {
+      await deleteModelProfile(profile.profile_id)
+      await load()
+      setMessage('模型配置已删除。')
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : '删除模型配置失败')
+    } finally {
+      setBusy('')
+    }
+  }
+
+  const setField = <Key extends keyof ModelProfileWrite>(
+    key: Key,
+    value: ModelProfileWrite[Key],
+  ) => setForm(current => ({ ...current, [key]: value }))
+
+  const openSkill = async (skill: SkillSpec) => {
+    setDetailBusy(true)
+    setError('')
+    try {
+      setSelectedSkill(await getSkill(skill.name))
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'Skill 详情加载失败')
+    } finally {
+      setDetailBusy(false)
+    }
+  }
 
   return <div className="capabilities-page">
     <PageHeader
       eyebrow="Workspace Settings"
       title="模型与项目能力"
-      description="查看当前 DeepSeek 连接和 EEG Agent 可执行的真实分析能力。"
-      action={<button className="button secondary-button" type="button" onClick={() => void load()} disabled={busy}>
-        <RefreshCw className={busy ? 'spin' : ''} size={15} />刷新状态
-      </button>}
+      description="管理符合 OpenAI Chat Completions 协议的模型连接，并查看 EEG Agent 的受控分析能力。"
+      action={<button className="button secondary-button" type="button" onClick={() => void load()} disabled={Boolean(busy)}><RefreshCw className={busy ? 'spin' : ''} size={15} />刷新状态</button>}
     />
 
     <section className="model-connection-card" data-od-id="model-connection">
-      <div className="model-connection-copy">
-        <span className="icon-tile inverse"><Sparkles size={20} /></span>
-        <div><span className="eyebrow">Model connection</span><h2>DeepSeek V4 Pro</h2>
-          <p>Planner 与基于真实 Artifact 的报告生成均使用当前 DeepSeek 连接。</p></div>
-      </div>
-      <div className={`model-status-pill ${connected ? 'connected' : 'warning'}`}>
-        <span className="status-dot" />{connected ? '已连接' : '需要配置'}
-      </div>
-      <div className="model-connection-grid">
-        <div><span>Provider</span><strong>DeepSeek</strong></div>
-        <div><span>Model</span><strong>{model?.model ?? '正在读取'}</strong></div>
-        <div><span>API 状态</span><strong>{connected ? '密钥已安全加载' : '未检测到可用密钥'}</strong></div>
-      </div>
+      <div className="model-connection-copy"><span className="icon-tile inverse"><Sparkles size={20} /></span><div><span className="eyebrow">Active model</span><h2>{runtime?.provider === 'mock' ? '本地 Mock 模型' : activeProfile?.name ?? '正在读取配置'}</h2><p>{runtime?.provider === 'mock' ? '当前使用确定性的本地演示模型，不会发出外部 API 请求。' : 'Planner、Verifier 与报告生成将使用此 OpenAI-compatible Chat Completions 连接。'}</p></div></div>
+      <div className={`model-status-pill ${runtime?.configured ? 'connected' : 'warning'}`}><span className="status-dot" />{runtime?.configured ? '运行时已就绪' : '需要配置'}</div>
+      <div className="model-connection-grid"><div><span>Provider</span><strong>{runtime?.provider === 'openai_compatible' ? 'OpenAI compatible' : 'Mock'}</strong></div><div><span>Model</span><strong>{runtime?.model ?? '正在读取'}</strong></div><div><span>API Key</span><strong>{runtime?.provider === 'mock' ? '不需要' : runtime?.has_api_key ? '已保存到本地配置' : '无鉴权连接'}</strong></div></div>
     </section>
 
-    <details className="card model-advanced-card">
-      <summary><span><SlidersHorizontal size={17} /><strong>调整模型连接与生成参数</strong><small>API Key 不会通过接口回显；留空将保留当前已加载的 Key。</small></span></summary>
-      <form className="model-config-form" onSubmit={save}>
-        <label><span>API Base URL</span><div className="input-with-icon"><Server size={16} /><input className="form-input" type="url" required value={baseUrl} onChange={event => setBaseUrl(event.target.value)} /></div></label>
-        <label><span>模型名称</span><input className="form-input" list="deepseek-models" required value={modelName} onChange={event => setModelName(event.target.value)} />
-          <datalist id="deepseek-models"><option value="deepseek-v4-pro" /><option value="deepseek-v4-flash" /></datalist></label>
-        <label><span>API Key</span><div className="input-with-icon"><KeyRound size={16} /><input className="form-input" type="password" value={apiKey} onChange={event => setApiKey(event.target.value)} autoComplete="new-password" placeholder={model?.has_api_key ? '已配置；留空保留当前 Key' : '请输入 DeepSeek API Key'} /></div></label>
-        <label><span>Temperature</span><input className="form-input" type="number" min="0" max="2" step="0.1" value={temperature} onChange={event => setTemperature(Number(event.target.value))} /></label>
-        <label><span>Max tokens</span><input className="form-input" type="number" min="1" max="384000" value={maxTokens} onChange={event => setMaxTokens(Number(event.target.value))} /></label>
-        <label><span>请求超时（秒）</span><input className="form-input" type="number" min="1" value={timeoutSeconds} onChange={event => setTimeoutSeconds(Number(event.target.value))} /></label>
-        <label><span>失败重试次数</span><input className="form-input" type="number" min="1" max="10" value={retries} onChange={event => setRetries(Number(event.target.value))} /></label>
-        <div className="model-config-action"><button className="button primary-button" disabled={busy} type="submit"><Save size={16} />{busy ? '正在保存…' : '保存配置'}</button></div>
-      </form>
+    <section className="model-profile-section">
+      <div className="section-heading model-profile-heading"><div><span className="eyebrow">Connection profiles</span><h2>模型配置</h2><p>配置保存在本机；API Key 不会从后端回显。</p></div><button className="button primary-button" type="button" onClick={openNew}><Plus size={16} />新增配置</button></div>
       {error && <div className="inline-message error">{error}</div>}
       {message && <div className="inline-message success"><CheckCircle2 size={15} />{message}</div>}
-    </details>
-
-    <section className="capability-section">
-      <div className="section-heading"><div><span className="eyebrow">Agent capabilities</span><h2>Agent 能力</h2><p>仅列出当前后端已注册的真实处理能力。</p></div></div>
-      <div className="agent-capability-grid">{capabilityCards.map(item => {
-        const state = capabilityByName.get(item.capability)?.status
-        const Icon = item.icon
-        return <article className="card agent-capability-card" key={item.capability}>
-          <div className="capability-card-top"><span className="icon-tile"><Icon size={19} /></span><span className={`badge capability-${state ?? 'unavailable'}`}>{stateLabel(state)}</span></div>
-          <h3>{item.title}</h3><p>{item.description}</p>
-          <small>{tools.some(tool => tool.name === item.tool) ? '已注册受控工具' : '工具尚未注册'}</small>
-        </article>
-      })}</div>
+      <div className="model-profile-grid">
+        <article className={`card model-profile-card ${runtime?.provider === 'mock' ? 'active' : ''}`}><div className="model-profile-top"><span className="icon-tile"><ShieldCheck size={18} /></span>{runtime?.provider === 'mock' && <span className="badge badge-success">当前使用</span>}</div><h3>本地 Mock</h3><p>无需网络或 API Key，适合演示、离线开发与确定性测试。</p><div className="profile-card-actions"><button className="button secondary-button" type="button" disabled={runtime?.provider === 'mock' || Boolean(busy)} onClick={() => void activate(null)}><Play size={14} />设为活跃</button></div></article>
+        {catalog?.profiles.map(profile => <article className={`card model-profile-card ${profile.is_active ? 'active' : ''}`} key={profile.profile_id}><div className="model-profile-top"><span className="icon-tile"><Server size={18} /></span>{profile.is_active && <span className="badge badge-success">当前使用</span>}</div><h3>{profile.name}</h3><p className="mono">{profile.model}</p><dl><div><dt>Base URL</dt><dd>{profile.base_url}</dd></div><div><dt>鉴权</dt><dd>{profile.has_api_key ? 'Bearer Key 已保存' : '无 API Key'}</dd></div></dl><div className="profile-card-actions"><button className="button secondary-button" type="button" onClick={() => void test(profile)} disabled={Boolean(busy)}><Wifi size={14} />{busy === `test:${profile.profile_id}` ? '测试中…' : '测试'}</button><button className="button secondary-button" type="button" onClick={() => void fetchModels(profile)} disabled={Boolean(busy)}><RefreshCw size={14} />模型</button><button className="icon-button compact" type="button" onClick={() => openEdit(profile)} disabled={Boolean(busy)} aria-label={`编辑 ${profile.name}`}><Pencil size={14} /></button><button className="icon-button compact danger" type="button" onClick={() => void remove(profile)} disabled={profile.is_active || Boolean(busy)} aria-label={`删除 ${profile.name}`}><Trash2 size={14} /></button></div>{!profile.is_active && <button className="button primary-button full-button profile-activate" type="button" disabled={Boolean(busy)} onClick={() => void activate(profile.profile_id)}><Play size={14} />设为活跃配置</button>}</article>)}
+      </div>
     </section>
 
-    <section className="capability-section">
-      <div className="section-heading"><div><span className="eyebrow">Available tools</span><h2>Tool 能力</h2><p>工具由 Agent 在已激活 Skill 与权限策略约束下调用。</p></div></div>
-      <div className="tool-card-grid">{tools.map(tool => {
-        const capability = tool.name === 'inspect_eeg_dataset' ? inspection : tool.name === 'preprocess_continuous_eeg' ? preprocessing : undefined
-        const state = capability?.status ?? 'available'
-        const copy = toolCopy[tool.name] ?? { title: '受控分析工具', description: tool.description }
-        return <article className="card tool-capability-card" key={tool.name}>
-          <div className="capability-card-top"><h3>{copy.title}</h3><span className={`badge capability-${state}`}>{stateLabel(state)}</span></div>
-          <p>{copy.description}</p>
-          <small>{tool.required_skill ? `需先启用：${skillCopy[tool.required_skill]?.title ?? '相关分析能力'}` : '可由基础工作流调用'}</small>
-        </article>
-      })}</div>
-    </section>
+    {editing && <div className="modal-backdrop" onMouseDown={event => event.target === event.currentTarget && !busy && setEditing(null)}><section className="profile-editor" role="dialog" aria-modal="true" aria-labelledby="profile-editor-title"><header><div><span className="eyebrow">Model profile</span><h2 id="profile-editor-title">{editing === 'new' ? '新增模型配置' : `编辑 ${editing.name}`}</h2></div><button className="icon-button" type="button" onClick={() => setEditing(null)} disabled={Boolean(busy)} aria-label="关闭"><X size={17} /></button></header><form className="model-config-form" onSubmit={saveProfile}><label><span>配置名称</span><input className="form-input" required maxLength={100} value={form.name} onChange={event => setField('name', event.target.value)} /></label><label><span>API Base URL</span><div className="input-with-icon"><Server size={16} /><input className="form-input" type="url" required value={form.base_url} onChange={event => setField('base_url', event.target.value)} /></div></label><label><span>模型 ID</span><input className="form-input" list="profile-model-options" required value={form.model} onChange={event => setField('model', event.target.value)} /><datalist id="profile-model-options">{modelOptions.map(model => <option key={model} value={model} />)}</datalist></label><label><span>API Key（可选）</span><div className="input-with-icon"><KeyRound size={16} /><input className="form-input" type="password" value={apiKey} disabled={clearKey} onChange={event => setApiKey(event.target.value)} autoComplete="new-password" placeholder={editing !== 'new' && editing.has_api_key ? '已配置；留空保持不变' : '无鉴权服务可留空'} /></div></label>{editing !== 'new' && editing.has_api_key && <label className="clear-key-toggle"><input type="checkbox" checked={clearKey} onChange={event => setClearKey(event.target.checked)} /><span>清除当前保存的 API Key</span></label>}<label><span>Temperature</span><input className="form-input" type="number" min="0" max="2" step="0.1" value={form.temperature} onChange={event => setField('temperature', Number(event.target.value))} /></label><label><span>最大输出 Token</span><input className="form-input" type="number" min="1" max="384000" value={form.max_tokens} onChange={event => setField('max_tokens', Number(event.target.value))} /></label><label><span>请求超时（秒）</span><input className="form-input" type="number" min="1" max="600" value={form.timeout_seconds} onChange={event => setField('timeout_seconds', Number(event.target.value))} /></label><label><span>失败重试次数</span><input className="form-input" type="number" min="1" max="10" value={form.retries} onChange={event => setField('retries', Number(event.target.value))} /></label><div className="profile-editor-actions"><button className="button secondary-button" type="button" onClick={() => setEditing(null)} disabled={Boolean(busy)}>取消</button><button className="button primary-button" disabled={Boolean(busy)} type="submit"><Save size={16} />{busy === 'save' ? '正在保存…' : '保存配置'}</button></div></form><p className="profile-security-note"><ShieldCheck size={14} />密钥以权限 0600 保存在本机 `.data` 配置文件中，接口与日志均不会回显。</p></section></div>}
 
-    <section className="capability-section">
-      <div className="section-heading"><div><span className="eyebrow">Project skills</span><h2>Skill 能力</h2><p>每项 Skill 都限定了可调用的受控工具与分析边界。</p></div></div>
-      <div className="skill-card-grid">{skills.map(skill => {
-        const copy = skillCopy[skill.name] ?? { title: '项目分析能力', description: skill.description }
-        return <article className="card skill-capability-card" key={skill.name}>
-          <span className="icon-tile"><ShieldCheck size={18} /></span><h3>{copy.title}</h3><p>{copy.description}</p>
-          <div><span>关联工具</span><strong>{skill.allowed_tools.map(friendlyToolName).join('、') || '无'}</strong></div>
-        </article>
-      })}</div>
-    </section>
+    <section className="capability-section"><div className="section-heading"><div><span className="eyebrow">Agent capabilities</span><h2>Agent 能力</h2><p>仅列出当前后端已注册的真实处理能力。</p></div></div><div className="agent-capability-grid">{capabilityCards.map(item => { const state = capabilityByName.get(item.capability)?.status; const Icon = item.icon; return <article className="card agent-capability-card" key={item.capability}><div className="capability-card-top"><span className="icon-tile"><Icon size={19} /></span><span className={`badge capability-${state ?? 'unavailable'}`}>{stateLabel(state)}</span></div><h3>{item.title}</h3><p>{item.description}</p><small>{tools.some(tool => tool.name === item.tool) ? '已注册受控工具' : '工具尚未注册'}</small></article> })}</div></section>
 
-    <section className="card environment-card">
-      <div><span className="icon-tile"><CheckCircle2 size={18} /></span><span><strong>本地分析环境</strong><small>数据检查：{stateLabel(inspection?.status)} · 连续预处理：{stateLabel(preprocessing?.status)} · MATLAB 配置：{Boolean(matlab.configured) ? '已就绪' : '待配置'}</small></span></div>
-      <p>路径与底层变量不会显示在此页面；具体错误会在分析任务失败时以用户可读的方式提示。</p>
-    </section>
+    <section className="capability-section"><div className="section-heading"><div><span className="eyebrow">Available tools</span><h2>Tool 能力</h2><p>点击卡片查看权限、前置条件与输入输出字段。</p></div></div><div className="tool-card-grid">{tools.map(tool => { const capability = tool.name === 'inspect_eeg_dataset' ? inspection : tool.name === 'preprocess_continuous_eeg' ? preprocessing : undefined; const state = capability?.status ?? 'available'; const copy = toolCopy[tool.name] ?? { title: '受控分析工具', description: tool.description }; return <button type="button" className="card tool-capability-card capability-detail-trigger" key={tool.name} onClick={() => setSelectedTool(tool)}><div className="capability-card-top"><h3>{copy.title}</h3><span className={`badge capability-${state}`}>{stateLabel(state)}</span></div><p>{copy.description}</p><small>{tool.required_skill ? `需先启用：${skillCopy[tool.required_skill]?.title ?? '相关分析能力'}` : '可由基础工作流调用'}</small></button> })}</div></section>
+
+    <section className="capability-section"><div className="section-heading"><div><span className="eyebrow">Project skills</span><h2>Skill 能力</h2><p>点击卡片查看完整用途、边界、规则及允许调用的 Tool。</p></div></div><div className="skill-card-grid">{skills.map(skill => { const copy = skillCopy[skill.name] ?? { title: '项目分析能力', description: skill.description }; return <button type="button" className="card skill-capability-card capability-detail-trigger" key={skill.name} onClick={() => void openSkill(skill)} disabled={detailBusy}><span className="icon-tile"><ShieldCheck size={18} /></span><h3>{copy.title}</h3><p>{copy.description}</p><div><span>关联工具</span><strong>{skill.allowed_tools.map(friendlyToolName).join('、') || '无'}</strong></div></button> })}</div></section>
+
+    {selectedTool && <div className="drawer-backdrop" onMouseDown={event => event.target === event.currentTarget && setSelectedTool(null)}><aside className="capability-detail-drawer" role="dialog" aria-modal="true" aria-labelledby="tool-detail-title"><header><div><span className="eyebrow">Tool detail</span><h2 id="tool-detail-title">{toolCopy[selectedTool.name]?.title ?? selectedTool.name}</h2></div><button className="icon-button" type="button" onClick={() => setSelectedTool(null)} aria-label="关闭"><X size={17} /></button></header><div className="capability-detail-body">
+      <p>{selectedTool.description}</p>
+      <dl className="capability-detail-grid"><div><dt>内部名称</dt><dd className="mono">{selectedTool.name}</dd></div><div><dt>权限</dt><dd>{selectedTool.permission_level}</dd></div><div><dt>确认策略</dt><dd>{selectedTool.always_confirm ? '每次确认' : '遵循 Run 权限策略'}</dd></div><div><dt>超时</dt><dd>{selectedTool.timeout_seconds} 秒</dd></div><div><dt>前置 Skill</dt><dd>{selectedTool.required_skill ?? '无'}</dd></div><div><dt>前置 Tool</dt><dd>{selectedTool.required_successful_tool ?? '无'}</dd></div></dl>
+      <section><h3>输入字段</h3>{schemaFields(selectedTool.input_schema).length ? <div className="schema-field-list">{schemaFields(selectedTool.input_schema).map(field => <div key={field.name}><strong className="mono">{field.name}</strong><span>{field.type}</span><p>{field.description}</p></div>)}</div> : <p>无输入字段。</p>}</section>
+      <section><h3>输出字段</h3>{schemaFields(selectedTool.output_schema).length ? <div className="schema-field-list">{schemaFields(selectedTool.output_schema).map(field => <div key={field.name}><strong className="mono">{field.name}</strong><span>{field.type}</span><p>{field.description}</p></div>)}</div> : <pre className="json-block">{JSON.stringify(selectedTool.output_schema, null, 2)}</pre>}</section>
+    </div></aside></div>}
+
+    {selectedSkill && <div className="drawer-backdrop" onMouseDown={event => event.target === event.currentTarget && setSelectedSkill(null)}><aside className="capability-detail-drawer skill-detail-drawer" role="dialog" aria-modal="true" aria-labelledby="skill-detail-title"><header><div><span className="eyebrow">Skill detail</span><h2 id="skill-detail-title">{skillCopy[selectedSkill.name]?.title ?? selectedSkill.name}</h2></div><button className="icon-button" type="button" onClick={() => setSelectedSkill(null)} aria-label="关闭"><X size={17} /></button></header><div className="capability-detail-body"><p><strong className="mono">{selectedSkill.name}</strong></p><p>{selectedSkill.description}</p><div className="skill-tools-detail"><span>允许调用的 Tool</span><strong>{selectedSkill.allowed_tools.map(friendlyToolName).join('、') || '无'}</strong></div><div className="markdown-report skill-instructions"><ReactMarkdown remarkPlugins={[remarkGfm]}>{selectedSkill.instructions}</ReactMarkdown></div></div></aside></div>}
+
+    <section className="card environment-card"><div><span className="icon-tile"><CheckCircle2 size={18} /></span><span><strong>本地分析环境</strong><small>数据检查：{stateLabel(inspection?.status)} · 连续预处理：{stateLabel(preprocessing?.status)} · MATLAB 配置：{Boolean(matlab.configured) ? '已就绪' : '待配置'}</small></span></div><p>路径与底层变量不会显示在此页面；具体错误会在分析任务失败时以用户可读的方式提示。</p></section>
   </div>
 }

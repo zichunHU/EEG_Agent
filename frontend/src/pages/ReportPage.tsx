@@ -7,6 +7,9 @@ import {
   Artifact, artifactDownloadUrl, getRun, listRuns, readArtifactText, RunDetail, RunRecord, statusLabel,
 } from '../api'
 import PageHeader from '../components/PageHeader'
+import {
+  clearCurrentRun, readCurrentDataset, readCurrentRunId, setCurrentRun,
+} from '../currentRun'
 
 interface StoredDataset {
   runId?: string
@@ -34,14 +37,8 @@ interface InspectionSummary {
 }
 
 function currentDataset(): StoredDataset | null {
-  try {
-    const dataset = JSON.parse(localStorage.getItem('eeg-current-dataset') ?? 'null') as StoredDataset | null
-    return dataset?.runId
-      ? dataset
-      : { runId: localStorage.getItem('eeg-current-run-id') ?? undefined }
-  } catch {
-    return { runId: localStorage.getItem('eeg-current-run-id') ?? undefined }
-  }
+  const dataset = readCurrentDataset<StoredDataset & { runId: string }>()
+  return dataset?.runId ? dataset : { runId: readCurrentRunId() || undefined }
 }
 
 function isPreviewableArtifact(artifact: Artifact) {
@@ -141,11 +138,21 @@ export default function ReportPage() {
       )
       setRuns(orderedRuns)
       setSelectedRunId(current => {
-        if (requestedRunId && orderedRuns.some(run => run.run_id === requestedRunId)) return requestedRunId
-        if (current && orderedRuns.some(run => run.run_id === current)) return current
-        return orderedRuns.find(run => run.status === 'completed')?.run_id
+        const selected = requestedRunId && orderedRuns.some(run => run.run_id === requestedRunId)
+          ? requestedRunId
+          : current && orderedRuns.some(run => run.run_id === current)
+            ? current
+            : orderedRuns.find(run => run.status === 'completed')?.run_id
           ?? orderedRuns[0]?.run_id
           ?? ''
+        if (selected) {
+          setCurrentRun(selected)
+          if (selected !== requestedRunId) setSearchParams({ run_id: selected }, { replace: true })
+        } else {
+          clearCurrentRun()
+          setSearchParams({}, { replace: true })
+        }
+        return selected
       })
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : '无法读取 Run 列表')
@@ -155,13 +162,13 @@ export default function ReportPage() {
     } finally {
       setLoadingRuns(false)
     }
-  }, [requestedRunId])
+  }, [requestedRunId, setSearchParams])
 
   useEffect(() => { void loadRuns() }, [loadRuns])
 
   useEffect(() => {
     let active = true
-    if (!selectedRunId) {
+    if (loadingRuns || !selectedRunId || !runs.some(run => run.run_id === selectedRunId)) {
       setDetail(null)
       setSelectedArtifactId('')
       setContent('')
@@ -173,7 +180,7 @@ export default function ReportPage() {
       .then(nextDetail => {
         if (!active) return
         setDetail(nextDetail)
-        localStorage.setItem('eeg-current-run-id', nextDetail.run.run_id)
+        setCurrentRun(nextDetail.run.run_id)
         const previewable = nextDetail.artifacts.filter(isPreviewableArtifact)
         const preferred = previewable.find(item => /\.(md|markdown)$/i.test(item.relative_path))
           ?? previewable[0]
@@ -191,7 +198,7 @@ export default function ReportPage() {
         if (active) setLoadingDetail(false)
       })
     return () => { active = false }
-  }, [selectedRunId])
+  }, [loadingRuns, runs, selectedRunId])
 
   const previewableArtifacts = useMemo(
     () => detail?.artifacts.filter(isPreviewableArtifact) ?? [],

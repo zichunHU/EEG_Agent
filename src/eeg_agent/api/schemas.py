@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any, Literal, Self
 from urllib.parse import urlsplit
 
@@ -87,22 +88,26 @@ class EegInfoResponse(ApiModel):
     file_id: str
     file_name: str
     channel_names: list[str]
+    channel_types: list[str]
+    channel_units: list[str]
     channel_count: int = Field(ge=1)
+    eeg_channel_count: int = Field(ge=0)
+    auxiliary_channel_count: int = Field(ge=0)
     sampling_rate: float = Field(gt=0)
     duration: float = Field(gt=0)
     sample_count: int = Field(ge=1)
-    unit: Literal["µV"] = "µV"
 
 
 class EegRawResponse(ApiModel):
     run_id: str
     file_id: str
     channel_names: list[str]
+    channel_types: list[str]
+    channel_units: list[str]
     sampling_rate: float = Field(gt=0)
     start: float = Field(ge=0)
     end: float = Field(gt=0)
     sample_count: int = Field(ge=1)
-    unit: Literal["µV"] = "µV"
     data: list[list[float | None]]
 
 
@@ -113,8 +118,35 @@ class HealthResponse(ApiModel):
     model_configured: bool
 
 
-class RuntimeModelUpdate(ApiModel):
-    provider: Literal["deepseek"]
+class RunDeleteRequest(ApiModel):
+    mode: Literal["selected", "all"]
+    run_ids: list[str] = Field(default_factory=list, max_length=10_000)
+    confirmation: str | None = None
+
+    @model_validator(mode="after")
+    def validate_delete_mode(self) -> Self:
+        if self.mode == "selected":
+            if not self.run_ids:
+                raise ValueError("run_ids is required for selected deletion")
+            if self.confirmation is not None:
+                raise ValueError("confirmation is only valid for deleting all history")
+        else:
+            if self.run_ids:
+                raise ValueError("run_ids must be empty when deleting all history")
+            if self.confirmation != "清空全部":
+                raise ValueError('confirmation must exactly match "清空全部"')
+        return self
+
+
+class RunDeleteResponse(ApiModel):
+    deleted_run_ids: list[str]
+    deleted_count: int
+    reclaimed_bytes: int
+    warnings: list[str] = Field(default_factory=list)
+
+
+class ModelProfileWrite(ApiModel):
+    name: str = Field(min_length=1, max_length=100)
     base_url: str = Field(min_length=1, max_length=2_000)
     model: str = Field(min_length=1, max_length=500)
     api_key: SecretStr | None = None
@@ -131,4 +163,42 @@ class RuntimeModelUpdate(ApiModel):
             raise ValueError("base_url must be an HTTP(S) URL")
         if parsed.username or parsed.password:
             raise ValueError("base_url must not contain credentials")
-        return value.rstrip("/")
+        normalized = value.rstrip("/")
+        suffix = "/chat/completions"
+        return normalized[: -len(suffix)] if normalized.endswith(suffix) else normalized
+
+
+class ModelProfilePublic(ApiModel):
+    profile_id: str
+    name: str
+    base_url: str
+    model: str
+    has_api_key: bool
+    temperature: float
+    max_tokens: int
+    timeout_seconds: float
+    retries: int
+    is_active: bool
+    created_at: datetime
+    updated_at: datetime
+
+
+class ModelProfileCatalog(ApiModel):
+    active_profile_id: str | None
+    runtime: dict[str, Any]
+    profiles: list[ModelProfilePublic]
+
+
+class ModelProfileActivation(ApiModel):
+    profile_id: str | None
+
+
+class ModelConnectionTestResponse(ApiModel):
+    ok: Literal[True] = True
+    model: str
+    latency_ms: int
+    token_parameter: Literal["max_completion_tokens", "max_tokens"]
+
+
+class ModelListResponse(ApiModel):
+    models: list[str]

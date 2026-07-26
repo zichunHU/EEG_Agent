@@ -59,11 +59,14 @@ def test_mat_info_and_raw_api_return_real_values(client: TestClient) -> None:
         "file_id": file_id,
         "file_name": "recording.mat",
         "channel_names": ["Fp1", "Cz"],
+        "channel_types": ["eeg", "eeg"],
+        "channel_units": ["µV", "µV"],
         "channel_count": 2,
+        "eeg_channel_count": 2,
+        "auxiliary_channel_count": 0,
         "sampling_rate": 2.0,
         "duration": 3.0,
         "sample_count": 6,
-        "unit": "µV",
     }
 
     raw_response = client.get(
@@ -83,7 +86,8 @@ def test_mat_info_and_raw_api_return_real_values(client: TestClient) -> None:
     assert raw["start"] == 0.5
     assert raw["end"] == 2.0
     assert raw["sample_count"] == 3
-    assert raw["unit"] == "µV"
+    assert raw["channel_types"] == ["eeg"]
+    assert raw["channel_units"] == ["µV"]
     assert raw["data"] == [[1.0, None, 3.0]]
 
     unknown = client.get(
@@ -182,6 +186,32 @@ class _FakeRaw:
         source = np.array([[0.0, 1e-6, 2e-6, 3e-6, 4e-6, 5e-6, 6e-6, 7e-6], [1e-5] * 8])
         return source[picks, start:stop]
 
+    def get_channel_types(self) -> list[str]:
+        return ["eeg", "eeg"]
+
+    def close(self) -> None:
+        self.closed = True
+
+
+class _FakeMixedRaw:
+    def __init__(self) -> None:
+        self.ch_names = ["Fz", "x_dir"]
+        self.info = {"sfreq": 2.0}
+        self.n_times = 4
+        self.closed = False
+
+    def get_data(self, *, picks: list[int], start: int, stop: int) -> NDArray[np.float64]:
+        source = np.array(
+            [
+                [1e-6, 2e-6, 3e-6, 4e-6],
+                [100.0, 200.0, 300.0, 400.0],
+            ]
+        )
+        return source[picks, start:stop]
+
+    def get_channel_types(self) -> list[str]:
+        return ["eeg", "misc"]
+
     def close(self) -> None:
         self.closed = True
 
@@ -247,6 +277,39 @@ def test_mne_cnt_edf_brainvision_and_set_readers_convert_volts_to_microvolts(
     assert set_window.data.tolist() == [[1.0, 2.0, 5.0, 6.0], [3.0, 4.0, 7.0, 8.0]]
 
 
+def test_brainvision_preserves_auxiliary_channel_units_and_values(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    vhdr = tmp_path / "mixed.vhdr"
+    vhdr.write_text(
+        "\n".join(
+            [
+                "Brain Vision Data Exchange Header File Version 1.0",
+                "[Channel Infos]",
+                "Ch1=Fz,,1,µV",
+                "Ch2=x_dir,,1,mg",
+            ]
+        ),
+        encoding="utf-8",
+    )
+    fake_raw = _FakeMixedRaw()
+    monkeypatch.setattr(mne.io, "read_raw_brainvision", lambda *args, **kwargs: fake_raw)
+
+    info = read_eeg_info(vhdr)
+    assert info.channel_names == ["Fz", "x_dir"]
+    assert info.channel_types == ["eeg", "misc"]
+    assert info.channel_units == ["µV", "mg"]
+    assert info.eeg_channel_count == 1
+    assert info.auxiliary_channel_count == 1
+
+    fake_raw.closed = False
+    window = read_eeg_window(vhdr, start=0, end=1, channels=None)
+    assert window.channel_types == ["eeg", "misc"]
+    assert window.channel_units == ["µV", "mg"]
+    assert window.data.tolist() == [[1.0, 2.0], [100.0, 200.0]]
+    assert fake_raw.closed is True
+
+
 def test_brainvision_upload_is_available_to_eeg_api(
     client: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -267,7 +330,7 @@ def test_brainvision_upload_is_available_to_eeg_api(
 
     assert info_response.status_code == 200, info_response.text
     assert info_response.json()["channel_names"] == ["Fz", "Cz"]
-    assert info_response.json()["unit"] == "µV"
+    assert info_response.json()["channel_units"] == ["µV", "µV"]
     assert fake_raw.closed is True
 
 

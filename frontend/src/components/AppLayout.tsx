@@ -4,7 +4,8 @@ import {
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { modelStatus } from '../api'
+import { listModelProfiles } from '../api'
+import { readCurrentRunId, subscribeCurrentRun } from '../currentRun'
 
 const navigation = [
   { to: '/overview', label: '总览', icon: LayoutDashboard },
@@ -28,7 +29,8 @@ export default function AppLayout() {
   const location = useLocation()
   const navigate = useNavigate()
   const queryRunId = new URLSearchParams(location.search).get('run_id')
-  const activeRunId = queryRunId ?? localStorage.getItem('eeg-current-run-id')
+  const [storedRunId, setStoredRunId] = useState(readCurrentRunId)
+  const activeRunId = queryRunId ?? storedRunId
   const contextualPath = (path: string) => {
     if (!activeRunId || !['/analysis', '/report'].includes(path)) return path
     return `${path}?run_id=${encodeURIComponent(activeRunId)}`
@@ -37,12 +39,14 @@ export default function AppLayout() {
   const [runtime, setRuntime] = useState<'checking' | 'online' | 'offline'>('checking')
   const [provider, setProvider] = useState('')
 
+  useEffect(() => subscribeCurrentRun(() => setStoredRunId(readCurrentRunId())), [])
+
   useEffect(() => {
     let active = true
-    void modelStatus()
-      .then(status => {
+    void listModelProfiles()
+      .then(catalog => {
         if (!active) return
-        setProvider(status.provider === 'mock' ? 'Mock 模型' : status.model)
+        setProvider(catalog.runtime.provider === 'mock' ? 'Mock 模型' : catalog.runtime.model)
         setRuntime('online')
       })
       .catch(() => {

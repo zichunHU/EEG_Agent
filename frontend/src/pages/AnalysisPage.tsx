@@ -9,10 +9,14 @@ import { Link, useSearchParams } from 'react-router-dom'
 import remarkGfm from 'remark-gfm'
 import {
   Artifact, artifactDownloadUrl, EegDatasetContext, EegInfo, EegRawWindow,
-  getEegDataset, getEegRaw, getRun, readArtifactText, runEventsUrl, RunDetail,
+  getEegDataset, getEegRaw, getRun, listRuns, readArtifactText, runEventsUrl, RunDetail,
 } from '../api'
 import PageHeader from '../components/PageHeader'
+import RunTracePanel from '../components/RunTracePanel'
 import WaveformChart from '../components/WaveformChart'
+import {
+  clearCurrentRun, readCurrentDataset, readCurrentRunId, setCurrentRun,
+} from '../currentRun'
 
 type Tab = 'processing' | 'signal' | 'erp'
 
@@ -58,11 +62,12 @@ function errorMessage(reason: unknown) {
 }
 
 function storedDataset() {
-  try {
-    return JSON.parse(localStorage.getItem('eeg-current-dataset') ?? 'null') as EegDatasetContext | null
-  } catch {
-    return null
-  }
+  return readCurrentDataset<EegDatasetContext>()
+}
+
+function eegChannels(info: EegInfo) {
+  const selected = info.channel_names.filter((_name, index) => info.channel_types?.[index] === 'eeg')
+  return selected.length ? selected : info.channel_names
 }
 
 function artifactName(path: string) {
@@ -106,7 +111,7 @@ function progressFor(detail: RunDetail | null): ProgressCopy {
   }
   if (status === 'need_user_input') return {
     title: '分析需要研究参数',
-    description: '当前任务需要额外的研究设定才能继续；请重新开始一次标准分析，或联系开发人员配置该流程。',
+    description: detail.pending_user_input?.question ?? '请在页面下方的运行详情中补充研究参数，提交后分析会自动继续。',
     kind: 'waiting',
   }
   if (status === 'need_permission') return {
@@ -159,17 +164,19 @@ function formatArtifactText(artifact: Artifact, text: string) {
 }
 
 export default function AnalysisPage() {
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const requestedRunId = searchParams.get('run_id')
   const requestedFileId = searchParams.get('file_id')
   const requestedTab = searchParams.get('tab')
   const initialDataset = useMemo(storedDataset, [])
-  const rememberedRunId = useMemo(() => localStorage.getItem('eeg-current-run-id'), [])
-  const runId = requestedRunId ?? rememberedRunId ?? initialDataset?.runId ?? ''
+  const rememberedRunId = useMemo(readCurrentRunId, [])
+  const [runId, setRunId] = useState(requestedRunId ?? rememberedRunId ?? initialDataset?.runId ?? '')
   const [tab, setTab] = useState<Tab>(
     requestedTab === 'signal' || requestedTab === 'erp' ? requestedTab : 'processing',
   )
-  const [selectedChannels, setSelectedChannels] = useState<string[] | null>(null)
+  const [selectedChannels, setSelectedChannels] = useState<string[]>(
+    initialDataset?.info ? eegChannels(initialDataset.info) : [],
+  )
   const [windowStart, setWindowStart] = useState(0)
   const [windowSize, setWindowSize] = useState(10)
   const [amplitudeZoom, setAmplitudeZoom] = useState(1)
@@ -196,7 +203,7 @@ export default function AnalysisPage() {
       const detail = await getRun(targetRunId)
       setRunDetail(detail)
       setRunError('')
-      localStorage.setItem('eeg-current-run-id', targetRunId)
+      setCurrentRun(targetRunId)
       return detail
     } catch (reason) {
       setRunError(errorMessage(reason))
@@ -205,6 +212,31 @@ export default function AnalysisPage() {
       setRefreshing(false)
     }
   }, [])
+
+  const recoverDeletedRun = useCallback(async () => {
+    const runs = await listRuns()
+    const fallback = [...runs].sort(
+      (left, right) => Date.parse(right.created_at) - Date.parse(left.created_at),
+    )[0]
+    if (!fallback) {
+      clearCurrentRun()
+      setRunId('')
+      setRunDetail(null)
+      setDataset(null)
+      setInfo(null)
+      setSearchParams({}, { replace: true })
+      return
+    }
+    setCurrentRun(fallback.run_id)
+    setRunId(fallback.run_id)
+    setSearchParams({ run_id: fallback.run_id }, { replace: true })
+  }, [setSearchParams])
+
+  useEffect(() => {
+    if (requestedRunId && requestedRunId !== runId) {
+      setRunId(requestedRunId)
+    }
+  }, [requestedRunId, runId])
 
   useEffect(() => {
     if (!runId) {
@@ -219,13 +251,13 @@ export default function AnalysisPage() {
     setRawError('')
     setArtifactError('')
     setRawWindow(null)
-    setSelectedChannels(null)
+    setSelectedChannels([])
     setWindowStart(0)
     void getRun(runId)
       .then(async detail => {
         if (!active) return
         setRunDetail(detail)
-        localStorage.setItem('eeg-current-run-id', runId)
+        setCurrentRun(runId)
         const mainFile = detail.files.find(file => isEegFile(file.original_name))
         const fileId = requestedFileId
           ?? (initialDataset?.runId === runId ? initialDataset.fileId : undefined)
@@ -240,7 +272,8 @@ export default function AnalysisPage() {
           if (!active) return
           setDataset(parsed)
           setInfo(parsed.info)
-          localStorage.setItem('eeg-current-dataset', JSON.stringify(parsed))
+          setSelectedChannels(eegChannels(parsed.info))
+          setCurrentRun(runId, parsed)
         } catch (reason) {
           if (!active) return
           setDataset(null)
@@ -250,16 +283,23 @@ export default function AnalysisPage() {
       })
       .catch(reason => {
         if (!active) return
-        setRunDetail(null)
-        setDataset(null)
-        setInfo(null)
-        setRunError(errorMessage(reason))
+        void recoverDeletedRun().catch(recoveryReason => {
+          if (!active) return
+          setRunDetail(null)
+          setDataset(null)
+          setInfo(null)
+          setRunError(`无法恢复当前分析：${errorMessage(recoveryReason ?? reason)}`)
+        })
       })
     return () => { active = false }
-  }, [initialDataset?.fileId, initialDataset?.runId, requestedFileId, runId])
+  }, [initialDataset?.fileId, initialDataset?.runId, recoverDeletedRun, requestedFileId, runId])
 
   useEffect(() => {
-    if (!runId) return
+    if (
+      !runId
+      || runDetail?.run.run_id !== runId
+      || ['completed', 'failed', 'cancelled', 'max_turns_reached'].includes(runDetail.run.status)
+    ) return
     const source = new EventSource(runEventsUrl(runId))
     const onEvent = () => {
       void loadRun(runId).then(detail => {
@@ -279,7 +319,7 @@ export default function AnalysisPage() {
       eventTypes.forEach(type => source.removeEventListener(type, onEvent))
       source.close()
     }
-  }, [loadRun, runId])
+  }, [loadRun, runDetail?.run.run_id, runDetail?.run.status, runId])
 
   useEffect(() => {
     let active = true
@@ -369,7 +409,7 @@ export default function AnalysisPage() {
       dataset.fileId,
       windowStart,
       requestedEnd,
-      selectedChannels ?? undefined,
+      selectedChannels,
       controller.signal,
     ).then(setRawWindow).catch(reason => {
       if (reason instanceof Error && reason.name === 'AbortError') return
@@ -398,10 +438,6 @@ export default function AnalysisPage() {
   const toggleChannel = (name: string) => {
     if (!info) return
     setSelectedChannels(current => {
-      if (current === null) {
-        const remaining = info.channel_names.filter(channelName => channelName !== name)
-        return remaining.length ? remaining : null
-      }
       if (current.includes(name)) return current.length === 1 ? current : current.filter(channelName => channelName !== name)
       const selected = new Set([...current, name])
       return info.channel_names.filter(channelName => selected.has(channelName))
@@ -422,12 +458,17 @@ export default function AnalysisPage() {
       </button>)}
     </nav>
 
+    {!runId && <section className="card empty-analysis run-empty-state">
+      <UploadCloud size={24} /><strong>暂无可用分析</strong>
+      <p>当前 Run 已不存在，且历史记录中没有可切换的分析。</p>
+      <Link className="button primary-button" to="/upload">上传 EEG 数据</Link>
+    </section>}
     {runError && <div className="inline-alert error"><AlertCircle size={16} />{runError}</div>}
 
     {tab === 'processing' && <section className="workspace-panel">
       <section className={`card analysis-status-card ${progress.kind}`} data-od-id="analysis-status">
         <div className="analysis-status-icon">
-          {progress.kind === 'complete' ? <CheckCircle2 size={22} /> : progress.kind === 'failed' ? <AlertCircle size={22} /> : <RotateCw className="spin" size={22} />}
+          {progress.kind === 'complete' ? <CheckCircle2 size={22} /> : ['failed', 'waiting'].includes(progress.kind) ? <AlertCircle size={22} /> : <RotateCw className="spin" size={22} />}
         </div>
         <div><span className="eyebrow">Analysis status</span><h2>{progress.title}</h2><p>{progress.description}</p></div>
         <div className="analysis-status-actions">
@@ -440,7 +481,7 @@ export default function AnalysisPage() {
       <div className="analysis-metric-grid">
         {[
           ['文件类型', (dataset?.format ?? inspectionSummary?.file_format ?? mainFile?.original_name.split('.').pop() ?? '—').toUpperCase()],
-          ['通道数量', info ? `${info.channel_count} channels` : inspectionSummary?.channel_count ? `${inspectionSummary.channel_count} channels` : '加载中'],
+          ['通道数量', info ? `${info.channel_count} 总数 · ${info.eeg_channel_count} EEG · ${info.auxiliary_channel_count} 辅助` : inspectionSummary?.channel_count ? `${inspectionSummary.channel_count} channels` : '加载中'],
           ['采样率', info ? `${Number(info.sampling_rate.toFixed(3))} Hz` : inspectionSummary?.sampling_rate ? `${inspectionSummary.sampling_rate} Hz` : '加载中'],
           ['记录时长', info ? `${info.duration.toFixed(2)} s` : inspectionSummary?.duration_seconds ? `${inspectionSummary.duration_seconds} s` : '加载中'],
         ].map(([label, value]) => <div className="card metric-card" key={label}><span>{label}</span><strong className="mono">{value}</strong></div>)}
@@ -448,7 +489,7 @@ export default function AnalysisPage() {
 
       <div className="processing-grid user-results-grid">
         <section className="card pipeline-card">
-          <div className="card-header compact"><div><span className="eyebrow">Generated results</span><h2>分析产物</h2><p>只显示本次后端实际生成的文件，不生成示例结果。</p></div></div>
+          <div className="card-header compact"><div><span className="eyebrow">Generated results</span><h2>分析产物</h2></div></div>
           {artifacts.length ? <div className="user-artifact-list">{artifacts.map(artifact => <div className="artifact-row" key={artifact.artifact_id}>
             <div>{artifact.artifact_type === 'json' ? <FileJson size={16} /> : /\.(png|jpg|jpeg|svg)$/i.test(artifact.relative_path) ? <ImageIcon size={16} /> : <FileText size={16} />}<strong>{artifactLabel(artifact)}</strong><small>{artifactName(artifact.relative_path)} · {(artifact.size_bytes / 1024).toFixed(1)} KB</small></div>
             <a className="button secondary-button" href={artifactDownloadUrl(artifact.run_id, artifact.artifact_id)} download><Download size={14} />下载</a>
@@ -474,20 +515,24 @@ export default function AnalysisPage() {
           ['数据状态', info ? '已加载' : '加载中'],
           ['采样率', info ? `${Number(info.sampling_rate.toFixed(3))} Hz` : '—'],
           ['显示窗口', `${Number((visibleEnd - windowStart).toFixed(3))} s`],
-          ['通道数量', info ? `${info.channel_count} channels` : '—'],
+          ['通道数量', info ? `${info.channel_count} 总数 · ${info.eeg_channel_count} EEG · ${info.auxiliary_channel_count} 辅助` : '—'],
         ].map(([label, value]) => <div className="card metric-card" key={label}><span>{label}</span><strong className="mono">{value}</strong></div>)}
       </div>
       <section className="card waveform-card">
         <div className="card-header waveform-header">
-          <div><span className="eyebrow">Signal Viewer</span><h2>EEG 原始波形</h2><p>后端按时间窗口读取真实 EEG；振幅单位统一为微伏。</p></div>
-          <details className={`channel-picker ${info ? '' : 'disabled'}`}><summary>{selectedChannels === null ? '全部通道' : `${selectedChannels.length} 个通道`}</summary>{info && <div className="channel-picker-menu"><label><input type="checkbox" checked={selectedChannels === null} onChange={() => setSelectedChannels(null)} /><strong>全部通道</strong></label>{info.channel_names.map((name, index) => <label key={`${name}-${index}`}><input type="checkbox" checked={selectedChannels === null || selectedChannels.includes(name)} onChange={() => toggleChannel(name)} /><span>{name}</span></label>)}</div>}</details>
+          <div><span className="eyebrow">Signal Viewer</span><h2>EEG 原始波形</h2><p>后端按时间窗口读取真实信号；每个通道独立使用稳健中心、98% 幅度尺度和真实单位。</p></div>
+          <details className={`channel-picker ${info ? '' : 'disabled'}`}><summary>{selectedChannels.length} 个通道</summary>{info && <div className="channel-picker-menu">
+            <label><input type="checkbox" checked={eegChannels(info).every(name => selectedChannels.includes(name))} onChange={() => setSelectedChannels(eegChannels(info))} /><strong>全部 EEG（默认）</strong></label>
+            <div className="channel-picker-group"><span>EEG · µV</span>{info.channel_names.map((name, index) => info.channel_types[index] === 'eeg' && <label key={`${name}-${index}`}><input type="checkbox" checked={selectedChannels.includes(name)} onChange={() => toggleChannel(name)} /><span>{name}</span></label>)}</div>
+            {info.auxiliary_channel_count > 0 && <div className="channel-picker-group auxiliary"><span>辅助通道 · 按需选择</span>{info.channel_names.map((name, index) => info.channel_types[index] !== 'eeg' && <label key={`${name}-${index}`}><input type="checkbox" checked={selectedChannels.includes(name)} onChange={() => toggleChannel(name)} /><span>{name} · {info.channel_units[index]}</span></label>)}</div>}
+          </div>}</details>
         </div>
         <div className="wave-window-toolbar">
           <div className="window-navigation"><button type="button" onClick={() => moveWindow(-1)} disabled={!info || windowStart <= 0}><ChevronLeft size={15} /></button><label>起始时间 <input className="mono" type="number" min="0" max={info?.duration ?? 0} step="0.1" value={Number(windowStart.toFixed(3))} onChange={event => { const value = Number(event.target.value); const maximum = info ? Math.max(0, info.duration - 1 / info.sampling_rate) : value; if (Number.isFinite(value)) setWindowStart(Math.max(0, Math.min(value, maximum))) }} /> s</label><label>窗口 <select value={windowSize} onChange={event => setWindowSize(Number(event.target.value))}>{[1, 2, 5, 10, 20, 30].map(value => <option key={value} value={value}>{value} s</option>)}</select></label><button type="button" onClick={() => moveWindow(1)} disabled={!info || visibleEnd >= info.duration}><ChevronRight size={15} /></button></div>
           <div className="amplitude-zoom"><span>振幅缩放</span><button type="button" onClick={() => setAmplitudeZoom(value => Math.max(.25, value / 1.5))}><Minus size={14} /></button><strong className="mono">{amplitudeZoom.toFixed(2)}×</strong><button type="button" onClick={() => setAmplitudeZoom(value => Math.min(8, value * 1.5))}><Plus size={14} /></button></div>
         </div>
-        <WaveformChart channelNames={rawWindow?.channel_names ?? (selectedChannels ?? info?.channel_names)} data={rawWindow?.data} start={rawWindow?.start ?? windowStart} end={rawWindow?.end ?? visibleEnd} amplitudeZoom={amplitudeZoom} loading={loadingRaw} error={rawError} />
-        <div className="chart-footer"><span>振幅单位：μV</span><span className="mono">显示窗口 {rawWindow?.start.toFixed(3) ?? windowStart.toFixed(3)}–{rawWindow?.end.toFixed(3) ?? visibleEnd.toFixed(3)} s · {rawWindow?.sample_count ?? 0} samples/channel</span></div>
+        <WaveformChart channelNames={rawWindow?.channel_names ?? selectedChannels} channelUnits={rawWindow?.channel_units ?? selectedChannels.map(name => info?.channel_units[info.channel_names.indexOf(name)] ?? 'a.u.')} data={rawWindow?.data} start={rawWindow?.start ?? windowStart} end={rawWindow?.end ?? visibleEnd} amplitudeZoom={amplitudeZoom} loading={loadingRaw} error={rawError} />
+        <div className="chart-footer"><span>每条通道显示独立量程与单位</span><span className="mono">显示窗口 {rawWindow?.start.toFixed(3) ?? windowStart.toFixed(3)}–{rawWindow?.end.toFixed(3) ?? visibleEnd.toFixed(3)} s · {rawWindow?.sample_count ?? 0} samples/channel</span></div>
       </section>
       <div className="two-column-grid">
         {[['频谱 / PSD', psdArtifact], ['信号质量', qualityArtifact]].map(([title, artifact]) => <section className="card placeholder-chart" key={String(title)}><div className="card-header compact"><div><span className="eyebrow">Analysis result</span><h2>{String(title)}</h2></div></div>{artifact && typeof artifact !== 'string' ? <><img className="artifact-preview-image" src={artifactDownloadUrl(artifact.run_id, artifact.artifact_id)} alt={artifact.description} /><a className="button secondary-button full-button" href={artifactDownloadUrl(artifact.run_id, artifact.artifact_id)} download><Download size={14} />下载结果</a></> : <div className="empty-analysis"><ImageIcon size={23} /><strong>{runDetail?.run.status === 'completed' ? '本次分析未生成该结果' : '分析完成后如生成该结果，将显示在这里'}</strong><p>不使用占位图或模拟频谱。</p></div>}</section>)}
@@ -526,5 +571,6 @@ export default function AnalysisPage() {
         </div>}
       </section>
     </section>}
+    {runDetail && <RunTracePanel detail={runDetail} onRefresh={() => loadRun(runDetail.run.run_id)} />}
   </div>
 }

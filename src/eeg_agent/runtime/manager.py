@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import asyncio
+from collections.abc import Awaitable, Callable
+from typing import TypeVar
 
 from eeg_agent.domain import (
     Observation,
@@ -13,10 +15,13 @@ from eeg_agent.domain import (
     RunStatus,
     UserInputRequest,
 )
+from eeg_agent.history import RunDeletionResult, RunDeletionService
 from eeg_agent.storage import Repository, StateConflictError
 from eeg_agent.workspace import WorkspaceManager
 
 from .engine import RunEngine
+
+ResultT = TypeVar("ResultT")
 
 
 class RunManager:
@@ -114,6 +119,38 @@ class RunManager:
         if tasks:
             await asyncio.gather(*tasks, return_exceptions=True)
         await self.engine.model.close()
+
+    async def delete_runs(
+        self,
+        deletion: RunDeletionService,
+        run_ids: list[str] | None,
+    ) -> RunDeletionResult:
+        """Block run launches while validating, staging, and deleting history."""
+
+        async with self._lock:
+            active_task_ids = {run_id for run_id, task in self._tasks.items() if not task.done()}
+            return await deletion.delete(run_ids, active_task_ids=active_task_ids)
+
+    async def has_active_runs(self) -> bool:
+        async with self._lock:
+            if any(not task.done() for task in self._tasks.values()):
+                return True
+            runs = await self.repository.list_runs()
+            return any(run.status in {RunStatus.QUEUED, RunStatus.RUNNING} for run in runs)
+
+    async def apply_model_change(
+        self,
+        operation: Callable[[], Awaitable[ResultT]],
+    ) -> ResultT:
+        """Serialize active-model mutations against new run launches."""
+
+        async with self._lock:
+            if any(not task.done() for task in self._tasks.values()):
+                raise StateConflictError("Active model cannot be changed while a run is executing")
+            runs = await self.repository.list_runs()
+            if any(run.status in {RunStatus.QUEUED, RunStatus.RUNNING} for run in runs):
+                raise StateConflictError("Active model cannot be changed while a run is executing")
+            return await operation()
 
     def is_active(self, run_id: str) -> bool:
         task = self._tasks.get(run_id)

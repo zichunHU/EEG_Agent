@@ -10,6 +10,7 @@ import { ChangeEvent, DragEvent, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { continueRun, createRun, EegInfo, getEegInfo, uploadFiles } from '../api'
 import PageHeader from '../components/PageHeader'
+import { setCurrentRun } from '../currentRun'
 
 type UploadStage =
   | 'idle'
@@ -94,17 +95,14 @@ async function validateSelection(files: File[]) {
   return main
 }
 
-function runGoal(fileName: string, extension: string) {
+function safeReportName(fileName: string) {
+  const stem = fileName.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]+/g, '_')
+  return `${stem || 'eeg'}_analysis_report.md`
+}
+
+export function defaultAnalysisIntent(fileName: string, extension: string) {
   if (agentExtensions.has(extension)) {
-    return [
-      `Inspect the uploaded EEG dataset "${fileName}" as a user-facing analysis.`,
-      'Activate eeglab-dataset-inspection and call inspect_eeg_dataset for audited MATLAB/EEGLAB read-only inspection.',
-      'Summarize format, sampling rate, channels, points, duration, events, reference, and import warnings.',
-      'Do not modify source files, filter, re-reference, run ICA, or reject artifacts.',
-      'If the inspection proves that event markers are available, activate erp-analysis and call analyze_erp to create real ERP artifacts. If markers are unavailable or the ERP Tool fails, state that ERP was not executed and do not fabricate a result.',
-      'Activate markdown-report-authoring and generate a Markdown report grounded only in returned facts.',
-      'This run persists permission_mode=auto: required safe controlled operations are approved automatically and retained in the audit log.',
-    ].join(' ')
+    return `请对上传的 BrainVision 数据集“${fileName}”执行一次可审计的标准 EEG 分析。先激活 eeglab-dataset-inspection 并调用 inspect_eeg_dataset，以只读方式检查格式、采样率、EEG 与辅助通道、数据点、时长、事件、参考方式和导入警告；不得修改源文件，不执行滤波、重参考、ICA 或伪迹剔除。若检查确认存在真实事件标记，激活 erp-analysis 并调用 analyze_erp；未提供事件语义时使用工具的确定性安全默认值：选择出现次数最多的真实事件类型、优先 Pz 通道、Epoch -0.2–0.8 秒、基线 -0.2–0 秒、峰值窗 0.25–0.5 秒，并将结果标记为“描述性 ERP 主峰”，不得称为 P300，不进行显著性、脑区或临床解释。最后激活 markdown-report-authoring，生成 \`${safeReportName(fileName)}\`，仅引用真实 Tool 输出和 Artifact；任何步骤未执行或失败时必须明确说明，不得生成示例或虚构结果。`
   }
   return [
     `Load the uploaded EEG dataset "${fileName}" for real raw-waveform browsing.`,
@@ -133,6 +131,7 @@ export default function UploadPage() {
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [dragging, setDragging] = useState(false)
+  const [analysisIntent, setAnalysisIntent] = useState('')
 
   const choose = async (nextFiles: File[]) => {
     if (nextFiles.length === 0 || isBusy(stage)) return
@@ -143,6 +142,7 @@ export default function UploadPage() {
       const nextMain = await validateSelection(nextFiles)
       setFiles(nextFiles)
       setMainFile(nextMain)
+      setAnalysisIntent(defaultAnalysisIntent(nextMain.name, extensionOf(nextMain)))
       setStage('idle')
       if (extensionOf(nextMain) === 'set' && !nextFiles.some(file => extensionOf(file) === 'fdt')) {
         setNotice('如果该 .set 使用外置数据，请取消当前选择，并将对应 .fdt 与 .set 同批选择；内嵌数据的 .set 可直接继续。')
@@ -152,6 +152,7 @@ export default function UploadPage() {
     } catch (reason) {
       setFiles([])
       setMainFile(null)
+      setAnalysisIntent('')
       setStage('error')
       setError(reason instanceof Error ? reason.message : '文件选择无效。')
     }
@@ -162,6 +163,7 @@ export default function UploadPage() {
     setFiles([])
     setMainFile(null)
     setInfo(null)
+    setAnalysisIntent('')
     setError('')
     setNotice('')
     setStage('idle')
@@ -169,14 +171,14 @@ export default function UploadPage() {
   }
 
   const start = async () => {
-    if (!mainFile || files.length === 0 || isBusy(stage)) return
+    if (!mainFile || files.length === 0 || !analysisIntent.trim() || isBusy(stage)) return
     const extension = extensionOf(mainFile)
     setError('')
 
     try {
       setStage('creating')
       const detail = await createRun({
-        goal: runGoal(mainFile.name, extension),
+        goal: analysisIntent.trim(),
         audience: 'EEG Dashboard',
         permission_mode: 'auto',
       })
@@ -191,14 +193,14 @@ export default function UploadPage() {
       try {
         parsed = await getEegInfo(detail.run.run_id, mainUpload.file_id)
         setInfo(parsed)
-        localStorage.setItem('eeg-current-dataset', JSON.stringify({
+        setCurrentRun(detail.run.run_id, {
           runId: detail.run.run_id,
           fileId: mainUpload.file_id,
           name: mainFile.name,
           size: mainFile.size,
           format: extension,
           info: parsed,
-        }))
+        })
       } catch (reason) {
         if (!agentExtensions.has(extension)) throw reason
         setNotice(
@@ -212,7 +214,7 @@ export default function UploadPage() {
       }
 
       setStage('navigating')
-      localStorage.setItem('eeg-current-run-id', detail.run.run_id)
+      setCurrentRun(detail.run.run_id)
       navigate(`/analysis?run_id=${encodeURIComponent(detail.run.run_id)}&file_id=${encodeURIComponent(mainUpload.file_id)}`)
     } catch (reason) {
       setStage('error')
@@ -288,6 +290,19 @@ export default function UploadPage() {
         {mainFile && !busy && <button className="button" type="button" onClick={clearSelection}>
           <X size={15} />取消文件选择
         </button>}
+        <label className="analysis-intent-field">
+          <span>分析意图</span>
+          <textarea
+            className="form-input"
+            rows={8}
+            maxLength={10_000}
+            value={analysisIntent}
+            onChange={event => setAnalysisIntent(event.target.value)}
+            placeholder="选择 EEG 文件后会预填一份安全、可编辑的分析提示词。"
+            disabled={busy}
+          />
+          <small>{analysisIntent.length} / 10000 · 可在启动前编辑</small>
+        </label>
         {notice && <div className="inline-alert"><AlertCircle size={16} />{notice}</div>}
         {error && <div className="inline-alert error"><AlertCircle size={16} />{error}</div>}
       </section>
@@ -308,7 +323,7 @@ export default function UploadPage() {
         </dl>
         <button
           className="button dark-button full-button"
-          disabled={!mainFile || busy}
+          disabled={!mainFile || !analysisIntent.trim() || busy}
           onClick={() => void start()}
         >
           {busy ? <RotateCw className="spin" size={16} /> : <UploadCloud size={16} />}

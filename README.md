@@ -9,7 +9,8 @@ MATLAB/EEGLAB 检查、受控连续数据预处理和 Markdown 产物。RAG、�
 
 - `Planner → Skill Activation / Permission → Tool → Observation → Verifier` 闭环。
 - SQLite 持久化 Run、步骤、事件、授权、用户追问、上传和 Artifact。
-- DeepSeek V4 Provider：Planner、Verifier 与基于 JSON Artifact 的 Markdown 报告规划均走真实 DeepSeek Chat Completions；Mock 仅用于显式测试模式。
+- 通用 OpenAI-compatible Provider：可在网页保存、测试并切换多个 Chat Completions
+  配置，也可使用无鉴权的 Ollama、LM Studio 等本地服务。
 - 五个仅位于本项目 `skills/` 的 Web Agent Skill；不会读取全局 Codex/Claude Skills。
 - CSV、TSV、XLSX、JSON 统计结果标准化，并生成可追溯 JSON Artifact。
 - 通过固定 MATLAB 入口检查 `.set/.fdt` 与 `.vhdr/.vmrk/.eeg` 数据集，并可在每次确认后
@@ -30,32 +31,33 @@ uv sync --all-groups
 pnpm --dir frontend install --frozen-lockfile
 ```
 
-默认使用 DeepSeek V4 Pro；请在项目根目录 `.env` 中配置（API Key 不要提交到仓库）：
+默认使用确定性的本地 Mock。启动后可在“模型与项目能力”页面新增 OpenAI-compatible
+配置；也可用下列通用环境变量为首次启动创建一个配置：
 
 ```dotenv
-EEG_AGENT_MODEL_PROVIDER=deepseek
-DEEPSEEK_API_KEY=your-key
-BASE_URL=https://api.deepseek.com
-MODEL_NAME=deepseek-v4-pro
+EEG_AGENT_MODEL_PROVIDER=openai_compatible
+EEG_AGENT_MODEL_API_KEY=your-key
+EEG_AGENT_MODEL_BASE_URL=https://api.openai.com/v1
+EEG_AGENT_MODEL_NAME=gpt-4.1-mini
 EEG_AGENT_MODEL_TEMPERATURE=0.2
 EEG_AGENT_MODEL_MAX_TOKENS=8000
 ```
 
-也可以在网页的“模型与项目能力”页面切换 DeepSeek V4 Pro / V4 Flash、修改
-`temperature` 与 `max_tokens`。网页配置只在当前后端进程的内存中生效，API Key
-不会被接口回显或写入数据库；服务重启后会恢复 `.env` 配置。未设置 Key 时 Run
-会明确失败并提示配置，而不会静默回退到 Mock；Mock 仅可在该页面显式切换用于测试。
+网页支持多个配置、自由模型 ID、`GET /models` 模型发现、真实连接测试及独立激活。
+API Key 可选且不会经接口回显；配置以权限 `0600` 写入忽略版本控制的
+`.data/model-profiles.json`。旧 DeepSeek 环境变量仅在配置文件不存在时读取一次并导入为
+“现有环境配置”，不会修改原 `.env`。
 
 验证某个 Run 的实际模型调用（不返回提示词、模型输出或 Key）：
 
 ```text
-GET /api/system/model
+GET /api/model-profiles
 GET /api/runs/{run_id}/model-usage
 ```
 
-第一条应返回 `provider: "deepseek"` 和 `configured: true`；第二条会返回该 Run 的
-`model.invoked` 审计事件，包含 `provider`、`model` 及 `planner`、`report_authoring` 或
-`verifier` 阶段。
+第一条只返回脱敏配置和当前 `mock` / `openai_compatible` 运行时；第二条返回该 Run 的
+`model.invoked` 审计事件，包含配置标识、模型及 `planner`、`report_authoring` 或
+`verifier` 阶段。历史页可单条、批量或全部永久删除运行记录及对应工作区。
 
 MATLAB/EEGLAB 配置：
 

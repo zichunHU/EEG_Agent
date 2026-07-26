@@ -2,17 +2,19 @@
 
 from .base import ModelClient, ModelContext
 from .controller import ModelController, RuntimeModelStatus
-from .deepseek import DeepSeekModelClient
 from .mock import MockModelClient
 from .openai_compatible import ModelClientError, OpenAICompatibleModelClient
+from .profiles import UNSET_API_KEY, ModelProfile, ModelProfileStore
 
 __all__ = [
-    "DeepSeekModelClient",
+    "UNSET_API_KEY",
     "MockModelClient",
     "ModelClient",
     "ModelClientError",
     "ModelContext",
     "ModelController",
+    "ModelProfile",
+    "ModelProfileStore",
     "OpenAICompatibleModelClient",
     "RuntimeModelStatus",
 ]

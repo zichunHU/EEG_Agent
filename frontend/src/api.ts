@@ -87,22 +87,26 @@ export interface EegInfo {
   file_id: string
   file_name: string
   channel_names: string[]
+  channel_types: string[]
+  channel_units: string[]
   channel_count: number
+  eeg_channel_count: number
+  auxiliary_channel_count: number
   sampling_rate: number
   duration: number
   sample_count: number
-  unit: 'µV'
 }
 
 export interface EegRawWindow {
   run_id: string
   file_id: string
   channel_names: string[]
+  channel_types: string[]
+  channel_units: string[]
   sampling_rate: number
   start: number
   end: number
   sample_count: number
-  unit: 'µV'
   data: Array<Array<number | null>>
 }
 
@@ -155,6 +159,10 @@ export interface SkillSpec {
   allowed_tools: string[]
 }
 
+export interface SkillDetail extends SkillSpec {
+  instructions: string
+}
+
 export interface Capability {
   name: string
   status: 'available' | 'unconfigured' | 'unavailable'
@@ -162,25 +170,62 @@ export interface Capability {
 }
 
 export interface RuntimeModelStatus {
-  provider: 'mock' | 'deepseek'
+  provider: 'mock' | 'openai_compatible'
   model: string
   base_url: string | null
   configured: boolean
   has_api_key: boolean
+  profile_id: string | null
+  profile_name: string | null
   temperature: number | null
   max_tokens: number | null
-  persistence: 'memory_only'
+  persistence: 'memory_only' | 'local_file'
 }
 
-export interface RuntimeModelUpdate {
-  provider: 'deepseek'
+export interface ModelProfile {
+  profile_id: string
+  name: string
   base_url: string
   model: string
-  api_key?: string
-  temperature?: number
-  max_tokens?: number
-  timeout_seconds?: number
-  retries?: number
+  has_api_key: boolean
+  temperature: number
+  max_tokens: number
+  timeout_seconds: number
+  retries: number
+  is_active: boolean
+  created_at: string
+  updated_at: string
+}
+
+export interface ModelProfileCatalog {
+  active_profile_id: string | null
+  runtime: RuntimeModelStatus
+  profiles: ModelProfile[]
+}
+
+export interface ModelProfileWrite {
+  name: string
+  base_url: string
+  model: string
+  api_key?: string | null
+  temperature: number
+  max_tokens: number
+  timeout_seconds: number
+  retries: number
+}
+
+export interface ModelConnectionTest {
+  ok: true
+  model: string
+  latency_ms: number
+  token_parameter: 'max_completion_tokens' | 'max_tokens'
+}
+
+export interface RunDeleteResult {
+  deleted_run_ids: string[]
+  deleted_count: number
+  reclaimed_bytes: number
+  warnings: string[]
 }
 
 export interface AgentEvent {
@@ -222,6 +267,7 @@ async function request<T>(path: string, init: RequestInit = {}, timeoutMs = 60_0
       }
       throw new Error(detail)
     }
+    if (response.status === 204) return undefined as T
     return response.json() as Promise<T>
   } catch (caught) {
     if (timedOut) throw new Error(`请求超时（${Math.ceil(timeoutMs / 1000)} 秒）：${path}`)
@@ -284,6 +330,14 @@ export function getEegRaw(
 
 export const getRun = (runId: string) => request<RunDetail>(`/runs/${runId}`)
 export const listRuns = () => request<RunRecord[]>('/runs')
+export const deleteRuns = (body:
+  | { mode: 'selected'; run_ids: string[] }
+  | { mode: 'all'; confirmation: '清空全部' },
+) => request<RunDeleteResult>('/runs/delete', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(body),
+})
 export const listRunArtifacts = (runId: string) =>
   request<Artifact[]>(`/runs/${encodeURIComponent(runId)}/artifacts`)
 export const runEventsUrl = (runId: string, after = 0) =>
@@ -315,14 +369,38 @@ export const decidePermission = (requestId: string, decision: 'approve' | 'rejec
   })
 export const listTools = () => request<ToolSpec[]>('/tools')
 export const listSkills = () => request<SkillSpec[]>('/skills')
+export const getSkill = (name: string) =>
+  request<SkillDetail>(`/skills/${encodeURIComponent(name)}`)
 export const listCapabilities = () => request<Capability[]>('/capabilities')
-export const modelStatus = () => request<RuntimeModelStatus>('/system/model')
-export const configureModel = (body: RuntimeModelUpdate) => request<RuntimeModelStatus>('/system/model', {
-  method: 'PUT',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify(body),
-})
-export const resetModel = () => request<RuntimeModelStatus>('/system/model/reset', { method: 'POST' })
+export const listModelProfiles = () => request<ModelProfileCatalog>('/model-profiles')
+export const createModelProfile = (body: ModelProfileWrite) =>
+  request<ModelProfile>('/model-profiles', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+export const updateModelProfile = (profileId: string, body: ModelProfileWrite) =>
+  request<ModelProfile>(`/model-profiles/${encodeURIComponent(profileId)}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+export const deleteModelProfile = (profileId: string) =>
+  request<void>(`/model-profiles/${encodeURIComponent(profileId)}`, { method: 'DELETE' })
+export const activateModelProfile = (profileId: string | null) =>
+  request<ModelProfileCatalog>('/model-profiles/active', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ profile_id: profileId }),
+  })
+export const testModelProfile = (profileId: string) =>
+  request<ModelConnectionTest>(`/model-profiles/${encodeURIComponent(profileId)}/test`, {
+    method: 'POST',
+  }, 10 * 60_000)
+export const fetchProfileModels = (profileId: string) =>
+  request<{ models: string[] }>(`/model-profiles/${encodeURIComponent(profileId)}/models`, {
+    method: 'GET',
+  })
 export const matlabStatus = () => request<Record<string, unknown>>('/system/matlab')
 
 export const statusLabel = (status: string) => ({

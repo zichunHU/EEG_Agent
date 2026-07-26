@@ -5,13 +5,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from eeg_agent.config import Settings
+from eeg_agent.history import RunDeletionService
 from eeg_agent.models import (
-    DeepSeekModelClient,
     ModelClient,
     ModelController,
-    RuntimeModelStatus,
+    ModelProfileStore,
 )
-from eeg_agent.models.unconfigured import UnconfiguredDeepSeekClient
 from eeg_agent.permissions import PermissionManager
 from eeg_agent.runtime import RunEngine, RunManager
 from eeg_agent.skills import SkillRegistry
@@ -43,6 +42,17 @@ class AppContainer:
     manager: RunManager
     uploads: UploadService
     skills: SkillRegistry
+    history: RunDeletionService
+    model_profiles: ModelProfileStore
+    model_overridden: bool
+
+    async def initialize_model(self) -> None:
+        await self.model_profiles.initialize()
+        if self.model_overridden:
+            return
+        active_id = self.model_profiles.active_profile_id
+        profile = await self.model_profiles.get(active_id) if active_id is not None else None
+        await self.model.activate(profile)
 
 
 def build_container(settings: Settings, model: ModelClient | None = None) -> AppContainer:
@@ -70,7 +80,8 @@ def build_container(settings: Settings, model: ModelClient | None = None) -> App
     )
     executor = ToolExecutor(registry)
     permissions = PermissionManager(repository)
-    model_controller = _build_model_controller(settings, model)
+    model_controller = ModelController.mock(model)
+    model_profiles = ModelProfileStore(settings.model_profiles_path, settings)
     engine = RunEngine(
         repository=repository,
         workspace=workspace,
@@ -87,6 +98,7 @@ def build_container(settings: Settings, model: ModelClient | None = None) -> App
         max_file_bytes=settings.max_upload_bytes,
         max_run_bytes=settings.max_run_upload_bytes,
     )
+    history = RunDeletionService(repository, workspace)
     return AppContainer(
         settings=settings,
         repository=repository,
@@ -99,46 +111,7 @@ def build_container(settings: Settings, model: ModelClient | None = None) -> App
         manager=manager,
         uploads=uploads,
         skills=skills,
+        history=history,
+        model_profiles=model_profiles,
+        model_overridden=model is not None,
     )
-
-
-def _build_model_controller(settings: Settings, model: ModelClient | None) -> ModelController:
-    if model is not None:
-        return ModelController.mock(model)
-    if settings.model_provider == "deepseek" and settings.model_api_key:
-        client = DeepSeekModelClient(
-            base_url=settings.model_base_url,
-            api_key=settings.model_api_key,
-            model=settings.model_name,
-            temperature=settings.model_temperature,
-            max_tokens=settings.model_max_tokens,
-            timeout_seconds=settings.model_timeout_seconds,
-            retries=settings.model_retries,
-        )
-        return ModelController(
-            client,
-            RuntimeModelStatus(
-                provider="deepseek",
-                model=settings.model_name,
-                base_url=settings.model_base_url,
-                configured=True,
-                has_api_key=settings.model_api_key is not None,
-                temperature=settings.model_temperature,
-                max_tokens=settings.model_max_tokens,
-            ),
-            settings.model_api_key,
-        )
-    if settings.model_provider == "deepseek":
-        return ModelController(
-            UnconfiguredDeepSeekClient(),
-            RuntimeModelStatus(
-                provider="deepseek",
-                model=settings.model_name,
-                base_url=settings.model_base_url,
-                configured=False,
-                has_api_key=False,
-                temperature=settings.model_temperature,
-                max_tokens=settings.model_max_tokens,
-            ),
-        )
-    return ModelController.mock()

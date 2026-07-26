@@ -47,6 +47,12 @@ def test_health_and_tool_discovery(client: TestClient) -> None:
     }
     assert client.get("/api/tools/write_artifact").json()["permission_level"] == "configurable"
     assert client.get("/api/tools/missing").status_code == 404
+    skills = client.get("/api/skills")
+    assert skills.status_code == 200
+    assert all("instructions" not in item for item in skills.json())
+    skill = client.get("/api/skills/erp-analysis")
+    assert skill.status_code == 200
+    assert "# 真实 ERP 分析" in skill.json()["instructions"]
     capabilities = client.get("/api/capabilities")
     assert capabilities.status_code == 200
     assert {item["name"]: item["status"] for item in capabilities.json()} == {
@@ -60,62 +66,80 @@ def test_health_and_tool_discovery(client: TestClient) -> None:
         "model_fine_tuning": "unavailable",
         "pdf_export": "unavailable",
     }
-    assert client.get("/api/system/model").json()["provider"] == "mock"
+    model_catalog = client.get("/api/model-profiles")
+    assert model_catalog.status_code == 200
+    assert model_catalog.json()["runtime"]["provider"] == "mock"
     assert client.get("/api/system/matlab").json()["configured"] is False
 
 
-def test_web_can_configure_and_reset_runtime_model_without_echoing_secret(
+def test_web_can_manage_persistent_model_profiles_without_echoing_secret(
     client: TestClient,
 ) -> None:
-    configured = client.put(
-        "/api/system/model",
+    created = client.post(
+        "/api/model-profiles",
         json={
-            "provider": "deepseek",
+            "name": "实验模型",
             "base_url": "https://models.example.test/v1",
             "model": "demo-model",
             "api_key": "super-secret-key",
             "temperature": 0.4,
             "max_tokens": 1234,
+            "timeout_seconds": 30,
+            "retries": 2,
         },
     )
 
-    assert configured.status_code == 200
-    assert configured.json() == {
-        "provider": "deepseek",
+    assert created.status_code == 201
+    profile = created.json()
+    profile_id = profile["profile_id"]
+    assert profile["name"] == "实验模型"
+    assert profile["has_api_key"] is True
+    assert profile["is_active"] is False
+    assert "api_key" not in profile
+    assert "super-secret-key" not in created.text
+
+    activated = client.put(
+        "/api/model-profiles/active",
+        json={"profile_id": profile_id},
+    )
+    assert activated.status_code == 200
+    assert activated.json()["runtime"] == {
+        "provider": "openai_compatible",
         "model": "demo-model",
         "base_url": "https://models.example.test/v1",
         "configured": True,
         "has_api_key": True,
+        "profile_id": profile_id,
+        "profile_name": "实验模型",
         "temperature": 0.4,
         "max_tokens": 1234,
-        "persistence": "memory_only",
+        "persistence": "local_file",
     }
-    assert "super-secret-key" not in configured.text
-    assert client.get("/api/system/model").json() == configured.json()
 
-    invalid = client.put(
-        "/api/system/model",
+    retained = client.put(
+        f"/api/model-profiles/{profile_id}",
         json={
-            "provider": "deepseek",
-            "base_url": "file:///tmp/model",
-            "model": "bad",
-            "api_key": "secret",
+            "name": "实验模型",
+            "base_url": "https://models.example.test/v1/chat/completions",
+            "model": "demo-model-2",
+            "temperature": 0.3,
+            "max_tokens": 4321,
+            "timeout_seconds": 40,
+            "retries": 3,
         },
     )
-    assert invalid.status_code == 422
+    assert retained.status_code == 200
+    assert retained.json()["has_api_key"] is True
+    assert retained.json()["base_url"] == "https://models.example.test/v1"
 
-    reset = client.post("/api/system/model/reset")
+    blocked_delete = client.delete(f"/api/model-profiles/{profile_id}")
+    assert blocked_delete.status_code == 409
+
+    reset = client.put("/api/model-profiles/active", json={"profile_id": None})
     assert reset.status_code == 200
-    assert reset.json() == {
-        "provider": "mock",
-        "model": "mock",
-        "base_url": None,
-        "configured": True,
-        "has_api_key": False,
-        "temperature": None,
-        "max_tokens": None,
-        "persistence": "memory_only",
-    }
+    assert reset.json()["runtime"]["provider"] == "mock"
+    assert client.delete(f"/api/model-profiles/{profile_id}").status_code == 204
+    assert client.get("/api/system/model").status_code == 404
 
 
 def test_model_explicitly_activates_project_skill(tmp_path: Path) -> None:

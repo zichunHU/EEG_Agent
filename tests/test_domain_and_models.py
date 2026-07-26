@@ -22,7 +22,6 @@ from eeg_agent.domain import (
     VerificationStatus,
 )
 from eeg_agent.models import (
-    DeepSeekModelClient,
     ModelClientError,
     ModelContext,
     OpenAICompatibleModelClient,
@@ -58,7 +57,7 @@ def test_settings_properties(tmp_path: Path) -> None:
         Settings(host="0.0.0.0")  # noqa: S104 - verifies public binding is rejected
 
 
-def test_settings_supports_deepseek_environment_variable_names() -> None:
+def test_settings_supports_legacy_environment_variable_names_for_import() -> None:
     settings = Settings.model_validate(
         {
             "model_provider": "deepseek",
@@ -72,6 +71,7 @@ def test_settings_supports_deepseek_environment_variable_names() -> None:
     assert settings.model_name == "deepseek-v4-pro"
     assert settings.model_api_key is not None
     assert settings.model_api_key.get_secret_value() == "test-key"
+    assert settings.model_profiles_path.name == "model-profiles.json"
 
 
 @pytest.mark.parametrize(
@@ -130,13 +130,13 @@ async def test_openai_compatible_json_response_and_secret_header() -> None:
     assert decision.tool_name == "list_workspace"
     assert seen_authorization == "Bearer top-secret"
     assert seen_body["temperature"] == 0.4
-    assert seen_body["max_tokens"] == 1234
+    assert seen_body["max_completion_tokens"] == 1234
     await model.close()
     await http_client.aclose()
 
 
 @pytest.mark.asyncio
-async def test_deepseek_provider_uses_v4_chat_completions_contract() -> None:
+async def test_openai_compatible_supports_keyless_chat_completions() -> None:
     seen_url = ""
     seen_body: dict[str, object] = {}
 
@@ -162,10 +162,10 @@ async def test_deepseek_provider_uses_v4_chat_completions_contract() -> None:
         )
 
     http_client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
-    model = DeepSeekModelClient(
-        base_url="https://api.deepseek.com",
-        api_key=SecretStr("test-key"),
-        model="deepseek-v4-pro",
+    model = OpenAICompatibleModelClient(
+        base_url="http://localhost:11434/v1",
+        api_key=None,
+        model="local-model",
         temperature=0.2,
         max_tokens=8000,
         timeout_seconds=10,
@@ -175,9 +175,50 @@ async def test_deepseek_provider_uses_v4_chat_completions_contract() -> None:
     result = await model.plan(ModelContext(run=run_record()))
 
     assert result.tool_name == "list_workspace"
-    assert seen_url == "https://api.deepseek.com/chat/completions"
-    assert seen_body["model"] == "deepseek-v4-pro"
-    assert seen_body["max_tokens"] == 8000
+    assert seen_url == "http://localhost:11434/v1/chat/completions"
+    assert seen_body["model"] == "local-model"
+    assert seen_body["max_completion_tokens"] == 8000
+    await model.close()
+    await http_client.aclose()
+
+
+@pytest.mark.asyncio
+async def test_openai_compatible_normalizes_null_planner_tool_input() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        del request
+        return httpx.Response(
+            200,
+            json={
+                "choices": [
+                    {
+                        "message": {
+                            "content": json.dumps(
+                                {
+                                    "reasoning_summary": "activate the required skill",
+                                    "action": "activate_skill",
+                                    "skill_name": "eeglab-dataset-inspection",
+                                    "tool_input": None,
+                                }
+                            )
+                        }
+                    }
+                ]
+            },
+        )
+
+    http_client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    model = OpenAICompatibleModelClient(
+        base_url="http://model.test/v1",
+        api_key=None,
+        model="test-model",
+        retries=1,
+        client=http_client,
+    )
+
+    decision = await model.plan(ModelContext(run=run_record()))
+
+    assert decision.action is PlanAction.ACTIVATE_SKILL
+    assert decision.tool_input == {}
     await model.close()
     await http_client.aclose()
 
@@ -220,6 +261,47 @@ async def test_openai_compatible_falls_back_without_response_format() -> None:
     assert result.status is VerificationStatus.CONTINUE
     assert len(request_bodies) == 2
     assert "response_format" not in request_bodies[-1]
+    await http_client.aclose()
+
+
+@pytest.mark.asyncio
+async def test_openai_compatible_negotiates_legacy_token_parameter_and_lists_models() -> None:
+    request_bodies: list[dict[str, object]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.method == "GET":
+            return httpx.Response(
+                200,
+                json={"data": [{"id": "z-model"}, {"id": "a-model"}, {"id": "a-model"}]},
+            )
+        body = json.loads(request.content)
+        request_bodies.append(body)
+        if "max_completion_tokens" in body:
+            return httpx.Response(
+                400,
+                json={"error": {"message": "Unsupported parameter: max_completion_tokens"}},
+            )
+        return httpx.Response(
+            200,
+            json={
+                "model": "resolved-model",
+                "choices": [{"message": {"content": "OK"}}],
+            },
+        )
+
+    http_client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    model = OpenAICompatibleModelClient(
+        base_url="http://model.test/v1",
+        api_key=None,
+        model="test-model",
+        retries=1,
+        client=http_client,
+    )
+    tested = await model.test_connection()
+    assert tested.model == "resolved-model"
+    assert tested.token_parameter == "max_tokens"
+    assert "max_tokens" in request_bodies[-1]
+    assert await model.list_models() == ["a-model", "z-model"]
     await http_client.aclose()
 
 

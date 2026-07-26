@@ -294,6 +294,43 @@ class Repository:
             rows = await cursor.fetchall()
         return [self._run_from_row(row) for row in rows]
 
+    async def delete_runs(self, run_ids: list[str]) -> None:
+        """Delete an already validated run set in one transaction.
+
+        The second validation closes the gap between filesystem staging and the
+        database mutation.  Callers can then restore staged workspaces when this
+        method raises.
+        """
+
+        if not run_ids:
+            return
+        placeholders = ",".join("?" for _ in run_ids)
+        async with self._connect() as db:
+            await db.execute("BEGIN IMMEDIATE")
+            cursor = await db.execute(
+                f"SELECT run_id, status FROM runs WHERE run_id IN ({placeholders})",  # noqa: S608
+                run_ids,
+            )
+            rows = list(await cursor.fetchall())
+            found = {str(row["run_id"]) for row in rows}
+            missing = [run_id for run_id in run_ids if run_id not in found]
+            if missing:
+                await db.rollback()
+                raise NotFoundError(f"Runs not found: {', '.join(missing)}")
+            active = [
+                str(row["run_id"])
+                for row in rows
+                if RunStatus(row["status"]) in {RunStatus.QUEUED, RunStatus.RUNNING}
+            ]
+            if active:
+                await db.rollback()
+                raise StateConflictError(f"Active runs cannot be deleted: {', '.join(active)}")
+            await db.execute(
+                f"DELETE FROM runs WHERE run_id IN ({placeholders})",  # noqa: S608
+                run_ids,
+            )
+            await db.commit()
+
     async def set_run_status(
         self,
         run_id: str,

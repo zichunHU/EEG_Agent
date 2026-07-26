@@ -414,6 +414,8 @@ class RunEngine:
         status = getattr(self.model, "status", None)
         provider = getattr(status, "provider", "custom")
         model_name = getattr(status, "model", "custom")
+        profile_id = getattr(status, "profile_id", None)
+        profile_name = getattr(status, "profile_name", None)
         self._logger.info(
             "model invoked run_id=%s provider=%s model=%s phase=%s",
             run_id,
@@ -424,7 +426,13 @@ class RunEngine:
         await self.repository.append_event(
             run_id,
             EventType.MODEL_INVOKED,
-            {"provider": provider, "model": model_name, "phase": phase},
+            {
+                "provider": provider,
+                "model": model_name,
+                "profile_id": profile_id,
+                "profile_name": profile_name,
+                "phase": phase,
+            },
         )
 
     def _tool_context(self, step: AgentStep) -> ToolContext:
