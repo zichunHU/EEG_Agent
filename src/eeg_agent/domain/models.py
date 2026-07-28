@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 from enum import StrEnum
-from typing import Any, Self
+from typing import Any, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -92,6 +92,40 @@ class RiskLevel(StrEnum):
     HIGH = "high"
 
 
+class ReportFormat(StrEnum):
+    MARKDOWN = "markdown"
+    PDF = "pdf"
+
+
+class EvidenceMode(StrEnum):
+    AUTO = "auto"
+    REQUIRED = "required"
+    DISABLED = "disabled"
+
+
+class ReviewKind(StrEnum):
+    RECORDING = "recording"
+    CONTINUOUS = "continuous"
+    ICA = "ica"
+    EPOCH = "epoch"
+    VISION = "vision"
+
+
+class ReviewStatus(StrEnum):
+    PENDING = "pending"
+    APPROVED = "approved"
+    REJECTED = "rejected"
+
+
+class DatasetStage(StrEnum):
+    INSPECTED = "inspected"
+    RECORDING = "recording"
+    CONTINUOUS = "continuous"
+    ICA_FITTED = "ica_fitted"
+    ICA_CLEAN = "ica_clean"
+    EPOCHED = "epoched"
+
+
 class CapabilityAvailability(StrEnum):
     AVAILABLE = "available"
     UNCONFIGURED = "unconfigured"
@@ -115,12 +149,32 @@ class EventType(StrEnum):
     USER_INPUT_RECEIVED = "user_input.received"
     FILE_UPLOADED = "file.uploaded"
     ARTIFACT_CREATED = "artifact.created"
+    REVIEW_REQUESTED = "review.requested"
+    REVIEW_DECIDED = "review.decided"
+    DATASET_VERSION_CREATED = "dataset_version.created"
+    VISION_CONSENT_GRANTED = "vision_consent.granted"
+    VISUAL_EVIDENCE_SELECTED = "visual_evidence.selected"
+
+
+class RunConstraints(DomainModel):
+    language: str = Field(default="zh-CN", min_length=2, max_length=20)
+    report_format: ReportFormat = ReportFormat.MARKDOWN
+    evidence_mode: EvidenceMode = EvidenceMode.AUTO
+    avoid_overclaiming: bool = True
+    permission_mode: Literal["manual", "auto"] = "manual"
+    experiment_description: str | None = Field(default=None, max_length=20_000)
+    event_mapping: dict[str, str] = Field(default_factory=dict)
+
+    def get(self, key: str, default: Any = None) -> Any:
+        """Compatibility helper for policy code while constraints remain typed."""
+
+        return getattr(self, key, default)
 
 
 class RunGoal(DomainModel):
     goal: str = Field(min_length=1, max_length=10_000)
     audience: str | None = Field(default=None, max_length=500)
-    constraints: dict[str, Any] = Field(default_factory=dict)
+    constraints: RunConstraints = Field(default_factory=RunConstraints)
 
 
 class RunRecord(DomainModel):
@@ -278,6 +332,109 @@ class Artifact(DomainModel):
     size_bytes: int = Field(ge=0)
     sha256: str
     created_at: datetime
+
+
+class ArtifactReference(DomainModel):
+    relative_path: str
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    artifact_type: str
+
+
+class DatasetVersion(DomainModel):
+    version_id: str
+    run_id: str
+    stage: DatasetStage
+    parent_version_id: str | None = None
+    profile_name: str
+    config_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
+    source_hashes: dict[str, str]
+    artifacts: list[ArtifactReference] = Field(default_factory=list)
+    metadata: dict[str, Any] = Field(default_factory=dict)
+    created_by_step: str | None = None
+    created_at: datetime
+
+
+class RecommendationItem(DomainModel):
+    value: Any
+    rationale: str = Field(min_length=1, max_length=2_000)
+    confidence: float = Field(ge=0, le=1)
+    alternatives: list[Any] = Field(default_factory=list)
+    evidence: list[str] = Field(default_factory=list)
+
+
+class RecommendedAnalysisConfig(DomainModel):
+    source_path: str
+    inspection_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
+    analysis_highpass_hz: RecommendationItem
+    analysis_lowpass_hz: RecommendationItem
+    ica_highpass_hz: RecommendationItem
+    ica_lowpass_hz: RecommendationItem
+    reference: RecommendationItem
+    auxiliary_channels: RecommendationItem | None = None
+    bad_channels: RecommendationItem | None = None
+    line_noise_hz: RecommendationItem
+    asr_enabled: RecommendationItem
+    epoch_window_seconds: RecommendationItem
+    baseline_window_seconds: RecommendationItem
+    tfr_frequency_hz: RecommendationItem
+    unresolved_requirements: list[str] = Field(default_factory=list)
+
+
+class ReviewRequest(DomainModel):
+    review_id: str
+    run_id: str
+    kind: ReviewKind
+    proposal_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
+    parent_version_id: str | None = None
+    proposal: dict[str, Any]
+    candidate_ids: list[str] = Field(default_factory=list)
+    status: ReviewStatus = ReviewStatus.PENDING
+    selected_candidate_ids: list[str] = Field(default_factory=list)
+    config_overrides: dict[str, Any] = Field(default_factory=dict)
+    feedback: str | None = Field(default=None, max_length=5_000)
+    created_by_step: str | None = None
+    created_at: datetime
+    decided_at: datetime | None = None
+
+
+class ReviewDecisionInput(DomainModel):
+    decision: Literal["approve", "reject"]
+    proposal_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
+    selected_candidate_ids: list[str] = Field(default_factory=list)
+    config_overrides: dict[str, Any] = Field(default_factory=dict)
+    feedback: str | None = Field(default=None, max_length=5_000)
+
+
+class VisualEvidenceRef(DomainModel):
+    visual_id: str
+    run_id: str
+    source_kind: Literal["upload", "artifact"]
+    source_id: str
+    relative_path: str
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    media_type: Literal["image/png", "image/jpeg"]
+    description: str
+    created_by_step: str | None = None
+    selected: bool = False
+    created_at: datetime
+
+
+class VisionConsent(DomainModel):
+    run_id: str
+    profile_id: str
+    source_kinds: set[Literal["upload", "artifact"]]
+    granted_at: datetime
+
+
+class AnalysisManifest(DomainModel):
+    run_id: str
+    dataset_version_id: str
+    configuration_artifact: str
+    decision_artifacts: list[str]
+    result_artifacts: list[str]
+    report_artifact: str
+    bindings_artifact: str
+    manifest_artifact: str
 
 
 class AgentEvent(DomainModel):

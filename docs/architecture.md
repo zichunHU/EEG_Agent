@@ -13,6 +13,8 @@ flowchart LR
     Engine --> Executor["ToolExecutor"]
     Executor --> Results["Result Table Parser"]
     Executor --> MATLAB["Audited MATLAB Runner"]
+    Engine --> Reviews["Four Scientific Review Gates"]
+    Engine --> Visual["Run-local Visual Evidence (max 4)"]
     Engine --> Repository["SQLite Repository"]
     Executor --> Workspace["Run Workspace"]
     API --> Profiles["0600 Model Profile Store"]
@@ -45,19 +47,22 @@ stateDiagram-v2
 ```
 
 完成不仅依赖模型 Verifier。确定性门禁要求 Markdown Artifact；原始 EEG 输入还要求
-EEGLAB JSON 摘要，统计表输入还要求结构化结果 JSON。连续预处理 Tool 还必须引用同一路径的
-成功检查 Observation，并且不能继承 Run 级授权。
+EEGLAB JSON 摘要，统计表输入还要求结构化结果 JSON。recording、continuous、ICA、epoch
+四阶段分别生成带 proposal hash 和父 `DatasetVersion` 的 ReviewRequest。存在待审阅请求时，
+Engine 必须立即暂停；应用工具拒绝未批准、过期、错误父版本或跨 Run 的决定。
 
 ## MATLAB boundary
 
-Python 以 `create_subprocess_exec` 启动配置的 MATLAB，只传固定 `-batch` 入口。输入、
-输出、EEGLAB、Clean Rawdata 和脚本路径通过环境变量传递，避免把用户文件名拼进 MATLAB
-表达式。检查入口只读导入 `.set` 或 `.vhdr` 并输出元数据 JSON；预处理入口仅接受 Python
-写入的已校验 JSON 配置，在隔离暂存目录生成 `continuous-qc-v1` 的派生 SET/FDT、溯源与 QC。
-预处理前后都会校验源包哈希，且每一次预处理调用都必须单独确认。
+Python 以 `create_subprocess_exec` 启动配置的 MATLAB，只传固定 `-batch` action 入口。输入、
+输出、EEGLAB、插件和脚本路径通过环境变量传递，避免把用户文件名拼进 MATLAB 表达式。
+入口只接受 Python 写入的已校验 JSON，在隔离 staging 目录执行录制裁剪/合并、连续预处理、
+秩感知扩展 Infomax/ICLabel、epoch 和 `newtimef`。Clean Rawdata 按入口函数与关键参数运行时
+feature probe，不按版本字符串设置错误下限。源包哈希保持不变，派生 SET/FDT 使用同 stem 并
+按版本不可覆盖；整批 Artifact 原子发布，失败回滚。
 
-## Deferred capabilities
+## Vision and reporting
 
-RAG、视觉分析、模型微调和 PDF 导出只通过 `/api/capabilities` 报告为 unavailable。
-它们不会注册返回演示数据的假 Tool，后续实现可沿用 ToolSpec、Observation 和 Artifact
-契约接入，而无需改变核心 Engine。
+Profile 必须声明并通过真实 `text/image` 连接测试。Planner 每轮最多接收当前 Run 已选择的
+四张 QC 图；首次发送、切换 Profile 或扩大来源类型都要重新授权。报告结论绑定结构化字段或
+当前 Run 的 `VisualEvidenceRef`，最终数据包包含 Markdown、SET/FDT、JSON/CSV、PNG、
+`report_bindings.json` 与 SHA-256 manifest。RAG、模型微调和 PDF 仍明确 unavailable。

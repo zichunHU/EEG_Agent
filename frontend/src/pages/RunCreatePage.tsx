@@ -4,21 +4,14 @@ import { useNavigate } from 'react-router-dom'
 import { continueRun, createRun, uploadFiles } from '../api'
 import PageHeader from '../components/PageHeader'
 
-const defaultGoal = `请检查上传的 BrainVision 或 EEGLAB EEG 数据集。
+const defaultGoal = `请使用分阶段 EEG 工作台分析上传的 BrainVision 或 EEGLAB 数据集。
 
-请先激活 eeglab-dataset-inspection Skill，然后调用 inspect_eeg_dataset。
-如果是 BrainVision 数据，请以 .vhdr 作为数据集入口。
+先调用 inspect_eeg_bundle 检查每个主数据包，再根据实验说明与实际 PSD、采样率、通道、
+坐标、参考和事件分布调用 recommend_analysis_config。不得从未知事件编号猜测条件语义。
 
-请总结：
-1. 数据集格式；
-2. 采样率和通道数量；
-3. 数据点数、试次数和总时长；
-4. 事件数量和事件类型；
-5. 通道名称、参考方式和已声明坏通道；
-6. 检查过程中的警告。
-
-不要修改原始文件，不要进行滤波、重参考、ICA、分段或伪迹剔除。
-最后生成 Markdown 检查报告。`
+recording、连续预处理、ICA 和 epoch 四个阶段必须逐次暂停等待科学审阅；未经批准不得
+裁剪、插值、ASR、剔除 IC 或坏 epoch。批准后执行行为、ERP、拓扑、ERSP/ITC 与单被试探索
+统计，最后生成 Markdown、SET/FDT、JSON/CSV、PNG、bindings 和 SHA-256 manifest。`
 
 const eegRunExtensions = ['set', 'fdt', 'vhdr', 'vmrk', 'eeg', 'cnt', 'edf', 'mat']
 const evidenceExtensions = ['csv', 'tsv', 'xlsx', 'json', 'md', 'txt', 'png', 'jpg', 'jpeg']
@@ -53,9 +46,7 @@ export default function RunCreatePage() {
       const detail = await createRun({
         goal: goal.trim(),
         audience,
-        auto_allow_tools: autoApprove
-          ? ['inspect_eeg_dataset', 'write_markdown_report']
-          : undefined,
+        permission_mode: autoApprove ? 'auto' : 'manual',
       })
       if (files.length) await uploadFiles(detail.run.run_id, files)
       await continueRun(detail.run.run_id)
@@ -119,8 +110,8 @@ export default function RunCreatePage() {
         </div>
         <div className="run-flow-list">
           <div><FileText size={18} /><span><strong>上传数据</strong><small>BrainVision 选择 `.vhdr`、`.vmrk`、`.eeg` 三件套，主入口是 `.vhdr`。</small></span></div>
-          <div><ShieldCheck size={18} /><span><strong>受控检查</strong><small>调用 `inspect_eeg_dataset` 生成 `eeg_dataset_summary.json`。</small></span></div>
-          <div><FileText size={18} /><span><strong>报告产物</strong><small>调用 `write_markdown_report` 生成可下载 Markdown 检查报告。</small></span></div>
+          <div><ShieldCheck size={18} /><span><strong>四阶段门禁</strong><small>录制、连续预处理、ICA 与 epoch 均需独立科学审阅。</small></span></div>
+          <div><FileText size={18} /><span><strong>完整数据包</strong><small>生成派生 SET/FDT、数值结果、QC 图、Markdown、bindings 与 manifest。</small></span></div>
         </div>
       </aside>
     </div>

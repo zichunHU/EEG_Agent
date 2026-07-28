@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import asyncio
+import base64
+import hashlib
 import json
 import logging
 from pathlib import Path
@@ -295,6 +297,19 @@ class RunEngine:
     ) -> bool:
         if observation is not None:
             step = await self.repository.update_step(step.step_id, observation=observation)
+            if observation.status is ObservationStatus.SUCCESS:
+                pending_reviews = [
+                    review
+                    for review in await self.repository.list_reviews(step.run_id)
+                    if review.created_by_step == step.step_id and review.status.value == "pending"
+                ]
+                if pending_reviews:
+                    await self.repository.set_run_status(
+                        step.run_id,
+                        RunStatus.NEED_USER_INPUT,
+                        reason=pending_reviews[-1].review_id,
+                    )
+                    return False
         context = await self._model_context(step.run_id)
         await self._record_model_invocation(step.run_id, "verifier")
         verification = await self.model.verify(context, step.plan, observation)
@@ -353,8 +368,9 @@ class RunEngine:
             and "markdown-report-authoring" not in active_skills
         ):
             gaps.append("Activate the markdown-report-authoring skill")
-        if suffixes & {".set", ".vhdr"} and (
-            "artifacts/eeg_dataset_summary.json" not in artifact_paths
+        if suffixes & {".set", ".vhdr"} and not any(
+            path.startswith("artifacts/eeg_dataset_summary_") and path.endswith(".json")
+            for path in artifact_paths
         ):
             gaps.append("A MATLAB/EEGLAB dataset summary is required for raw EEG input")
         if suffixes & {".csv", ".tsv", ".xlsx", ".json"} and (
@@ -383,6 +399,40 @@ class RunEngine:
 
     async def _model_context(self, run_id: str) -> ModelContext:
         active_names = await self.repository.list_active_skills(run_id)
+        visual_inputs = []
+        status = getattr(self.model, "status", None)
+        profile_id = getattr(status, "profile_id", None)
+        modalities = getattr(status, "verified_input_modalities", ())
+        consent = await self.repository.get_vision_consent(run_id)
+        if (
+            profile_id
+            and "image" in modalities
+            and consent is not None
+            and consent.profile_id == profile_id
+        ):
+            from eeg_agent.models.base import ModelVisualInput
+
+            visuals = [
+                item
+                for item in await self.repository.list_visual_evidence(run_id)
+                if item.selected and item.source_kind in consent.source_kinds
+            ][:4]
+            for item in visuals:
+                path = self.workspace.resolve_relative(run_id, item.relative_path)
+                if (
+                    path.is_file()
+                    and not path.is_symlink()
+                    and hashlib.sha256(path.read_bytes()).hexdigest() == item.sha256
+                ):
+                    encoded = base64.b64encode(path.read_bytes()).decode("ascii")
+                    visual_inputs.append(
+                        ModelVisualInput(
+                            visual_id=item.visual_id,
+                            media_type=item.media_type,
+                            data_url=f"data:{item.media_type};base64,{encoded}",
+                            description=item.description,
+                        )
+                    )
         return ModelContext(
             run=await self.repository.get_run(run_id),
             steps=await self.repository.list_steps(run_id),
@@ -391,6 +441,9 @@ class RunEngine:
             tools=self.registry.specs(),
             skill_catalog=self.skills.specs(),
             active_skills=[self.skills.activate(name) for name in active_names],
+            dataset_versions=await self.repository.list_dataset_versions(run_id),
+            reviews=await self.repository.list_reviews(run_id),
+            visual_inputs=visual_inputs,
         )
 
     @staticmethod

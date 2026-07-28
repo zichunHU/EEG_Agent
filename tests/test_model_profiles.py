@@ -133,6 +133,34 @@ async def test_profile_store_imports_environment_profile_without_activating_over
     assert store.active_profile_id is None
 
 
+@pytest.mark.asyncio
+async def test_profile_store_reload_handles_unchanged_and_removed_files(tmp_path: Path) -> None:
+    settings = Settings(data_dir=tmp_path, model_provider="mock")
+    uninitialized = ModelProfileStore(settings.model_profiles_path, settings)
+    with pytest.raises(RuntimeError, match="not initialized"):
+        await uninitialized.reload_if_changed()
+
+    store = ModelProfileStore(settings.model_profiles_path, settings)
+    await store.initialize()
+    assert await store.reload_if_changed() is False
+    profile = await store.create(
+        name="temporary",
+        base_url="https://example.test/v1",
+        model="model",
+        api_key=None,
+        temperature=0.2,
+        max_tokens=1000,
+        timeout_seconds=30,
+        retries=2,
+    )
+    await store.set_active(profile.profile_id)
+    settings.model_profiles_path.unlink()
+
+    assert await store.reload_if_changed() is True
+    assert store.active_profile_id is None
+    assert await store.list_profiles() == []
+
+
 def test_active_profile_mutations_are_blocked_while_a_run_is_active(
     client: TestClient,
 ) -> None:
@@ -181,3 +209,34 @@ def test_active_profile_mutations_are_blocked_while_a_run_is_active(
         },
     )
     assert blocked_edit.status_code == 409
+
+
+def test_model_catalog_reloads_an_externally_activated_profile(
+    client: TestClient,
+    settings: Settings,
+) -> None:
+    async def update_from_another_process() -> str:
+        external = ModelProfileStore(settings.model_profiles_path, settings)
+        await external.initialize()
+        profile = await external.create(
+            name="Qwen multimodal",
+            base_url="https://example.test/v1",
+            model="qwen3.6-plus",
+            api_key=SecretStr("local-secret"),
+            temperature=0.2,
+            max_tokens=8000,
+            timeout_seconds=60,
+            retries=3,
+            input_modalities={"text", "image"},
+        )
+        await external.set_active(profile.profile_id)
+        return profile.profile_id
+
+    profile_id = asyncio.run(update_from_another_process())
+    catalog = client.get("/api/model-profiles")
+
+    assert catalog.status_code == 200
+    body = catalog.json()
+    assert body["active_profile_id"] == profile_id
+    assert body["runtime"]["profile_id"] == profile_id
+    assert body["runtime"]["model"] == "qwen3.6-plus"

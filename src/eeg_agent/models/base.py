@@ -2,15 +2,17 @@
 
 from __future__ import annotations
 
-from typing import Protocol
+from typing import Literal, Protocol
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from eeg_agent.domain import (
     ActiveSkill,
     AgentStep,
+    DatasetVersion,
     Observation,
     PlannerDecision,
+    ReviewRequest,
     RunRecord,
     SkillSpec,
     ToolSpec,
@@ -18,6 +20,15 @@ from eeg_agent.domain import (
     UserInputRequest,
     VerificationDecision,
 )
+
+
+class ModelVisualInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    visual_id: str
+    media_type: Literal["image/png", "image/jpeg"]
+    data_url: str
+    description: str
 
 
 class ModelContext(BaseModel):
@@ -30,6 +41,9 @@ class ModelContext(BaseModel):
     tools: list[ToolSpec] = Field(default_factory=list)
     skill_catalog: list[SkillSpec] = Field(default_factory=list)
     active_skills: list[ActiveSkill] = Field(default_factory=list)
+    dataset_versions: list[DatasetVersion] = Field(default_factory=list)
+    reviews: list[ReviewRequest] = Field(default_factory=list)
+    visual_inputs: list[ModelVisualInput] = Field(default_factory=list, max_length=4)
 
 
 class ModelClient(Protocol):

@@ -12,6 +12,8 @@ from eeg_agent.domain import (
     PermissionDecision,
     PermissionRequest,
     PermissionScope,
+    ReviewDecisionInput,
+    ReviewRequest,
     RunStatus,
     UserInputRequest,
 )
@@ -42,7 +44,7 @@ class RunManager:
         await self._launch(
             run_id,
             max_steps=max_steps,
-            expected={RunStatus.CREATED, RunStatus.INTERRUPTED},
+            expected={RunStatus.CREATED, RunStatus.INTERRUPTED, RunStatus.FAILED},
         )
 
     async def decide_permission(
@@ -92,6 +94,23 @@ class RunManager:
             expected={RunStatus.NEED_USER_INPUT},
         )
         return answered
+
+    async def decide_review(
+        self,
+        review_id: str,
+        decision: ReviewDecisionInput,
+    ) -> ReviewRequest:
+        review = await self.repository.get_review(review_id)
+        run = await self.repository.get_run(review.run_id)
+        if run.status is not RunStatus.NEED_USER_INPUT:
+            raise StateConflictError(f"Run {run.run_id} is not waiting for scientific review")
+        decided = await self.repository.decide_review(review_id, decision)
+        await self._launch(
+            run.run_id,
+            max_steps=None,
+            expected={RunStatus.NEED_USER_INPUT},
+        )
+        return decided
 
     async def cancel(self, run_id: str) -> None:
         async with self._lock:

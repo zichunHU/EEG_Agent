@@ -17,6 +17,8 @@ from eeg_agent.domain import (
     AgentEvent,
     AgentStep,
     Artifact,
+    DatasetStage,
+    DatasetVersion,
     EventType,
     Observation,
     PermissionDecision,
@@ -24,6 +26,10 @@ from eeg_agent.domain import (
     PermissionScope,
     PermissionStatus,
     PlannerDecision,
+    ReviewDecisionInput,
+    ReviewKind,
+    ReviewRequest,
+    ReviewStatus,
     RiskLevel,
     RunGoal,
     RunRecord,
@@ -32,6 +38,8 @@ from eeg_agent.domain import (
     UserInputRequest,
     UserInputStatus,
     VerificationDecision,
+    VisionConsent,
+    VisualEvidenceRef,
 )
 from eeg_agent.domain.models import utc_now
 
@@ -203,7 +211,64 @@ class Repository:
                     PRIMARY KEY(run_id, skill_name)
                 );
 
-                UPDATE schema_meta SET version = 2;
+                CREATE TABLE IF NOT EXISTS dataset_versions (
+                    version_id TEXT PRIMARY KEY,
+                    run_id TEXT NOT NULL REFERENCES runs(run_id) ON DELETE CASCADE,
+                    stage TEXT NOT NULL,
+                    parent_version_id TEXT REFERENCES dataset_versions(version_id),
+                    profile_name TEXT NOT NULL,
+                    config_hash TEXT NOT NULL,
+                    source_hashes_json TEXT NOT NULL,
+                    artifacts_json TEXT NOT NULL,
+                    metadata_json TEXT NOT NULL,
+                    created_by_step TEXT,
+                    created_at TEXT NOT NULL
+                );
+                CREATE INDEX IF NOT EXISTS dataset_versions_run_created
+                ON dataset_versions(run_id, created_at);
+
+                CREATE TABLE IF NOT EXISTS reviews (
+                    review_id TEXT PRIMARY KEY,
+                    run_id TEXT NOT NULL REFERENCES runs(run_id) ON DELETE CASCADE,
+                    kind TEXT NOT NULL,
+                    proposal_hash TEXT NOT NULL,
+                    parent_version_id TEXT REFERENCES dataset_versions(version_id),
+                    proposal_json TEXT NOT NULL,
+                    candidate_ids_json TEXT NOT NULL,
+                    status TEXT NOT NULL,
+                    selected_candidate_ids_json TEXT NOT NULL,
+                    config_overrides_json TEXT NOT NULL,
+                    feedback TEXT,
+                    created_by_step TEXT,
+                    created_at TEXT NOT NULL,
+                    decided_at TEXT
+                );
+                CREATE INDEX IF NOT EXISTS reviews_run_status
+                ON reviews(run_id, status, created_at);
+
+                CREATE TABLE IF NOT EXISTS visual_evidence (
+                    visual_id TEXT PRIMARY KEY,
+                    run_id TEXT NOT NULL REFERENCES runs(run_id) ON DELETE CASCADE,
+                    source_kind TEXT NOT NULL,
+                    source_id TEXT NOT NULL,
+                    relative_path TEXT NOT NULL,
+                    sha256 TEXT NOT NULL,
+                    media_type TEXT NOT NULL,
+                    description TEXT NOT NULL,
+                    created_by_step TEXT,
+                    selected INTEGER NOT NULL DEFAULT 0,
+                    created_at TEXT NOT NULL,
+                    UNIQUE(run_id, source_kind, source_id)
+                );
+
+                CREATE TABLE IF NOT EXISTS vision_consents (
+                    run_id TEXT PRIMARY KEY REFERENCES runs(run_id) ON DELETE CASCADE,
+                    profile_id TEXT NOT NULL,
+                    source_kinds_json TEXT NOT NULL,
+                    granted_at TEXT NOT NULL
+                );
+
+                UPDATE schema_meta SET version = 3;
                 """
             )
             await db.commit()
@@ -857,6 +922,297 @@ class Repository:
             rows = await cursor.fetchall()
         return [self._artifact_from_row(row) for row in rows]
 
+    async def add_dataset_version(self, version: DatasetVersion) -> DatasetVersion:
+        async with self._connect() as db:
+            try:
+                await db.execute(
+                    """
+                    INSERT INTO dataset_versions(
+                        version_id, run_id, stage, parent_version_id, profile_name,
+                        config_hash, source_hashes_json, artifacts_json, metadata_json,
+                        created_by_step, created_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        version.version_id,
+                        version.run_id,
+                        version.stage,
+                        version.parent_version_id,
+                        version.profile_name,
+                        version.config_hash,
+                        _dump(version.source_hashes),
+                        _dump(version.artifacts),
+                        _dump(version.metadata),
+                        version.created_by_step,
+                        version.created_at.isoformat(),
+                    ),
+                )
+                await self._insert_event(
+                    db,
+                    version.run_id,
+                    EventType.DATASET_VERSION_CREATED,
+                    version.model_dump(mode="json"),
+                    version.created_at.isoformat(),
+                )
+                await db.commit()
+            except sqlite3.IntegrityError as exc:
+                raise StateConflictError(
+                    f"Dataset version could not be registered: {version.version_id}"
+                ) from exc
+        return version
+
+    async def get_dataset_version(self, version_id: str) -> DatasetVersion:
+        async with self._connect() as db:
+            cursor = await db.execute(
+                "SELECT * FROM dataset_versions WHERE version_id = ?", (version_id,)
+            )
+            row = await cursor.fetchone()
+        if row is None:
+            raise NotFoundError(f"Dataset version not found: {version_id}")
+        return self._dataset_version_from_row(row)
+
+    async def list_dataset_versions(self, run_id: str) -> list[DatasetVersion]:
+        async with self._connect() as db:
+            cursor = await db.execute(
+                "SELECT * FROM dataset_versions WHERE run_id = ? ORDER BY created_at",
+                (run_id,),
+            )
+            rows = await cursor.fetchall()
+        return [self._dataset_version_from_row(row) for row in rows]
+
+    async def create_review(self, review: ReviewRequest) -> ReviewRequest:
+        async with self._connect() as db:
+            try:
+                await db.execute(
+                    """
+                    INSERT INTO reviews(
+                        review_id, run_id, kind, proposal_hash, parent_version_id,
+                        proposal_json, candidate_ids_json, status,
+                        selected_candidate_ids_json, config_overrides_json, feedback,
+                        created_by_step, created_at, decided_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        review.review_id,
+                        review.run_id,
+                        review.kind,
+                        review.proposal_hash,
+                        review.parent_version_id,
+                        _dump(review.proposal),
+                        _dump(review.candidate_ids),
+                        review.status,
+                        _dump(review.selected_candidate_ids),
+                        _dump(review.config_overrides),
+                        review.feedback,
+                        review.created_by_step,
+                        review.created_at.isoformat(),
+                        review.decided_at.isoformat() if review.decided_at else None,
+                    ),
+                )
+                await self._insert_event(
+                    db,
+                    review.run_id,
+                    EventType.REVIEW_REQUESTED,
+                    review.model_dump(mode="json"),
+                    review.created_at.isoformat(),
+                )
+                await db.commit()
+            except sqlite3.IntegrityError as exc:
+                raise StateConflictError(f"Review already exists: {review.review_id}") from exc
+        return review
+
+    async def get_review(self, review_id: str) -> ReviewRequest:
+        async with self._connect() as db:
+            cursor = await db.execute("SELECT * FROM reviews WHERE review_id = ?", (review_id,))
+            row = await cursor.fetchone()
+        if row is None:
+            raise NotFoundError(f"Review not found: {review_id}")
+        return self._review_from_row(row)
+
+    async def list_reviews(
+        self,
+        run_id: str,
+        *,
+        status: ReviewStatus | None = None,
+    ) -> list[ReviewRequest]:
+        async with self._connect() as db:
+            if status is None:
+                cursor = await db.execute(
+                    "SELECT * FROM reviews WHERE run_id = ? ORDER BY created_at",
+                    (run_id,),
+                )
+            else:
+                cursor = await db.execute(
+                    """
+                    SELECT * FROM reviews
+                    WHERE run_id = ? AND status = ? ORDER BY created_at
+                    """,
+                    (run_id, status),
+                )
+            rows = await cursor.fetchall()
+        return [self._review_from_row(row) for row in rows]
+
+    async def decide_review(
+        self,
+        review_id: str,
+        decision: ReviewDecisionInput,
+    ) -> ReviewRequest:
+        now = utc_now()
+        status = ReviewStatus.APPROVED if decision.decision == "approve" else ReviewStatus.REJECTED
+        async with self._connect() as db:
+            cursor = await db.execute("SELECT * FROM reviews WHERE review_id = ?", (review_id,))
+            row = await cursor.fetchone()
+            if row is None:
+                raise NotFoundError(f"Review not found: {review_id}")
+            if ReviewStatus(row["status"]) is not ReviewStatus.PENDING:
+                raise StateConflictError(f"Review was already decided: {review_id}")
+            if row["proposal_hash"] != decision.proposal_hash:
+                raise StateConflictError("Review proposal changed; request a fresh review")
+            candidates = set(_load(row["candidate_ids_json"]))
+            selected = set(decision.selected_candidate_ids)
+            if not selected <= candidates:
+                raise StateConflictError("Review selected unknown candidates")
+            await db.execute(
+                """
+                UPDATE reviews
+                SET status = ?, selected_candidate_ids_json = ?,
+                    config_overrides_json = ?, feedback = ?, decided_at = ?
+                WHERE review_id = ?
+                """,
+                (
+                    status,
+                    _dump(decision.selected_candidate_ids),
+                    _dump(decision.config_overrides),
+                    decision.feedback,
+                    now.isoformat(),
+                    review_id,
+                ),
+            )
+            await self._insert_event(
+                db,
+                row["run_id"],
+                EventType.REVIEW_DECIDED,
+                {
+                    "review_id": review_id,
+                    "decision": decision.decision,
+                    "selected_candidate_ids": decision.selected_candidate_ids,
+                    "config_overrides": decision.config_overrides,
+                    "feedback": decision.feedback,
+                },
+                now.isoformat(),
+            )
+            await db.commit()
+        return await self.get_review(review_id)
+
+    async def add_visual_evidence(self, visual: VisualEvidenceRef) -> VisualEvidenceRef:
+        async with self._connect() as db:
+            try:
+                await db.execute(
+                    """
+                    INSERT INTO visual_evidence(
+                        visual_id, run_id, source_kind, source_id, relative_path,
+                        sha256, media_type, description, created_by_step, selected, created_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        visual.visual_id,
+                        visual.run_id,
+                        visual.source_kind,
+                        visual.source_id,
+                        visual.relative_path,
+                        visual.sha256,
+                        visual.media_type,
+                        visual.description,
+                        visual.created_by_step,
+                        int(visual.selected),
+                        visual.created_at.isoformat(),
+                    ),
+                )
+                await db.commit()
+            except sqlite3.IntegrityError as exc:
+                raise StateConflictError(
+                    f"Visual evidence already exists: {visual.source_id}"
+                ) from exc
+        return visual
+
+    async def list_visual_evidence(self, run_id: str) -> list[VisualEvidenceRef]:
+        async with self._connect() as db:
+            cursor = await db.execute(
+                "SELECT * FROM visual_evidence WHERE run_id = ? ORDER BY created_at",
+                (run_id,),
+            )
+            rows = await cursor.fetchall()
+        return [self._visual_from_row(row) for row in rows]
+
+    async def select_visual_evidence(
+        self, run_id: str, visual_ids: list[str]
+    ) -> list[VisualEvidenceRef]:
+        if len(visual_ids) > 4:
+            raise StateConflictError("At most four visual evidence items may be selected")
+        async with self._connect() as db:
+            await db.execute("UPDATE visual_evidence SET selected = 0 WHERE run_id = ?", (run_id,))
+            for visual_id in visual_ids:
+                cursor = await db.execute(
+                    """
+                    UPDATE visual_evidence SET selected = 1
+                    WHERE run_id = ? AND visual_id = ?
+                    """,
+                    (run_id, visual_id),
+                )
+                if cursor.rowcount == 0:
+                    await db.rollback()
+                    raise NotFoundError(f"Visual evidence not found in run: {visual_id}")
+            await self._insert_event(
+                db,
+                run_id,
+                EventType.VISUAL_EVIDENCE_SELECTED,
+                {"visual_ids": visual_ids},
+                utc_now().isoformat(),
+            )
+            await db.commit()
+        return [visual for visual in await self.list_visual_evidence(run_id) if visual.selected]
+
+    async def grant_vision_consent(self, consent: VisionConsent) -> VisionConsent:
+        async with self._connect() as db:
+            await db.execute(
+                """
+                INSERT INTO vision_consents(run_id, profile_id, source_kinds_json, granted_at)
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT(run_id) DO UPDATE SET
+                    profile_id = excluded.profile_id,
+                    source_kinds_json = excluded.source_kinds_json,
+                    granted_at = excluded.granted_at
+                """,
+                (
+                    consent.run_id,
+                    consent.profile_id,
+                    _dump(sorted(consent.source_kinds)),
+                    consent.granted_at.isoformat(),
+                ),
+            )
+            await self._insert_event(
+                db,
+                consent.run_id,
+                EventType.VISION_CONSENT_GRANTED,
+                consent.model_dump(mode="json"),
+                consent.granted_at.isoformat(),
+            )
+            await db.commit()
+        return consent
+
+    async def get_vision_consent(self, run_id: str) -> VisionConsent | None:
+        async with self._connect() as db:
+            cursor = await db.execute("SELECT * FROM vision_consents WHERE run_id = ?", (run_id,))
+            row = await cursor.fetchone()
+        if row is None:
+            return None
+        return VisionConsent(
+            run_id=row["run_id"],
+            profile_id=row["profile_id"],
+            source_kinds=set(_load(row["source_kinds_json"])),
+            granted_at=datetime.fromisoformat(row["granted_at"]),
+        )
+
     async def get_artifact(self, artifact_id: str) -> Artifact:
         async with self._connect() as db:
             cursor = await db.execute(
@@ -972,5 +1328,56 @@ class Repository:
             description=row["description"],
             size_bytes=row["size_bytes"],
             sha256=row["sha256"],
+            created_at=datetime.fromisoformat(row["created_at"]),
+        )
+
+    @staticmethod
+    def _dataset_version_from_row(row: sqlite3.Row) -> DatasetVersion:
+        return DatasetVersion(
+            version_id=row["version_id"],
+            run_id=row["run_id"],
+            stage=DatasetStage(row["stage"]),
+            parent_version_id=row["parent_version_id"],
+            profile_name=row["profile_name"],
+            config_hash=row["config_hash"],
+            source_hashes=_load(row["source_hashes_json"]),
+            artifacts=_load(row["artifacts_json"]),
+            metadata=_load(row["metadata_json"]),
+            created_by_step=row["created_by_step"],
+            created_at=datetime.fromisoformat(row["created_at"]),
+        )
+
+    @staticmethod
+    def _review_from_row(row: sqlite3.Row) -> ReviewRequest:
+        return ReviewRequest(
+            review_id=row["review_id"],
+            run_id=row["run_id"],
+            kind=ReviewKind(row["kind"]),
+            proposal_hash=row["proposal_hash"],
+            parent_version_id=row["parent_version_id"],
+            proposal=_load(row["proposal_json"]),
+            candidate_ids=_load(row["candidate_ids_json"]),
+            status=ReviewStatus(row["status"]),
+            selected_candidate_ids=_load(row["selected_candidate_ids_json"]),
+            config_overrides=_load(row["config_overrides_json"]),
+            feedback=row["feedback"],
+            created_by_step=row["created_by_step"],
+            created_at=datetime.fromisoformat(row["created_at"]),
+            decided_at=_dt(row["decided_at"]),
+        )
+
+    @staticmethod
+    def _visual_from_row(row: sqlite3.Row) -> VisualEvidenceRef:
+        return VisualEvidenceRef(
+            visual_id=row["visual_id"],
+            run_id=row["run_id"],
+            source_kind=row["source_kind"],
+            source_id=row["source_id"],
+            relative_path=row["relative_path"],
+            sha256=row["sha256"],
+            media_type=row["media_type"],
+            description=row["description"],
+            created_by_step=row["created_by_step"],
+            selected=bool(row["selected"]),
             created_at=datetime.fromisoformat(row["created_at"]),
         )

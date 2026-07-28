@@ -19,6 +19,7 @@ import {
   cancelRun,
   continueRun,
   decidePermission,
+  decideReview,
   getRun,
   runEventsUrl,
   RunDetail,
@@ -61,6 +62,15 @@ const STATUS_LABELS: Record<string, string> = {
   max_turns_reached: '达到轮次上限',
   cancelled: '已取消',
 }
+
+const EEG_STAGES = [
+  ['recording', '数据检查'],
+  ['continuous', '推荐配置 / 连续预处理'],
+  ['ica', 'ICA 审阅'],
+  ['epoch', 'Epoch 审阅'],
+  ['analysis', 'ERP / TFR'],
+  ['report', '报告'],
+] as const
 
 type ConnectionState = 'connecting' | 'live' | 'reconnecting' | 'polling' | 'settled'
 
@@ -109,6 +119,14 @@ function observationBody(step: RunDetail['steps'][number]) {
   }
 }
 
+function recommendationRows(proposal: Record<string, unknown>) {
+  return Object.entries(proposal).filter(([, value]) => {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return false
+    return 'value' in (value as Record<string, unknown>)
+      && 'rationale' in (value as Record<string, unknown>)
+  })
+}
+
 export default function RunWorkspacePage() {
   const { runId = '' } = useParams()
   const [detail, setDetail] = useState<RunDetail | null>(null)
@@ -117,6 +135,8 @@ export default function RunWorkspacePage() {
   const [actionError, setActionError] = useState('')
   const [connection, setConnection] = useState<ConnectionState>('connecting')
   const [busyActions, setBusyActions] = useState<string[]>([])
+  const [reviewSelections, setReviewSelections] = useState<Record<string, string[]>>({})
+  const [reviewOverrides, setReviewOverrides] = useState<Record<string, string>>({})
   const refreshSequence = useRef(0)
   const pendingActions = useRef(new Set<string>())
 
@@ -250,6 +270,20 @@ export default function RunWorkspacePage() {
   )
   const anyActionBusy = busyActions.length > 0
 
+  const submitReview = (review: NonNullable<RunDetail['reviews']>[number], decision: 'approve' | 'reject') => {
+    const selected = reviewSelections[review.review_id] ?? review.selected_candidate_ids
+    let overrides: Record<string, unknown> = review.config_overrides
+    const rawOverrides = reviewOverrides[review.review_id]
+    if (rawOverrides?.trim()) {
+      const parsed = JSON.parse(rawOverrides)
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error('高级参数覆盖必须是 JSON 对象')
+      }
+      overrides = parsed as Record<string, unknown>
+    }
+    return decideReview(runId, review, decision, selected, overrides)
+  }
+
   if (!runId) {
     return <div>
       <PageHeader
@@ -295,6 +329,79 @@ export default function RunWorkspacePage() {
       <div className="card"><strong>{detail.active_skills.length}</strong><span>已激活 Skills</span></div>
       <div className="card"><strong>{detail.artifacts.length}</strong><span>Artifacts</span></div>
     </div>
+
+    <section className="card run-card">
+      <div className="card-header compact"><div><span className="eyebrow">EEG Pipeline</span><h2>分阶段分析工作台</h2></div></div>
+      <div className="stage-strip">
+        {EEG_STAGES.map(([key, label]) => {
+          const reviewed = (detail.reviews ?? []).some(item => item.kind === key && item.status === 'approved')
+          const pending = (detail.reviews ?? []).some(item => item.kind === key && item.status === 'pending')
+          const derived = (detail.dataset_versions ?? []).some(item => item.stage.startsWith(key))
+          return <div className={`stage-item ${derived || reviewed ? 'done' : pending ? 'pending' : ''}`} key={key}>
+            <span>{derived || reviewed ? '✓' : pending ? '!' : '○'}</span>{label}
+          </div>
+        })}
+      </div>
+      {(detail.reviews ?? []).filter(item => item.status === 'pending').map(review =>
+        <div className="review-card" key={review.review_id}>
+          <div className="review-card-content">
+            <strong>{review.kind.toUpperCase()} 待确认</strong>
+            <p>配置哈希：{review.proposal_hash.slice(0, 12)}…</p>
+            {recommendationRows(review.proposal).length > 0
+              ? <div className="recommendation-grid">
+                {recommendationRows(review.proposal).map(([name, raw]) => {
+                  const item = raw as Record<string, unknown>
+                  return <article key={name}>
+                    <span className="mono">{name}</span>
+                    <strong>{formatJson(item.value)}</strong>
+                    <p>{String(item.rationale)}</p>
+                    <small>置信度 {Math.round(Number(item.confidence) * 100)}% · 备选 {formatJson(item.alternatives)}</small>
+                  </article>
+                })}
+              </div>
+              : <pre className="json-block">{formatJson(review.proposal)}</pre>}
+            {review.candidate_ids.length > 0 && ['continuous', 'ica', 'epoch'].includes(review.kind) &&
+              <fieldset className="candidate-review">
+                <legend>选择最终要剔除的候选（默认一个也不剔除）</legend>
+                {review.candidate_ids.map(candidate => {
+                  const selected = reviewSelections[review.review_id] ?? review.selected_candidate_ids
+                  return <label key={candidate}>
+                    <input
+                      type="checkbox"
+                      checked={selected.includes(candidate)}
+                      onChange={event => setReviewSelections(current => {
+                        const existing = current[review.review_id] ?? review.selected_candidate_ids
+                        return {
+                          ...current,
+                          [review.review_id]: event.target.checked
+                            ? [...existing, candidate]
+                            : existing.filter(item => item !== candidate),
+                        }
+                      })}
+                    />
+                    <span>{candidate}</span>
+                  </label>
+                })}
+              </fieldset>}
+            {review.kind === 'continuous' && <label className="review-overrides">
+              <span>高级参数覆盖（JSON，可留空）</span>
+              <textarea
+                value={reviewOverrides[review.review_id] ?? ''}
+                onChange={event => setReviewOverrides(current => ({
+                  ...current,
+                  [review.review_id]: event.target.value,
+                }))}
+                placeholder={'例如 {"analysis_lowpass_hz": 40, "asr_enabled": false}'}
+              />
+            </label>}
+          </div>
+          <div className="topbar-actions">
+            <button disabled={anyActionBusy} onClick={() => void act(`review:${review.review_id}:reject`, () => submitReview(review, 'reject'))}>拒绝</button>
+            <button className="primary-button" disabled={anyActionBusy} onClick={() => void act(`review:${review.review_id}:approve`, () => submitReview(review, 'approve'))}>确认方案</button>
+          </div>
+        </div>,
+      )}
+    </section>
 
     <section className="card run-card">
       <div className="card-header compact"><div><span className="eyebrow">Objective</span><h2>分析目标</h2></div></div>

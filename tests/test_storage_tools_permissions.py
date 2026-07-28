@@ -2,23 +2,33 @@ from __future__ import annotations
 
 import asyncio
 from pathlib import Path
+from typing import cast
 
 import pytest
 from pydantic import BaseModel, ConfigDict
 
 from eeg_agent.domain import (
     Artifact,
+    DatasetStage,
+    DatasetVersion,
+    Observation,
     ObservationStatus,
     PermissionDecision,
     PermissionLevel,
     PermissionScope,
     PlanAction,
     PlannerDecision,
+    ReviewDecisionInput,
+    ReviewKind,
+    ReviewRequest,
+    ReviewStatus,
     RiskLevel,
     RunGoal,
     RunRecord,
     RunStatus,
     ToolSpec,
+    VisionConsent,
+    VisualEvidenceRef,
 )
 from eeg_agent.domain.models import utc_now
 from eeg_agent.permissions import PermissionCheckKind, PermissionManager, hash_tool_input
@@ -31,6 +41,14 @@ from eeg_agent.tools import (
     ToolExecutor,
     ToolRegistry,
     WriteArtifactTool,
+    require_approved_review,
+)
+from eeg_agent.tools.matlab import MatlabRunner
+from eeg_agent.tools.workbench import (
+    RecommendAnalysisConfigInput,
+    RecommendAnalysisConfigTool,
+    RenderEegWindowTool,
+    build_workbench_tools,
 )
 from eeg_agent.workspace import WorkspaceError, WorkspaceManager
 
@@ -145,7 +163,7 @@ def plan(tool_name: str) -> PlannerDecision:
 @pytest.mark.asyncio
 async def test_repository_lifecycle_and_restart(repository: Repository) -> None:
     run = await make_run(repository)
-    assert await repository.schema_version() == 2
+    assert await repository.schema_version() == 3
     await repository.set_run_status(run.run_id, RunStatus.QUEUED)
     await repository.set_run_status(run.run_id, RunStatus.RUNNING)
     assert await repository.mark_active_runs_interrupted() == 1
@@ -163,6 +181,266 @@ async def test_repository_lifecycle_and_restart(repository: Repository) -> None:
             RunStatus.RUNNING,
             expected={RunStatus.CREATED},
         )
+
+
+@pytest.mark.asyncio
+async def test_dataset_review_and_visual_gate_lifecycle(
+    repository: Repository, tmp_path: Path
+) -> None:
+    run = await make_run(repository)
+    workspace = WorkspaceManager(tmp_path / "runs")
+    workspace.ensure_run(run.run_id)
+    version = DatasetVersion(
+        version_id="version_one",
+        run_id=run.run_id,
+        stage=DatasetStage.INSPECTED,
+        profile_name="generic",
+        config_hash="a" * 64,
+        source_hashes={"uploads/a.set": "b" * 64},
+        created_at=utc_now(),
+    )
+    assert await repository.add_dataset_version(version) == version
+    assert await repository.get_dataset_version(version.version_id) == version
+    assert await repository.list_dataset_versions(run.run_id) == [version]
+    with pytest.raises(NotFoundError):
+        await repository.get_dataset_version("missing")
+
+    review = ReviewRequest(
+        review_id="review_one",
+        run_id=run.run_id,
+        kind=ReviewKind.ICA,
+        proposal_hash="c" * 64,
+        parent_version_id=version.version_id,
+        proposal={"remove": ["ic_1"]},
+        candidate_ids=["ic_1"],
+        created_at=utc_now(),
+    )
+    await repository.create_review(review)
+    assert await repository.get_review(review.review_id) == review
+    assert await repository.list_reviews(run.run_id, status=ReviewStatus.PENDING) == [review]
+    pending_context = ToolContext(
+        run_id=run.run_id,
+        step_id="step_pending",
+        repository=repository,
+        workspace=workspace,
+    )
+    with pytest.raises(WorkspaceError, match="not been approved"):
+        await require_approved_review(
+            pending_context,
+            review_id=review.review_id,
+            proposal_hash=review.proposal_hash,
+            parent_version_id=version.version_id,
+            kind=ReviewKind.ICA,
+        )
+    with pytest.raises(StateConflictError, match="changed"):
+        await repository.decide_review(
+            review.review_id,
+            ReviewDecisionInput(decision="approve", proposal_hash="d" * 64),
+        )
+    with pytest.raises(StateConflictError, match="unknown"):
+        await repository.decide_review(
+            review.review_id,
+            ReviewDecisionInput(
+                decision="approve",
+                proposal_hash=review.proposal_hash,
+                selected_candidate_ids=["ic_9"],
+            ),
+        )
+    approved = await repository.decide_review(
+        review.review_id,
+        ReviewDecisionInput(
+            decision="approve",
+            proposal_hash=review.proposal_hash,
+            selected_candidate_ids=["ic_1"],
+        ),
+    )
+    assert approved.status is ReviewStatus.APPROVED
+    context = ToolContext(
+        run_id=run.run_id,
+        step_id="step_test",
+        repository=repository,
+        workspace=workspace,
+    )
+    assert (
+        await require_approved_review(
+            context,
+            review_id=review.review_id,
+            proposal_hash=review.proposal_hash,
+            parent_version_id=version.version_id,
+            kind=ReviewKind.ICA,
+        )
+    ).selected_candidate_ids == ["ic_1"]
+    with pytest.raises(WorkspaceError, match="stale"):
+        await require_approved_review(
+            context,
+            review_id=review.review_id,
+            proposal_hash="e" * 64,
+            parent_version_id=version.version_id,
+            kind=ReviewKind.ICA,
+        )
+    with pytest.raises(WorkspaceError, match="run and stage"):
+        await require_approved_review(
+            context,
+            review_id=review.review_id,
+            proposal_hash=review.proposal_hash,
+            parent_version_id=version.version_id,
+            kind=ReviewKind.EPOCH,
+        )
+    with pytest.raises(WorkspaceError, match="different parent"):
+        await require_approved_review(
+            context,
+            review_id=review.review_id,
+            proposal_hash=review.proposal_hash,
+            parent_version_id=None,
+            kind=ReviewKind.ICA,
+        )
+
+    visual = VisualEvidenceRef(
+        visual_id="visual_one",
+        run_id=run.run_id,
+        source_kind="artifact",
+        source_id="artifact_one",
+        relative_path="artifacts/qc.png",
+        sha256="f" * 64,
+        media_type="image/png",
+        description="QC",
+        created_at=utc_now(),
+    )
+    await repository.add_visual_evidence(visual)
+    selected = await repository.select_visual_evidence(run.run_id, [visual.visual_id])
+    assert selected[0].selected
+    with pytest.raises(StateConflictError):
+        await repository.select_visual_evidence(run.run_id, ["x"] * 5)
+    consent = VisionConsent(
+        run_id=run.run_id,
+        profile_id="profile_one",
+        source_kinds={"artifact"},
+        granted_at=utc_now(),
+    )
+    assert await repository.grant_vision_consent(consent) == consent
+    assert await repository.get_vision_consent(run.run_id) == consent
+
+
+@pytest.mark.asyncio
+async def test_recommendation_is_data_driven_and_creates_review(
+    repository: Repository, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    run = await make_run(repository)
+    workspace = WorkspaceManager(tmp_path / "runs")
+    workspace.ensure_run(run.run_id)
+    context = ToolContext(
+        run_id=run.run_id,
+        step_id="step_recommend",
+        repository=repository,
+        workspace=workspace,
+    )
+    tool = RecommendAnalysisConfigTool()
+
+    async def inspection(_context: ToolContext, _path: str) -> dict[str, object]:
+        return {
+            "sampling_rate": 100.0,
+            "channel_location_status": "missing",
+            "reference": "Cz",
+            "event_types": ["S  1", "S  2"],
+        }
+
+    monkeypatch.setattr(tool, "_inspection", inspection)
+    result = await tool.execute(
+        RecommendAnalysisConfigInput(
+            path="uploads/sample.vhdr",
+            analysis_goal="ERP and alpha",
+        ),
+        context,
+    )
+    payload = result.model_dump(mode="json")
+    assert payload["configuration"]["analysis_lowpass_hz"]["value"] == 30.0
+    assert payload["configuration"]["reference"]["value"] == "keep_existing"
+    assert "不会从编号猜测条件" in payload["configuration"]["unresolved_requirements"][0]
+    assert payload["review"]["status"] == "pending"
+    assert workspace.resolve_relative(run.run_id, payload["artifact_path"]).is_file()
+
+    inspection_step = await repository.create_step(
+        run.run_id,
+        PlannerDecision(
+            reasoning_summary="inspect",
+            action=PlanAction.TOOL,
+            tool_name="inspect_eeg_bundle",
+            tool_input={"path": "uploads/observed.set"},
+            risk_level=RiskLevel.LOW,
+        ),
+    )
+    await repository.update_step(
+        inspection_step.step_id,
+        observation=Observation(
+            status=ObservationStatus.SUCCESS,
+            content={"sampling_rate": 250.0},
+        ),
+    )
+    observed = await RecommendAnalysisConfigTool._inspection(context, "uploads/observed.set")
+    assert observed["sampling_rate"] == 250.0
+    with pytest.raises(WorkspaceError, match="successful inspection"):
+        await RecommendAnalysisConfigTool._inspection(context, "uploads/missing.set")
+
+    proposal_tool = next(
+        item
+        for item in build_workbench_tools(cast(MatlabRunner, object()))
+        if item.spec.name == "fit_ica"
+    )
+    assert proposal_tool.spec.name == "fit_ica"
+    assert proposal_tool.spec.permission_level is PermissionLevel.CONFIRM
+    assert {"analysis_path", "ica_path", "parent_version_id"} <= set(
+        proposal_tool.spec.input_schema["required"]
+    )
+
+    from types import SimpleNamespace
+
+    import numpy as np
+
+    import eeg_agent.tools.workbench as workbench
+
+    source = workspace.resolve_relative(run.run_id, "uploads/sample.set")
+    source.write_bytes(b"fixture")
+
+    def fake_info(*_args: object, **_kwargs: object) -> object:
+        return SimpleNamespace(channel_names=["Fz", "Cz"])
+
+    def fake_window(*_args: object, **_kwargs: object) -> object:
+        return SimpleNamespace(
+            data=np.array([[0.0, 1e-6, -1e-6], [0.0, 0.0, 0.0]]),
+            channel_names=["Fz", "Cz"],
+            sampling_rate=100.0,
+        )
+
+    monkeypatch.setattr(workbench, "read_eeg_info", fake_info)
+    monkeypatch.setattr(workbench, "read_eeg_window", fake_window)
+    rendered = await RenderEegWindowTool().execute(
+        workbench.RenderEegWindowInput(path="uploads/sample.set", end_seconds=1),
+        context,
+    )
+    assert rendered.displayed_points == 3
+    assert (await repository.list_visual_evidence(run.run_id))[-1].media_type == "image/png"
+    with pytest.raises(WorkspaceError, match="greater"):
+        await RenderEegWindowTool().execute(
+            workbench.RenderEegWindowInput(
+                path="uploads/sample.set", start_seconds=2, end_seconds=1
+            ),
+            context,
+        )
+    with pytest.raises(WorkspaceError, match="30 seconds"):
+        await RenderEegWindowTool().execute(
+            workbench.RenderEegWindowInput(path="uploads/sample.set", end_seconds=31),
+            context,
+        )
+
+    plot = workspace.artifact_path(run.run_id, "window_test.png")
+    RenderEegWindowTool._plot(
+        plot,
+        np.array([[0.0, 1e-6, -1e-6], [0.0, 0.0, 0.0]]),
+        ["Fz", "Cz"],
+        100.0,
+        1,
+    )
+    assert plot.is_file()
 
 
 @pytest.mark.asyncio

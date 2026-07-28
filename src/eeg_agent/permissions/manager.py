@@ -165,4 +165,4 @@ class PermissionManager:
 def _auto_permission_enabled(run: RunRecord) -> bool:
     """Return whether this persisted run explicitly chose user-facing auto approval."""
 
-    return run.goal.constraints.get("permission_mode") == "auto"
+    return run.goal.constraints.permission_mode == "auto"

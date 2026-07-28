@@ -21,20 +21,20 @@ from .builtins import ToolInput
 
 
 def clean_rawdata_version_at_least(version: str) -> bool:
-    """Compare Clean Rawdata's historical `2.91` label as the 2.9.1 maintenance release."""
+    """Recognize the two Clean Rawdata versioning schemes used in the wild.
+
+    The maintained plugin reports ``2.11`` while older installations used
+    ``2.9.1``/``2.91``.  Capability checks still happen at runtime in MATLAB;
+    this parser only rejects clearly older or unidentified installations.
+    """
 
     pieces = version.split(".")
-    if len(pieces) not in {2, 3} or any(not piece.isdigit() for piece in pieces):
+    if len(pieces) not in {2, 3} or not all(piece.isdigit() for piece in pieces):
         return False
-    numbers = tuple(int(piece) for piece in pieces)
-    normalized: tuple[int, int, int]
-    if len(numbers) == 2 and numbers == (2, 91):
-        normalized = (2, 9, 1)
-    elif len(numbers) == 2:
-        normalized = (numbers[0], numbers[1], 0)
-    else:
-        normalized = (numbers[0], numbers[1], numbers[2])
-    return normalized >= (2, 9, 1)
+    values = tuple(int(piece) for piece in pieces)
+    if len(values) == 2:
+        return values[0] > 2 or (values[0] == 2 and values[1] >= 11)
+    return values >= (2, 9, 1)
 
 
 def clean_rawdata_root_is_supported(root: Path | None) -> bool:
@@ -85,6 +85,9 @@ class MatlabRunner:
     _batch_command = "addpath(getenv('EEG_AGENT_MATLAB_SCRIPTS')); eeg_agent_inspect_from_env"
     _preprocess_batch_command = (
         "addpath(getenv('EEG_AGENT_MATLAB_SCRIPTS')); eeg_agent_preprocess_continuous_from_env"
+    )
+    _workbench_batch_command = (
+        "addpath(getenv('EEG_AGENT_MATLAB_SCRIPTS')); eeg_agent_workbench_from_env"
     )
 
     def __init__(
@@ -143,6 +146,34 @@ class MatlabRunner:
             raise RuntimeError("MATLAB completed without producing the preprocessing result JSON")
         return result_path
 
+    async def workbench(
+        self,
+        action: str,
+        config_path: Path,
+        staging_dir: Path,
+        *,
+        timeout_seconds: float | None = None,
+    ) -> Path:
+        """Run one audited workbench action and return its structured result."""
+
+        result_path = staging_dir / "workbench_result.json"
+        environment = self._environment(
+            {
+                "EEG_AGENT_WORKBENCH_ACTION": action,
+                "EEG_AGENT_WORKBENCH_CONFIG": str(config_path),
+                "EEG_AGENT_WORKBENCH_STAGING": str(staging_dir),
+                "EEG_AGENT_WORKBENCH_RESULT": str(result_path),
+            }
+        )
+        await self._run(
+            self._workbench_batch_command,
+            environment,
+            timeout_seconds=timeout_seconds,
+        )
+        if not result_path.is_file() or result_path.is_symlink():
+            raise RuntimeError(f"MATLAB action {action} did not produce a result JSON")
+        return result_path
+
     def _environment(self, values: dict[str, str]) -> dict[str, str]:
         environment = os.environ.copy()
         environment.update(self.extra_environment)
@@ -156,7 +187,13 @@ class MatlabRunner:
         environment.update(values)
         return environment
 
-    async def _run(self, batch_command: str, environment: dict[str, str]) -> None:
+    async def _run(
+        self,
+        batch_command: str,
+        environment: dict[str, str],
+        *,
+        timeout_seconds: float | None = None,
+    ) -> None:
         try:
             process = await asyncio.create_subprocess_exec(
                 str(self.executable),
@@ -169,13 +206,12 @@ class MatlabRunner:
         except FileNotFoundError as exc:
             raise RuntimeError(f"MATLAB executable not found: {self.executable}") from exc
         try:
-            stdout, stderr = await asyncio.wait_for(
-                process.communicate(), timeout=self.timeout_seconds
-            )
+            timeout = timeout_seconds or self.timeout_seconds
+            stdout, stderr = await asyncio.wait_for(process.communicate(), timeout=timeout)
         except TimeoutError:
             process.kill()
             await process.communicate()
-            raise RuntimeError(f"MATLAB exceeded {self.timeout_seconds:g} seconds") from None
+            raise RuntimeError(f"MATLAB exceeded {timeout:g} seconds") from None
         if process.returncode != 0:
             detail = (stderr or stdout).decode("utf-8", errors="replace")[-4_000:]
             raise RuntimeError(f"MATLAB exited with code {process.returncode}: {detail}")

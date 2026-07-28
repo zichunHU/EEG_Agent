@@ -16,14 +16,12 @@ from eeg_agent.runtime import RunEngine, RunManager
 from eeg_agent.skills import SkillRegistry
 from eeg_agent.storage import Repository
 from eeg_agent.tools import (
-    ErpAnalysisTool,
-    InspectEegDatasetTool,
     MatlabRunner,
     ParseResultTableTool,
-    PreprocessContinuousEegTool,
     ToolExecutor,
     ToolRegistry,
     build_builtin_tools,
+    build_workbench_tools,
 )
 from eeg_agent.uploads import UploadService
 from eeg_agent.workspace import WorkspaceManager
@@ -58,20 +56,22 @@ class AppContainer:
 def build_container(settings: Settings, model: ModelClient | None = None) -> AppContainer:
     repository = Repository(settings.database_path)
     workspace = WorkspaceManager(settings.runs_dir)
+    clean_rawdata_root = settings.clean_rawdata_root
+    if clean_rawdata_root is None and settings.eeglab_root is not None:
+        discovered = settings.eeglab_root / "plugins" / "clean_rawdata"
+        clean_rawdata_root = discovered if discovered.is_dir() else None
     matlab_runner = MatlabRunner(
         executable=settings.matlab_executable,
         eeglab_root=settings.eeglab_root,
         scripts_dir=settings.matlab_scripts_dir,
-        clean_rawdata_root=settings.clean_rawdata_root,
+        clean_rawdata_root=clean_rawdata_root,
         timeout_seconds=settings.matlab_timeout_seconds,
     )
     registry = ToolRegistry(
         [
             *build_builtin_tools(),
+            *build_workbench_tools(matlab_runner),
             ParseResultTableTool(),
-            InspectEegDatasetTool(matlab_runner),
-            PreprocessContinuousEegTool(matlab_runner),
-            ErpAnalysisTool(),
         ]
     )
     skills = SkillRegistry.load(

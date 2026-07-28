@@ -25,9 +25,15 @@ from eeg_agent.domain import (
     CapabilityStatus,
     EventType,
     PermissionLevel,
+    ReviewDecisionInput,
+    ReviewRequest,
+    ReviewStatus,
     RunStatus,
     UploadedFile,
+    VisionConsent,
+    VisualEvidenceRef,
 )
+from eeg_agent.domain.models import utc_now
 from eeg_agent.eeg import EegParseError, read_eeg_info, read_eeg_window
 from eeg_agent.models import (
     UNSET_API_KEY,
@@ -54,12 +60,15 @@ from .schemas import (
     ModelProfilePublic,
     ModelProfileWrite,
     PermissionDecisionRequest,
+    ReviewDecisionRequest,
     RunCreateRequest,
     RunDeleteRequest,
     RunDeleteResponse,
     RunDetail,
     UploadResponse,
     UserInputAnswer,
+    VisionConsentRequest,
+    VisualSelectionRequest,
 )
 
 
@@ -155,6 +164,18 @@ def _install_exception_handlers(app: FastAPI) -> None:
 
 def _install_routes(app: FastAPI, container: AppContainer) -> None:
     async def model_catalog() -> ModelProfileCatalog:
+        changed = await container.model_profiles.reload_if_changed()
+        if changed and not container.model_overridden:
+            async def activate_reloaded_profile() -> None:
+                active_id = container.model_profiles.active_profile_id
+                profile = (
+                    await container.model_profiles.get(active_id)
+                    if active_id is not None
+                    else None
+                )
+                await container.model.activate(profile)
+
+            await container.manager.apply_model_change(activate_reloaded_profile)
         profiles = await container.model_profiles.list_profiles()
         active_id = container.model_profiles.active_profile_id
         return ModelProfileCatalog(
@@ -241,6 +262,56 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
     @app.get("/api/runs/{run_id}", response_model=RunDetail)
     async def get_run(run_id: str) -> RunDetail:
         return await _run_detail(container, run_id)
+
+    @app.get(
+        "/api/runs/{run_id}/reviews/pending",
+        response_model=list[ReviewRequest],
+    )
+    async def pending_reviews(run_id: str) -> list[ReviewRequest]:
+        await container.repository.get_run(run_id)
+        return await container.repository.list_reviews(run_id, status=ReviewStatus.PENDING)
+
+    @app.post(
+        "/api/runs/{run_id}/reviews/{review_id}",
+        response_model=ReviewRequest,
+    )
+    async def decide_review(
+        run_id: str,
+        review_id: str,
+        request: ReviewDecisionRequest,
+    ) -> ReviewRequest:
+        review = await container.repository.get_review(review_id)
+        if review.run_id != run_id:
+            raise NotFoundError(f"Review not found in run: {review_id}")
+        return await container.manager.decide_review(
+            review_id,
+            ReviewDecisionInput.model_validate(request),
+        )
+
+    @app.post(
+        "/api/runs/{run_id}/visual-evidence/select",
+        response_model=list[VisualEvidenceRef],
+    )
+    async def select_visual_evidence(
+        run_id: str, request: VisualSelectionRequest
+    ) -> list[VisualEvidenceRef]:
+        await container.repository.get_run(run_id)
+        return await container.repository.select_visual_evidence(run_id, request.visual_ids)
+
+    @app.post(
+        "/api/runs/{run_id}/vision-consent",
+        response_model=VisionConsent,
+    )
+    async def grant_vision_consent(run_id: str, request: VisionConsentRequest) -> VisionConsent:
+        await container.repository.get_run(run_id)
+        return await container.repository.grant_vision_consent(
+            VisionConsent(
+                run_id=run_id,
+                profile_id=request.profile_id,
+                source_kinds=request.source_kinds,
+                granted_at=utc_now(),
+            )
+        )
 
     @app.post("/api/runs/{run_id}/uploads", response_model=UploadResponse)
     async def upload_files(
@@ -453,6 +524,20 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
                     "descriptive peak detection, and traceable ERP artifacts are enabled."
                 ),
             ),
+            CapabilityStatus(
+                name="vision_analysis",
+                status=(
+                    CapabilityAvailability.AVAILABLE
+                    if "image" in container.model.status.verified_input_modalities
+                    else CapabilityAvailability.UNCONFIGURED
+                ),
+                detail=(
+                    "The active profile passed a real image test; "
+                    "run-local consent is still required."
+                    if "image" in container.model.status.verified_input_modalities
+                    else "Enable image input and pass the profile's real vision connection test."
+                ),
+            ),
         ]
         deferred = [
             CapabilityStatus(
@@ -460,7 +545,7 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
                 status=CapabilityAvailability.UNAVAILABLE,
                 detail="Deferred by the v0.1 harness scope.",
             )
-            for name in ("rag", "vision_analysis", "model_fine_tuning", "pdf_export")
+            for name in ("rag", "model_fine_tuning", "pdf_export")
         ]
         return [*available, *deferred]
 
@@ -494,6 +579,7 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
             max_tokens=request.max_tokens,
             timeout_seconds=request.timeout_seconds,
             retries=request.retries,
+            input_modalities=request.input_modalities,
         )
         return ModelProfilePublic.model_validate(
             profile.public_dict(active_profile_id=container.model_profiles.active_profile_id)
@@ -529,6 +615,7 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
                 max_tokens=request.max_tokens,
                 timeout_seconds=request.timeout_seconds,
                 retries=request.retries,
+                input_modalities=request.input_modalities,
             )
             if profile_id == container.model_profiles.active_profile_id:
                 await container.model.activate(profile)
@@ -561,13 +648,28 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
             retries=profile.retries,
         )
         try:
-            result = await client.test_connection()
+            result = await client.test_connection(
+                require_vision="image" in profile.input_modalities
+            )
         finally:
             await client.close()
+        verified = set(result.tested_modalities)
+
+        async def persist_verification() -> None:
+            updated = await container.model_profiles.mark_verified(profile_id, verified)
+            if profile_id == container.model_profiles.active_profile_id:
+                await container.model.activate(updated)
+
+        if profile_id == container.model_profiles.active_profile_id:
+            await container.manager.apply_model_change(persist_verification)
+        else:
+            await persist_verification()
         return ModelConnectionTestResponse(
             model=result.model,
             latency_ms=result.latency_ms,
             token_parameter=result.token_parameter,
+            tested_modalities=list(result.tested_modalities),
+            vision_verified=result.vision_verified,
         )
 
     @app.get("/api/model-profiles/{profile_id}/models", response_model=ModelListResponse)
@@ -671,6 +773,10 @@ async def _run_detail(container: AppContainer, run_id: str) -> RunDetail:
         artifacts=await container.repository.list_artifacts(run_id),
         active_skills=await container.repository.list_active_skills(run_id),
         steps=await container.repository.list_steps(run_id),
+        dataset_versions=await container.repository.list_dataset_versions(run_id),
+        reviews=await container.repository.list_reviews(run_id),
+        visual_evidence=await container.repository.list_visual_evidence(run_id),
+        vision_consent=await container.repository.get_vision_consent(run_id),
     )
 
 
@@ -707,11 +813,12 @@ async def _inspection_metadata(
         (
             artifact
             for artifact in artifacts
-            if artifact.relative_path.endswith("/eeg_dataset_summary.json")
+            if artifact.relative_path.startswith("artifacts/eeg_dataset_summary_")
+            and artifact.relative_path.endswith(".json")
             and artifact.created_by_step
             and any(
                 step.step_id == artifact.created_by_step
-                and step.plan.tool_name == "inspect_eeg_dataset"
+                and step.plan.tool_name == "inspect_eeg_bundle"
                 and step.plan.tool_input.get("path") == uploaded.relative_path
                 for step in steps
             )

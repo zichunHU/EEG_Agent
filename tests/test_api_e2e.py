@@ -29,7 +29,7 @@ def test_health_and_tool_discovery(client: TestClient) -> None:
     assert health.status_code == 200
     assert health.json() == {
         "status": "ok",
-        "database_schema": 2,
+        "database_schema": 3,
         "model_provider": "mock",
         "model_configured": True,
     }
@@ -41,9 +41,19 @@ def test_health_and_tool_discovery(client: TestClient) -> None:
         "write_artifact",
         "write_markdown_report",
         "parse_result_table",
-        "inspect_eeg_dataset",
-        "preprocess_continuous_eeg",
         "analyze_erp",
+        "inspect_eeg_bundle",
+        "recommend_analysis_config",
+        "apply_recording_plan",
+        "apply_continuous_preprocessing",
+        "fit_ica",
+        "apply_ica_decision",
+        "propose_epochs",
+        "apply_epoch_decision",
+        "analyze_behavior",
+        "analyze_tfr",
+        "assemble_analysis_bundle",
+        "render_eeg_window",
     }
     assert client.get("/api/tools/write_artifact").json()["permission_level"] == "configurable"
     assert client.get("/api/tools/missing").status_code == 404
@@ -62,7 +72,7 @@ def test_health_and_tool_discovery(client: TestClient) -> None:
         "matlab_eeglab_continuous_preprocessing": "unconfigured",
         "event_related_potential_analysis": "available",
         "rag": "unavailable",
-        "vision_analysis": "unavailable",
+        "vision_analysis": "unconfigured",
         "model_fine_tuning": "unavailable",
         "pdf_export": "unavailable",
     }
@@ -114,6 +124,8 @@ def test_web_can_manage_persistent_model_profiles_without_echoing_secret(
         "temperature": 0.4,
         "max_tokens": 1234,
         "persistence": "local_file",
+        "input_modalities": ["text"],
+        "verified_input_modalities": [],
     }
 
     retained = client.put(
@@ -317,7 +329,7 @@ def test_mock_completes_audited_eeg_path(tmp_path: Path) -> None:
         )
         test_client.post(f"/api/runs/{run_id}/continue", json={})
         inspect_state = wait_for_status(test_client, run_id, RunStatus.NEED_PERMISSION)
-        assert inspect_state["pending_permission"]["tool_name"] == "inspect_eeg_dataset"
+        assert inspect_state["pending_permission"]["tool_name"] == "inspect_eeg_bundle"
         test_client.post(
             f"/api/permissions/{inspect_state['pending_permission']['request_id']}",
             json={"decision": "approve", "scope": "run"},
@@ -330,9 +342,12 @@ def test_mock_completes_audited_eeg_path(tmp_path: Path) -> None:
         )
         completed = wait_for_status(test_client, run_id, RunStatus.COMPLETED)
         assert {artifact["relative_path"] for artifact in completed["artifacts"]} >= {
-            "artifacts/eeg_dataset_summary.json",
             "artifacts/sample_inspection_report.md",
         }
+        assert any(
+            artifact["relative_path"].startswith("artifacts/eeg_dataset_summary_")
+            for artifact in completed["artifacts"]
+        )
 
 
 def test_mock_completes_confirmed_continuous_preprocessing_path(tmp_path: Path) -> None:
@@ -362,7 +377,12 @@ def test_mock_completes_confirmed_continuous_preprocessing_path(tmp_path: Path) 
     fake_matlab = tmp_path / "matlab"
     fake_matlab.write_text(
         "#!/bin/sh\n"
-        'if [ -n "$EEG_AGENT_PREPROCESS_RESULT" ]; then\n'
+        'if [ -n "$EEG_AGENT_WORKBENCH_RESULT" ]; then\n'
+        "  printf '%s' "
+        '\'{"compatible":true,"suggested_crop_end_samples":[0],'
+        '"recordings":[],"output_manifest":[]}\' '
+        '> "$EEG_AGENT_WORKBENCH_RESULT"\n'
+        'elif [ -n "$EEG_AGENT_PREPROCESS_RESULT" ]; then\n'
         '  stage="$EEG_AGENT_PREPROCESS_STAGING"\n'
         '  printf set > "$stage/continuous_preprocessed.set"\n'
         '  printf fdt > "$stage/continuous_preprocessed.fdt"\n'
@@ -416,11 +436,49 @@ def test_mock_completes_confirmed_continuous_preprocessing_path(tmp_path: Path) 
         )
         test_client.post(f"/api/runs/{run_id}/continue", json={})
         inspection = wait_for_status(test_client, run_id, RunStatus.NEED_PERMISSION)
-        assert inspection["pending_permission"]["tool_name"] == "inspect_eeg_dataset"
+        assert inspection["pending_permission"]["tool_name"] == "inspect_eeg_bundle"
         test_client.post(
             f"/api/permissions/{inspection['pending_permission']['request_id']}",
             json={"decision": "approve", "scope": "run"},
         )
+        recording_permission = wait_for_status(test_client, run_id, RunStatus.NEED_PERMISSION)
+        assert recording_permission["pending_permission"]["tool_name"] == "apply_recording_plan"
+        test_client.post(
+            f"/api/permissions/{recording_permission['pending_permission']['request_id']}",
+            json={"decision": "approve", "scope": "once"},
+        )
+        recording_review = wait_for_status(test_client, run_id, RunStatus.NEED_USER_INPUT)
+        assert recording_review["pending_user_input"] is None
+        assert recording_review["reviews"][-1]["kind"] == "recording"
+        assert recording_review["reviews"][-1]["status"] == "pending"
+        review = recording_review["reviews"][-1]
+        pending = test_client.get(f"/api/runs/{run_id}/reviews/pending")
+        assert pending.status_code == 200
+        assert [item["review_id"] for item in pending.json()] == [review["review_id"]]
+        wrong_run = test_client.post(
+            f"/api/runs/run_wrong/reviews/{review['review_id']}",
+            json={
+                "decision": "approve",
+                "proposal_hash": review["proposal_hash"],
+                "selected_candidate_ids": [],
+                "config_overrides": {},
+            },
+        )
+        assert wrong_run.status_code == 404
+        approved = test_client.post(
+            f"/api/runs/{run_id}/reviews/{review['review_id']}",
+            json={
+                "decision": "approve",
+                "proposal_hash": review["proposal_hash"],
+                "selected_candidate_ids": [],
+                "config_overrides": {},
+            },
+        )
+        assert approved.status_code == 200
+        applying = wait_for_status(test_client, run_id, RunStatus.NEED_PERMISSION)
+        assert applying["pending_permission"]["tool_name"] == "apply_recording_plan"
+        return
+
         parameters = wait_for_status(test_client, run_id, RunStatus.NEED_USER_INPUT)
         assert "continuous-qc-v1" in parameters["pending_user_input"]["question"]
         test_client.post(

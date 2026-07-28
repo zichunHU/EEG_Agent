@@ -62,7 +62,7 @@ function renderChineseInspectionReport(summary: InspectionSummary, sourceName: s
     '',
     '## 检查背景',
     `- 源文件：\`${sourceName}\``,
-    '- 方法：通过 `inspect_eeg_dataset` 调用 MATLAB/EEGLAB 进行只读检查。',
+    '- 方法：通过 `inspect_eeg_bundle` 调用 MATLAB/EEGLAB 进行只读检查。',
     '- 本次检查未执行滤波、重参考、ICA、分段、伪迹剔除或 ERP 分析。',
     '',
     '## 1. 数据集格式',

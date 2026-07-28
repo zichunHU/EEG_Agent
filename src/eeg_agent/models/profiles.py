@@ -7,7 +7,7 @@ import json
 import os
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Final
+from typing import Any, Final, Literal
 from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, SecretStr
@@ -28,6 +28,9 @@ class ModelProfile(BaseModel):
     max_tokens: int = Field(ge=1, le=384_000)
     timeout_seconds: float = Field(gt=0, le=600)
     retries: int = Field(ge=1, le=10)
+    input_modalities: set[Literal["text", "image"]] = {"text"}
+    verified_modalities: set[Literal["text", "image"]] = Field(default_factory=set)
+    last_verified_at: datetime | None = None
     created_at: datetime
     updated_at: datetime
 
@@ -46,6 +49,9 @@ class ModelProfile(BaseModel):
             "max_tokens": self.max_tokens,
             "timeout_seconds": self.timeout_seconds,
             "retries": self.retries,
+            "input_modalities": sorted(self.input_modalities),
+            "verified_modalities": sorted(self.verified_modalities),
+            "last_verified_at": self.last_verified_at,
             "is_active": self.profile_id == active_profile_id,
             "created_at": self.created_at,
             "updated_at": self.updated_at,
@@ -69,6 +75,7 @@ class ModelProfileStore:
         self._active_profile_id: str | None = None
         self._lock = asyncio.Lock()
         self._initialized = False
+        self._persisted_signature: tuple[int, int, int, int] | None = None
 
     @property
     def active_profile_id(self) -> str | None:
@@ -81,6 +88,7 @@ class ModelProfileStore:
             if self.path.is_file():
                 payload = await asyncio.to_thread(self._read_payload)
                 self._load_payload(payload)
+                self._persisted_signature = await asyncio.to_thread(self._path_signature)
             elif self._has_environment_seed():
                 profile = self._profile_from_settings()
                 self._profiles[profile.profile_id] = profile
@@ -88,6 +96,24 @@ class ModelProfileStore:
                     self._active_profile_id = profile.profile_id
                 await asyncio.to_thread(self._write_payload)
             self._initialized = True
+
+    async def reload_if_changed(self) -> bool:
+        """Reload an atomic profile file changed by another local process."""
+
+        async with self._lock:
+            if not self._initialized:
+                raise RuntimeError("Model profile store is not initialized")
+            signature = await asyncio.to_thread(self._path_signature)
+            if signature == self._persisted_signature:
+                return False
+            if signature is None:
+                self._profiles = {}
+                self._active_profile_id = None
+            else:
+                payload = await asyncio.to_thread(self._read_payload)
+                self._load_payload(payload)
+            self._persisted_signature = await asyncio.to_thread(self._path_signature)
+            return True
 
     async def list_profiles(self) -> list[ModelProfile]:
         async with self._lock:
@@ -108,6 +134,7 @@ class ModelProfileStore:
         max_tokens: int,
         timeout_seconds: float,
         retries: int,
+        input_modalities: set[Literal["text", "image"]] | None = None,
     ) -> ModelProfile:
         async with self._lock:
             self._ensure_unique_name(name)
@@ -122,6 +149,8 @@ class ModelProfileStore:
                 max_tokens=max_tokens,
                 timeout_seconds=timeout_seconds,
                 retries=retries,
+                input_modalities=input_modalities or {"text"},
+                verified_modalities=set(),
                 created_at=now,
                 updated_at=now,
             )
@@ -141,6 +170,7 @@ class ModelProfileStore:
         max_tokens: int,
         timeout_seconds: float,
         retries: int,
+        input_modalities: set[Literal["text", "image"]] | None = None,
     ) -> ModelProfile:
         async with self._lock:
             current = self._get(profile_id)
@@ -158,6 +188,9 @@ class ModelProfileStore:
                     "max_tokens": max_tokens,
                     "timeout_seconds": timeout_seconds,
                     "retries": retries,
+                    "input_modalities": input_modalities or current.input_modalities,
+                    "verified_modalities": set(),
+                    "last_verified_at": None,
                     "updated_at": datetime.now(UTC),
                 }
             )
@@ -174,6 +207,26 @@ class ModelProfileStore:
                 )
             del self._profiles[profile_id]
             await asyncio.to_thread(self._write_payload)
+
+    async def mark_verified(
+        self,
+        profile_id: str,
+        modalities: set[Literal["text", "image"]],
+    ) -> ModelProfile:
+        async with self._lock:
+            current = self._get(profile_id)
+            if not modalities <= current.input_modalities:
+                raise StateConflictError("Cannot verify modalities the profile does not declare")
+            updated = current.model_copy(
+                update={
+                    "verified_modalities": modalities,
+                    "last_verified_at": datetime.now(UTC),
+                    "updated_at": datetime.now(UTC),
+                }
+            )
+            self._profiles[profile_id] = updated
+            await asyncio.to_thread(self._write_payload)
+            return updated
 
     async def set_active(self, profile_id: str | None) -> ModelProfile | None:
         async with self._lock:
@@ -208,6 +261,8 @@ class ModelProfileStore:
             max_tokens=self._settings.model_max_tokens,
             timeout_seconds=self._settings.model_timeout_seconds,
             retries=self._settings.model_retries,
+            input_modalities={"text"},
+            verified_modalities=set(),
             created_at=now,
             updated_at=now,
         )
@@ -256,8 +311,21 @@ class ModelProfileStore:
                 os.fsync(handle.fileno())
             os.replace(temporary, self.path)
             self.path.chmod(0o600)
+            self._persisted_signature = self._path_signature()
         finally:
             temporary.unlink(missing_ok=True)
+
+    def _path_signature(self) -> tuple[int, int, int, int] | None:
+        try:
+            metadata = self.path.stat()
+        except FileNotFoundError:
+            return None
+        return (
+            metadata.st_dev,
+            metadata.st_ino,
+            metadata.st_size,
+            metadata.st_mtime_ns,
+        )
 
     @staticmethod
     def _stored_profile(profile: ModelProfile) -> dict[str, Any]:

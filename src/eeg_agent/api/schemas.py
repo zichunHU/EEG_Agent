@@ -11,13 +11,19 @@ from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator, m
 from eeg_agent.domain import (
     AgentStep,
     Artifact,
+    DatasetVersion,
     PermissionDecision,
     PermissionRequest,
     PermissionScope,
+    ReviewDecisionInput,
+    ReviewRequest,
+    RunConstraints,
     RunGoal,
     RunRecord,
     UploadedFile,
     UserInputRequest,
+    VisionConsent,
+    VisualEvidenceRef,
 )
 
 
@@ -28,7 +34,7 @@ class ApiModel(BaseModel):
 class RunCreateRequest(ApiModel):
     goal: str = Field(min_length=1, max_length=10_000)
     audience: str | None = Field(default=None, max_length=500)
-    constraints: dict[str, Any] = Field(default_factory=dict)
+    constraints: RunConstraints = Field(default_factory=RunConstraints)
     max_turns: int = Field(default=20, ge=1, le=100)
     auto_allow_tools: set[str] = Field(default_factory=set)
     permission_mode: Literal["manual", "auto"] = "manual"
@@ -37,7 +43,7 @@ class RunCreateRequest(ApiModel):
         # Keep the execution policy in the persisted run goal rather than in browser state.
         # This also keeps existing SQLite databases compatible: `goal_json` is already
         # an auditable, per-run payload.
-        constraints = {**self.constraints, "permission_mode": self.permission_mode}
+        constraints = self.constraints.model_copy(update={"permission_mode": self.permission_mode})
         return RunGoal(goal=self.goal, audience=self.audience, constraints=constraints)
 
 
@@ -77,6 +83,23 @@ class RunDetail(ApiModel):
     artifacts: list[Artifact] = Field(default_factory=list)
     active_skills: list[str] = Field(default_factory=list)
     steps: list[AgentStep] = Field(default_factory=list)
+    dataset_versions: list[DatasetVersion] = Field(default_factory=list)
+    reviews: list[ReviewRequest] = Field(default_factory=list)
+    visual_evidence: list[VisualEvidenceRef] = Field(default_factory=list)
+    vision_consent: VisionConsent | None = None
+
+
+class ReviewDecisionRequest(ReviewDecisionInput):
+    pass
+
+
+class VisualSelectionRequest(ApiModel):
+    visual_ids: list[str] = Field(default_factory=list, max_length=4)
+
+
+class VisionConsentRequest(ApiModel):
+    profile_id: str = Field(min_length=1, max_length=200)
+    source_kinds: set[Literal["upload", "artifact"]] = Field(min_length=1)
 
 
 class UploadResponse(ApiModel):
@@ -154,6 +177,7 @@ class ModelProfileWrite(ApiModel):
     max_tokens: int = Field(default=8_000, ge=1, le=384_000)
     timeout_seconds: float = Field(default=60.0, gt=0, le=600)
     retries: int = Field(default=3, ge=1, le=10)
+    input_modalities: set[Literal["text", "image"]] = {"text"}
 
     @field_validator("base_url")
     @classmethod
@@ -178,6 +202,9 @@ class ModelProfilePublic(ApiModel):
     max_tokens: int
     timeout_seconds: float
     retries: int
+    input_modalities: list[Literal["text", "image"]]
+    verified_modalities: list[Literal["text", "image"]]
+    last_verified_at: datetime | None = None
     is_active: bool
     created_at: datetime
     updated_at: datetime
@@ -198,6 +225,8 @@ class ModelConnectionTestResponse(ApiModel):
     model: str
     latency_ms: int
     token_parameter: Literal["max_completion_tokens", "max_tokens"]
+    tested_modalities: list[Literal["text", "image"]]
+    vision_verified: bool
 
 
 class ModelListResponse(ApiModel):

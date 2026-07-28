@@ -1,4 +1,6 @@
-# Permit one audited continuous EEG preprocessing profile
+# Superseded: permit one audited continuous EEG preprocessing profile
+
+Status: Superseded by `0004-staged-eeg-workbench.md`.
 
 The harness extends its prior read-only MATLAB boundary with exactly one project-owned preprocessing
 entrypoint: `continuous-qc-v1`. It runs only after a successful inspection of the same upload and a

@@ -27,7 +27,7 @@ type DeleteIntent =
 function analysisType(detail: RunDetail) {
   const goal = detail.run.goal.goal.toLowerCase()
   if (goal.includes('预处理') || goal.includes('preprocess')) return '数据处理'
-  if (detail.steps.some(step => step.plan.tool_name === 'inspect_eeg_dataset')) return 'EEG 数据检查'
+  if (detail.steps.some(step => step.plan.tool_name === 'inspect_eeg_bundle')) return 'EEG 数据检查'
   return '原始信号浏览'
 }
 
@@ -35,8 +35,8 @@ function userStage(detail: RunDetail) {
   if (detail.run.status === 'completed') return '分析完成'
   if (['failed', 'cancelled', 'max_turns_reached'].includes(detail.run.status)) return '分析失败'
   const tool = detail.steps[detail.steps.length - 1]?.plan.tool_name
-  if (tool === 'inspect_eeg_dataset') return '正在检查数据质量'
-  if (tool === 'preprocess_continuous_eeg') return '正在执行 EEGLAB 预处理'
+  if (tool === 'inspect_eeg_bundle') return '正在检查数据质量'
+  if (tool === 'apply_continuous_preprocessing') return '正在执行 EEGLAB 预处理'
   if (tool === 'write_markdown_report' || tool === 'write_artifact') return '正在生成分析结果'
   return detail.run.status === 'created' ? '等待开始分析' : '正在准备分析'
 }

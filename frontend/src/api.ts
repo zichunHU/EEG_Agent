@@ -139,6 +139,22 @@ export interface RunDetail {
   artifacts: Artifact[]
   active_skills: string[]
   steps: AgentStep[]
+  dataset_versions?: Array<{ version_id: string; stage: string; parent_version_id: string | null }>
+  reviews?: ReviewRequest[]
+  visual_evidence?: Array<{ visual_id: string; relative_path: string; selected: boolean }>
+  vision_consent?: { profile_id: string; source_kinds: string[] } | null
+}
+
+export interface ReviewRequest {
+  review_id: string
+  kind: 'recording' | 'continuous' | 'ica' | 'epoch' | 'vision'
+  proposal_hash: string
+  status: 'pending' | 'approved' | 'rejected'
+  proposal: Record<string, unknown>
+  candidate_ids: string[]
+  selected_candidate_ids: string[]
+  config_overrides: Record<string, unknown>
+  feedback: string | null
 }
 
 export interface ToolSpec {
@@ -180,6 +196,8 @@ export interface RuntimeModelStatus {
   temperature: number | null
   max_tokens: number | null
   persistence: 'memory_only' | 'local_file'
+  input_modalities: string[]
+  verified_input_modalities: string[]
 }
 
 export interface ModelProfile {
@@ -192,6 +210,9 @@ export interface ModelProfile {
   max_tokens: number
   timeout_seconds: number
   retries: number
+  input_modalities: Array<'text' | 'image'>
+  verified_modalities: Array<'text' | 'image'>
+  last_verified_at: string | null
   is_active: boolean
   created_at: string
   updated_at: string
@@ -212,6 +233,7 @@ export interface ModelProfileWrite {
   max_tokens: number
   timeout_seconds: number
   retries: number
+  input_modalities: Array<'text' | 'image'>
 }
 
 export interface ModelConnectionTest {
@@ -219,6 +241,31 @@ export interface ModelConnectionTest {
   model: string
   latency_ms: number
   token_parameter: 'max_completion_tokens' | 'max_tokens'
+  tested_modalities: Array<'text' | 'image'>
+  vision_verified: boolean
+}
+
+function normalizeModelProfileCatalog(catalog: ModelProfileCatalog): ModelProfileCatalog {
+  const profiles = (catalog.profiles ?? []).map(profile => ({
+    ...profile,
+    input_modalities: profile.input_modalities?.length
+      ? profile.input_modalities
+      : (['text'] as ModelProfile['input_modalities']),
+    verified_modalities: profile.verified_modalities ?? [],
+    last_verified_at: profile.last_verified_at ?? null,
+  }))
+  return {
+    ...catalog,
+    active_profile_id: catalog.active_profile_id ?? null,
+    profiles,
+    runtime: {
+      ...catalog.runtime,
+      input_modalities: catalog.runtime.input_modalities?.length
+        ? catalog.runtime.input_modalities
+        : ['text'],
+      verified_input_modalities: catalog.runtime.verified_input_modalities ?? [],
+    },
+  }
 }
 
 export interface RunDeleteResult {
@@ -367,12 +414,29 @@ export const decidePermission = (requestId: string, decision: 'approve' | 'rejec
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ decision, scope: decision === 'approve' ? scope ?? 'once' : undefined }),
   })
+export const decideReview = (
+  runId: string,
+  review: ReviewRequest,
+  decision: 'approve' | 'reject',
+  selectedCandidateIds: string[] = review.selected_candidate_ids,
+  configOverrides: Record<string, unknown> = review.config_overrides,
+) => request<ReviewRequest>(`/runs/${runId}/reviews/${review.review_id}`, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    decision,
+    proposal_hash: review.proposal_hash,
+    selected_candidate_ids: selectedCandidateIds,
+    config_overrides: configOverrides,
+  }),
+})
 export const listTools = () => request<ToolSpec[]>('/tools')
 export const listSkills = () => request<SkillSpec[]>('/skills')
 export const getSkill = (name: string) =>
   request<SkillDetail>(`/skills/${encodeURIComponent(name)}`)
 export const listCapabilities = () => request<Capability[]>('/capabilities')
-export const listModelProfiles = () => request<ModelProfileCatalog>('/model-profiles')
+export const listModelProfiles = () =>
+  request<ModelProfileCatalog>('/model-profiles').then(normalizeModelProfileCatalog)
 export const createModelProfile = (body: ModelProfileWrite) =>
   request<ModelProfile>('/model-profiles', {
     method: 'POST',

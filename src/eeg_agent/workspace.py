@@ -31,7 +31,18 @@ ALLOWED_UPLOAD_EXTENSIONS = {
 }
 
 READABLE_TEXT_EXTENSIONS = {".csv", ".json", ".md", ".tsv", ".txt", ".vhdr", ".vmrk"}
-WRITABLE_ARTIFACT_EXTENSIONS = {".fdt", ".json", ".md", ".png", ".set", ".txt"}
+WRITABLE_ARTIFACT_EXTENSIONS = {
+    ".csv",
+    ".fdt",
+    ".jpeg",
+    ".jpg",
+    ".json",
+    ".mat",
+    ".md",
+    ".png",
+    ".set",
+    ".txt",
+}
 
 
 class WorkspaceError(ValueError):

@@ -56,11 +56,11 @@ class MockModelClient:
                 skill_name="eeglab-dataset-inspection",
                 risk_level=RiskLevel.LOW,
             )
-        if not _successful_tool(context, "inspect_eeg_dataset"):
+        if not _successful_tool(context, "inspect_eeg_bundle"):
             return PlannerDecision(
-                reasoning_summary=f"Calling inspect_eeg_dataset on {raw_eeg.original_name} to obtain dataset metadata.",
+                reasoning_summary=f"Calling inspect_eeg_bundle on {raw_eeg.original_name} to obtain dataset metadata.",
                 action=PlanAction.TOOL,
-                tool_name="inspect_eeg_dataset",
+                tool_name="inspect_eeg_bundle",
                 tool_input={"path": raw_eeg.relative_path},
                 expected_observation="A structured EEG dataset summary is generated.",
                 risk_level=RiskLevel.MEDIUM,
@@ -109,11 +109,11 @@ class MockModelClient:
                 skill_name="eeglab-dataset-inspection",
                 risk_level=RiskLevel.LOW,
             )
-        if not _successful_tool(context, "inspect_eeg_dataset"):
+        if not _successful_tool(context, "inspect_eeg_bundle"):
             return PlannerDecision(
                 reasoning_summary="Running the audited read-only EEG dataset inspection first.",
                 action=PlanAction.TOOL,
-                tool_name="inspect_eeg_dataset",
+                tool_name="inspect_eeg_bundle",
                 tool_input={"path": raw_eeg.relative_path},
                 risk_level=RiskLevel.MEDIUM,
             )
@@ -127,30 +127,112 @@ class MockModelClient:
                 skill_name="eeglab-continuous-preprocessing",
                 risk_level=RiskLevel.LOW,
             )
-        if not _successful_tool(context, "preprocess_continuous_eeg"):
-            answered = [
-                request
-                for request in context.user_requests
-                if request.status is UserInputStatus.ANSWERED
-            ]
-            if not answered:
-                return PlannerDecision(
-                    reasoning_summary="Preprocessing requires confirmation of the default profile or JSON overrides.",
-                    action=PlanAction.ASK_USER,
-                    question=(
-                        "回复 default 使用 continuous-qc-v1，或提供 JSON 参数覆盖，"
-                        '例如 {"highpass_hz": 0.5, "reference_mode": "keep_existing"}。'
-                    ),
-                    risk_level=RiskLevel.LOW,
-                )
-            overrides = _parse_overrides(answered[-1].answer or "default")
+        recording_reviews = [
+            review for review in context.reviews if review.kind.value == "recording"
+        ]
+        recording_versions = [
+            version for version in context.dataset_versions if version.stage.value == "recording"
+        ]
+        if not recording_reviews:
             return PlannerDecision(
-                reasoning_summary="Running the fixed MATLAB continuous preprocessing entrypoint.",
+                reasoning_summary="Creating an event-integrity recording proposal before mutation.",
                 action=PlanAction.TOOL,
-                tool_name="preprocess_continuous_eeg",
-                tool_input={"path": raw_eeg.relative_path, **overrides},
+                tool_name="apply_recording_plan",
+                tool_input={"paths": [raw_eeg.relative_path]},
                 risk_level=RiskLevel.MEDIUM,
             )
+        recording_review = recording_reviews[-1]
+        if recording_review.status.value == "approved" and not recording_versions:
+            return PlannerDecision(
+                reasoning_summary="Applying the approved immutable recording proposal.",
+                action=PlanAction.TOOL,
+                tool_name="apply_recording_plan",
+                tool_input={
+                    "paths": list(recording_review.proposal["paths"]),
+                    "review_id": recording_review.review_id,
+                    "proposal_hash": recording_review.proposal_hash,
+                },
+                risk_level=RiskLevel.MEDIUM,
+            )
+        if recording_versions:
+            recording = recording_versions[-1]
+            source = next(
+                item.relative_path
+                for item in recording.artifacts
+                if item.relative_path.endswith(".set")
+            )
+            if not _successful_tool_for_path(context, "inspect_eeg_bundle", source):
+                return PlannerDecision(
+                    reasoning_summary=(
+                        "Inspecting the exact newly derived recording dataset before configuration."
+                    ),
+                    action=PlanAction.TOOL,
+                    tool_name="inspect_eeg_bundle",
+                    tool_input={"path": source},
+                    risk_level=RiskLevel.MEDIUM,
+                )
+            continuous_reviews = [
+                review for review in context.reviews if review.kind.value == "continuous"
+            ]
+            if not continuous_reviews:
+                return PlannerDecision(
+                    reasoning_summary="Generating a data-dependent continuous EEG configuration.",
+                    action=PlanAction.TOOL,
+                    tool_name="recommend_analysis_config",
+                    tool_input={
+                        "path": source,
+                        "parent_version_id": recording.version_id,
+                        "event_mapping": {
+                            "21": "correct_ui",
+                            "22": "semantic_error",
+                            "23": "attribute_error",
+                            "24": "structure_error",
+                            "25": "missing_information",
+                            "201": "correct_response",
+                            "202": "incorrect_response",
+                        },
+                    },
+                    risk_level=RiskLevel.LOW,
+                )
+            continuous_review = continuous_reviews[-1]
+            continuous_versions = [
+                version
+                for version in context.dataset_versions
+                if version.stage.value == "continuous"
+            ]
+            if continuous_review.status.value == "approved" and not continuous_versions:
+                proposal = {
+                    **continuous_review.proposal,
+                    **continuous_review.config_overrides,
+                }
+
+                def recommended(name: str, fallback: Any) -> Any:
+                    value = proposal.get(name, fallback)
+                    return value.get("value", fallback) if isinstance(value, dict) else value
+
+                return PlannerDecision(
+                    reasoning_summary="Applying exactly the approved continuous configuration.",
+                    action=PlanAction.TOOL,
+                    tool_name="apply_continuous_preprocessing",
+                    tool_input={
+                        "path": source,
+                        "parent_version_id": recording.version_id,
+                        "review_id": continuous_review.review_id,
+                        "proposal_hash": continuous_review.proposal_hash,
+                        "analysis_highpass_hz": recommended("analysis_highpass_hz", 0.1),
+                        "analysis_lowpass_hz": recommended("analysis_lowpass_hz", 30.0),
+                        "ica_highpass_hz": recommended("ica_highpass_hz", 1.0),
+                        "ica_lowpass_hz": recommended("ica_lowpass_hz", 30.0),
+                        "reference_mode": recommended("reference", "channels"),
+                        "reference_channels": ["TP9", "TP10"],
+                        "auxiliary_channels": recommended(
+                            "auxiliary_channels", ["x_dir", "y_dir", "z_dir"]
+                        ),
+                        "bad_channels": list(continuous_review.selected_candidate_ids),
+                        "asr_enabled": recommended("asr_enabled", False),
+                    },
+                    risk_level=RiskLevel.MEDIUM,
+                )
         if "markdown-report-authoring" in catalog and "markdown-report-authoring" not in active:
             return PlannerDecision(
                 reasoning_summary="Activating markdown-report-authoring for preprocessing provenance.",
@@ -391,6 +473,16 @@ def _successful_tool(context: ModelContext, tool_name: str) -> bool:
     )
 
 
+def _successful_tool_for_path(context: ModelContext, tool_name: str, path: str) -> bool:
+    return any(
+        step.plan.tool_name == tool_name
+        and step.plan.tool_input.get("path") == path
+        and step.observation is not None
+        and step.observation.status is ObservationStatus.SUCCESS
+        for step in context.steps
+    )
+
+
 def _has_markdown_report(context: ModelContext) -> bool:
     return any(
         step.plan.tool_name == "write_markdown_report"
@@ -404,7 +496,7 @@ def _has_markdown_report(context: ModelContext) -> bool:
 def _inspection_summary(context: ModelContext) -> dict[str, Any]:
     for step in context.steps:
         if (
-            step.plan.tool_name == "inspect_eeg_dataset"
+            step.plan.tool_name == "inspect_eeg_bundle"
             and step.observation is not None
             and isinstance(step.observation.content, dict)
         ):
@@ -434,7 +526,7 @@ def _render_inspection_report(summary: dict[str, Any], source_name: str) -> str:
             "",
             "## 检查背景",
             f"- 源文件：`{source_name}`",
-            "- 方法：通过 `inspect_eeg_dataset` 调用 MATLAB/EEGLAB 进行只读检查。",
+            "- 方法：通过 `inspect_eeg_bundle` 调用 MATLAB/EEGLAB 进行只读检查。",
             "- 本次检查未执行滤波、重参考、ICA、分段或伪迹剔除。",
             "",
             "## 1. 数据集格式",
@@ -466,7 +558,7 @@ def _render_inspection_report(summary: dict[str, Any], source_name: str) -> str:
             "## 执行环境",
             f"- EEGLAB 版本：{summary.get('eeglab_version', '未知')}",
             f"- MATLAB 版本：{summary.get('matlab_version', '未知')}",
-            "- 结构化产物：`artifacts/eeg_dataset_summary.json`",
+            "- 结构化产物：`artifacts/eeg_dataset_summary_<sha256>.json`",
             "",
             "## 限制",
             "- 本报告基于受审计检查工具返回的元数据。",
@@ -488,7 +580,7 @@ def _parse_overrides(answer: str) -> dict[str, object]:
 
 def _render_preprocessing_report(context: ModelContext) -> str:
     preprocessing_step = next(
-        step for step in context.steps if step.plan.tool_name == "preprocess_continuous_eeg"
+        step for step in context.steps if step.plan.tool_name == "apply_continuous_preprocessing"
     )
     content = (
         preprocessing_step.observation.content
@@ -498,9 +590,9 @@ def _render_preprocessing_report(context: ModelContext) -> str:
     )
     artifacts = _list_value(content, "artifacts")
     paths = [
-        item.get("path")
+        item.get("relative_path")
         for item in artifacts
-        if isinstance(item, dict) and isinstance(item.get("path"), str)
+        if isinstance(item, dict) and isinstance(item.get("relative_path"), str)
     ]
     lines = [
         "# 连续 EEG 预处理摘要",

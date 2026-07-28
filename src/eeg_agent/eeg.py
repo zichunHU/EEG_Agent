@@ -242,9 +242,7 @@ def _open_source(path: Path, fallback_metadata: dict[str, Any] | None = None) ->
     raise EegParseError("Only .cnt, .edf, .vhdr, .set, and .mat EEG files are supported")
 
 
-_VOLTAGE_CHANNEL_TYPES = frozenset(
-    {"eeg", "eog", "ecg", "emg", "seeg", "ecog", "dbs", "bio"}
-)
+_VOLTAGE_CHANNEL_TYPES = frozenset({"eeg", "eog", "ecg", "emg", "seeg", "ecog", "dbs", "bio"})
 
 
 def _is_voltage_channel(channel_type: str) -> bool:

@@ -102,7 +102,7 @@ function safeReportName(fileName: string) {
 
 export function defaultAnalysisIntent(fileName: string, extension: string) {
   if (agentExtensions.has(extension)) {
-    return `请对上传的 BrainVision 数据集“${fileName}”执行一次可审计的标准 EEG 分析。先激活 eeglab-dataset-inspection 并调用 inspect_eeg_dataset，以只读方式检查格式、采样率、EEG 与辅助通道、数据点、时长、事件、参考方式和导入警告；不得修改源文件，不执行滤波、重参考、ICA 或伪迹剔除。若检查确认存在真实事件标记，激活 erp-analysis 并调用 analyze_erp；未提供事件语义时使用工具的确定性安全默认值：选择出现次数最多的真实事件类型、优先 Pz 通道、Epoch -0.2–0.8 秒、基线 -0.2–0 秒、峰值窗 0.25–0.5 秒，并将结果标记为“描述性 ERP 主峰”，不得称为 P300，不进行显著性、脑区或临床解释。最后激活 markdown-report-authoring，生成 \`${safeReportName(fileName)}\`，仅引用真实 Tool 输出和 Artifact；任何步骤未执行或失败时必须明确说明，不得生成示例或虚构结果。`
+    return `请对上传的数据集“${fileName}”执行可审计的分阶段 EEG 分析。先调用 inspect_eeg_bundle 只读检查数据包，再调用 recommend_analysis_config，根据用户实验说明、实际采样率、PSD、线噪声、通道坐标、参考和事件分布给出逐项建议、依据、置信度与备选项。不得从未知事件编号猜测条件语义、正确反应或 ERP 成分。recording、连续预处理、ICA 和 epoch 四个科学门禁必须暂停等待用户决定；未经批准不得裁剪、插值、应用 ASR、删除 IC 或坏 epoch。只有事件语义明确后才执行行为、ERP 与 TFR，最终生成 \`${safeReportName(fileName)}\`、派生 SET/FDT、JSON/CSV、PNG、report_bindings.json 与 manifest.json。`
   }
   return [
     `Load the uploaded EEG dataset "${fileName}" for real raw-waveform browsing.`,

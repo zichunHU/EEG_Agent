@@ -46,7 +46,7 @@ def _app_with_fake_inspection(tmp_path: Path) -> FastAPI:
         }
     )
     app = create_app(settings)
-    tool = app.state.container.registry.get("inspect_eeg_dataset")
+    tool = app.state.container.registry.get("inspect_eeg_bundle")
     assert tool is not None
 
     async def inspect(source: Path, destination: Path) -> EegDatasetSummary:
@@ -102,10 +102,9 @@ def test_user_analysis_auto_approves_set_and_brainvision(
         completed = wait_for_status(client, run_id, RunStatus.COMPLETED)
 
         assert completed["pending_permission"] is None
-        assert {artifact["relative_path"] for artifact in completed["artifacts"]} >= {
-            "artifacts/eeg_dataset_summary.json",
-            f"artifacts/{name}_inspection_report.md",
-        }
+        paths = {artifact["relative_path"] for artifact in completed["artifacts"]}
+        assert any(path.startswith("artifacts/eeg_dataset_summary_") for path in paths)
+        assert f"artifacts/{name}_inspection_report.md" in paths
         events = client.get(f"/api/runs/{run_id}/events", params={"follow": "false"})
         assert events.status_code == 200
         assert "event: permission.auto_granted" in events.text
@@ -114,7 +113,7 @@ def test_user_analysis_auto_approves_set_and_brainvision(
 
 def test_user_analysis_failure_is_terminal_without_permission_wait(tmp_path: Path) -> None:
     app = _app_with_fake_inspection(tmp_path)
-    tool = app.state.container.registry.get("inspect_eeg_dataset")
+    tool = app.state.container.registry.get("inspect_eeg_bundle")
     assert tool is not None
 
     async def fail_inspection(source: Path, destination: Path) -> EegDatasetSummary:
@@ -136,7 +135,7 @@ def test_user_analysis_failure_is_terminal_without_permission_wait(tmp_path: Pat
         assert failed["pending_permission"] is None
         assert "three consecutive" in failed["run"]["error"]
         failed_steps = [
-            step for step in failed["steps"] if step["plan"]["tool_name"] == "inspect_eeg_dataset"
+            step for step in failed["steps"] if step["plan"]["tool_name"] == "inspect_eeg_bundle"
         ]
         assert len(failed_steps) == 3
         assert all(

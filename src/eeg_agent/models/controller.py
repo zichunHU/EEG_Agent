@@ -26,6 +26,8 @@ class RuntimeModelStatus:
     temperature: float | None = None
     max_tokens: int | None = None
     persistence: str = "memory_only"
+    input_modalities: tuple[str, ...] = ("text",)
+    verified_input_modalities: tuple[str, ...] = ()
 
     def model_dump(self) -> dict[str, Any]:
         return asdict(self)
@@ -83,6 +85,8 @@ class ModelController:
             temperature=profile.temperature,
             max_tokens=profile.max_tokens,
             persistence="local_file",
+            input_modalities=tuple(sorted(profile.input_modalities)),
+            verified_input_modalities=tuple(sorted(profile.verified_modalities)),
         )
         await self._replace(client, status)
         return status

@@ -37,7 +37,7 @@ interface InspectionSummary {
   point_count?: number
 }
 
-interface ErpResult {
+interface LegacyErpResult {
   event_type: string
   detected_events: number
   accepted_epochs: number
@@ -49,6 +49,38 @@ interface ErpResult {
   confidence: string
   epoch_window_ms?: number[]
   baseline_window_ms?: number[]
+}
+
+interface WorkbenchErpComponent {
+  component: string
+  condition: string
+  reference: string
+  n_condition: number
+  n_reference: number
+  mean_difference_uv: number
+  cohens_d: number
+  bootstrap_ci95_uv: number[]
+  permutation_p_exploratory: number
+  permutation_p_holm: number
+}
+
+interface WorkbenchErpResult {
+  conditions: Record<string, number>
+  components: WorkbenchErpComponent[]
+  bootstrap_iterations: number
+  permutation_iterations: number
+  random_seed: number
+  inference_scope: string
+}
+
+type ErpResult = LegacyErpResult | WorkbenchErpResult
+
+function isWorkbenchErpResult(result: ErpResult): result is WorkbenchErpResult {
+  return 'conditions' in result && 'components' in result
+}
+
+function formatNumber(value: number | undefined, digits: number, suffix = '') {
+  return Number.isFinite(value) ? `${value!.toFixed(digits)}${suffix}` : '—'
 }
 
 interface ProgressCopy {
@@ -122,12 +154,12 @@ function progressFor(detail: RunDetail | null): ProgressCopy {
 
   const latest = detail.steps[detail.steps.length - 1]
   const tool = latest?.plan.tool_name
-  if (tool === 'inspect_eeg_dataset') return {
+  if (tool === 'inspect_eeg_bundle') return {
     title: '正在检查数据质量…',
     description: '正在通过 MATLAB/EEGLAB 读取数据集元信息和事件。',
     kind: 'working',
   }
-  if (tool === 'preprocess_continuous_eeg') return {
+  if (tool === 'apply_continuous_preprocessing') return {
     title: '正在执行 EEGLAB 预处理…',
     description: '正在生成受控的派生数据与质量控制结果。',
     kind: 'working',
@@ -426,7 +458,9 @@ export default function AnalysisPage() {
   const psdArtifact = artifacts.find(item => /psd|spectrum/i.test(item.relative_path))
   const qualityArtifact = artifacts.find(item => /bad.channel|topograph|quality/i.test(item.relative_path))
   const erpArtifacts = artifacts.filter(item => /erp|epoch/i.test(`${item.relative_path} ${item.description}`))
-  const erpPlotArtifact = artifacts.find(item => /erp_plot\.png$/i.test(item.relative_path))
+  const erpPlotArtifact = artifacts.find(
+    item => /erp.*(?:plot|conditions|differences)\.png$/i.test(item.relative_path),
+  )
 
   const moveWindow = (direction: -1 | 1) => {
     if (!info) return
@@ -543,12 +577,32 @@ export default function AnalysisPage() {
       <section className="card waveform-card">
         <div className="card-header"><div><span className="eyebrow">Event-related Potential</span><h2>事件与 ERP 结果</h2><p>展示从本次后端分析中实际读取到的事件统计和 ERP 产物。</p></div></div>
         {erpResult ? <div className="erp-results">
+          {isWorkbenchErpResult(erpResult) ? <>
+          <div className="analysis-metric-grid erp-metric-grid">
+            {[
+              ['分析条件', `${Object.keys(erpResult.conditions).filter(name => name !== 'all_errors').length} 个基础条件`],
+              ['统计条目', `${erpResult.components.length} 个组件对比`],
+              ['Bootstrap', `${erpResult.bootstrap_iterations} 次`],
+              ['探索置换', `${erpResult.permutation_iterations} 次`],
+            ].map(([label, value]) => <div className="card metric-card" key={label}><span>{label}</span><strong className="mono">{value}</strong></div>)}
+          </div>
+          <div className="erp-readiness-grid">
+            {Object.entries(erpResult.conditions).map(([condition, count]) => <div key={condition}><span>{condition}</span><strong>{count} trials</strong></div>)}
+          </div>
+          <p className="erp-confidence">推断范围：{erpResult.inference_scope} · 固定随机种子 {erpResult.random_seed}</p>
+          {erpResult.components.length > 0 && <div className="user-artifact-list">
+            {erpResult.components.slice(0, 12).map((component, index) => <div className="artifact-row" key={`${component.component}-${component.condition}-${index}`}>
+              <div><strong>{component.component} · {component.condition} vs {component.reference}</strong><small>n={component.n_condition} vs {component.n_reference} · d={formatNumber(component.cohens_d, 3)} · Holm p={formatNumber(component.permutation_p_holm, 4)}</small></div>
+              <strong className="mono">{formatNumber(component.mean_difference_uv, 3, ' μV')}</strong>
+            </div>)}
+          </div>}
+          </> : <>
           <div className="analysis-metric-grid erp-metric-grid">
             {[
               ['ERP 类型', erpResult.component],
               ['峰值通道', erpResult.channel],
-              ['潜伏期', `${erpResult.latency.toFixed(2)} ms`],
-              ['最大幅值', `${erpResult.amplitude.toFixed(3)} μV`],
+              ['潜伏期', formatNumber(erpResult.latency, 2, ' ms')],
+              ['最大幅值', formatNumber(erpResult.amplitude, 3, ' μV')],
             ].map(([label, value]) => <div className="card metric-card" key={label}><span>{label}</span><strong className="mono">{value}</strong></div>)}
           </div>
           <div className="erp-readiness-grid">
@@ -558,6 +612,7 @@ export default function AnalysisPage() {
             <div><span>剔除 Epoch</span><strong>{erpResult.rejected_epochs}</strong></div>
           </div>
           <p className="erp-confidence">{erpResult.confidence}</p>
+          </>}
           {erpPlotArtifact ? <figure className="erp-plot-card"><img className="artifact-preview-image" src={artifactDownloadUrl(erpPlotArtifact.run_id, erpPlotArtifact.artifact_id)} alt="真实 ERP 平均波形" /><figcaption>ERP 波形由本次后端 Artifact 生成。</figcaption></figure> : <div className="inline-alert error"><AlertCircle size={16} />ERP 结果存在，但未找到对应的波形图 Artifact。</div>}
           <div className="user-artifact-list">{erpArtifacts.map(artifact => <div className="artifact-row" key={artifact.artifact_id}><div><strong>{artifactLabel(artifact)}</strong><small>{artifactName(artifact.relative_path)}</small></div><a className="button secondary-button" href={artifactDownloadUrl(artifact.run_id, artifact.artifact_id)} download><Download size={14} />下载</a></div>)}</div>
         </div> : erpResultError ? <div className="inline-alert error"><AlertCircle size={16} />ERP 结果文件无法读取：{erpResultError}</div> : <div className="empty-analysis"><Activity size={23} /><strong>{runDetail?.run.status === 'completed' ? '当前Run未执行ERP分析' : '正在等待事件与 ERP 分析结果'}</strong><p>{runDetail?.run.status === 'completed' ? '未检测到 erp_result.json；页面不会绘制示例 P300 或虚构峰值。' : '后台完成数据检查和 ERP 分析后，真实 Artifact 会自动显示在这里。'}</p>

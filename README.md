@@ -1,9 +1,21 @@
 # EEG Agent
 
+## 通用 EEG 工作台
+
+当前工作流为“数据检查 → 推荐配置 → 连续预处理 → ICA → Epoch → ERP/TFR → 报告”。
+系统不会生成 AI4UI 示例配置；`recommend_analysis_config` 根据实验说明和实际数据给出逐项
+建议、依据、置信度与备选项，用户确认后才进入下一阶段。审阅 API：
+
+- `GET /api/runs/{run_id}/reviews/pending`
+- `POST /api/runs/{run_id}/reviews/{review_id}`
+
+完整设计、证据优先级、视觉授权与禁止猜测项见
+[`docs/adr/0004-staged-eeg-workbench.md`](docs/adr/0004-staged-eeg-workbench.md)。
+
 面向 EEG 实验材料与既有统计结果的受控自主 Web Agent。当前版本专注于
 Agent harness：模型规划、项目内 Skills、工具权限、运行恢复、实时轨迹、
-MATLAB/EEGLAB 检查、受控连续数据预处理和 Markdown 产物。RAG、视觉分析、PDF 与微调保留
-清晰的能力状态，但尚不提供伪实现。
+MATLAB/EEGLAB 分阶段处理、真实多模态 QC、ERP/TFR/统计和证据绑定 Markdown 产物。
+RAG、PDF 与微调保持明确的 unavailable 状态，不提供伪实现。
 
 ## 当前能力
 
@@ -13,9 +25,11 @@ MATLAB/EEGLAB 检查、受控连续数据预处理和 Markdown 产物。RAG、�
   配置，也可使用无鉴权的 Ollama、LM Studio 等本地服务。
 - 五个仅位于本项目 `skills/` 的 Web Agent Skill；不会读取全局 Codex/Claude Skills。
 - CSV、TSV、XLSX、JSON 统计结果标准化，并生成可追溯 JSON Artifact。
-- 通过固定 MATLAB 入口检查 `.set/.fdt` 与 `.vhdr/.vmrk/.eeg` 数据集，并可在每次确认后
-  以 `continuous-qc-v1` 生成可追溯的连续 EEG 派生版本。
-- React Web UI：创建 Run、上传、SSE 轨迹、授权、追问、Skills 和 Artifact 下载。
+- 通过固定 MATLAB action 入口完成裁剪/合并、FIR、重参考、坏通道、可选 ASR、秩感知
+  扩展 Infomax、ICLabel、epoch 和 `newtimef` ERSP/ITC。
+- 行为、ERP、差异波、ROI 统计、Cohen’s d、bootstrap 与被试内探索性置换均输出结构化
+  结果和 QC 图。
+- React Web UI：推荐配置、四阶段科学审阅、ICA/坏 epoch 候选、版本链、视觉授权和下载。
 - 基于 MNE、SciPy、NumPy 的真实 EEG 浏览链路：读取 CNT、EDF、BrainVision VHDR、
   EEGLAB SET 和 MAT，返回
   通道名、采样率、记录时长以及指定时间窗的 `channels × samples` 原始信号。
@@ -44,6 +58,7 @@ EEG_AGENT_MODEL_MAX_TOKENS=8000
 ```
 
 网页支持多个配置、自由模型 ID、`GET /models` 模型发现、真实连接测试及独立激活。
+声明 image 输入的 Profile 必须识别本地生成的红底蓝方块测试图，成功后才记录为 verified。
 API Key 可选且不会经接口回显；配置以权限 `0600` 写入忽略版本控制的
 `.data/model-profiles.json`。旧 DeepSeek 环境变量仅在配置文件不存在时读取一次并导入为
 “现有环境配置”，不会修改原 `.env`。
@@ -64,7 +79,7 @@ MATLAB/EEGLAB 配置：
 ```dotenv
 EEG_AGENT_MATLAB_EXECUTABLE=/Applications/MATLAB_R2025b.app/bin/matlab
 EEG_AGENT_EEGLAB_ROOT=/absolute/path/to/eeglab2026.0.0
-EEG_AGENT_CLEAN_RAWDATA_ROOT=/absolute/path/to/eeglab/plugins/clean_rawdata2.91
+EEG_AGENT_CLEAN_RAWDATA_ROOT=/absolute/path/to/eeglab/plugins/clean_rawdata
 ```
 
 检查环境：
@@ -142,12 +157,14 @@ Clean Rawdata 后，可显式运行 `EEG_AGENT_RUN_MATLAB_INTEGRATION=1 uv run p
 
 - 本版本只绑定 localhost，面向本机单用户和单 Uvicorn worker。
 - 上传文件始终是不可信数据；Skill 是可信项目指南，Tool 才能产生副作用。
-- MATLAB 工具只能调用项目内固定的检查或预处理入口，模型不能提交任意代码。
-- `continuous-qc-v1` 先要求同一数据集的成功检查，并且每次执行都重新确认；它只做
-  1–45 Hz 内 FIR 滤波、坏通道处理/插值与重参考，明确不做 ASR、删窗、ICA、epoch、ERP 或时频分析。
+- MATLAB 工具只能调用项目内固定 action，模型不能提交任意代码。
+- Clean Rawdata 通过入口函数与关键参数 feature probe 验证；官方 2.11 是受支持版本。
+- recording、continuous、ICA、epoch 门禁分别校验批准、proposal hash 和父数据版本；
+  候选默认不剔除。
 - 原始 EEG 只读；预处理在隔离暂存目录完成并验证源包哈希，所有输出写入独立 Run 的
   不可覆盖 `artifacts/` 派生版本。
-- 图片只作为附件保留，当前不调用视觉模型。
+- Planner 每轮最多收到当前 Run 最新选中的四张 QC 图；发送前必须有匹配当前 Profile 与
+  来源类型的 Run 级授权，切换 Profile 后旧授权失效。
 - 原始实现和 Claude Code 快照以源码归档保存在 `references/`，不参与运行或测试。
 
 架构与状态机见 [docs/architecture.md](docs/architecture.md)，领域术语见
