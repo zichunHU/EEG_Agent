@@ -182,15 +182,9 @@ class MockModelClient:
                     tool_input={
                         "path": source,
                         "parent_version_id": recording.version_id,
-                        "event_mapping": {
-                            "21": "correct_ui",
-                            "22": "semantic_error",
-                            "23": "attribute_error",
-                            "24": "structure_error",
-                            "25": "missing_information",
-                            "201": "correct_response",
-                            "202": "incorrect_response",
-                        },
+                        "event_mapping": (
+                            context.paradigm.events if context.paradigm is not None else {}
+                        ),
                     },
                     risk_level=RiskLevel.LOW,
                 )

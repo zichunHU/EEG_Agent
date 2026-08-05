@@ -29,7 +29,7 @@ def test_health_and_tool_discovery(client: TestClient) -> None:
     assert health.status_code == 200
     assert health.json() == {
         "status": "ok",
-        "database_schema": 3,
+        "database_schema": 4,
         "model_provider": "mock",
         "model_configured": True,
     }

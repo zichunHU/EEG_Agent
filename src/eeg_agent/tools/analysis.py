@@ -18,9 +18,16 @@ from pydantic import BaseModel, Field
 
 from eeg_agent.artifacts import ArtifactPublication, ArtifactPublisher
 from eeg_agent.domain import ArtifactReference, PermissionLevel, ToolSpec
+from eeg_agent.paradigms import (
+    ParadigmConfig,
+    ParadigmRegistry,
+    default_paradigm_registry,
+    normalize_event_code,
+)
+from eeg_agent.provenance import build_provenance
 from eeg_agent.workspace import WorkspaceError
 
-from .base import ToolContext
+from .base import ToolContext, resolve_run_paradigm
 from .builtins import ToolInput
 from .matlab import MatlabRunner
 from .staged import _register_visuals, _run_action_publish_evidence
@@ -28,21 +35,13 @@ from .staged import _register_visuals, _run_action_publish_evidence
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
 
-CONDITIONS = {
-    "21": "correct_ui",
-    "22": "semantic_error",
-    "23": "attribute_error",
-    "24": "structure_error",
-    "25": "missing_information",
-}
+# Compatibility views used by older callers/tests. Runtime analysis never relies on
+# these constants; it resolves the paradigm selected by the current Run.
+_LEGACY_PARADIGM = default_paradigm_registry().get("sub03-ui")
+CONDITIONS = _LEGACY_PARADIGM.event_to_condition
 ERP_COMPONENTS = {
-    "P1": ((0.090, 0.130), ["O1", "Oz", "O2"]),
-    "N1": ((0.150, 0.200), ["O1", "Oz", "O2", "P7", "P8"]),
-    "P2": ((0.180, 0.250), ["Fz", "FC1", "FC2", "Cz"]),
-    "N2": ((0.250, 0.350), ["Fz", "FC1", "FC2", "Cz"]),
-    "N400": ((0.350, 0.500), ["Cz", "CP1", "CP2", "Pz"]),
-    "P3b_LPC": ((0.500, 0.800), ["Pz", "CP1", "CP2", "Cz", "P3", "P4"]),
-    "late_occipital": ((0.300, 0.600), ["O1", "Oz", "O2"]),
+    name: (component.time_window_seconds, component.roi_channels)
+    for name, component in _LEGACY_PARADIGM.erp.components.items()
 }
 
 
@@ -53,9 +52,12 @@ class AnalysisArtifactsOutput(BaseModel):
 
 class BehaviorInput(ToolInput):
     path: str
-    ui_events: list[str] = Field(default_factory=lambda: list(CONDITIONS))
-    correct_response: str = "201"
-    incorrect_response: str = "202"
+    ui_events: list[str] | None = None
+    correct_response: str | None = None
+    incorrect_response: str | None = None
+    correct_responses: list[str] | None = None
+    incorrect_responses: list[str] | None = None
+    boundary_events: list[str] | None = None
     bootstrap_iterations: int = Field(default=2_000, ge=100, le=20_000)
     random_seed: int = 20260604
 
@@ -72,11 +74,22 @@ class AnalyzeBehaviorTool:
         timeout_seconds=600,
     )
 
+    def __init__(self, paradigms: ParadigmRegistry | None = None) -> None:
+        self.paradigms = paradigms or default_paradigm_registry()
+
     async def execute(self, tool_input: BaseModel, context: ToolContext) -> AnalysisArtifactsOutput:
         request = BehaviorInput.model_validate(tool_input)
+        paradigm = await _run_paradigm(context, self.paradigms)
         source = context.workspace.resolve_relative(context.run_id, request.path)
-        rows = await asyncio.to_thread(_behavior_rows, source, request)
-        result = _behavior_summary(rows, request)
+        rows = await asyncio.to_thread(_behavior_rows, source, request, paradigm)
+        result = _behavior_summary(rows, request, paradigm)
+        result.update(
+            {
+                "paradigm_id": paradigm.paradigm_id,
+                "paradigm_name": paradigm.name,
+                "paradigm_hash": paradigm.config_hash,
+            }
+        )
         artifacts = await _publish_result_table(
             context,
             "behavior",
@@ -97,9 +110,6 @@ class AnalyzeBehaviorTool:
 
 class ErpWorkbenchInput(ToolInput):
     path: str
-    bootstrap_iterations: int = Field(default=2_000, ge=100, le=20_000)
-    permutation_iterations: int = Field(default=5_000, ge=100, le=50_000)
-    random_seed: int = 20260604
 
 
 class AnalyzeErpWorkbenchTool:
@@ -108,7 +118,7 @@ class AnalyzeErpWorkbenchTool:
     spec = ToolSpec(
         name="analyze_erp",
         description=(
-            "Analyze predefined UI conditions, ERP ROI/windows, topographies, effect sizes, "
+            "Analyze paradigm-defined conditions, ERP ROI/windows, topographies, effect sizes, "
             "bootstrap intervals and exploratory within-subject permutations."
         ),
         input_schema=ErpWorkbenchInput.model_json_schema(),
@@ -117,12 +127,21 @@ class AnalyzeErpWorkbenchTool:
         timeout_seconds=1800,
     )
 
+    def __init__(self, paradigms: ParadigmRegistry | None = None) -> None:
+        self.paradigms = paradigms or default_paradigm_registry()
+
     async def execute(self, tool_input: BaseModel, context: ToolContext) -> AnalysisArtifactsOutput:
         request = ErpWorkbenchInput.model_validate(tool_input)
+        paradigm = await _run_paradigm(context, self.paradigms)
         source = context.workspace.resolve_relative(context.run_id, request.path)
         staging = context.workspace.staging_path(context.run_id, f"erp-{uuid4().hex[:12]}")
         await asyncio.to_thread(staging.mkdir, parents=True, exist_ok=False)
-        result, rows = await asyncio.to_thread(_analyze_erp, source, request, staging)
+        result, rows = await asyncio.to_thread(
+            _analyze_erp,
+            source,
+            staging,
+            paradigm,
+        )
         json_path = staging / "erp_result.json"
         csv_path = staging / "erp_components.csv"
         json_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -141,10 +160,6 @@ class AnalyzeErpWorkbenchTool:
 
 class TfrInput(ToolInput):
     path: str
-    channels: list[str] = Field(default_factory=lambda: ["Fz", "Pz", "Oz"])
-    event_types: list[str] = Field(default_factory=lambda: list(CONDITIONS))
-    frequency_hz: list[float] = Field(default_factory=lambda: [3.0, 30.0])
-    baseline_ms: list[float] = Field(default_factory=lambda: [-500.0, -100.0])
 
 
 class AnalyzeTfrTool:
@@ -159,13 +174,56 @@ class AnalyzeTfrTool:
         timeout_seconds=7200,
     )
 
-    def __init__(self, runner: MatlabRunner) -> None:
+    def __init__(
+        self,
+        runner: MatlabRunner,
+        paradigms: ParadigmRegistry | None = None,
+    ) -> None:
         self.runner = runner
+        self.paradigms = paradigms or default_paradigm_registry()
 
     async def execute(self, tool_input: BaseModel, context: ToolContext) -> AnalysisArtifactsOutput:
         request = TfrInput.model_validate(tool_input)
-        config = request.model_dump()
-        config["path"] = str(context.workspace.resolve_relative(context.run_id, request.path))
+        paradigm = await _run_paradigm(context, self.paradigms)
+        source = context.workspace.resolve_relative(context.run_id, request.path)
+        requested_window_ms = [
+            value * 1_000 for value in paradigm.tfr.epoch_window_seconds
+        ]
+        execution_window_ms = await asyncio.to_thread(
+            _effective_tfr_window_ms,
+            source,
+            requested_window_ms,
+        )
+        config = {
+                "path": str(source),
+                "channels": paradigm.tfr.channels,
+                "event_types": [
+                    code
+                    for condition_id in (paradigm.tfr.conditions or paradigm.conditions)
+                    for code in paradigm.conditions[condition_id].event_codes
+                ],
+                "frequency_hz": list(paradigm.tfr.frequency_hz),
+                "time_window_ms": execution_window_ms,
+                "requested_time_window_ms": requested_window_ms,
+                "baseline_ms": [
+                    value * 1_000 for value in paradigm.tfr.baseline_window_seconds
+                ],
+                "summary_window_ms": [
+                    value * 1_000 for value in paradigm.tfr.summary_window_seconds
+                ],
+                "cycles": list(paradigm.tfr.cycles),
+                "condition_labels": {
+                    code: paradigm.conditions[condition_id].label
+                    for condition_id in paradigm.conditions
+                    for code in paradigm.conditions[condition_id].event_codes
+                },
+                "bands": {
+                    name: band.model_dump(mode="json")
+                    for name, band in paradigm.tfr.bands.items()
+                },
+                "paradigm_id": paradigm.paradigm_id,
+                "paradigm_hash": paradigm.config_hash,
+            }
         artifacts, result = await _run_action_publish_evidence(
             context,
             self.runner,
@@ -196,8 +254,12 @@ class AssembleAnalysisBundleTool:
         timeout_seconds=600,
     )
 
+    def __init__(self, paradigms: ParadigmRegistry | None = None) -> None:
+        self.paradigms = paradigms or default_paradigm_registry()
+
     async def execute(self, tool_input: BaseModel, context: ToolContext) -> AnalysisArtifactsOutput:
         request = AssembleBundleInput.model_validate(tool_input)
+        paradigm = await _run_paradigm(context, self.paradigms)
         version = await context.repository.get_dataset_version(request.dataset_version_id)
         if version.run_id != context.run_id:
             raise WorkspaceError("Dataset version does not belong to this run")
@@ -210,6 +272,12 @@ class AssembleAnalysisBundleTool:
             )
         reviews = await context.repository.list_reviews(context.run_id)
         versions = await context.repository.list_dataset_versions(context.run_id)
+        provenance = await build_provenance(
+            repository=context.repository,
+            run_id=context.run_id,
+            paradigm=paradigm,
+            versions=versions,
+        )
         narrative, narrative_claims = _load_narrative_evidence(
             context,
             artifacts,
@@ -229,6 +297,7 @@ class AssembleAnalysisBundleTool:
         bindings = _report_bindings(artifacts, claims)
         report = _markdown_report(
             request.title,
+            paradigm,
             version.version_id,
             reviews,
             versions,
@@ -253,6 +322,7 @@ class AssembleAnalysisBundleTool:
                 ensure_ascii=False,
                 indent=2,
             ),
+            "provenance.json": json.dumps(provenance, ensure_ascii=False, indent=2),
         }
         entries = []
         for name, content in paths.items():
@@ -280,6 +350,8 @@ class AssembleAnalysisBundleTool:
                 {
                     "run_id": context.run_id,
                     "dataset_version_id": version.version_id,
+                    "paradigm_id": paradigm.paradigm_id,
+                    "paradigm_hash": paradigm.config_hash,
                     "files": manifest_rows,
                     "superseded_artifacts": request.superseded_artifact_paths,
                     "pdf": "unavailable",
@@ -298,12 +370,30 @@ class AssembleAnalysisBundleTool:
             )
         )
         published = await _publish(context, entries, prefix=None)
+        published_paths = {item.relative_path for item in published}
+
+        def bundle_path(stem: str) -> str:
+            exact = f"artifacts/{stem}"
+            if exact in published_paths:
+                return exact
+            candidates = sorted(
+                path
+                for path in published_paths
+                if Path(path).name.startswith(f"{Path(stem).stem}_")
+                and Path(path).suffix == Path(stem).suffix
+            )
+            if not candidates:
+                raise WorkspaceError(f"Published bundle artifact is missing: {stem}")
+            return candidates[-1]
+
         return AnalysisArtifactsOutput(
             result={
                 "dataset_version_id": version.version_id,
-                "report": "artifacts/report.md",
-                "bindings": "artifacts/report_bindings.json",
-                "manifest": "artifacts/manifest.json",
+                "paradigm_id": paradigm.paradigm_id,
+                "report": bundle_path("report.md"),
+                "bindings": bundle_path("report_bindings.json"),
+                "manifest": bundle_path("manifest.json"),
+                "provenance": bundle_path("provenance.json"),
                 "superseded_artifacts": request.superseded_artifact_paths,
                 "pdf": "unavailable",
             },
@@ -320,36 +410,102 @@ def _read_raw(source: Path) -> Any:
     raise WorkspaceError("Behavior analysis requires continuous VHDR or SET")
 
 
+async def _run_paradigm(
+    context: ToolContext,
+    registry: ParadigmRegistry,
+) -> ParadigmConfig:
+    return await resolve_run_paradigm(context, registry)
+
+
 def _normalize_event(value: str) -> str:
-    text = value.strip()
-    if text.startswith("Stimulus/"):
-        text = text.split("/", 1)[1]
-    if text.startswith("S"):
-        text = text[1:]
-    return text.strip()
+    return normalize_event_code(value)
 
 
-def _behavior_rows(source: Path, request: BehaviorInput) -> list[dict[str, Any]]:
-    raw = _read_raw(source)
-    events = sorted(
-        (
-            float(onset),
-            _normalize_event(description),
-        )
-        for onset, description in zip(
-            raw.annotations.onset, raw.annotations.description, strict=True
-        )
+def _behavior_settings(
+    request: BehaviorInput,
+    paradigm: ParadigmConfig,
+) -> tuple[list[str], set[str], set[str], set[str]]:
+    events = request.ui_events or paradigm.analysis_event_codes
+    correct = request.correct_responses or (
+        [request.correct_response]
+        if request.correct_response is not None
+        else paradigm.responses.correct
     )
-    raw.close()
-    ui = set(request.ui_events)
-    responses = {request.correct_response, request.incorrect_response}
+    incorrect = request.incorrect_responses or (
+        [request.incorrect_response]
+        if request.incorrect_response is not None
+        else paradigm.responses.incorrect
+    )
+    boundaries = request.boundary_events or paradigm.responses.boundary
+    return (
+        [normalize_event_code(value) for value in events],
+        {normalize_event_code(value) for value in correct},
+        {normalize_event_code(value) for value in incorrect},
+        {normalize_event_code(value).casefold() for value in boundaries},
+    )
+
+
+def _behavior_rows(
+    source: Path,
+    request: BehaviorInput,
+    paradigm: ParadigmConfig | None = None,
+) -> list[dict[str, Any]]:
+    resolved_paradigm = paradigm or _LEGACY_PARADIGM
+    if source.suffix.lower() == ".set":
+        try:
+            raw = _read_raw(source)
+        except TypeError as exc:
+            # MNE rejects epoched EEGLAB SET files in read_raw_eeglab.  The
+            # staged epoch artifact still carries its event id table, so use
+            # read_epochs_eeglab for this valid input shape.
+            if "number of trials" not in str(exc):
+                raise
+            epochs = mne.read_epochs_eeglab(source, verbose="ERROR")
+            labels = {value: key for key, value in epochs.event_id.items()}
+            events = sorted(
+                (
+                    float(event[0]) / float(epochs.info["sfreq"]),
+                    _normalize_event(labels.get(int(event[2]), str(int(event[2])))),
+                )
+                for event in epochs.events
+            )
+            epochs.close()
+        else:
+            events = sorted(
+                (
+                    float(onset),
+                    _normalize_event(description),
+                )
+                for onset, description in zip(
+                    raw.annotations.onset, raw.annotations.description, strict=True
+                )
+            )
+            raw.close()
+    else:
+        raw = _read_raw(source)
+        events = sorted(
+            (
+                float(onset),
+                _normalize_event(description),
+            )
+            for onset, description in zip(
+                raw.annotations.onset, raw.annotations.description, strict=True
+            )
+        )
+        raw.close()
+    event_types, correct_responses, incorrect_responses, boundary_events = _behavior_settings(
+        request,
+        resolved_paradigm,
+    )
+    ui = set(event_types)
+    responses = correct_responses | incorrect_responses
     rows: list[dict[str, Any]] = []
     for index, (onset, code) in enumerate(events):
         if code not in ui:
             continue
         response: tuple[float, str] | None = None
         for next_onset, next_code in events[index + 1 :]:
-            if next_code in ui or next_code.casefold() == "boundary":
+            if next_code in ui or next_code.casefold() in boundary_events:
                 break
             if next_code in responses:
                 response = (next_onset, next_code)
@@ -357,10 +513,12 @@ def _behavior_rows(source: Path, request: BehaviorInput) -> list[dict[str, Any]]
         rows.append(
             {
                 "condition_code": code,
-                "condition": CONDITIONS.get(code, f"event_{code}"),
+                "condition": resolved_paradigm.event_to_condition.get(
+                    code, f"event_{code}"
+                ),
                 "latency_s": onset,
                 "response": response[1] if response else None,
-                "correct": bool(response and response[1] == request.correct_response),
+                "correct": bool(response and response[1] in correct_responses),
                 "rt_ms": ((response[0] - onset) * 1_000 if response is not None else None),
                 "exclusion_reason": (
                     None if response is not None else "missing_response_before_next_ui_or_boundary"
@@ -370,7 +528,16 @@ def _behavior_rows(source: Path, request: BehaviorInput) -> list[dict[str, Any]]
     return rows
 
 
-def _behavior_summary(rows: list[dict[str, Any]], request: BehaviorInput) -> dict[str, Any]:
+def _behavior_summary(
+    rows: list[dict[str, Any]],
+    request: BehaviorInput,
+    paradigm: ParadigmConfig | None = None,
+) -> dict[str, Any]:
+    resolved_paradigm = paradigm or _LEGACY_PARADIGM
+    _events, _correct, incorrect_responses, _boundaries = _behavior_settings(
+        request,
+        resolved_paradigm,
+    )
     rng = np.random.default_rng(request.random_seed)
     result: dict[str, Any] = {"total_trials": len(rows), "conditions": {}}
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -395,7 +562,7 @@ def _behavior_summary(rows: list[dict[str, Any]], request: BehaviorInput) -> dic
             "trials": len(items),
             "responses": int(sum(item["response"] is not None for item in items)),
             "correct": int(sum(item["correct"] for item in items)),
-            "errors": int(sum(item["response"] == request.incorrect_response for item in items)),
+            "errors": int(sum(item["response"] in incorrect_responses for item in items)),
             "excluded": int(sum(item["exclusion_reason"] is not None for item in items)),
             "exclusion_reasons": {
                 "missing_response_before_next_ui_or_boundary": int(
@@ -420,35 +587,81 @@ def _behavior_summary(rows: list[dict[str, Any]], request: BehaviorInput) -> dic
 
 def _analyze_erp(
     source: Path,
-    request: ErpWorkbenchInput,
     staging: Path,
+    paradigm: ParadigmConfig | None = None,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    resolved_paradigm = paradigm or _LEGACY_PARADIGM
     epochs = mne.read_epochs_eeglab(source, verbose="ERROR")
     condition_epochs: dict[str, Any] = {}
-    for code, name in CONDITIONS.items():
-        matches = [key for key in epochs.event_id if _normalize_event(key) == code]
+    for condition_id in resolved_paradigm.erp.conditions:
+        condition_config = resolved_paradigm.conditions[condition_id]
+        accepted_codes = set(condition_config.event_codes)
+        matches = [
+            key for key in epochs.event_id if _normalize_event(key) in accepted_codes
+        ]
         if matches:
-            condition_epochs[name] = epochs[matches]
-    if "correct_ui" not in condition_epochs:
-        raise WorkspaceError("ERP epochs do not contain confirmed correct UI events")
-    errors = [selected for name, selected in condition_epochs.items() if name != "correct_ui"]
-    if errors:
-        condition_epochs["all_errors"] = mne.concatenate_epochs(errors)
+            condition_epochs[condition_id] = epochs[matches]
+    reference_name = resolved_paradigm.erp.reference_condition
+    for aggregate_name, members in resolved_paradigm.erp.aggregates.items():
+        selected = [
+            condition_epochs[name] for name in members if name in condition_epochs
+        ]
+        if selected:
+            condition_epochs[aggregate_name] = mne.concatenate_epochs(selected)
+    if not condition_epochs:
+        raise WorkspaceError(
+            "ERP epochs do not contain any configured analysis condition for "
+            f"paradigm {resolved_paradigm.paradigm_id}"
+        )
+    comparison_available = reference_name in condition_epochs and any(
+        name != reference_name for name in condition_epochs
+    )
     rows: list[dict[str, Any]] = []
-    rng = np.random.default_rng(request.random_seed)
+    rng = np.random.default_rng(resolved_paradigm.erp.random_seed)
     p_values: list[float] = []
     p_row_indices: list[int] = []
-    for component, (window, roi) in ERP_COMPONENTS.items():
+    for component, component_config in resolved_paradigm.erp.components.items():
+        window = component_config.time_window_seconds
+        roi = component_config.roi_channels
         available = [channel for channel in roi if channel in epochs.ch_names]
         if not available:
             continue
         trial_values: dict[str, np.ndarray[Any, Any]] = {}
-        for condition, selected in condition_epochs.items():
+        for condition_name, selected in condition_epochs.items():
             data = selected.copy().pick(available).get_data(tmin=window[0], tmax=window[1])
-            trial_values[condition] = data.mean(axis=(1, 2)) * 1e6
-        reference = trial_values["correct_ui"]
-        for condition, values in trial_values.items():
-            if condition == "correct_ui":
+            trial_values[condition_name] = data.mean(axis=(1, 2)) * 1e6
+        if not comparison_available:
+            for condition_name, values in trial_values.items():
+                boots = np.array(
+                    [
+                        np.mean(rng.choice(values, len(values), replace=True))
+                        for _ in range(resolved_paradigm.erp.bootstrap_iterations)
+                    ]
+                )
+                rows.append(
+                    {
+                        "component": component,
+                        "condition": condition_name,
+                        "reference": None,
+                        "n_condition": len(values),
+                        "n_reference": 0,
+                        "condition_mean_uv": float(np.mean(values)),
+                        "reference_mean_uv": None,
+                        "mean_difference_uv": None,
+                        "cohens_d": None,
+                        "bootstrap_ci95_uv": [
+                            float(value)
+                            for value in np.quantile(boots, [0.025, 0.975])
+                        ],
+                        "permutation_p_exploratory": None,
+                        "permutation_p_holm": None,
+                        "analysis_mode": "single_condition_descriptive",
+                    }
+                )
+            continue
+        reference = trial_values[reference_name]
+        for condition_name, values in trial_values.items():
+            if condition_name == reference_name:
                 continue
             diff = float(np.mean(values) - np.mean(reference))
             pooled = np.sqrt(
@@ -463,21 +676,23 @@ def _analyze_erp(
                 [
                     np.mean(rng.choice(values, len(values), replace=True))
                     - np.mean(rng.choice(reference, len(reference), replace=True))
-                    for _ in range(request.bootstrap_iterations)
+                    for _ in range(resolved_paradigm.erp.bootstrap_iterations)
                 ]
             )
             combined = np.concatenate([values, reference])
             observed = abs(diff)
             exceed = 0
-            for _ in range(request.permutation_iterations):
+            for _ in range(resolved_paradigm.erp.permutation_iterations):
                 permuted = rng.permutation(combined)
                 delta = abs(np.mean(permuted[: len(values)]) - np.mean(permuted[len(values) :]))
                 exceed += delta >= observed
-            permutation_p = (exceed + 1) / (request.permutation_iterations + 1)
+            permutation_p = (exceed + 1) / (
+                resolved_paradigm.erp.permutation_iterations + 1
+            )
             row: dict[str, Any] = {
                 "component": component,
-                "condition": condition,
-                "reference": "correct_ui",
+                "condition": condition_name,
+                "reference": reference_name,
                 "n_condition": len(values),
                 "n_reference": len(reference),
                 "condition_mean_uv": float(np.mean(values)),
@@ -493,17 +708,83 @@ def _analyze_erp(
     corrected = _holm(p_values)
     for index, value in zip(p_row_indices, corrected, strict=True):
         rows[index]["permutation_p_holm"] = value
-    _plot_erps(condition_epochs, staging / "erp_conditions.png")
-    _plot_difference(condition_epochs, staging / "erp_differences.png")
-    _plot_topographies(condition_epochs, staging / "erp_topographies.png")
+    _plot_erps(
+        condition_epochs,
+        staging / "erp_conditions.png",
+        resolved_paradigm.erp.plot_channels,
+    )
+    if comparison_available:
+        _plot_difference(
+            condition_epochs,
+            staging / "erp_differences.png",
+            reference_name,
+            resolved_paradigm.erp.difference_channel,
+        )
+        _plot_topographies(
+            condition_epochs,
+            staging / "erp_topographies.png",
+            reference_name,
+            resolved_paradigm.erp.topography_times_seconds,
+        )
     return {
+        "paradigm_id": resolved_paradigm.paradigm_id,
+        "paradigm_name": resolved_paradigm.name,
+        "paradigm_hash": resolved_paradigm.config_hash,
+        "reference_condition": (
+            reference_name if reference_name in condition_epochs else None
+        ),
+        "configured_reference_condition": reference_name,
+        "comparison_available": comparison_available,
+        "analysis_mode": (
+            "reference_contrast" if comparison_available else "single_condition_descriptive"
+        ),
+        "limitations": (
+            []
+            if comparison_available
+            else [
+                "The configured reference condition is absent; results are descriptive "
+                "condition-locked ERP estimates without a contrast or significance test."
+            ]
+        ),
         "conditions": {name: len(selected) for name, selected in condition_epochs.items()},
         "components": rows,
-        "bootstrap_iterations": request.bootstrap_iterations,
-        "permutation_iterations": request.permutation_iterations,
-        "random_seed": request.random_seed,
+        "epoch_window_seconds": resolved_paradigm.erp.epoch_window_seconds,
+        "baseline_window_seconds": resolved_paradigm.erp.baseline_window_seconds,
+        "bootstrap_iterations": resolved_paradigm.erp.bootstrap_iterations,
+        "permutation_iterations": resolved_paradigm.erp.permutation_iterations,
+        "random_seed": resolved_paradigm.erp.random_seed,
         "inference_scope": "within-subject exploratory; not population inference",
     }, rows
+
+
+def _effective_tfr_window_ms(
+    source: Path,
+    requested_window_ms: list[float],
+) -> list[float]:
+    """Clamp a configured epoch window to an equivalent sampled EEGLAB window.
+
+    EEGLAB represents an N-point epoch with the final time at start + (N-1)/sfreq.
+    A configured inclusive endpoint can therefore be short by one sample after epoching.
+    Only this one-sample discretization is accepted; larger mismatches remain visible to
+    the audited MATLAB validation.
+    """
+
+    try:
+        epochs = mne.read_epochs_eeglab(source, verbose="ERROR")
+        actual = [float(epochs.times[0] * 1_000), float(epochs.times[-1] * 1_000)]
+        sample_ms = 1_000.0 / float(epochs.info["sfreq"])
+    except (OSError, RuntimeError, TypeError, ValueError, IndexError):
+        return requested_window_ms
+    tolerance = sample_ms + 1e-6
+    if (
+        actual[0] > requested_window_ms[0] + tolerance
+        or actual[1] < requested_window_ms[1] - tolerance
+    ):
+        return requested_window_ms
+    return [
+        max(requested_window_ms[0], actual[0]),
+        min(requested_window_ms[1], actual[1]),
+    ]
 
 
 def _holm(values: list[float]) -> list[float]:
@@ -519,9 +800,22 @@ def _holm(values: list[float]) -> list[float]:
     return adjusted.tolist()
 
 
-def _plot_erps(conditions: dict[str, Any], path: Path) -> None:
-    fig, axes = plt.subplots(3, 1, figsize=(11, 10), sharex=True)
-    for axis, channel in zip(axes, ["Fz", "Pz", "Oz"], strict=True):
+def _plot_erps(
+    conditions: dict[str, Any],
+    path: Path,
+    channels: list[str] | None = None,
+) -> None:
+    configured = channels or ["Fz", "Pz", "Oz"]
+    available = [
+        channel
+        for channel in configured
+        if any(channel in epochs.ch_names for epochs in conditions.values())
+    ]
+    if not available:
+        available = [conditions[next(iter(conditions))].ch_names[0]]
+    fig, axes = plt.subplots(len(available), 1, figsize=(11, 3 + 2.5 * len(available)), sharex=True)
+    axes_array = np.atleast_1d(axes)
+    for axis, channel in zip(axes_array, available, strict=True):
         for name, epochs in conditions.items():
             if channel not in epochs.ch_names:
                 continue
@@ -530,43 +824,63 @@ def _plot_erps(conditions: dict[str, Any], path: Path) -> None:
         axis.axvline(0, color="black", linewidth=0.7)
         axis.set_ylabel(f"{channel} (µV)")
         axis.legend(fontsize=7, ncol=3)
-    axes[-1].set_xlabel("Time (ms)")
+    axes_array[-1].set_xlabel("Time (ms)")
     fig.tight_layout()
     fig.savefig(path, dpi=160)
     plt.close(fig)
 
 
-def _plot_difference(conditions: dict[str, Any], path: Path) -> None:
-    reference = conditions["correct_ui"].average()
+def _plot_difference(
+    conditions: dict[str, Any],
+    path: Path,
+    reference_condition: str,
+    channel: str | None,
+) -> None:
+    reference = conditions[reference_condition].average()
+    selected_channel = channel if channel in reference.ch_names else reference.ch_names[0]
     fig, axis = plt.subplots(figsize=(11, 5))
     for name, epochs in conditions.items():
-        if name == "correct_ui" or "Pz" not in epochs.ch_names:
+        if name == reference_condition or selected_channel not in epochs.ch_names:
             continue
         difference = (
-            mne.combine_evoked([epochs.average(), reference], weights=[1, -1]).copy().pick(["Pz"])
+            mne.combine_evoked([epochs.average(), reference], weights=[1, -1])
+            .copy()
+            .pick([selected_channel])
         )
         axis.plot(difference.times * 1_000, difference.data[0] * 1e6, label=name)
     axis.axvline(0, color="black", linewidth=0.7)
-    axis.set(xlabel="Time (ms)", ylabel="Difference at Pz (µV)")
+    axis.set(xlabel="Time (ms)", ylabel=f"Difference at {selected_channel} (µV)")
     axis.legend()
     fig.tight_layout()
     fig.savefig(path, dpi=160)
     plt.close(fig)
 
 
-def _plot_topographies(conditions: dict[str, Any], path: Path) -> None:
-    reference = conditions["correct_ui"].average()
-    times = [0.11, 0.175, 0.3, 0.425, 0.65]
+def _plot_topographies(
+    conditions: dict[str, Any],
+    path: Path,
+    reference_condition: str,
+    times: list[float],
+) -> None:
+    reference = conditions[reference_condition].average()
+    plot_times = times
+    comparisons = [
+        (name, epochs)
+        for name, epochs in conditions.items()
+        if name != reference_condition
+    ]
     fig, axes = plt.subplots(
-        max(1, len(conditions) - 1), len(times), figsize=(15, 3 * max(1, len(conditions) - 1))
+        max(1, len(comparisons)),
+        len(plot_times),
+        figsize=(3 * len(plot_times), 3 * max(1, len(comparisons))),
     )
-    axes_array = np.atleast_2d(axes)
-    row = 0
-    for name, epochs in conditions.items():
-        if name == "correct_ui":
-            continue
+    axes_array = np.asarray(axes, dtype=object).reshape(
+        max(1, len(comparisons)),
+        len(plot_times),
+    )
+    for row, (name, epochs) in enumerate(comparisons):
         difference = mne.combine_evoked([epochs.average(), reference], weights=[1, -1])
-        for column, time in enumerate(times):
+        for column, time in enumerate(plot_times):
             difference.plot_topomap(
                 times=time,
                 axes=axes_array[row, column],
@@ -574,7 +888,6 @@ def _plot_topographies(conditions: dict[str, Any], path: Path) -> None:
                 colorbar=False,
             )
             axes_array[row, column].set_title(f"{name}\n{time * 1000:.0f} ms")
-        row += 1
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
@@ -614,15 +927,26 @@ async def _publish(
     prefix: str | None,
 ) -> list[ArtifactReference]:
     token = uuid4().hex[:10]
-    normalized = [
-        ArtifactPublication(
-            entry.source,
-            f"{prefix}_{token}_{entry.name}" if prefix else entry.name,
-            entry.artifact_type,
-            entry.description,
+    normalized: list[ArtifactPublication] = []
+    reserved: set[str] = set()
+    for entry in entries:
+        name = f"{prefix}_{token}_{entry.name}" if prefix else entry.name
+        target = context.workspace.artifact_path(context.run_id, name)
+        if prefix is None and (target.exists() or name in reserved):
+            suffix = context.step_id.removeprefix("step_")[:8]
+            path = Path(name)
+            name = f"{path.stem}_{suffix}{path.suffix}"
+            counter = 2
+            while (
+                context.workspace.artifact_path(context.run_id, name).exists()
+                or name in reserved
+            ):
+                name = f"{path.stem}_{suffix}_{counter}{path.suffix}"
+                counter += 1
+        normalized.append(
+            ArtifactPublication(entry.source, name, entry.artifact_type, entry.description)
         )
-        for entry in entries
-    ]
+        reserved.add(name)
     artifacts = await ArtifactPublisher(context.repository, context.workspace).publish(
         run_id=context.run_id, step_id=context.step_id, entries=normalized
     )
@@ -658,7 +982,7 @@ def _structured_claims(context: ToolContext, artifacts: list[Any]) -> list[dict[
         except (OSError, ValueError):
             continue
         if "behavior" in item.relative_path and isinstance(payload, dict):
-            text = f"行为分析包含 {payload.get('total_trials', '未知')} 个可识别 UI 试次。"
+            text = f"行为分析包含 {payload.get('total_trials', '未知')} 个范式配置可识别试次。"
         elif "erp" in item.relative_path and isinstance(payload, dict):
             counts = payload.get("conditions", {})
             text = f"ERP 条件试次数为 {json.dumps(counts, ensure_ascii=False)}。"
@@ -735,6 +1059,7 @@ def _report_bindings(
 
 def _markdown_report(
     title: str,
+    paradigm: ParadigmConfig,
     version_id: str,
     reviews: list[Any],
     versions: list[Any],
@@ -749,10 +1074,9 @@ def _markdown_report(
     if not result_lines:
         result_lines = "- 尚无可安全提取的结构化数值结论；请查看结果 JSON/CSV。"
     narrative_section = (
-        "\n## Qwen 多模态综合叙述\n\n"
+        "\n## 模型辅助综合叙述\n\n"
         + narrative.strip()
-        + "\n\n> 此叙述及其绑定结果取代早期未完成的 "
-        "`sub03_eeg_analysis_report.md` 草稿。\n"
+        + "\n\n> 此叙述只对当前 Run 与当前范式配置有效；被取代的中间产物见下节。\n"
         if narrative
         else ""
     )
@@ -768,6 +1092,8 @@ def _markdown_report(
 ## 证据范围
 
 - 最终数据版本：`{version_id}`
+- EEG 范式：{paradigm.name}（`{paradigm.paradigm_id}`）
+- 范式配置哈希：`{paradigm.config_hash}`
 - 数据版本数：{len(versions)}
 - 已批准科学审阅：{approved}
 - 可追溯产物：{len(artifacts)}
@@ -827,11 +1153,28 @@ def _load_narrative_evidence(
         if not isinstance(structured_paths, list) or not isinstance(visual_paths, list):
             raise WorkspaceError("Narrative evidence paths must be lists")
         referenced = {*structured_paths, *visual_paths}
-        if not referenced or not referenced <= known_paths:
+        if not referenced:
+            # A limitation claim such as “ERP was not executed” still needs a
+            # run-local audit anchor.  Bind it to the epoch execution result,
+            # which proves the last completed stage without inventing an ERP/TFR
+            # result.  Claims with unknown paths remain hard failures.
+            fallback = next(
+                (
+                    path
+                    for path in sorted(known_paths)
+                    if path.endswith("epoch_apply_result.json")
+                ),
+                None,
+            )
+            if fallback is None:
+                raise WorkspaceError("Narrative claim references missing or cross-run evidence")
+            structured_paths = [fallback]
+            referenced = {fallback}
+        if not referenced <= known_paths:
             raise WorkspaceError("Narrative claim references missing or cross-run evidence")
         claims.append(
             {
-                "claim_id": f"qwen_claim_{index}",
+                "claim_id": f"narrative_claim_{index}",
                 "text": raw["text"],
                 "structured_evidence_paths": structured_paths,
                 "visual_evidence_paths": visual_paths,

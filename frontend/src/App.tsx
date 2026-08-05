@@ -6,6 +6,7 @@ import OverviewPage from './pages/OverviewPage'
 import ReportPage from './pages/ReportPage'
 import ToolsPage from './pages/ToolsPage'
 import UploadPage from './pages/UploadPage'
+import RunWorkspacePage from './pages/RunWorkspacePage'
 
 export default function App() {
   return <Routes>
@@ -19,7 +20,7 @@ export default function App() {
       <Route path="/settings" element={<ToolsPage />} />
       <Route path="/runs/new" element={<Navigate to="/upload" replace />} />
       <Route path="/runs" element={<Navigate to="/history" replace />} />
-      <Route path="/runs/:runId" element={<Navigate to="/analysis" replace />} />
+      <Route path="/runs/:runId" element={<RunWorkspacePage />} />
       <Route path="*" element={<Navigate to="/overview" replace />} />
     </Route>
   </Routes>

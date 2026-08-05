@@ -11,6 +11,7 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
+from eeg_agent.canonical import canonical_hash
 from eeg_agent.domain import (
     TERMINAL_RUN_STATUSES,
     AgentStep,
@@ -25,6 +26,7 @@ from eeg_agent.domain import (
     VerificationStatus,
 )
 from eeg_agent.models import ModelClient, ModelContext
+from eeg_agent.paradigms import ParadigmRegistry, default_paradigm_registry
 from eeg_agent.permissions import (
     PermissionCheckKind,
     PermissionManager,
@@ -49,6 +51,7 @@ class RunEngine:
         permissions: PermissionManager,
         model: ModelClient,
         skills: SkillRegistry,
+        paradigms: ParadigmRegistry | None = None,
     ) -> None:
         self.repository = repository
         self.workspace = workspace
@@ -57,6 +60,7 @@ class RunEngine:
         self.permissions = permissions
         self.model = model
         self.skills = skills
+        self.paradigms = paradigms or default_paradigm_registry()
         self._logger = logging.getLogger(__name__)
 
     async def run(self, run_id: str, *, max_steps: int | None = None) -> None:
@@ -377,6 +381,34 @@ class RunEngine:
             "artifacts/parsed_results.json" not in artifact_paths
         ):
             gaps.append("Parsed statistical evidence is required for result-table input")
+        # A completed staged EEG analysis is not complete until its evidence
+        # bundle is immutable and downloadable.  This prevents a model from
+        # stopping after write_markdown_report at the turn limit while leaving
+        # bindings/manifest/provenance absent.
+        analytical_workflow = any(
+            version.stage.value == "epoched"
+            for version in await self.repository.list_dataset_versions(run_id)
+        ) or any(
+            path.startswith("artifacts/erp_") or path.startswith("artifacts/tfr_")
+            for path in artifact_paths
+        )
+        if analytical_workflow:
+            if not any(
+                path.startswith("artifacts/erp_") and path.endswith("_result.json")
+                for path in artifact_paths
+            ):
+                gaps.append("ERP result artifact is required for an epoched EEG workflow")
+            if not any(
+                path.startswith("artifacts/tfr_") and path.endswith("_result.json")
+                for path in artifact_paths
+            ):
+                gaps.append("TFR result artifact is required for an epoched EEG workflow")
+            for stem in ("report_bindings", "manifest", "provenance"):
+                if not any(
+                    path.startswith(f"artifacts/{stem}") and path.endswith(".json")
+                    for path in artifact_paths
+                ):
+                    gaps.append(f"Final analysis bundle artifact is required: {stem}.json")
         return gaps
 
     async def _ask_user(self, step: AgentStep, question: str) -> None:
@@ -433,8 +465,9 @@ class RunEngine:
                             description=item.description,
                         )
                     )
+        run = await self.repository.get_run(run_id)
         return ModelContext(
-            run=await self.repository.get_run(run_id),
+            run=run,
             steps=await self.repository.list_steps(run_id),
             files=await self.repository.list_uploaded_files(run_id),
             user_requests=await self.repository.list_user_requests(run_id),
@@ -444,6 +477,7 @@ class RunEngine:
             dataset_versions=await self.repository.list_dataset_versions(run_id),
             reviews=await self.repository.list_reviews(run_id),
             visual_inputs=visual_inputs,
+            paradigm=self.paradigms.get(run.goal.constraints.paradigm_id),
         )
 
     @staticmethod
@@ -469,6 +503,16 @@ class RunEngine:
         model_name = getattr(status, "model", "custom")
         profile_id = getattr(status, "profile_id", None)
         profile_name = getattr(status, "profile_name", None)
+        profile_snapshot = {
+            "provider": provider,
+            "model": model_name,
+            "profile_id": profile_id,
+            "profile_name": profile_name,
+            "base_url": getattr(status, "base_url", None),
+            "temperature": getattr(status, "temperature", None),
+            "max_tokens": getattr(status, "max_tokens", None),
+            "input_modalities": list(getattr(status, "input_modalities", ("text",))),
+        }
         self._logger.info(
             "model invoked run_id=%s provider=%s model=%s phase=%s",
             run_id,
@@ -484,6 +528,8 @@ class RunEngine:
                 "model": model_name,
                 "profile_id": profile_id,
                 "profile_name": profile_name,
+                "profile_revision": canonical_hash(profile_snapshot),
+                "profile_snapshot": profile_snapshot,
                 "phase": phase,
             },
         )

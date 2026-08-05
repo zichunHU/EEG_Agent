@@ -1,0 +1,165 @@
+{
+  "source_path": "artifacts/recording_merged.set",
+  "inspection_hash": "4f6618966fa24c5ccb61e19eaede2f8b599a10b3bd80c17d7a236d8742b66a6b",
+  "paradigm_id": "p300-oddball",
+  "paradigm_name": "P300 Oddball",
+  "paradigm_hash": "890c8af2e0ca2321bfbd33be6e645db67689742cc9a0fbb3b023514c5862a3f4",
+  "event_mapping": {
+    "rt": "response",
+    "square": "target"
+  },
+  "erp_components": {
+    "P300": {
+      "time_window_seconds": [
+        0.3,
+        0.6
+      ],
+      "roi_channels": [
+        "Pz",
+        "Cz",
+        "CPz"
+      ]
+    }
+  },
+  "tfr_bands": {
+    "theta": {
+      "frequency_hz": [
+        4.0,
+        7.0
+      ]
+    },
+    "alpha": {
+      "frequency_hz": [
+        8.0,
+        12.0
+      ]
+    },
+    "beta": {
+      "frequency_hz": [
+        13.0,
+        30.0
+      ]
+    }
+  },
+  "analysis_highpass_hz": {
+    "value": 0.1,
+    "rationale": "保留慢 ERP，同时抑制直流漂移。",
+    "confidence": 0.8,
+    "alternatives": [
+      0.05,
+      0.5
+    ],
+    "evidence": []
+  },
+  "analysis_lowpass_hz": {
+    "value": 30.0,
+    "rationale": "采样率 128 Hz；采用保守 ERP/TFR 上限并低于 Nyquist。",
+    "confidence": 0.85,
+    "alternatives": [
+      40.0,
+      45.0
+    ],
+    "evidence": []
+  },
+  "ica_highpass_hz": {
+    "value": 1.0,
+    "rationale": "ICA 副本提高平稳性；权重回迁到分析带宽。",
+    "confidence": 0.85,
+    "alternatives": [
+      0.5,
+      2.0
+    ],
+    "evidence": []
+  },
+  "ica_lowpass_hz": {
+    "value": 30.0,
+    "rationale": "与分析低通一致，避免高频噪声主导分解。",
+    "confidence": 0.75,
+    "alternatives": [],
+    "evidence": []
+  },
+  "reference": {
+    "value": "average",
+    "rationale": "头皮坐标完整，平均参考可作为覆盖充分时的保守建议。",
+    "confidence": 0.65,
+    "alternatives": [
+      "channels",
+      "keep_existing"
+    ],
+    "evidence": []
+  },
+  "auxiliary_channels": {
+    "value": [],
+    "rationale": "根据通道标签和数据单位识别非 EEG 运动通道。",
+    "confidence": 0.95,
+    "alternatives": [],
+    "evidence": []
+  },
+  "bad_channels": {
+    "value": [
+      "P8"
+    ],
+    "rationale": "Clean Rawdata 在关闭 ASR 与窗口删除时给出的坏通道候选。",
+    "confidence": 0.75,
+    "alternatives": [
+      []
+    ],
+    "evidence": []
+  },
+  "line_noise_hz": {
+    "value": 60.0,
+    "rationale": "由 50/60 Hz 邻域 PSD 峰值比较得到。",
+    "confidence": 0.9,
+    "alternatives": [
+      50.0
+    ],
+    "evidence": []
+  },
+  "asr_enabled": {
+    "value": false,
+    "rationale": "ASR 默认关闭，避免未经审阅的数据重构。",
+    "confidence": 0.95,
+    "alternatives": [
+      true
+    ],
+    "evidence": []
+  },
+  "epoch_window_seconds": {
+    "value": [
+      -0.2,
+      0.8
+    ],
+    "rationale": "来自已选择范式 P300 Oddball；覆盖配置中的 ERP 成分时间窗。",
+    "confidence": 0.55,
+    "alternatives": [],
+    "evidence": []
+  },
+  "baseline_window_seconds": {
+    "value": [
+      -0.2,
+      0.0
+    ],
+    "rationale": "来自范式 P300 Oddball；仍需确认刺激前区间无前一试次效应。",
+    "confidence": 0.75,
+    "alternatives": [],
+    "evidence": []
+  },
+  "tfr_frequency_hz": {
+    "value": [
+      3.0,
+      30.0
+    ],
+    "rationale": "受采样率、低通和用户目标频段约束。",
+    "confidence": 0.6,
+    "alternatives": [
+      [
+        2.0,
+        30.0
+      ]
+    ],
+    "evidence": []
+  },
+  "unresolved_requirements": [
+    "数据事件 ['rt', 'square'] 与范式 P300 Oddball 的分析事件 ['1', '2'] 不匹配；请更换范式配置，不能猜测语义。"
+  ]
+}

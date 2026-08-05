@@ -6,9 +6,17 @@ import {
   UploadCloud,
   X,
 } from 'lucide-react'
-import { ChangeEvent, DragEvent, useRef, useState } from 'react'
+import { ChangeEvent, DragEvent, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { continueRun, createRun, EegInfo, getEegInfo, uploadFiles } from '../api'
+import {
+  continueRun,
+  createRun,
+  EegInfo,
+  getEegInfo,
+  listParadigms,
+  ParadigmConfig,
+  uploadFiles,
+} from '../api'
 import PageHeader from '../components/PageHeader'
 import { setCurrentRun } from '../currentRun'
 
@@ -23,7 +31,7 @@ type UploadStage =
 
 const mainExtensions = ['cnt', 'edf', 'set', 'mat', 'vhdr'] as const
 const companionExtensions = ['fdt', 'vmrk', 'eeg'] as const
-const agentExtensions = new Set(['set', 'vhdr'])
+const agentExtensions = new Set(['set', 'vhdr', 'cnt'])
 
 function extensionOf(file: File) {
   return file.name.split('.').pop()?.toLowerCase() ?? ''
@@ -100,9 +108,14 @@ function safeReportName(fileName: string) {
   return `${stem || 'eeg'}_analysis_report.md`
 }
 
-export function defaultAnalysisIntent(fileName: string, extension: string) {
+export function defaultAnalysisIntent(
+  fileName: string,
+  extension: string,
+  paradigmId = 'p300-oddball',
+  paradigmName = paradigmId,
+) {
   if (agentExtensions.has(extension)) {
-    return `请对上传的数据集“${fileName}”执行可审计的分阶段 EEG 分析。先调用 inspect_eeg_bundle 只读检查数据包，再调用 recommend_analysis_config，根据用户实验说明、实际采样率、PSD、线噪声、通道坐标、参考和事件分布给出逐项建议、依据、置信度与备选项。不得从未知事件编号猜测条件语义、正确反应或 ERP 成分。recording、连续预处理、ICA 和 epoch 四个科学门禁必须暂停等待用户决定；未经批准不得裁剪、插值、应用 ASR、删除 IC 或坏 epoch。只有事件语义明确后才执行行为、ERP 与 TFR，最终生成 \`${safeReportName(fileName)}\`、派生 SET/FDT、JSON/CSV、PNG、report_bindings.json 与 manifest.json。`
+    return `请对上传的数据集“${fileName}”执行可审计的分阶段 EEG 分析。当前选择的范式是“${paradigmName}”（${paradigmId}），所有事件、条件、反应、ERP 时间窗/ROI 与 TFR 参数必须来自当前 Run 的 paradigm configuration，不得从编号或文件名猜测。先调用 inspect_eeg_bundle 只读检查上传数据；随后创建并审批 apply_recording_plan，应用后取得 recording DatasetVersion。只有在 recording DatasetVersion 创建后，才可对该版本的精确 SET Artifact 再次执行 inspect_eeg_bundle，并以该 recording version_id 作为 parent_version_id 调用 recommend_analysis_config；不得对原始上传路径创建 parent_version_id=null 的 continuous Review。Continuous Review 获批后再执行连续预处理，随后依次执行 ICA、ICA Review、Epoch Review、ERP/TFR 和报告。数据事件与范式不匹配时必须暂停并向用户说明，而不是套用其他实验。recording、连续预处理、ICA 和 epoch 四个科学门禁必须等待用户决定；未经批准不得裁剪、插值、应用 ASR、删除 IC 或坏 epoch。最终生成 \`${safeReportName(fileName)}\`、派生 SET/FDT、JSON/CSV、PNG、report_bindings.json 与 manifest.json。`
   }
   return [
     `Load the uploaded EEG dataset "${fileName}" for real raw-waveform browsing.`,
@@ -132,6 +145,21 @@ export default function UploadPage() {
   const [notice, setNotice] = useState('')
   const [dragging, setDragging] = useState(false)
   const [analysisIntent, setAnalysisIntent] = useState('')
+  const [paradigms, setParadigms] = useState<ParadigmConfig[]>([])
+  const [paradigmId, setParadigmId] = useState('')
+
+  useEffect(() => {
+    let cancelled = false
+    void listParadigms()
+      .then(items => {
+        if (cancelled) return
+        setParadigms(items)
+      })
+      .catch(reason => {
+        if (!cancelled) setError(reason instanceof Error ? reason.message : '无法读取 EEG 范式配置')
+      })
+    return () => { cancelled = true }
+  }, [])
 
   const choose = async (nextFiles: File[]) => {
     if (nextFiles.length === 0 || isBusy(stage)) return
@@ -142,7 +170,13 @@ export default function UploadPage() {
       const nextMain = await validateSelection(nextFiles)
       setFiles(nextFiles)
       setMainFile(nextMain)
-      setAnalysisIntent(defaultAnalysisIntent(nextMain.name, extensionOf(nextMain)))
+      const paradigm = paradigms.find(item => item.paradigm_id === paradigmId)
+      setAnalysisIntent(defaultAnalysisIntent(
+        nextMain.name,
+        extensionOf(nextMain),
+        paradigmId,
+        paradigm?.name ?? paradigmId,
+      ))
       setStage('idle')
       if (extensionOf(nextMain) === 'set' && !nextFiles.some(file => extensionOf(file) === 'fdt')) {
         setNotice('如果该 .set 使用外置数据，请取消当前选择，并将对应 .fdt 与 .set 同批选择；内嵌数据的 .set 可直接继续。')
@@ -171,7 +205,7 @@ export default function UploadPage() {
   }
 
   const start = async () => {
-    if (!mainFile || files.length === 0 || !analysisIntent.trim() || isBusy(stage)) return
+    if (!mainFile || files.length === 0 || !paradigmId || !analysisIntent.trim() || isBusy(stage)) return
     const extension = extensionOf(mainFile)
     setError('')
 
@@ -180,7 +214,8 @@ export default function UploadPage() {
       const detail = await createRun({
         goal: analysisIntent.trim(),
         audience: 'EEG Dashboard',
-        permission_mode: 'auto',
+        constraints: { paradigm_id: paradigmId },
+        permission_mode: 'manual',
       })
 
       setStage('uploading')
@@ -215,7 +250,7 @@ export default function UploadPage() {
 
       setStage('navigating')
       setCurrentRun(detail.run.run_id)
-      navigate(`/analysis?run_id=${encodeURIComponent(detail.run.run_id)}&file_id=${encodeURIComponent(mainUpload.file_id)}`)
+      navigate(`/runs/${encodeURIComponent(detail.run.run_id)}`)
     } catch (reason) {
       setStage('error')
       setError(reason instanceof Error ? reason.message : '创建、上传或启动 Run 失败。')
@@ -291,6 +326,33 @@ export default function UploadPage() {
           <X size={15} />取消文件选择
         </button>}
         <label className="analysis-intent-field">
+          <span>EEG 实验范式</span>
+          <select
+            className="form-input"
+            value={paradigmId}
+            disabled={busy}
+            onChange={event => {
+              const nextId = event.target.value
+              setParadigmId(nextId)
+              if (mainFile) {
+                const paradigm = paradigms.find(item => item.paradigm_id === nextId)
+                setAnalysisIntent(defaultAnalysisIntent(
+                  mainFile.name,
+                  extensionOf(mainFile),
+                  nextId,
+                  paradigm?.name ?? nextId,
+                ))
+              }
+            }}
+          >
+            <option value="">请选择 EEG 实验范式</option>
+            {paradigms.map(paradigm => <option key={paradigm.paradigm_id} value={paradigm.paradigm_id}>
+              {paradigm.name}
+            </option>)}
+          </select>
+          <small>{paradigms.find(item => item.paradigm_id === paradigmId)?.description ?? '正在读取后端范式配置…'}</small>
+        </label>
+        <label className="analysis-intent-field">
           <span>分析意图</span>
           <textarea
             className="form-input"
@@ -323,7 +385,7 @@ export default function UploadPage() {
         </dl>
         <button
           className="button dark-button full-button"
-          disabled={!mainFile || !analysisIntent.trim() || busy}
+          disabled={!mainFile || !paradigmId || !analysisIntent.trim() || busy}
           onClick={() => void start()}
         >
           {busy ? <RotateCw className="spin" size={16} /> : <UploadCloud size={16} />}
@@ -333,8 +395,8 @@ export default function UploadPage() {
     </div>
 
     <section className="section-block card guidance-card" data-od-id="upload-guidance">
-      <div><CheckCircle2 size={20} /><span><strong>自动授权与后台执行</strong><small>本次分析会自动批准所需的安全受控操作；授权记录保存在后台审计日志中，无需进入 Run 页面操作。</small></span></div>
-      <div><CheckCircle2 size={20} /><span><strong>真实数据与能力边界</strong><small>SET/VHDR 可进入检查 Agent；CNT/EDF/MAT 当前只提供真实 Raw 波形浏览。</small></span></div>
+      <div><CheckCircle2 size={20} /><span><strong>人工审核与受控执行</strong><small>需要科学审核、研究参数或工具权限时，Run 工作台会显示原因、方案和操作按钮；提交后 Agent 自动继续。</small></span></div>
+      <div><CheckCircle2 size={20} /><span><strong>真实数据与能力边界</strong><small>SET/VHDR/CNT 可进入检查 Agent；EDF/MAT 当前只提供真实 Raw 波形浏览。</small></span></div>
       <div><RotateCw size={20} /><span><strong>完整审计记录</strong><small>每次分析的执行记录与文件版本均保存在后台，可用于结果追溯。</small></span></div>
     </section>
   </div>

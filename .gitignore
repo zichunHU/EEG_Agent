@@ -6,6 +6,7 @@
 .ruff_cache/
 .venv/
 **/__pycache__/
+**pycache**/
 *.py[cod]
 node_modules/
 .pnpm-store/
@@ -25,3 +26,10 @@ references/
 
 # Source archives are retained locally, not duplicated into Git.
 *.zip
+
+# Local logs, browser helpers, and acceptance-test scratch files.
+*.log
+*.cjs
+.pytest-run-final/
+.test-tmp*/
+acceptance-*.png

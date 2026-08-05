@@ -153,7 +153,10 @@ def test_eeg_dataset_bundle_rejects_symlink(
     target.write_bytes(b"outside")
     header = workspace.upload_path(run_id, "sample.vhdr")
     data = workspace.run_dir(run_id) / "uploads" / "sample.eeg"
-    data.symlink_to(target)
+    try:
+        data.symlink_to(target)
+    except OSError as exc:
+        pytest.skip(f"symbolic-link privilege is unavailable: {exc}")
     workspace.upload_path(run_id, "sample.vmrk").write_text("markers", encoding="utf-8")
     header.write_text("DataFile=sample.eeg\nMarkerFile=sample.vmrk\n", encoding="utf-8")
 

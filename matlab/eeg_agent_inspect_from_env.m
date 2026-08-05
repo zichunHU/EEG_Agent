@@ -90,7 +90,7 @@ summary = struct( ...
     'matlab_version', string(version), ...
     'warnings', {{}});
 
-encoded = jsonencode(summary);
+encoded = eeg_agent_jsonencode(summary);
 fileId = fopen(outputPath, 'w', 'n', 'UTF-8');
 if fileId < 0
     error('EEGAgent:OutputOpenFailed', 'Unable to open output: %s', outputPath);

@@ -1,13 +1,15 @@
 import { AlertCircle, FileText, Play, ShieldCheck, Upload } from 'lucide-react'
-import { ChangeEvent, DragEvent, useRef, useState } from 'react'
+import { ChangeEvent, DragEvent, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { continueRun, createRun, uploadFiles } from '../api'
+import { continueRun, createRun, listParadigms, ParadigmConfig, uploadFiles } from '../api'
 import PageHeader from '../components/PageHeader'
 
 const defaultGoal = `请使用分阶段 EEG 工作台分析上传的 BrainVision 或 EEGLAB 数据集。
 
-先调用 inspect_eeg_bundle 检查每个主数据包，再根据实验说明与实际 PSD、采样率、通道、
-坐标、参考和事件分布调用 recommend_analysis_config。不得从未知事件编号猜测条件语义。
+先调用 inspect_eeg_bundle 检查上传数据，再创建、审批并应用 recording 方案。只有 recording
+DatasetVersion 创建后，才可检查它的精确 SET Artifact，并以该 recording version_id 作为
+parent_version_id 调用 recommend_analysis_config；不得创建 parent_version_id=null 的 continuous Review。
+不得从未知事件编号猜测条件语义。
 
 recording、连续预处理、ICA 和 epoch 四个阶段必须逐次暂停等待科学审阅；未经批准不得
 裁剪、插值、ASR、剔除 IC 或坏 epoch。批准后执行行为、ERP、拓扑、ERSP/ITC 与单被试探索
@@ -23,8 +25,18 @@ export default function RunCreatePage() {
   const [audience, setAudience] = useState('课程实验报告')
   const [files, setFiles] = useState<File[]>([])
   const [autoApprove, setAutoApprove] = useState(true)
+  const [paradigms, setParadigms] = useState<ParadigmConfig[]>([])
+  const [paradigmId, setParadigmId] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+
+  useEffect(() => {
+    listParadigms()
+      .then(items => {
+        setParadigms(items)
+      })
+      .catch(caught => setError(caught instanceof Error ? caught.message : '无法加载实验范式'))
+  }, [])
 
   const chooseFiles = (event: ChangeEvent<HTMLInputElement>) => {
     setFiles(Array.from(event.target.files ?? []))
@@ -40,12 +52,17 @@ export default function RunCreatePage() {
       setError('请输入分析目标')
       return
     }
+    if (!paradigmId) {
+      setError('请选择实验范式')
+      return
+    }
     setBusy(true)
     setError('')
     try {
       const detail = await createRun({
         goal: goal.trim(),
         audience,
+        constraints: { paradigm_id: paradigmId },
         permission_mode: autoApprove ? 'auto' : 'manual',
       })
       if (files.length) await uploadFiles(detail.run.run_id, files)
@@ -71,6 +88,13 @@ export default function RunCreatePage() {
         </div>
         <label className="run-field">分析目标
           <textarea value={goal} onChange={event => setGoal(event.target.value)} rows={10} />
+        </label>
+        <label className="run-field">实验范式
+          <select value={paradigmId} onChange={event => setParadigmId(event.target.value)}>
+            <option value="">请选择实验范式</option>
+            {paradigms.map(item => <option key={item.paradigm_id} value={item.paradigm_id}>{item.name}</option>)}
+          </select>
+          <small>{paradigms.find(item => item.paradigm_id === paradigmId)?.description}</small>
         </label>
         <label className="run-field">报告受众
           <select value={audience} onChange={event => setAudience(event.target.value)}>
@@ -99,7 +123,7 @@ export default function RunCreatePage() {
           />
         </div>
         {error && <div className="inline-alert error"><AlertCircle size={16} />{error}</div>}
-        <button className="button primary-button" disabled={busy || !goal.trim()} onClick={submit}>
+        <button className="button primary-button" disabled={busy || !goal.trim() || !paradigmId} onClick={submit}>
           <Play size={16} />{busy ? '创建并启动中...' : '创建并启动'}
         </button>
       </section>

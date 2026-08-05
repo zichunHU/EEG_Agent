@@ -4,8 +4,12 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import logging
 import os
 import re
+import shutil
+from collections import deque
+from collections.abc import Awaitable, Callable
 from pathlib import Path
 from typing import Literal
 from uuid import uuid4
@@ -18,6 +22,59 @@ from eeg_agent.workspace import WorkspaceError
 
 from .base import ToolContext
 from .builtins import ToolInput
+
+logger = logging.getLogger(__name__)
+MatlabOutputCallback = Callable[[str], Awaitable[None]]
+
+
+def matlab_process_argv(executable: Path, batch_command: str) -> list[str]:
+    """Build a safe MATLAB argv, including Windows support for test/dev shims.
+
+    Production Windows installations point at ``matlab.exe`` and take the
+    direct path.  Repository tests and local development sometimes use a
+    POSIX-shebang executable as a deterministic MATLAB stand-in.  Windows
+    cannot launch those files directly, so use Git for Windows' ``sh.exe``
+    when it is available.  Arguments are still passed as a fixed argv; no
+    user-provided shell command is evaluated.
+    """
+
+    direct = [str(executable), "-batch", batch_command]
+    if os.name != "nt" or not executable.is_file():
+        return direct
+    try:
+        with executable.open("rb") as handle:
+            is_shebang = handle.read(2) == b"#!"
+    except OSError:
+        return direct
+    if not is_shebang:
+        return direct
+
+    shell = shutil.which("sh")
+    if shell is None:
+        git = shutil.which("git")
+        if git:
+            git_root = Path(git).resolve().parent.parent
+            candidates = (
+                git_root / "usr" / "bin" / "sh.exe",
+                git_root / "bin" / "sh.exe",
+            )
+            shell = next((str(candidate) for candidate in candidates if candidate.is_file()), None)
+    return [shell, str(executable), "-batch", batch_command] if shell else direct
+
+
+def _posix_shell_environment(
+    environment: dict[str, str], *, shell_executable: str
+) -> dict[str, str]:
+    """Convert absolute Windows path values for a Git-for-Windows shell shim."""
+
+    converted = environment.copy()
+    shell_bin = str(Path(shell_executable).resolve().parent)
+    converted["PATH"] = shell_bin + os.pathsep + converted.get("PATH", "")
+    for key, value in converted.items():
+        if not key.startswith("EEG_AGENT_") or not re.match(r"^[A-Za-z]:[\\/]", value):
+            continue
+        converted[key] = f"/{value[0].lower()}/{value[3:].replace(chr(92), '/')}"
+    return converted
 
 
 def clean_rawdata_version_at_least(version: str) -> bool:
@@ -153,6 +210,7 @@ class MatlabRunner:
         staging_dir: Path,
         *,
         timeout_seconds: float | None = None,
+        output_callback: MatlabOutputCallback | None = None,
     ) -> Path:
         """Run one audited workbench action and return its structured result."""
 
@@ -169,6 +227,7 @@ class MatlabRunner:
             self._workbench_batch_command,
             environment,
             timeout_seconds=timeout_seconds,
+            output_callback=output_callback,
         )
         if not result_path.is_file() or result_path.is_symlink():
             raise RuntimeError(f"MATLAB action {action} did not produce a result JSON")
@@ -193,28 +252,68 @@ class MatlabRunner:
         environment: dict[str, str],
         *,
         timeout_seconds: float | None = None,
+        output_callback: MatlabOutputCallback | None = None,
     ) -> None:
+        argv = matlab_process_argv(self.executable, batch_command)
+        process_environment = environment
+        if argv[0] != str(self.executable):
+            process_environment = _posix_shell_environment(
+                environment, shell_executable=argv[0]
+            )
         try:
             process = await asyncio.create_subprocess_exec(
-                str(self.executable),
-                "-batch",
-                batch_command,
+                *argv,
                 stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.PIPE,
-                env=environment,
+                env=process_environment,
             )
         except FileNotFoundError as exc:
             raise RuntimeError(f"MATLAB executable not found: {self.executable}") from exc
+        except OSError as exc:
+            message = f"MATLAB executable could not be started: {self.executable}"
+            raise RuntimeError(message) from exc
+        stdout_lines: deque[str] = deque(maxlen=2_000)
+        stderr_lines: deque[str] = deque(maxlen=2_000)
+        stdout_task = asyncio.create_task(
+            self._read_stream(process.stdout, stdout_lines, output_callback=output_callback)
+        )
+        stderr_task = asyncio.create_task(self._read_stream(process.stderr, stderr_lines))
+        timeout = timeout_seconds or self.timeout_seconds
         try:
-            timeout = timeout_seconds or self.timeout_seconds
-            stdout, stderr = await asyncio.wait_for(process.communicate(), timeout=timeout)
+            await asyncio.wait_for(process.wait(), timeout=timeout)
         except TimeoutError:
             process.kill()
-            await process.communicate()
+            await process.wait()
+            await asyncio.gather(stdout_task, stderr_task)
             raise RuntimeError(f"MATLAB exceeded {timeout:g} seconds") from None
+        except asyncio.CancelledError:
+            process.kill()
+            await process.wait()
+            await asyncio.gather(stdout_task, stderr_task)
+            raise
+        await asyncio.gather(stdout_task, stderr_task)
         if process.returncode != 0:
-            detail = (stderr or stdout).decode("utf-8", errors="replace")[-4_000:]
+            detail = "\n".join(stderr_lines or stdout_lines)[-4_000:]
             raise RuntimeError(f"MATLAB exited with code {process.returncode}: {detail}")
+
+    @staticmethod
+    async def _read_stream(
+        stream: asyncio.StreamReader | None,
+        lines: deque[str],
+        *,
+        output_callback: MatlabOutputCallback | None = None,
+    ) -> None:
+        if stream is None:
+            return
+        while raw_line := await stream.readline():
+            line = raw_line.decode("utf-8", errors="replace").rstrip("\r\n")
+            lines.append(line)
+            logger.info("MATLAB: %s", line)
+            if output_callback is not None:
+                try:
+                    await output_callback(line)
+                except Exception:
+                    logger.exception("MATLAB output callback failed")
 
 
 class InspectEegDatasetInput(ToolInput):

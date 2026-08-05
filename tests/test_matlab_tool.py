@@ -1,3 +1,4 @@
+import asyncio
 import json
 from pathlib import Path
 
@@ -202,3 +203,42 @@ async def test_matlab_runner_reports_process_and_output_failures(tmp_path: Path)
     )
     with pytest.raises(RuntimeError, match="executable not found"):
         await missing_runner.inspect(source, tmp_path / "never.json")
+
+
+@pytest.mark.asyncio
+async def test_matlab_runner_streams_stdout_before_process_exit(tmp_path: Path) -> None:
+    fake_matlab = tmp_path / "streaming-matlab"
+    fake_matlab.write_text(
+        "#!/bin/sh\n"
+        "echo '[ICA] input channels=64 points=646200 sampling_rate_hz=250 max_iterations=512'\n"
+        "sleep 1\n"
+        "printf '{\"output_manifest\":[]}' > \"$EEG_AGENT_WORKBENCH_RESULT\"\n",
+        encoding="utf-8",
+    )
+    fake_matlab.chmod(0o755)
+    scripts = tmp_path / "scripts"
+    scripts.mkdir()
+    staging = tmp_path / "staging"
+    staging.mkdir()
+    config = staging / "config.json"
+    config.write_text("{}", encoding="utf-8")
+    runner = MatlabRunner(
+        executable=fake_matlab,
+        eeglab_root=tmp_path / "eeglab",
+        scripts_dir=scripts,
+        timeout_seconds=5,
+    )
+    first_line = asyncio.Event()
+    streamed: list[str] = []
+
+    async def capture(line: str) -> None:
+        streamed.append(line)
+        first_line.set()
+
+    running = asyncio.create_task(
+        runner.workbench("ica_fit", config, staging, output_callback=capture)
+    )
+    await asyncio.wait_for(first_line.wait(), timeout=0.8)
+    assert not running.done()
+    await running
+    assert streamed[0].startswith("[ICA] input channels=64")

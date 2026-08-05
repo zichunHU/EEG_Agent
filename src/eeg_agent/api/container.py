@@ -11,6 +11,7 @@ from eeg_agent.models import (
     ModelController,
     ModelProfileStore,
 )
+from eeg_agent.paradigms import ParadigmRegistry
 from eeg_agent.permissions import PermissionManager
 from eeg_agent.runtime import RunEngine, RunManager
 from eeg_agent.skills import SkillRegistry
@@ -42,6 +43,7 @@ class AppContainer:
     skills: SkillRegistry
     history: RunDeletionService
     model_profiles: ModelProfileStore
+    paradigms: ParadigmRegistry
     model_overridden: bool
 
     async def initialize_model(self) -> None:
@@ -67,10 +69,15 @@ def build_container(settings: Settings, model: ModelClient | None = None) -> App
         clean_rawdata_root=clean_rawdata_root,
         timeout_seconds=settings.matlab_timeout_seconds,
     )
+    paradigms = ParadigmRegistry(settings.paradigms_dir)
     registry = ToolRegistry(
         [
             *build_builtin_tools(),
-            *build_workbench_tools(matlab_runner),
+            *build_workbench_tools(
+                matlab_runner,
+                paradigms,
+                ica_resample_rate=settings.ica_resample_rate,
+            ),
             ParseResultTableTool(),
         ]
     )
@@ -90,6 +97,7 @@ def build_container(settings: Settings, model: ModelClient | None = None) -> App
         permissions=permissions,
         model=model_controller,
         skills=skills,
+        paradigms=paradigms,
     )
     manager = RunManager(repository=repository, workspace=workspace, engine=engine)
     uploads = UploadService(
@@ -113,5 +121,6 @@ def build_container(settings: Settings, model: ModelClient | None = None) -> App
         skills=skills,
         history=history,
         model_profiles=model_profiles,
+        paradigms=paradigms,
         model_overridden=model is not None,
     )

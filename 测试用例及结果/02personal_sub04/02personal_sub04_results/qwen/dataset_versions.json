@@ -1,0 +1,597 @@
+[
+  {
+    "version_id": "version_7b42a27450844dc08785aa4b7a0a59bd",
+    "run_id": "run_c5c5dc7cd70a4bf78de81d4431acd56e",
+    "stage": "recording",
+    "parent_version_id": null,
+    "profile_name": "recording-v1",
+    "config_hash": "a3c22185d2893b6c2eacacecc7738b867f8f3017257ab3ff582e77b7fde20bf6",
+    "source_hashes": {
+      "sub04.eeg": "4362347d05c72f71d4d743df49d0bbb34963ac74faf4e835c18fada8a822e522",
+      "sub04.vhdr": "1d16ab34e5db48034e4f6221cc1cc3fc1d9bcaba21550d75f915d7e78dc8bfec",
+      "sub04.vmrk": "6846dd4fa96031348a00b237458c4680c190ce0766c2c66f4173aeb09917a764"
+    },
+    "artifacts": [
+      {
+        "relative_path": "artifacts/recording_apply_config.json",
+        "sha256": "0ed0ad8a9767d07ab99e4c04b843af30b45f13ec69182434a541e5855e70c4ae",
+        "artifact_type": "json"
+      },
+      {
+        "relative_path": "artifacts/recording_apply_result.json",
+        "sha256": "b9bacdc5849976198c036df07c939cfbebdc4d5ff8e2a5db61b6e25ae024b4b6",
+        "artifact_type": "json"
+      },
+      {
+        "relative_path": "artifacts/recording_merged.fdt",
+        "sha256": "d63a3e88bee76bba0ba5ad8b2528f10e519ce4d736e5e6a2e481fea016eaf8df",
+        "artifact_type": "fdt"
+      },
+      {
+        "relative_path": "artifacts/recording_merged.set",
+        "sha256": "c0e387713cce3aef6b711a24202d2945f3477fdcada456d494008d0dec93f2e9",
+        "artifact_type": "set"
+      }
+    ],
+    "metadata": {
+      "action": "recording_apply",
+      "boundary_count": 3,
+      "channel_count": 35,
+      "crop_end_samples": [
+        1048086.0
+      ],
+      "duration_seconds": 2096.172,
+      "eeglab_version": "2019.1",
+      "event_count": 802,
+      "matlab_version": "9.5.0.1586782 (R2018b) Update 8",
+      "point_count": 1048086.0,
+      "sampling_rate": 500
+    },
+    "created_by_step": "step_810c82ce85784d198dc1fd53384c948c",
+    "created_at": "2026-08-04T15:09:01.496288Z"
+  },
+  {
+    "version_id": "version_76fe39bb220349998efdcfd1ab6b01ab",
+    "run_id": "run_c5c5dc7cd70a4bf78de81d4431acd56e",
+    "stage": "continuous",
+    "parent_version_id": "version_7b42a27450844dc08785aa4b7a0a59bd",
+    "profile_name": "continuous-preprocessing-v1",
+    "config_hash": "64b799ed70a71b2efe3d412201f24b5df3884fd8d30b7c8d67e22ae2ad76cfad",
+    "source_hashes": {
+      "sub04.eeg": "4362347d05c72f71d4d743df49d0bbb34963ac74faf4e835c18fada8a822e522",
+      "sub04.vhdr": "1d16ab34e5db48034e4f6221cc1cc3fc1d9bcaba21550d75f915d7e78dc8bfec",
+      "sub04.vmrk": "6846dd4fa96031348a00b237458c4680c190ce0766c2c66f4173aeb09917a764"
+    },
+    "artifacts": [
+      {
+        "relative_path": "artifacts/continuous_apply_config.json",
+        "sha256": "92e44f9189d1665b17d22bec79481e152b9562439bf49e22f7dd2002ea256dfb",
+        "artifact_type": "json"
+      },
+      {
+        "relative_path": "artifacts/continuous_apply_result.json",
+        "sha256": "fdc79ea70f92e5f75e0cbb8a27c89b93f7ea08c7f87a9400ed57441aea5841d2",
+        "artifact_type": "json"
+      },
+      {
+        "relative_path": "artifacts/continuous_analysis.fdt",
+        "sha256": "f5e337fd6ca9de327dccf542ca61a9f8827c7eaddb89ffae621ade7bac0bbf39",
+        "artifact_type": "fdt"
+      },
+      {
+        "relative_path": "artifacts/continuous_analysis.set",
+        "sha256": "def2bb2e55d34b64aee867ccd6e462242df351fa2d64ba8cade10e97e23c6faa",
+        "artifact_type": "set"
+      },
+      {
+        "relative_path": "artifacts/continuous_analysis_psd.png",
+        "sha256": "ece6835a03e98b631c91c0069abfea324901ed6c2959b353947e7bfb06f825f3",
+        "artifact_type": "png"
+      },
+      {
+        "relative_path": "artifacts/continuous_bad_channels.png",
+        "sha256": "398f68ae32dbc8562f769825a9749aba4028baceeaa73887dccd0ce4e4f20e06",
+        "artifact_type": "png"
+      },
+      {
+        "relative_path": "artifacts/continuous_ica.fdt",
+        "sha256": "5955b385d1494936c9d5d31d6762370d7f34fe0437b71591fbf075a93bcce05b",
+        "artifact_type": "fdt"
+      },
+      {
+        "relative_path": "artifacts/continuous_ica.set",
+        "sha256": "a389a6904a7f3506a1e366022ff82465490346c4896f7083aa503e54918f23a0",
+        "artifact_type": "set"
+      }
+    ],
+    "metadata": {
+      "action": "continuous_apply",
+      "asr_enabled": false,
+      "auxiliary_channels": [
+        "x_dir",
+        "y_dir",
+        "z_dir"
+      ],
+      "channel_count": 32,
+      "eeglab_version": "2019.1",
+      "interpolated_channels": [
+        "F7",
+        "CP5",
+        "O1",
+        "Oz",
+        "O2",
+        "P4",
+        "Cz",
+        "FT10",
+        "F4"
+      ],
+      "matlab_version": "9.5.0.1586782 (R2018b) Update 8",
+      "numerical_rank": 31,
+      "reference": "channels",
+      "sampling_rate": 500
+    },
+    "created_by_step": "step_51189f9d8b614ad8a0e405c68f47f3e0",
+    "created_at": "2026-08-04T15:11:42.382147Z"
+  },
+  {
+    "version_id": "version_40243b934ad24c5192ae326afc4c2b2f",
+    "run_id": "run_c5c5dc7cd70a4bf78de81d4431acd56e",
+    "stage": "ica_fitted",
+    "parent_version_id": "version_76fe39bb220349998efdcfd1ab6b01ab",
+    "profile_name": "extended-infomax-iclabel-v2",
+    "config_hash": "f04386391880bd09ec3ce898418255b4b02e87ffe24fbbc8c415ef366b843f05",
+    "source_hashes": {
+      "sub04.eeg": "4362347d05c72f71d4d743df49d0bbb34963ac74faf4e835c18fada8a822e522",
+      "sub04.vhdr": "1d16ab34e5db48034e4f6221cc1cc3fc1d9bcaba21550d75f915d7e78dc8bfec",
+      "sub04.vmrk": "6846dd4fa96031348a00b237458c4680c190ce0766c2c66f4173aeb09917a764"
+    },
+    "artifacts": [
+      {
+        "relative_path": "artifacts/ica_fit_config.json",
+        "sha256": "6665d5ec4ffe5fafa06dd61ac7182e92fec23c82c875344bb7eb8345ca4f51dd",
+        "artifact_type": "json"
+      },
+      {
+        "relative_path": "artifacts/ica_fit_result.json",
+        "sha256": "90fa5d0f02d0cffe5ded297e0e8ea37e34de13599f1f4842e0c16685f040677b",
+        "artifact_type": "json"
+      },
+      {
+        "relative_path": "artifacts/ica_IC02_review.png",
+        "sha256": "8d19d855fed3489abdfd56180b6a2c1c3f982402632f4a8cd9b4435dd809a0a6",
+        "artifact_type": "png"
+      },
+      {
+        "relative_path": "artifacts/ica_IC07_review.png",
+        "sha256": "29199efc880e2c56322f2e4c6c3757b33eadece1999e96a225fe69783527d9d5",
+        "artifact_type": "png"
+      },
+      {
+        "relative_path": "artifacts/ica_candidates.png",
+        "sha256": "22e4c1dd5f65ed21d279d1e8ac10c2b3ef65d027c1470f936e1655a3cdfbb893",
+        "artifact_type": "png"
+      },
+      {
+        "relative_path": "artifacts/ica_fitted.fdt",
+        "sha256": "f5e337fd6ca9de327dccf542ca61a9f8827c7eaddb89ffae621ade7bac0bbf39",
+        "artifact_type": "fdt"
+      },
+      {
+        "relative_path": "artifacts/ica_fitted.set",
+        "sha256": "c59e118d04f6fb037bcfe094931535fc92f485bace10f542aa0c857414f81ad6",
+        "artifact_type": "set"
+      }
+    ],
+    "metadata": {
+      "action": "ica_fit",
+      "analysis_channel_count": 32,
+      "analysis_sampling_rate": 500,
+      "candidate_components": [
+        2,
+        7
+      ],
+      "classes": [
+        "Brain",
+        "Muscle",
+        "Eye",
+        "Heart",
+        "Line Noise",
+        "Channel Noise",
+        "Other"
+      ],
+      "component_count": 31,
+      "eeglab_version": "2019.1",
+      "excluded_ica_channels": [],
+      "ica_channel_count": 32,
+      "ica_sampling_rate": 250,
+      "matlab_version": "9.5.0.1586782 (R2018b) Update 8",
+      "numerical_rank": 31,
+      "original_ica_sampling_rate": 500,
+      "probabilities": [
+        [
+          0.1808767020702362,
+          0.16409586369991302,
+          0.0032989790197461843,
+          0.02156846970319748,
+          0.0026396517641842365,
+          0.0011338600888848305,
+          0.6263864636421204
+        ],
+        [
+          0.0005713780410587788,
+          0.0003222639497835189,
+          0.9967816472053528,
+          0.0004794745473191142,
+          1.7302751075476408e-05,
+          6.773132918169722e-05,
+          0.0017601294675841928
+        ],
+        [
+          0.10777508467435837,
+          0.7409648299217224,
+          0.0036512180231511593,
+          0.014936890453100204,
+          0.00044388469541445374,
+          0.018144914880394936,
+          0.1140832006931305
+        ],
+        [
+          0.41054531931877136,
+          0.07892623543739319,
+          0.005601680371910334,
+          0.0008764493395574391,
+          0.0006584520451724529,
+          0.011871984228491783,
+          0.49151986837387085
+        ],
+        [
+          0.8241788148880005,
+          0.0025916756130754948,
+          0.0003445306501816958,
+          0.0006900408770889044,
+          0.00040454568807035685,
+          0.00010435991134727374,
+          0.17168602347373962
+        ],
+        [
+          0.2401849925518036,
+          0.16170626878738403,
+          0.010283988900482655,
+          0.03291971608996391,
+          0.0010920297354459763,
+          0.006757046561688185,
+          0.5470559597015381
+        ],
+        [
+          0.061369623988866806,
+          0.013866287656128407,
+          0.8359317779541016,
+          0.012310258112847805,
+          0.0005900685791857541,
+          0.002896421356126666,
+          0.07303560525178909
+        ],
+        [
+          0.9782965183258057,
+          0.0010847662342712283,
+          0.00017221076996065676,
+          0.0004599677922669798,
+          0.0002492055355105549,
+          0.00017017014033626765,
+          0.019567295908927917
+        ],
+        [
+          0.8867058157920837,
+          0.02130967378616333,
+          0.0009837374091148376,
+          0.003994594793766737,
+          0.010800722055137157,
+          0.00763083016499877,
+          0.06857466697692871
+        ],
+        [
+          0.33532482385635376,
+          0.08299306035041809,
+          0.02688431739807129,
+          0.012078625150024891,
+          0.018073201179504395,
+          0.021890005096793175,
+          0.5027559995651245
+        ],
+        [
+          0.21051645278930664,
+          0.26753687858581543,
+          0.01177979540079832,
+          0.011370236985385418,
+          0.0015894253738224506,
+          0.013928077183663845,
+          0.48327916860580444
+        ],
+        [
+          0.910880446434021,
+          0.001841765595600009,
+          0.00042151808156631887,
+          0.0007397303124889731,
+          0.005397269502282143,
+          0.00028953852597624063,
+          0.08042976260185242
+        ],
+        [
+          0.029250647872686386,
+          0.2477392554283142,
+          0.15938274562358856,
+          0.029068415984511375,
+          0.0023367914836853743,
+          0.004239847417920828,
+          0.5279823541641235
+        ],
+        [
+          0.7776085734367371,
+          0.07289554178714752,
+          0.0046992432326078415,
+          0.011036023497581482,
+          0.013137513771653175,
+          0.007383859716355801,
+          0.11323927342891693
+        ],
+        [
+          0.11582861095666885,
+          0.5118777751922607,
+          0.001808082452043891,
+          0.019123101606965065,
+          0.014919565990567207,
+          0.005154732149094343,
+          0.33128806948661804
+        ],
+        [
+          0.8729698657989502,
+          0.05177852511405945,
+          0.0018810909241437912,
+          0.006049422547221184,
+          0.009525885805487633,
+          0.0028460281901061535,
+          0.05494917929172516
+        ],
+        [
+          0.729731559753418,
+          0.04758457466959953,
+          0.004907496739178896,
+          0.009149800054728985,
+          0.020585922524333,
+          0.0718405470252037,
+          0.11620010435581207
+        ],
+        [
+          0.8840110898017883,
+          0.020365169271826744,
+          6.499945448013023e-05,
+          0.000531823025085032,
+          0.0007009783294051886,
+          0.00010721119906520471,
+          0.09421876072883606
+        ],
+        [
+          0.5102602243423462,
+          0.030587635934352875,
+          0.002456366317346692,
+          0.00045518233673647046,
+          0.01489964034408331,
+          0.0036338092759251595,
+          0.43770718574523926
+        ],
+        [
+          0.6513218879699707,
+          0.06883573532104492,
+          0.009097889065742493,
+          0.040636785328388214,
+          0.007452053017914295,
+          0.02719537727534771,
+          0.19546031951904297
+        ],
+        [
+          0.6299872398376465,
+          0.019011136144399643,
+          0.014618022367358208,
+          0.006657741032540798,
+          0.04161110147833824,
+          0.035625115036964417,
+          0.25248971581459045
+        ],
+        [
+          0.1950739026069641,
+          0.00660139974206686,
+          0.005865949206054211,
+          0.005412815138697624,
+          0.0014036208158358932,
+          0.001244793413206935,
+          0.7843974828720093
+        ],
+        [
+          0.07698410004377365,
+          0.12939167022705078,
+          0.003432248719036579,
+          0.006738750264048576,
+          0.020785827189683914,
+          0.01365074422210455,
+          0.7490166425704956
+        ],
+        [
+          0.6542974710464478,
+          0.1124294251203537,
+          0.0015694157918915153,
+          0.00435214675962925,
+          0.06315647810697556,
+          0.0031701966654509306,
+          0.16102489829063416
+        ],
+        [
+          0.40303459763526917,
+          0.04860375076532364,
+          0.0011590850772336125,
+          0.0004451266722753644,
+          0.016320565715432167,
+          0.0010250051273033023,
+          0.5294119119644165
+        ],
+        [
+          0.27126404643058777,
+          0.05452873557806015,
+          0.001551975030452013,
+          0.011769426986575127,
+          0.05085494741797447,
+          0.013126893900334835,
+          0.5969040393829346
+        ],
+        [
+          0.07972139865159988,
+          0.30643755197525024,
+          0.07633358985185623,
+          0.00888062547892332,
+          0.03829360008239746,
+          0.004358991514891386,
+          0.4859742522239685
+        ],
+        [
+          0.6316415667533875,
+          0.19370318949222565,
+          0.001974535873159766,
+          0.007961221970617771,
+          0.01588318683207035,
+          0.0011192940874025226,
+          0.14771701395511627
+        ],
+        [
+          0.03550252318382263,
+          0.14361342787742615,
+          0.07239697128534317,
+          0.001136941951699555,
+          0.002542822854593396,
+          0.0045033348724246025,
+          0.7403039932250977
+        ],
+        [
+          0.2135719358921051,
+          0.1814376711845398,
+          0.01364566944539547,
+          0.01561296358704567,
+          0.010201829485595226,
+          0.0022484352812170982,
+          0.5632815361022949
+        ],
+        [
+          0.02492610737681389,
+          0.02755977213382721,
+          0.004116838797926903,
+          0.0048696184530854225,
+          0.005882176570594311,
+          0.003919958136975765,
+          0.9287254810333252
+        ]
+      ],
+      "random_seed": 20260604.0,
+      "requested_ica_sampling_rate": 250
+    },
+    "created_by_step": "step_de6dc8c1736342f9bb75a932c4f76bf2",
+    "created_at": "2026-08-04T15:54:16.535916Z"
+  },
+  {
+    "version_id": "version_56d969497e674fe0923f10ec46518080",
+    "run_id": "run_c5c5dc7cd70a4bf78de81d4431acd56e",
+    "stage": "ica_clean",
+    "parent_version_id": "version_40243b934ad24c5192ae326afc4c2b2f",
+    "profile_name": "ica-decision-v1",
+    "config_hash": "d8c094f8b705a19306797721b5256b8f4efa8256b5cf3341aebe4533616b28b9",
+    "source_hashes": {
+      "sub04.eeg": "4362347d05c72f71d4d743df49d0bbb34963ac74faf4e835c18fada8a822e522",
+      "sub04.vhdr": "1d16ab34e5db48034e4f6221cc1cc3fc1d9bcaba21550d75f915d7e78dc8bfec",
+      "sub04.vmrk": "6846dd4fa96031348a00b237458c4680c190ce0766c2c66f4173aeb09917a764"
+    },
+    "artifacts": [
+      {
+        "relative_path": "artifacts/ica_apply_config.json",
+        "sha256": "2e579031681f9b82453760b6c38c82b1fa39e699df931965139d23b81ba94b02",
+        "artifact_type": "json"
+      },
+      {
+        "relative_path": "artifacts/ica_apply_result.json",
+        "sha256": "580b0152a7618b59a8b3c250691aeb42c61341ff4e3d7025be885c15ed1a2878",
+        "artifact_type": "json"
+      },
+      {
+        "relative_path": "artifacts/ica_clean.fdt",
+        "sha256": "9f0aff13469e362290076dd9316a4e58d3cd5fc0ccd484c3f7b1561ff6692bba",
+        "artifact_type": "fdt"
+      },
+      {
+        "relative_path": "artifacts/ica_clean.set",
+        "sha256": "b6c94c3e738116c9b61d7d9f77594ad6ad6f9e63bd6285e3762c9d326ed6f797",
+        "artifact_type": "set"
+      }
+    ],
+    "metadata": {
+      "action": "ica_apply",
+      "eeglab_version": "2019.1",
+      "matlab_version": "9.5.0.1586782 (R2018b) Update 8",
+      "remaining_components": 30,
+      "removed_components": 2
+    },
+    "created_by_step": "step_93006365951e4104813ed94a9873f94b",
+    "created_at": "2026-08-04T15:54:56.951712Z"
+  },
+  {
+    "version_id": "version_8ef657bf2dc743128de371e92acffd48",
+    "run_id": "run_c5c5dc7cd70a4bf78de81d4431acd56e",
+    "stage": "epoched",
+    "parent_version_id": "version_56d969497e674fe0923f10ec46518080",
+    "profile_name": "epoch-decision-v1",
+    "config_hash": "fe872ff9e1e64b06f0d1508778adcb549bfc8c7038f41c0734263d52ee8c6314",
+    "source_hashes": {
+      "sub04.eeg": "4362347d05c72f71d4d743df49d0bbb34963ac74faf4e835c18fada8a822e522",
+      "sub04.vhdr": "1d16ab34e5db48034e4f6221cc1cc3fc1d9bcaba21550d75f915d7e78dc8bfec",
+      "sub04.vmrk": "6846dd4fa96031348a00b237458c4680c190ce0766c2c66f4173aeb09917a764"
+    },
+    "artifacts": [
+      {
+        "relative_path": "artifacts/epoch_apply_config.json",
+        "sha256": "27051b2699d7b8f57d3bcd27d1cf1f12fb89dab78a4ff4ce3ebecc7974c6f357",
+        "artifact_type": "json"
+      },
+      {
+        "relative_path": "artifacts/epoch_apply_result.json",
+        "sha256": "2aa8a8389c1e6d3d54c02b2a4d4c0901301c2bd9ad65823cf4d63f2fc748a929",
+        "artifact_type": "json"
+      },
+      {
+        "relative_path": "artifacts/epochs_erp_clean.fdt",
+        "sha256": "a7ca6fd59654dd26b941ddf3fdf550711aa1c6ab083b8f679005bd4061481751",
+        "artifact_type": "fdt"
+      },
+      {
+        "relative_path": "artifacts/epochs_erp_clean.set",
+        "sha256": "a023408bc0ecd7e286230853ef86a0f0087aa2353f986958148a4a9296a2b83c",
+        "artifact_type": "set"
+      },
+      {
+        "relative_path": "artifacts/epochs_tfr_clean.fdt",
+        "sha256": "90589d2f787aefc9573bedcb6b1a1401d6157b3705d6c2638f75a7fa8e822c01",
+        "artifact_type": "fdt"
+      },
+      {
+        "relative_path": "artifacts/epochs_tfr_clean.set",
+        "sha256": "4406d1cfa6b26eb6df500f24d79b2caf5f607002970fafd7778136dbedb9409c",
+        "artifact_type": "set"
+      }
+    ],
+    "metadata": {
+      "accepted_epoch_count": 200,
+      "action": "epoch_apply",
+      "eeglab_version": "2019.1",
+      "initial_epoch_count": 200,
+      "matlab_version": "9.5.0.1586782 (R2018b) Update 8",
+      "removed_epochs": [],
+      "tfr_epoch_count": 200
+    },
+    "created_by_step": "step_5589afac150645f88cbc83d6de84ad64",
+    "created_at": "2026-08-04T15:56:35.375325Z"
+  }
+]

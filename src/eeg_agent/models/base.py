@@ -20,6 +20,7 @@ from eeg_agent.domain import (
     UserInputRequest,
     VerificationDecision,
 )
+from eeg_agent.paradigms import ParadigmConfig
 
 
 class ModelVisualInput(BaseModel):
@@ -44,6 +45,7 @@ class ModelContext(BaseModel):
     dataset_versions: list[DatasetVersion] = Field(default_factory=list)
     reviews: list[ReviewRequest] = Field(default_factory=list)
     visual_inputs: list[ModelVisualInput] = Field(default_factory=list, max_length=4)
+    paradigm: ParadigmConfig | None = None
 
 
 class ModelClient(Protocol):

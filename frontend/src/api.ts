@@ -143,18 +143,65 @@ export interface RunDetail {
   reviews?: ReviewRequest[]
   visual_evidence?: Array<{ visual_id: string; relative_path: string; selected: boolean }>
   vision_consent?: { profile_id: string; source_kinds: string[] } | null
+  paradigm: ParadigmConfig
+}
+
+export interface ParadigmConfig {
+  paradigm_id: string
+  name: string
+  description: string
+  events: Record<string, string>
+  conditions: Record<string, {
+    label: string
+    event_codes: string[]
+    role: 'reference' | 'target' | 'comparison' | 'other'
+  }>
+  responses: {
+    correct: string[]
+    incorrect: string[]
+    boundary: string[]
+  }
+  recording: {
+    crop_after_balanced_block: boolean
+    block_boundary_events: string[]
+  }
+  erp: {
+    epoch_window_seconds: [number, number]
+    baseline_window_seconds: [number, number]
+    reference_condition: string
+    components: Record<string, {
+      time_window_seconds: [number, number]
+      roi_channels: string[]
+    }>
+    aggregates: Record<string, string[]>
+    plot_channels: string[]
+    difference_channel: string | null
+    topography_times_seconds: number[]
+  }
+  tfr: {
+    conditions: string[]
+    channels: string[]
+    frequency_hz: [number, number]
+    epoch_window_seconds: [number, number]
+    baseline_window_seconds: [number, number]
+    bands: Record<string, { frequency_hz: [number, number] }>
+  }
 }
 
 export interface ReviewRequest {
   review_id: string
+  run_id: string
   kind: 'recording' | 'continuous' | 'ica' | 'epoch' | 'vision'
   proposal_hash: string
+  execution_config_hash: string
+  parent_version_id: string | null
   status: 'pending' | 'approved' | 'rejected'
   proposal: Record<string, unknown>
   candidate_ids: string[]
   selected_candidate_ids: string[]
   config_overrides: Record<string, unknown>
   feedback: string | null
+  created_at: string
 }
 
 export interface ToolSpec {
@@ -331,6 +378,7 @@ export const createRun = (body: RunCreateBody) =>
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   })
+export const listParadigms = () => request<ParadigmConfig[]>('/paradigms')
 
 export async function uploadFiles(runId: string, files: File[]): Promise<{ files: UploadedFile[] }> {
   const form = new FormData()

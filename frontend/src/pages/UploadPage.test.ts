@@ -3,14 +3,39 @@ import { defaultAnalysisIntent } from './UploadPage'
 
 describe('upload analysis intent', () => {
   it('prefills the review-gated data-driven EEG workflow', () => {
-    const intent = defaultAnalysisIntent('sub03.vhdr', 'vhdr')
-    expect(intent).toContain('sub03.vhdr')
+    const intent = defaultAnalysisIntent(
+      'new_oddball.vhdr',
+      'vhdr',
+      'p300-oddball',
+      'P300 Oddball',
+    )
+    expect(intent).toContain('new_oddball.vhdr')
+    expect(intent).toContain('P300 Oddball')
+    expect(intent).toContain('paradigm configuration')
     expect(intent).toContain('recommend_analysis_config')
-    expect(intent).toContain('逐项建议、依据、置信度与备选项')
-    expect(intent).toContain('不得从未知事件编号猜测')
-    expect(intent).toContain('四个科学门禁必须暂停')
+    expect(intent).toContain('不得从编号或文件名猜测')
+    expect(intent).toContain('四个科学门禁必须等待用户决定')
+    expect(intent).toContain('recording DatasetVersion 创建后')
+    expect(intent).toContain('parent_version_id=null')
+    expect(intent.indexOf('apply_recording_plan')).toBeLessThan(
+      intent.indexOf('recommend_analysis_config'),
+    )
     expect(intent).toContain('report_bindings.json')
-    expect(intent).toContain('sub03_analysis_report.md')
+    expect(intent).toContain('new_oddball_analysis_report.md')
     expect(intent).not.toContain('Clean Rawdata')
+  })
+
+  it('starts CNT files with the same review-gated Agent workflow', () => {
+    const intent = defaultAnalysisIntent(
+      'Acquisition 02 Data.cnt',
+      'cnt',
+      'p300-oddball',
+      'P300 Oddball',
+    )
+
+    expect(intent).toContain('inspect_eeg_bundle')
+    expect(intent).toContain('recommend_analysis_config')
+    expect(intent).toContain('P300 Oddball')
+    expect(intent).not.toContain('does not support .cnt')
   })
 })

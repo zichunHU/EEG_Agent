@@ -93,7 +93,7 @@ function renderChineseInspectionReport(summary: InspectionSummary, sourceName: s
     '## 执行环境',
     `- EEGLAB 版本：${value(summary.eeglab_version)}`,
     `- MATLAB 版本：${value(summary.matlab_version)}`,
-    '- 结构化产物：`artifacts/eeg_dataset_summary.json`',
+    '- 结构化产物：`artifacts/eeg_dataset_summary_<source-hash>.json`',
     '',
     '## 限制',
     '- 本报告基于受审计检查工具返回的真实元数据。',
@@ -219,7 +219,7 @@ export default function ReportPage() {
         let nextContent = formatArtifactText(selectedArtifact, text)
         if (isInspectionReport(selectedArtifact)) {
           const summaryArtifact = detail.artifacts.find(
-            artifact => /eeg_dataset_summary\.json$/i.test(artifact.relative_path),
+            artifact => /eeg_dataset_summary(?:_[a-f0-9]{12})?\.json$/i.test(artifact.relative_path),
           )
           if (summaryArtifact) {
             try {

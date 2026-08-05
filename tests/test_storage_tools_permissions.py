@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import sqlite3
 from pathlib import Path
 from typing import cast
 
@@ -23,6 +24,7 @@ from eeg_agent.domain import (
     ReviewRequest,
     ReviewStatus,
     RiskLevel,
+    RunConstraints,
     RunGoal,
     RunRecord,
     RunStatus,
@@ -89,6 +91,15 @@ class AlwaysConfirmTool(ConfigurableTool):
     )
 
 
+class PrerequisiteTool(ConfigurableTool):
+    spec = ConfigurableTool.spec.model_copy(
+        update={
+            "name": "prerequisite_tool",
+            "required_successful_tool": "inspect_exact_path",
+        }
+    )
+
+
 class LargeTool(ConfigurableTool):
     output_model: type[BaseModel] = LargeOutput
     spec = ToolSpec(
@@ -144,7 +155,7 @@ async def repository(tmp_path: Path) -> Repository:
 
 async def make_run(repository: Repository, auto_allow_tools: set[str] | None = None) -> RunRecord:
     return await repository.create_run(
-        RunGoal(goal="test"),
+        RunGoal(goal="test", constraints=RunConstraints(paradigm_id="sub03-ui")),
         max_turns=20,
         auto_allow_tools=auto_allow_tools or set(),
     )
@@ -163,7 +174,7 @@ def plan(tool_name: str) -> PlannerDecision:
 @pytest.mark.asyncio
 async def test_repository_lifecycle_and_restart(repository: Repository) -> None:
     run = await make_run(repository)
-    assert await repository.schema_version() == 3
+    assert await repository.schema_version() == 4
     await repository.set_run_status(run.run_id, RunStatus.QUEUED)
     await repository.set_run_status(run.run_id, RunStatus.RUNNING)
     assert await repository.mark_active_runs_interrupted() == 1
@@ -181,6 +192,51 @@ async def test_repository_lifecycle_and_restart(repository: Repository) -> None:
             RunStatus.RUNNING,
             expected={RunStatus.CREATED},
         )
+
+
+@pytest.mark.asyncio
+async def test_schema_v4_migrates_legacy_grants_and_backfills_review_hash(
+    tmp_path: Path,
+) -> None:
+    database = tmp_path / "legacy.db"
+    repository = Repository(database)
+    await repository.initialize()
+    run = await make_run(repository)
+    review = await repository.create_review(
+        ReviewRequest(
+            review_id="review_legacy",
+            run_id=run.run_id,
+            kind=ReviewKind.CONTINUOUS,
+            proposal_hash="a" * 64,
+            proposal={"analysis_lowpass_hz": {"value": 30.0}},
+            created_at=utc_now(),
+        )
+    )
+
+
+    with sqlite3.connect(database) as connection:
+        connection.executescript(
+            """
+            CREATE TABLE legacy_grants AS
+                SELECT run_id, tool_name, created_at FROM run_grants;
+            DROP TABLE run_grants;
+            ALTER TABLE legacy_grants RENAME TO run_grants;
+
+            CREATE TABLE legacy_reviews AS
+                SELECT review_id, run_id, kind, proposal_hash, parent_version_id,
+                       proposal_json, candidate_ids_json, status,
+                       selected_candidate_ids_json, config_overrides_json, feedback,
+                       created_by_step, created_at, decided_at
+                FROM reviews;
+            DROP TABLE reviews;
+            ALTER TABLE legacy_reviews RENAME TO reviews;
+            """
+        )
+    await repository.initialize()
+    migrated = await repository.get_review(review.review_id)
+    assert await repository.schema_version() == 4
+    assert len(migrated.execution_config_hash) == 64
+    assert not await repository.has_tool_grant(run.run_id, "legacy", "0" * 64)
 
 
 @pytest.mark.asyncio
@@ -322,6 +378,57 @@ async def test_dataset_review_and_visual_gate_lifecycle(
 
 
 @pytest.mark.asyncio
+async def test_review_rejects_unknown_override_and_detects_execution_hash_tampering(
+    repository: Repository,
+    tmp_path: Path,
+) -> None:
+    run = await make_run(repository)
+    review = await repository.create_review(
+        ReviewRequest(
+            review_id="review_execution_hash",
+            run_id=run.run_id,
+            kind=ReviewKind.CONTINUOUS,
+            proposal_hash="d" * 64,
+            proposal={"analysis_lowpass_hz": {"value": 30.0}},
+            created_at=utc_now(),
+        )
+    )
+    with pytest.raises(StateConflictError, match="unsupported"):
+        await repository.decide_review(
+            review.review_id,
+            ReviewDecisionInput(
+                decision="approve",
+                proposal_hash=review.proposal_hash,
+                config_overrides={"unreviewed_parameter": 99},
+            ),
+        )
+    approved = await repository.decide_review(
+        review.review_id,
+        ReviewDecisionInput(
+            decision="approve",
+            proposal_hash=review.proposal_hash,
+            config_overrides={"analysis_lowpass_hz": 40.0},
+        ),
+    )
+    with sqlite3.connect(repository.database_path) as connection:
+        connection.execute(
+            "UPDATE reviews SET execution_config_hash = ? WHERE review_id = ?",
+            ("0" * 64, review.review_id),
+        )
+    workspace = WorkspaceManager(tmp_path / "review-runs")
+    workspace.ensure_run(run.run_id)
+    context = ToolContext(run.run_id, "step_review_hash", repository, workspace)
+    with pytest.raises(WorkspaceError, match="execution configuration hash"):
+        await require_approved_review(
+            context,
+            review_id=approved.review_id,
+            proposal_hash=approved.proposal_hash,
+            parent_version_id=None,
+            kind=ReviewKind.CONTINUOUS,
+        )
+
+
+@pytest.mark.asyncio
 async def test_recommendation_is_data_driven_and_creates_review(
     repository: Repository, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -355,7 +462,7 @@ async def test_recommendation_is_data_driven_and_creates_review(
     payload = result.model_dump(mode="json")
     assert payload["configuration"]["analysis_lowpass_hz"]["value"] == 30.0
     assert payload["configuration"]["reference"]["value"] == "keep_existing"
-    assert "不会从编号猜测条件" in payload["configuration"]["unresolved_requirements"][0]
+    assert "不匹配" in payload["configuration"]["unresolved_requirements"][0]
     assert payload["review"]["status"] == "pending"
     assert workspace.resolve_relative(run.run_id, payload["artifact_path"]).is_file()
 
@@ -388,6 +495,7 @@ async def test_recommendation_is_data_driven_and_creates_review(
     )
     assert proposal_tool.spec.name == "fit_ica"
     assert proposal_tool.spec.permission_level is PermissionLevel.CONFIRM
+    assert RecommendAnalysisConfigTool.spec.timeout_seconds == 300
     assert {"analysis_path", "ica_path", "parent_version_id"} <= set(
         proposal_tool.spec.input_schema["required"]
     )
@@ -488,7 +596,11 @@ async def test_permission_levels_and_run_grant(repository: Repository) -> None:
         feedback=None,
     )
     assert decided.status.value == "approved"
-    assert await repository.has_tool_grant(run.run_id, configurable.spec.name)
+    assert await repository.has_tool_grant(
+        run.run_id,
+        configurable.spec.name,
+        hash_tool_input({}),
+    )
     allowed = await manager.check(
         run=await repository.get_run(run.run_id),
         step_id=step.step_id,
@@ -496,6 +608,20 @@ async def test_permission_levels_and_run_grant(repository: Repository) -> None:
         tool=configurable,
     )
     assert allowed.kind is PermissionCheckKind.ALLOW
+
+    changed_decision = plan("configurable_tool").model_copy(
+        update={"tool_input": {"variant": "different-scientific-input"}}
+    )
+    changed_step = await repository.create_step(run.run_id, changed_decision)
+    changed = await manager.check(
+        run=await repository.get_run(run.run_id),
+        step_id=changed_step.step_id,
+        decision=changed_decision,
+        tool=configurable,
+    )
+    assert changed.kind is PermissionCheckKind.PENDING
+    assert changed.request is not None
+    assert changed.request.input_hash != check.request.input_hash
 
     denied = DeniedTool()
     denied_step = await repository.create_step(run.run_id, plan("denied_tool"))
@@ -507,6 +633,73 @@ async def test_permission_levels_and_run_grant(repository: Repository) -> None:
     )
     assert deny_check.kind is PermissionCheckKind.DENY
     assert deny_check.observation is not None
+
+
+@pytest.mark.asyncio
+async def test_explicit_auto_permission_mode_records_audited_grant(
+    repository: Repository,
+) -> None:
+    run = await repository.create_run(
+        RunGoal(
+            goal="explicit auto policy",
+            constraints=RunConstraints(
+                paradigm_id="p300-oddball",
+                permission_mode="auto",
+            ),
+        ),
+        max_turns=5,
+        auto_allow_tools=set(),
+    )
+    decision = plan("configurable_tool")
+    step = await repository.create_step(run.run_id, decision)
+    checked = await PermissionManager(repository).check(
+        run=run,
+        step_id=step.step_id,
+        decision=decision,
+        tool=ConfigurableTool(),
+    )
+    assert checked.kind is PermissionCheckKind.ALLOW
+    permissions = await repository.get_unprocessed_permission(run.run_id)
+    assert permissions is None
+    events = await repository.list_events(run.run_id)
+    assert any(event.event_type.value == "permission.auto_granted" for event in events)
+
+
+@pytest.mark.asyncio
+async def test_permission_requires_successful_prerequisite_for_exact_path(
+    repository: Repository,
+) -> None:
+    run = await make_run(repository)
+    target = plan("prerequisite_tool").model_copy(
+        update={"tool_input": {"path": "uploads/target.set"}}
+    )
+    target_step = await repository.create_step(run.run_id, target)
+    manager = PermissionManager(repository)
+    denied = await manager.check(
+        run=run,
+        step_id=target_step.step_id,
+        decision=target,
+        tool=PrerequisiteTool(),
+    )
+    assert denied.kind is PermissionCheckKind.DENY
+    assert denied.observation is not None
+    assert denied.observation.error_code == "tool_prerequisite_required"
+
+    prerequisite = plan("inspect_exact_path").model_copy(
+        update={"tool_input": {"path": "uploads/target.set"}}
+    )
+    prerequisite_step = await repository.create_step(run.run_id, prerequisite)
+    await repository.update_step(
+        prerequisite_step.step_id,
+        observation=Observation(status=ObservationStatus.SUCCESS, content={"ok": True}),
+    )
+    pending = await manager.check(
+        run=run,
+        step_id=target_step.step_id,
+        decision=target,
+        tool=PrerequisiteTool(),
+    )
+    assert pending.kind is PermissionCheckKind.PENDING
 
 
 @pytest.mark.asyncio

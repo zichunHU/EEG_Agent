@@ -25,6 +25,7 @@ from eeg_agent.domain import (
     VisionConsent,
     VisualEvidenceRef,
 )
+from eeg_agent.paradigms import ParadigmConfig
 
 
 class ApiModel(BaseModel):
@@ -87,6 +88,7 @@ class RunDetail(ApiModel):
     reviews: list[ReviewRequest] = Field(default_factory=list)
     visual_evidence: list[VisualEvidenceRef] = Field(default_factory=list)
     vision_consent: VisionConsent | None = None
+    paradigm: ParadigmConfig
 
 
 class ReviewDecisionRequest(ReviewDecisionInput):

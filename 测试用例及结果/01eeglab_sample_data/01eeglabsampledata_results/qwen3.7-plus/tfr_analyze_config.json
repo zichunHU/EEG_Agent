@@ -1,0 +1,64 @@
+{
+  "path": "D:\\homework project\\EEG_Agent-v2.0\\.data\\runs\\run_e10bd5c509c741d5a07d3f773c1849e2\\artifacts\\epochs_tfr_clean.set",
+  "channels": [
+    "Fz",
+    "Cz",
+    "Pz"
+  ],
+  "event_types": [
+    "1",
+    "2",
+    "square"
+  ],
+  "frequency_hz": [
+    3.0,
+    30.0
+  ],
+  "time_window_ms": [
+    -796.875,
+    1195.3125
+  ],
+  "requested_time_window_ms": [
+    -800.0,
+    1200.0
+  ],
+  "baseline_ms": [
+    -500.0,
+    -100.0
+  ],
+  "summary_window_ms": [
+    0.0,
+    800.0
+  ],
+  "cycles": [
+    3.0,
+    0.5
+  ],
+  "condition_labels": {
+    "1": "标准刺激",
+    "2": "目标刺激",
+    "square": "目标刺激"
+  },
+  "bands": {
+    "theta": {
+      "frequency_hz": [
+        4.0,
+        7.0
+      ]
+    },
+    "alpha": {
+      "frequency_hz": [
+        8.0,
+        12.0
+      ]
+    },
+    "beta": {
+      "frequency_hz": [
+        13.0,
+        30.0
+      ]
+    }
+  },
+  "paradigm_id": "p300-oddball",
+  "paradigm_hash": "73b452a9e285a8a820b1826df403f2c433069022a2120b4dcee264fb4c462255"
+}
