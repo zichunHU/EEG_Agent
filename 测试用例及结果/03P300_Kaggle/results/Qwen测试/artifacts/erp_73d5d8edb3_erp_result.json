@@ -1,0 +1,27 @@
+{
+  "paradigm_id": "p300-oddball",
+  "paradigm_name": "P300 Oddball",
+  "paradigm_hash": "890c8af2e0ca2321bfbd33be6e645db67689742cc9a0fbb3b023514c5862a3f4",
+  "reference_condition": "standard",
+  "configured_reference_condition": "standard",
+  "comparison_available": true,
+  "analysis_mode": "reference_contrast",
+  "limitations": [],
+  "conditions": {
+    "standard": 4196,
+    "target": 2338
+  },
+  "components": [],
+  "epoch_window_seconds": [
+    -0.2,
+    0.8
+  ],
+  "baseline_window_seconds": [
+    -0.2,
+    0.0
+  ],
+  "bootstrap_iterations": 2000,
+  "permutation_iterations": 5000,
+  "random_seed": 20260604,
+  "inference_scope": "within-subject exploratory; not population inference"
+}

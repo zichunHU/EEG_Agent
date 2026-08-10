@@ -1,0 +1,44 @@
+{
+  "claims": [
+    {
+      "text": "数据集 P300S01_eeg_agent.set 包含 8 通道 EEG 数据，采样率 250 Hz，总时长 1433.49 s，含 4200 个事件（类型 1 和 2）。",
+      "structured_evidence_paths": ["artifacts/eeg_dataset_summary_329d3252727e.json", "artifacts/eeg_dataset_summary_0dc8ad134d33.json"],
+      "visual_evidence_paths": []
+    },
+    {
+      "text": "所有通道缺少电极位置信息，无法进行空间插值与可靠地形解释。",
+      "structured_evidence_paths": ["artifacts/eeg_dataset_summary_329d3252727e.json"],
+      "visual_evidence_paths": []
+    },
+    {
+      "text": "未检测到正确反应 (10) 和错误反应 (11) 事件，行为分析无法计算正确率与反应时间。",
+      "structured_evidence_paths": ["artifacts/behavior_39a704e56b_behavior_result.json"],
+      "visual_evidence_paths": []
+    },
+    {
+      "text": "连续预处理 0.1–30 Hz 带通滤波、平均参考、无插值、无 ASR 后，功率谱密度见 artifacts/continuous_analysis_psd.png。",
+      "structured_evidence_paths": ["artifacts/continuous_apply_result.json"],
+      "visual_evidence_paths": ["artifacts/continuous_analysis_psd.png"]
+    },
+    {
+      "text": "扩展 Infomax ICA 拟合 8 个成分，其中 IC7 被归为心脏伪迹（概率 0.969）并经审查移除。",
+      "structured_evidence_paths": ["artifacts/ica_fit_result.json", "artifacts/ica_apply_result.json"],
+      "visual_evidence_paths": ["artifacts/ica_candidates.png", "artifacts/ica_IC07_review.png"]
+    },
+    {
+      "text": "对事件 1 和 2 进行分段（窗口 [-0.2 0.8] s，基线 [-0.2 0] s），自动标记 225 个坏段并全部剔除，保留 3975 个试次。",
+      "structured_evidence_paths": ["artifacts/epoch_apply_result.json"],
+      "visual_evidence_paths": ["artifacts/epoch_candidates.png"]
+    },
+    {
+      "text": "ERP 分析以标准刺激为参考，标准试次 3971，目标试次 2226。P300 时间窗 (0.3–0.6 s) 内未自动检测到预定义成分峰值；差异波与地形图见相关图表。",
+      "structured_evidence_paths": ["artifacts/erp_d4c98c5123_erp_result.json", "artifacts/erp_d4c98c5123_erp_components.csv"],
+      "visual_evidence_paths": ["artifacts/erp_d4c98c5123_erp_conditions.png", "artifacts/erp_d4c98c5123_erp_differences.png", "artifacts/erp_d4c98c5123_erp_topographies.png"]
+    },
+    {
+      "text": "TFR 分析 (3–30 Hz) 显示在 Fz、Cz、Pz 上的 theta、alpha、beta 功率变化，详见摘要。",
+      "structured_evidence_paths": ["artifacts/tfr_analyze_result.json"],
+      "visual_evidence_paths": ["artifacts/tfr_Fz_1.png", "artifacts/tfr_Fz_2.png", "artifacts/tfr_Cz_1.png", "artifacts/tfr_Cz_2.png", "artifacts/tfr_Pz_1.png", "artifacts/tfr_Pz_2.png"]
+    }
+  ]
+}

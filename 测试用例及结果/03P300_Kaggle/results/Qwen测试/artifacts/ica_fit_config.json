@@ -1,0 +1,15 @@
+{
+  "analysis_path": "D:\\homework project\\EEG_Agent-v2.0\\.data\\runs\\run_c447875052e8493492f1184d11e12a5f\\artifacts\\continuous_analysis.set",
+  "ica_path": "D:\\homework project\\EEG_Agent-v2.0\\.data\\runs\\run_c447875052e8493492f1184d11e12a5f\\artifacts\\continuous_ica.set",
+  "random_seed": 20260604,
+  "rank": 0,
+  "probability_threshold": 0.8,
+  "resample_rate_hz": 250.0,
+  "excluded_channels": [
+    "HEO",
+    "VEO",
+    "EKG",
+    "EMG",
+    "Trigger"
+  ]
+}

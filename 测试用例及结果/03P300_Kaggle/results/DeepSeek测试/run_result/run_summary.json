@@ -1,0 +1,48 @@
+{
+  "run_id": "run_c3f2cfa2bd8c4c11999e75e8c924543c",
+  "status": "completed",
+  "model": "deepseek-v4-pro",
+  "provider": "openai_compatible",
+  "profile_id": "profile_fec8694700c54e8d8421d9a1061ffce7",
+  "base_url": "https://api.deepseek.com",
+  "paradigm_id": "p300-oddball",
+  "input_files": ["P300S01_eeg_agent.set", "P300S01_eeg_agent.fdt"],
+  "created_at": "2026-08-09T08:05:18.943775+00:00",
+  "completed_at": "2026-08-09T08:56:41.822623+00:00",
+  "duration_seconds": 3082.879,
+  "planner_invocations": 16,
+  "verifier_invocations": 16,
+  "report_authoring_invocations": 4,
+  "artifact_count": 68,
+  "dataset_version_count": 5,
+  "dataset_version_chain": ["recording", "continuous", "ica_fitted", "ica_clean", "epoched"],
+  "ica": {"algorithm": "pop_runica extended Infomax", "iterations": "317/512", "elapsed_seconds": 847.402, "removed_components": ["IC7"]},
+  "stages": {
+    "inspect_eeg_bundle": "success",
+    "recommend_analysis_config": "success",
+    "apply_recording_plan": "success",
+    "apply_continuous_preprocessing": "success",
+    "fit_ica": "success",
+    "apply_ica_decision": "success",
+    "propose_epochs": "success",
+    "apply_epoch_decision": "success",
+    "analyze_erp": "success",
+    "analyze_tfr": "success",
+    "analyze_behavior": "success",
+    "write_markdown_report": "success",
+    "write_artifact_claims": "success",
+    "assemble_analysis_bundle": "success"
+  },
+  "bundle": {
+    "report": "artifacts/report.md",
+    "report_bindings": "artifacts/report_bindings.json",
+    "manifest": "artifacts/manifest.json",
+    "provenance": "artifacts/provenance.json",
+    "dataset_versions": "artifacts/dataset_versions.json"
+  },
+  "limitations": [
+    "输入数据只有事件1/2，缺少10/11反应事件，因此行为结果无可计算的正确率和反应时。",
+    "通道没有电极位置，ERP地形图不具备空间解释能力。",
+    "ERP预定义成分列表为空，结果应视为本被试描述性分析。"
+  ]
+}

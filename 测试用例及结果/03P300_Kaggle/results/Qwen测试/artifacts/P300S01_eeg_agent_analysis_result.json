@@ -1,0 +1,54 @@
+{
+  "claims": [
+    {
+      "text": "数据集包含 8 个 EEG 通道（FZ, CZ, P3, PZ, P4, PO7, PO8, OZ），采样率 250 Hz，时长约 1433.5 秒，共 4200 个事件（类型 1 和 2）。",
+      "structured_evidence_paths": ["artifacts/eeg_dataset_summary_329d3252727e.json"],
+      "visual_evidence_paths": []
+    },
+    {
+      "text": "Recording 阶段创建不可变 DatasetVersion（version_e2d55a15392e4dbf90fa0adf1aab9576），未裁剪，保留全部 4200 事件。",
+      "structured_evidence_paths": ["artifacts/recording_apply_result.json"],
+      "visual_evidence_paths": []
+    },
+    {
+      "text": "连续预处理应用 0.1–30 Hz 分析带通、1–30 Hz ICA 带通、50 Hz 线噪抑制、平均参考，ASR 关闭，生成 analysis-band 与 ICA-band 两套数据（version_c7342c60e10a4822b4cfb17088996060）。",
+      "structured_evidence_paths": ["artifacts/continuous_apply_result.json", "artifacts/continuous_apply_config.json"],
+      "visual_evidence_paths": ["artifacts/continuous_analysis_psd.png", "artifacts/continuous_bad_channels.png"]
+    },
+    {
+      "text": "ICA 拟合生成 8 个成分，IC7 被识别为伪迹候选并经审批移除，生成 ICA-clean 数据（version_b8bb2ad5699e4e1a9999a554840ae6b0）。",
+      "structured_evidence_paths": ["artifacts/ica_fit_result.json", "artifacts/ica_apply_result.json"],
+      "visual_evidence_paths": ["artifacts/ica_IC07_review.png", "artifacts/ica_candidates.png"]
+    },
+    {
+      "text": "分段采用 [-0.2, 0.8] 秒时间窗、[-0.2, 0.0] 秒基线，初始 4200 个 epoch 全部接受，无移除，生成 ERP 与 TFR 两套 epoched 数据（version_76e1acbeb4954e9aa3fb1bd1b3d065b9）。",
+      "structured_evidence_paths": ["artifacts/epoch_apply_result.json"],
+      "visual_evidence_paths": ["artifacts/epoch_candidates.png"]
+    },
+    {
+      "text": "ERP 分析显示 standard 条件 4196 个试次、target 条件 2338 个试次，采用 reference_contrast 模式，P300 成分配置为 [0.3, 0.6] 秒时间窗、ROI 通道 [Pz, Cz, CPz]，但 components 列表为空，未检测到满足预设阈值的 P300 峰值成分。",
+      "structured_evidence_paths": ["artifacts/erp_73d5d8edb3_erp_result.json"],
+      "visual_evidence_paths": ["artifacts/erp_73d5d8edb3_erp_conditions.png", "artifacts/erp_73d5d8edb3_erp_differences.png", "artifacts/erp_73d5d8edb3_erp_topographies.png"]
+    },
+    {
+      "text": "TFR 分析计算 theta (4–7 Hz)、alpha (8–12 Hz)、beta (13–30 Hz) 频段能量，通道 Fz、Cz、Pz，条件 1（standard）和 2（target），结果为描述性频段能量摘要，未进行条件间统计检验。",
+      "structured_evidence_paths": ["artifacts/tfr_analyze_result.json"],
+      "visual_evidence_paths": ["artifacts/tfr_Fz_1.png", "artifacts/tfr_Fz_2.png", "artifacts/tfr_Cz_1.png", "artifacts/tfr_Cz_2.png", "artifacts/tfr_Pz_1.png", "artifacts/tfr_Pz_2.png"]
+    },
+    {
+      "text": "行为分析显示总试次 33（standard 29、target 4），所有试次因缺少有效反应事件被排除，无法计算正确率或反应时。",
+      "structured_evidence_paths": ["artifacts/behavior_dcf0fa17a0_behavior_result.json"],
+      "visual_evidence_paths": []
+    },
+    {
+      "text": "所有通道坐标缺失，拓扑图与平均参考的几何解释受限，不得进行源定位或精确脑区推断。",
+      "structured_evidence_paths": ["artifacts/eeg_dataset_summary_329d3252727e.json"],
+      "visual_evidence_paths": []
+    },
+    {
+      "text": "本分析为被试内探索性分析，非总体推断；ERP 成分未检出，不得推断 P300 潜伏期、幅值或显著性；TFR 为描述性摘要，不得解释为显著效应。",
+      "structured_evidence_paths": ["artifacts/erp_73d5d8edb3_erp_result.json", "artifacts/tfr_analyze_result.json"],
+      "visual_evidence_paths": []
+    }
+  ]
+}

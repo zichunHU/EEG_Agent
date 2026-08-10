@@ -1,0 +1,28 @@
+{
+  "run_id": "run_c447875052e8493492f1184d11e12a5f",
+  "status": "completed",
+  "model": "qwen3.7-plus",
+  "provider": "openai_compatible",
+  "paradigm_id": "p300-oddball",
+  "artifact_count": 68,
+  "dataset_version_count": 5,
+  "planner_invocations": 15,
+  "report_authoring_invocations": 7,
+  "verifier_invocations": 15,
+  "ica": {
+    "method": "runica extended=1",
+    "components": 8,
+    "converged_iterations": 318,
+    "max_iterations": 512,
+    "elapsed_seconds": 639
+  },
+  "dataset_versions": [
+    {"stage": "recording", "version_id": "version_e2d55a15392e4dbf90fa0adf1aab9576", "parent_version_id": null},
+    {"stage": "continuous", "version_id": "version_c7342c60e10a4822b4cfb17088996060", "parent_version_id": "version_e2d55a15392e4dbf90fa0adf1aab9576"},
+    {"stage": "ica_fitted", "version_id": "version_9796f7ca77e6463891db4a63fcf9bb97", "parent_version_id": "version_c7342c60e10a4822b4cfb17088996060"},
+    {"stage": "ica_clean", "version_id": "version_b8bb2ad5699e4e1a9999a554840ae6b0", "parent_version_id": "version_9796f7ca77e6463891db4a63fcf9bb97"},
+    {"stage": "epoched", "version_id": "version_76e1acbeb4954e9aa3fb1bd1b3d065b9", "parent_version_id": "version_b8bb2ad5699e4e1a9999a554840ae6b0"}
+  ],
+  "first_terminal_failure": "ModelClientError: invalid VerificationDecision after 3 attempts",
+  "recovery": "grounded_bundle_recovery; no analysis tool rerun"
+}

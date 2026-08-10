@@ -1,0 +1,15 @@
+{
+  "paths": [
+    "D:\\homework project\\EEG_Agent-v2.0\\.data\\runs\\run_c3f2cfa2bd8c4c11999e75e8c924543c\\uploads\\P300S01_eeg_agent.set"
+  ],
+  "event_types": [
+    "1",
+    "2"
+  ],
+  "response_events": [
+    "10",
+    "11"
+  ],
+  "crop_after_balanced_block": false,
+  "block_boundary_events": []
+}

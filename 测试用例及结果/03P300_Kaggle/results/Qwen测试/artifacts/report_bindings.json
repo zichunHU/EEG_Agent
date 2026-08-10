@@ -1,0 +1,858 @@
+{
+  "claims": [
+    {
+      "claim_id": "claim_1",
+      "claim_text": "ERP 条件试次数为 {\"standard\": 4196, \"target\": 2338}。",
+      "structured_evidence": [
+        {
+          "artifact_id": "artifact_ee260f3d8d2d410fa38606d28ebe0ea6",
+          "path": "artifacts/erp_73d5d8edb3_erp_result.json",
+          "sha256": "f355fff670100dde342a2ff41964ced14cdc8c08025fbd2973e9a629ca204e03"
+        }
+      ],
+      "visual_evidence": [
+        {
+          "artifact_id": "artifact_5c07d26c7e4140ce9b307cc7886c1a00",
+          "path": "artifacts/continuous_qc_psd.png",
+          "sha256": "109bc639af5a9f3d814b7698f3e188b779b031942da64996240ca788d73678f6"
+        },
+        {
+          "artifact_id": "artifact_140c4391934446dda19586acdab91c56",
+          "path": "artifacts/continuous_analysis_psd.png",
+          "sha256": "43e528f774b945e044c0070983f543fee2d716dba6f135f1c0ea622932c85f24"
+        },
+        {
+          "artifact_id": "artifact_2950bff5fbe945a7b893d17e9df948dc",
+          "path": "artifacts/continuous_bad_channels.png",
+          "sha256": "27179738a61f1cd88107ab17071c0cfef0cb43a277dbe2f8368e72709c3cc921"
+        },
+        {
+          "artifact_id": "artifact_711661dc6a9449e6bb659b77bf784451",
+          "path": "artifacts/ica_IC07_review.png",
+          "sha256": "ce616a9c1d19bbc26a052ec41d17a43fa5785da52500024f95b7d4c92a3b206d"
+        },
+        {
+          "artifact_id": "artifact_1dbd0aa702e94bd5a1beda0a73edd036",
+          "path": "artifacts/ica_candidates.png",
+          "sha256": "ada169b68fc72eb37a1b61006fd2ac036da8d239ea86570e90a7e0cee99d6d91"
+        },
+        {
+          "artifact_id": "artifact_af9fad24e8f7456181a6801aae3b1295",
+          "path": "artifacts/epoch_candidates.png",
+          "sha256": "6e2941738de2d2915a5468d81eb7decbf0f6ef743e6e3a201909aadfde2cee70"
+        },
+        {
+          "artifact_id": "artifact_c6574ee308104c6a8c316ef6a76e54d5",
+          "path": "artifacts/erp_73d5d8edb3_erp_conditions.png",
+          "sha256": "ff13be748681f071c205419f5a75396a714aaa5e16da23b0b7748d910b609d37"
+        },
+        {
+          "artifact_id": "artifact_178741555bdb4e13817f13805d1373b5",
+          "path": "artifacts/erp_73d5d8edb3_erp_differences.png",
+          "sha256": "f28c13a3579ad05ca5012872518db846baca51ae571fd22be47c544f20ab0645"
+        },
+        {
+          "artifact_id": "artifact_b50bc3edb7954117bcb74697fd768826",
+          "path": "artifacts/erp_73d5d8edb3_erp_topographies.png",
+          "sha256": "cfa52bf30e1ae632167ccb5347c554a4ee27dd6a4d79d5113707ca2adeb361c6"
+        },
+        {
+          "artifact_id": "artifact_9d8e02736f5e4dda8256bf821bf98250",
+          "path": "artifacts/tfr_Cz_1.png",
+          "sha256": "70bb294466669a002ddbf0ca19b4b9054199aaf7111ed6cfd06eaa8777a0f5c4"
+        },
+        {
+          "artifact_id": "artifact_b8d17625d1584d2399f0c133df6d3525",
+          "path": "artifacts/tfr_Cz_2.png",
+          "sha256": "247dfd3bd764ad6f5cd4f1bd4b42a1761ee732f8cfea8dab55b0f344471a642c"
+        },
+        {
+          "artifact_id": "artifact_a18791b48f00490a9584ccf339f3cc4d",
+          "path": "artifacts/tfr_Fz_1.png",
+          "sha256": "683e9800890182229ed9dda8518f50883858d2b4f8cbec1f1e36b1d90b832195"
+        },
+        {
+          "artifact_id": "artifact_f90ff7687ad444eaa9374ffc6b28a93b",
+          "path": "artifacts/tfr_Fz_2.png",
+          "sha256": "59411279cf2518a6704b8f0a7098893c5fa0eda8490abf167418f21d103a1d17"
+        },
+        {
+          "artifact_id": "artifact_d29d6df5965144f587b158187f7b906a",
+          "path": "artifacts/tfr_Pz_1.png",
+          "sha256": "8758c1c3d67ee6544754b1ae220e33e19bab65721c7460ca14487554cb964325"
+        },
+        {
+          "artifact_id": "artifact_a9f5a2a20e2d4a19b65fab28404ddaa1",
+          "path": "artifacts/tfr_Pz_2.png",
+          "sha256": "0e10e1863d1abc9e40a70bc6daaf88cd99757d82549cc30d9a1ebfc2733ef35f"
+        }
+      ]
+    },
+    {
+      "claim_id": "claim_2",
+      "claim_text": "ERSP/ITC 结构化摘要包含 6 个通道×条件条目。",
+      "structured_evidence": [
+        {
+          "artifact_id": "artifact_e1f762847a7f4c9d84fef18778b69165",
+          "path": "artifacts/tfr_analyze_result.json",
+          "sha256": "733db904e332edcd53715d9899cd34f2a798859f69b71d93bc86916e6f3c7f9e"
+        }
+      ],
+      "visual_evidence": [
+        {
+          "artifact_id": "artifact_5c07d26c7e4140ce9b307cc7886c1a00",
+          "path": "artifacts/continuous_qc_psd.png",
+          "sha256": "109bc639af5a9f3d814b7698f3e188b779b031942da64996240ca788d73678f6"
+        },
+        {
+          "artifact_id": "artifact_140c4391934446dda19586acdab91c56",
+          "path": "artifacts/continuous_analysis_psd.png",
+          "sha256": "43e528f774b945e044c0070983f543fee2d716dba6f135f1c0ea622932c85f24"
+        },
+        {
+          "artifact_id": "artifact_2950bff5fbe945a7b893d17e9df948dc",
+          "path": "artifacts/continuous_bad_channels.png",
+          "sha256": "27179738a61f1cd88107ab17071c0cfef0cb43a277dbe2f8368e72709c3cc921"
+        },
+        {
+          "artifact_id": "artifact_711661dc6a9449e6bb659b77bf784451",
+          "path": "artifacts/ica_IC07_review.png",
+          "sha256": "ce616a9c1d19bbc26a052ec41d17a43fa5785da52500024f95b7d4c92a3b206d"
+        },
+        {
+          "artifact_id": "artifact_1dbd0aa702e94bd5a1beda0a73edd036",
+          "path": "artifacts/ica_candidates.png",
+          "sha256": "ada169b68fc72eb37a1b61006fd2ac036da8d239ea86570e90a7e0cee99d6d91"
+        },
+        {
+          "artifact_id": "artifact_af9fad24e8f7456181a6801aae3b1295",
+          "path": "artifacts/epoch_candidates.png",
+          "sha256": "6e2941738de2d2915a5468d81eb7decbf0f6ef743e6e3a201909aadfde2cee70"
+        },
+        {
+          "artifact_id": "artifact_c6574ee308104c6a8c316ef6a76e54d5",
+          "path": "artifacts/erp_73d5d8edb3_erp_conditions.png",
+          "sha256": "ff13be748681f071c205419f5a75396a714aaa5e16da23b0b7748d910b609d37"
+        },
+        {
+          "artifact_id": "artifact_178741555bdb4e13817f13805d1373b5",
+          "path": "artifacts/erp_73d5d8edb3_erp_differences.png",
+          "sha256": "f28c13a3579ad05ca5012872518db846baca51ae571fd22be47c544f20ab0645"
+        },
+        {
+          "artifact_id": "artifact_b50bc3edb7954117bcb74697fd768826",
+          "path": "artifacts/erp_73d5d8edb3_erp_topographies.png",
+          "sha256": "cfa52bf30e1ae632167ccb5347c554a4ee27dd6a4d79d5113707ca2adeb361c6"
+        },
+        {
+          "artifact_id": "artifact_9d8e02736f5e4dda8256bf821bf98250",
+          "path": "artifacts/tfr_Cz_1.png",
+          "sha256": "70bb294466669a002ddbf0ca19b4b9054199aaf7111ed6cfd06eaa8777a0f5c4"
+        },
+        {
+          "artifact_id": "artifact_b8d17625d1584d2399f0c133df6d3525",
+          "path": "artifacts/tfr_Cz_2.png",
+          "sha256": "247dfd3bd764ad6f5cd4f1bd4b42a1761ee732f8cfea8dab55b0f344471a642c"
+        },
+        {
+          "artifact_id": "artifact_a18791b48f00490a9584ccf339f3cc4d",
+          "path": "artifacts/tfr_Fz_1.png",
+          "sha256": "683e9800890182229ed9dda8518f50883858d2b4f8cbec1f1e36b1d90b832195"
+        },
+        {
+          "artifact_id": "artifact_f90ff7687ad444eaa9374ffc6b28a93b",
+          "path": "artifacts/tfr_Fz_2.png",
+          "sha256": "59411279cf2518a6704b8f0a7098893c5fa0eda8490abf167418f21d103a1d17"
+        },
+        {
+          "artifact_id": "artifact_d29d6df5965144f587b158187f7b906a",
+          "path": "artifacts/tfr_Pz_1.png",
+          "sha256": "8758c1c3d67ee6544754b1ae220e33e19bab65721c7460ca14487554cb964325"
+        },
+        {
+          "artifact_id": "artifact_a9f5a2a20e2d4a19b65fab28404ddaa1",
+          "path": "artifacts/tfr_Pz_2.png",
+          "sha256": "0e10e1863d1abc9e40a70bc6daaf88cd99757d82549cc30d9a1ebfc2733ef35f"
+        }
+      ]
+    },
+    {
+      "claim_id": "claim_3",
+      "claim_text": "行为分析包含 33 个范式配置可识别试次。",
+      "structured_evidence": [
+        {
+          "artifact_id": "artifact_aa9872edc99845b099b8155a8cf4f43f",
+          "path": "artifacts/behavior_dcf0fa17a0_behavior_result.json",
+          "sha256": "eac0235059815bdc57524f6144b86bd19be84ddfd3f65b8302e97bf96c1a4b26"
+        }
+      ],
+      "visual_evidence": [
+        {
+          "artifact_id": "artifact_5c07d26c7e4140ce9b307cc7886c1a00",
+          "path": "artifacts/continuous_qc_psd.png",
+          "sha256": "109bc639af5a9f3d814b7698f3e188b779b031942da64996240ca788d73678f6"
+        },
+        {
+          "artifact_id": "artifact_140c4391934446dda19586acdab91c56",
+          "path": "artifacts/continuous_analysis_psd.png",
+          "sha256": "43e528f774b945e044c0070983f543fee2d716dba6f135f1c0ea622932c85f24"
+        },
+        {
+          "artifact_id": "artifact_2950bff5fbe945a7b893d17e9df948dc",
+          "path": "artifacts/continuous_bad_channels.png",
+          "sha256": "27179738a61f1cd88107ab17071c0cfef0cb43a277dbe2f8368e72709c3cc921"
+        },
+        {
+          "artifact_id": "artifact_711661dc6a9449e6bb659b77bf784451",
+          "path": "artifacts/ica_IC07_review.png",
+          "sha256": "ce616a9c1d19bbc26a052ec41d17a43fa5785da52500024f95b7d4c92a3b206d"
+        },
+        {
+          "artifact_id": "artifact_1dbd0aa702e94bd5a1beda0a73edd036",
+          "path": "artifacts/ica_candidates.png",
+          "sha256": "ada169b68fc72eb37a1b61006fd2ac036da8d239ea86570e90a7e0cee99d6d91"
+        },
+        {
+          "artifact_id": "artifact_af9fad24e8f7456181a6801aae3b1295",
+          "path": "artifacts/epoch_candidates.png",
+          "sha256": "6e2941738de2d2915a5468d81eb7decbf0f6ef743e6e3a201909aadfde2cee70"
+        },
+        {
+          "artifact_id": "artifact_c6574ee308104c6a8c316ef6a76e54d5",
+          "path": "artifacts/erp_73d5d8edb3_erp_conditions.png",
+          "sha256": "ff13be748681f071c205419f5a75396a714aaa5e16da23b0b7748d910b609d37"
+        },
+        {
+          "artifact_id": "artifact_178741555bdb4e13817f13805d1373b5",
+          "path": "artifacts/erp_73d5d8edb3_erp_differences.png",
+          "sha256": "f28c13a3579ad05ca5012872518db846baca51ae571fd22be47c544f20ab0645"
+        },
+        {
+          "artifact_id": "artifact_b50bc3edb7954117bcb74697fd768826",
+          "path": "artifacts/erp_73d5d8edb3_erp_topographies.png",
+          "sha256": "cfa52bf30e1ae632167ccb5347c554a4ee27dd6a4d79d5113707ca2adeb361c6"
+        },
+        {
+          "artifact_id": "artifact_9d8e02736f5e4dda8256bf821bf98250",
+          "path": "artifacts/tfr_Cz_1.png",
+          "sha256": "70bb294466669a002ddbf0ca19b4b9054199aaf7111ed6cfd06eaa8777a0f5c4"
+        },
+        {
+          "artifact_id": "artifact_b8d17625d1584d2399f0c133df6d3525",
+          "path": "artifacts/tfr_Cz_2.png",
+          "sha256": "247dfd3bd764ad6f5cd4f1bd4b42a1761ee732f8cfea8dab55b0f344471a642c"
+        },
+        {
+          "artifact_id": "artifact_a18791b48f00490a9584ccf339f3cc4d",
+          "path": "artifacts/tfr_Fz_1.png",
+          "sha256": "683e9800890182229ed9dda8518f50883858d2b4f8cbec1f1e36b1d90b832195"
+        },
+        {
+          "artifact_id": "artifact_f90ff7687ad444eaa9374ffc6b28a93b",
+          "path": "artifacts/tfr_Fz_2.png",
+          "sha256": "59411279cf2518a6704b8f0a7098893c5fa0eda8490abf167418f21d103a1d17"
+        },
+        {
+          "artifact_id": "artifact_d29d6df5965144f587b158187f7b906a",
+          "path": "artifacts/tfr_Pz_1.png",
+          "sha256": "8758c1c3d67ee6544754b1ae220e33e19bab65721c7460ca14487554cb964325"
+        },
+        {
+          "artifact_id": "artifact_a9f5a2a20e2d4a19b65fab28404ddaa1",
+          "path": "artifacts/tfr_Pz_2.png",
+          "sha256": "0e10e1863d1abc9e40a70bc6daaf88cd99757d82549cc30d9a1ebfc2733ef35f"
+        }
+      ]
+    },
+    {
+      "claim_id": "narrative_claim_1",
+      "claim_text": "数据集包含 8 个 EEG 通道（FZ, CZ, P3, PZ, P4, PO7, PO8, OZ），采样率 250 Hz，时长约 1433.5 秒，共 4200 个事件（类型 1 和 2）。",
+      "structured_evidence": [
+        {
+          "artifact_id": "artifact_e3849a180c5041888399b765d47f4b19",
+          "path": "artifacts/eeg_dataset_summary_329d3252727e.json",
+          "sha256": "a665067c94f29b0bc905fc449f99a0c82efb627d0030f996e1d9501f9f85d387"
+        }
+      ],
+      "visual_evidence": [
+        {
+          "artifact_id": "artifact_5c07d26c7e4140ce9b307cc7886c1a00",
+          "path": "artifacts/continuous_qc_psd.png",
+          "sha256": "109bc639af5a9f3d814b7698f3e188b779b031942da64996240ca788d73678f6"
+        },
+        {
+          "artifact_id": "artifact_140c4391934446dda19586acdab91c56",
+          "path": "artifacts/continuous_analysis_psd.png",
+          "sha256": "43e528f774b945e044c0070983f543fee2d716dba6f135f1c0ea622932c85f24"
+        },
+        {
+          "artifact_id": "artifact_2950bff5fbe945a7b893d17e9df948dc",
+          "path": "artifacts/continuous_bad_channels.png",
+          "sha256": "27179738a61f1cd88107ab17071c0cfef0cb43a277dbe2f8368e72709c3cc921"
+        },
+        {
+          "artifact_id": "artifact_711661dc6a9449e6bb659b77bf784451",
+          "path": "artifacts/ica_IC07_review.png",
+          "sha256": "ce616a9c1d19bbc26a052ec41d17a43fa5785da52500024f95b7d4c92a3b206d"
+        },
+        {
+          "artifact_id": "artifact_1dbd0aa702e94bd5a1beda0a73edd036",
+          "path": "artifacts/ica_candidates.png",
+          "sha256": "ada169b68fc72eb37a1b61006fd2ac036da8d239ea86570e90a7e0cee99d6d91"
+        },
+        {
+          "artifact_id": "artifact_af9fad24e8f7456181a6801aae3b1295",
+          "path": "artifacts/epoch_candidates.png",
+          "sha256": "6e2941738de2d2915a5468d81eb7decbf0f6ef743e6e3a201909aadfde2cee70"
+        },
+        {
+          "artifact_id": "artifact_c6574ee308104c6a8c316ef6a76e54d5",
+          "path": "artifacts/erp_73d5d8edb3_erp_conditions.png",
+          "sha256": "ff13be748681f071c205419f5a75396a714aaa5e16da23b0b7748d910b609d37"
+        },
+        {
+          "artifact_id": "artifact_178741555bdb4e13817f13805d1373b5",
+          "path": "artifacts/erp_73d5d8edb3_erp_differences.png",
+          "sha256": "f28c13a3579ad05ca5012872518db846baca51ae571fd22be47c544f20ab0645"
+        },
+        {
+          "artifact_id": "artifact_b50bc3edb7954117bcb74697fd768826",
+          "path": "artifacts/erp_73d5d8edb3_erp_topographies.png",
+          "sha256": "cfa52bf30e1ae632167ccb5347c554a4ee27dd6a4d79d5113707ca2adeb361c6"
+        },
+        {
+          "artifact_id": "artifact_9d8e02736f5e4dda8256bf821bf98250",
+          "path": "artifacts/tfr_Cz_1.png",
+          "sha256": "70bb294466669a002ddbf0ca19b4b9054199aaf7111ed6cfd06eaa8777a0f5c4"
+        },
+        {
+          "artifact_id": "artifact_b8d17625d1584d2399f0c133df6d3525",
+          "path": "artifacts/tfr_Cz_2.png",
+          "sha256": "247dfd3bd764ad6f5cd4f1bd4b42a1761ee732f8cfea8dab55b0f344471a642c"
+        },
+        {
+          "artifact_id": "artifact_a18791b48f00490a9584ccf339f3cc4d",
+          "path": "artifacts/tfr_Fz_1.png",
+          "sha256": "683e9800890182229ed9dda8518f50883858d2b4f8cbec1f1e36b1d90b832195"
+        },
+        {
+          "artifact_id": "artifact_f90ff7687ad444eaa9374ffc6b28a93b",
+          "path": "artifacts/tfr_Fz_2.png",
+          "sha256": "59411279cf2518a6704b8f0a7098893c5fa0eda8490abf167418f21d103a1d17"
+        },
+        {
+          "artifact_id": "artifact_d29d6df5965144f587b158187f7b906a",
+          "path": "artifacts/tfr_Pz_1.png",
+          "sha256": "8758c1c3d67ee6544754b1ae220e33e19bab65721c7460ca14487554cb964325"
+        },
+        {
+          "artifact_id": "artifact_a9f5a2a20e2d4a19b65fab28404ddaa1",
+          "path": "artifacts/tfr_Pz_2.png",
+          "sha256": "0e10e1863d1abc9e40a70bc6daaf88cd99757d82549cc30d9a1ebfc2733ef35f"
+        }
+      ]
+    },
+    {
+      "claim_id": "narrative_claim_2",
+      "claim_text": "Recording 阶段创建不可变 DatasetVersion（version_e2d55a15392e4dbf90fa0adf1aab9576），未裁剪，保留全部 4200 事件。",
+      "structured_evidence": [
+        {
+          "artifact_id": "artifact_2708c34c27914b5fa9ec84570fa39744",
+          "path": "artifacts/recording_apply_result.json",
+          "sha256": "9284bace0fb7bf12e6fa8b346ec183bc7fd173d1d70532e9429dcf5ba740c9c8"
+        }
+      ],
+      "visual_evidence": [
+        {
+          "artifact_id": "artifact_5c07d26c7e4140ce9b307cc7886c1a00",
+          "path": "artifacts/continuous_qc_psd.png",
+          "sha256": "109bc639af5a9f3d814b7698f3e188b779b031942da64996240ca788d73678f6"
+        },
+        {
+          "artifact_id": "artifact_140c4391934446dda19586acdab91c56",
+          "path": "artifacts/continuous_analysis_psd.png",
+          "sha256": "43e528f774b945e044c0070983f543fee2d716dba6f135f1c0ea622932c85f24"
+        },
+        {
+          "artifact_id": "artifact_2950bff5fbe945a7b893d17e9df948dc",
+          "path": "artifacts/continuous_bad_channels.png",
+          "sha256": "27179738a61f1cd88107ab17071c0cfef0cb43a277dbe2f8368e72709c3cc921"
+        },
+        {
+          "artifact_id": "artifact_711661dc6a9449e6bb659b77bf784451",
+          "path": "artifacts/ica_IC07_review.png",
+          "sha256": "ce616a9c1d19bbc26a052ec41d17a43fa5785da52500024f95b7d4c92a3b206d"
+        },
+        {
+          "artifact_id": "artifact_1dbd0aa702e94bd5a1beda0a73edd036",
+          "path": "artifacts/ica_candidates.png",
+          "sha256": "ada169b68fc72eb37a1b61006fd2ac036da8d239ea86570e90a7e0cee99d6d91"
+        },
+        {
+          "artifact_id": "artifact_af9fad24e8f7456181a6801aae3b1295",
+          "path": "artifacts/epoch_candidates.png",
+          "sha256": "6e2941738de2d2915a5468d81eb7decbf0f6ef743e6e3a201909aadfde2cee70"
+        },
+        {
+          "artifact_id": "artifact_c6574ee308104c6a8c316ef6a76e54d5",
+          "path": "artifacts/erp_73d5d8edb3_erp_conditions.png",
+          "sha256": "ff13be748681f071c205419f5a75396a714aaa5e16da23b0b7748d910b609d37"
+        },
+        {
+          "artifact_id": "artifact_178741555bdb4e13817f13805d1373b5",
+          "path": "artifacts/erp_73d5d8edb3_erp_differences.png",
+          "sha256": "f28c13a3579ad05ca5012872518db846baca51ae571fd22be47c544f20ab0645"
+        },
+        {
+          "artifact_id": "artifact_b50bc3edb7954117bcb74697fd768826",
+          "path": "artifacts/erp_73d5d8edb3_erp_topographies.png",
+          "sha256": "cfa52bf30e1ae632167ccb5347c554a4ee27dd6a4d79d5113707ca2adeb361c6"
+        },
+        {
+          "artifact_id": "artifact_9d8e02736f5e4dda8256bf821bf98250",
+          "path": "artifacts/tfr_Cz_1.png",
+          "sha256": "70bb294466669a002ddbf0ca19b4b9054199aaf7111ed6cfd06eaa8777a0f5c4"
+        },
+        {
+          "artifact_id": "artifact_b8d17625d1584d2399f0c133df6d3525",
+          "path": "artifacts/tfr_Cz_2.png",
+          "sha256": "247dfd3bd764ad6f5cd4f1bd4b42a1761ee732f8cfea8dab55b0f344471a642c"
+        },
+        {
+          "artifact_id": "artifact_a18791b48f00490a9584ccf339f3cc4d",
+          "path": "artifacts/tfr_Fz_1.png",
+          "sha256": "683e9800890182229ed9dda8518f50883858d2b4f8cbec1f1e36b1d90b832195"
+        },
+        {
+          "artifact_id": "artifact_f90ff7687ad444eaa9374ffc6b28a93b",
+          "path": "artifacts/tfr_Fz_2.png",
+          "sha256": "59411279cf2518a6704b8f0a7098893c5fa0eda8490abf167418f21d103a1d17"
+        },
+        {
+          "artifact_id": "artifact_d29d6df5965144f587b158187f7b906a",
+          "path": "artifacts/tfr_Pz_1.png",
+          "sha256": "8758c1c3d67ee6544754b1ae220e33e19bab65721c7460ca14487554cb964325"
+        },
+        {
+          "artifact_id": "artifact_a9f5a2a20e2d4a19b65fab28404ddaa1",
+          "path": "artifacts/tfr_Pz_2.png",
+          "sha256": "0e10e1863d1abc9e40a70bc6daaf88cd99757d82549cc30d9a1ebfc2733ef35f"
+        }
+      ]
+    },
+    {
+      "claim_id": "narrative_claim_3",
+      "claim_text": "连续预处理应用 0.1–30 Hz 分析带通、1–30 Hz ICA 带通、50 Hz 线噪抑制、平均参考，ASR 关闭，生成 analysis-band 与 ICA-band 两套数据（version_c7342c60e10a4822b4cfb17088996060）。",
+      "structured_evidence": [
+        {
+          "artifact_id": "artifact_99d22da606884baeac5a6829109e108b",
+          "path": "artifacts/continuous_apply_config.json",
+          "sha256": "2ead85bd8116fc41d8e557a79a10955d83f64b6d3be31bd60807a920ad064609"
+        },
+        {
+          "artifact_id": "artifact_18ece42835bf40f7b50f6127de264448",
+          "path": "artifacts/continuous_apply_result.json",
+          "sha256": "c499209d704d982b9d045b9b2cd5d9dfb3b3e1685b711883574b40d1750aa687"
+        }
+      ],
+      "visual_evidence": [
+        {
+          "artifact_id": "artifact_140c4391934446dda19586acdab91c56",
+          "path": "artifacts/continuous_analysis_psd.png",
+          "sha256": "43e528f774b945e044c0070983f543fee2d716dba6f135f1c0ea622932c85f24"
+        },
+        {
+          "artifact_id": "artifact_2950bff5fbe945a7b893d17e9df948dc",
+          "path": "artifacts/continuous_bad_channels.png",
+          "sha256": "27179738a61f1cd88107ab17071c0cfef0cb43a277dbe2f8368e72709c3cc921"
+        }
+      ]
+    },
+    {
+      "claim_id": "narrative_claim_4",
+      "claim_text": "ICA 拟合生成 8 个成分，IC7 被识别为伪迹候选并经审批移除，生成 ICA-clean 数据（version_b8bb2ad5699e4e1a9999a554840ae6b0）。",
+      "structured_evidence": [
+        {
+          "artifact_id": "artifact_bf3ae450ee7b46e6bb32194ad85bedf1",
+          "path": "artifacts/ica_fit_result.json",
+          "sha256": "0c44ecee6b492376ac928f7360ffff260651cb9938aad6e2d9a754565ab2d63f"
+        },
+        {
+          "artifact_id": "artifact_00fe216e922f455ebc75fb789a6d61e2",
+          "path": "artifacts/ica_apply_result.json",
+          "sha256": "dc5c39303b6c2bec2a811e45f225bdc4058069e522586b5116fd1afb31514e5c"
+        }
+      ],
+      "visual_evidence": [
+        {
+          "artifact_id": "artifact_711661dc6a9449e6bb659b77bf784451",
+          "path": "artifacts/ica_IC07_review.png",
+          "sha256": "ce616a9c1d19bbc26a052ec41d17a43fa5785da52500024f95b7d4c92a3b206d"
+        },
+        {
+          "artifact_id": "artifact_1dbd0aa702e94bd5a1beda0a73edd036",
+          "path": "artifacts/ica_candidates.png",
+          "sha256": "ada169b68fc72eb37a1b61006fd2ac036da8d239ea86570e90a7e0cee99d6d91"
+        }
+      ]
+    },
+    {
+      "claim_id": "narrative_claim_5",
+      "claim_text": "分段采用 [-0.2, 0.8] 秒时间窗、[-0.2, 0.0] 秒基线，初始 4200 个 epoch 全部接受，无移除，生成 ERP 与 TFR 两套 epoched 数据（version_76e1acbeb4954e9aa3fb1bd1b3d065b9）。",
+      "structured_evidence": [
+        {
+          "artifact_id": "artifact_5b8e3d29459f4d46802978d02e5a5385",
+          "path": "artifacts/epoch_apply_result.json",
+          "sha256": "f7be93ab94b46e636dfe3aa8b532ee7d5bc7651e1f25776b81b811f87272864e"
+        }
+      ],
+      "visual_evidence": [
+        {
+          "artifact_id": "artifact_af9fad24e8f7456181a6801aae3b1295",
+          "path": "artifacts/epoch_candidates.png",
+          "sha256": "6e2941738de2d2915a5468d81eb7decbf0f6ef743e6e3a201909aadfde2cee70"
+        }
+      ]
+    },
+    {
+      "claim_id": "narrative_claim_6",
+      "claim_text": "ERP 分析显示 standard 条件 4196 个试次、target 条件 2338 个试次，采用 reference_contrast 模式，P300 成分配置为 [0.3, 0.6] 秒时间窗、ROI 通道 [Pz, Cz, CPz]，但 components 列表为空，未检测到满足预设阈值的 P300 峰值成分。",
+      "structured_evidence": [
+        {
+          "artifact_id": "artifact_ee260f3d8d2d410fa38606d28ebe0ea6",
+          "path": "artifacts/erp_73d5d8edb3_erp_result.json",
+          "sha256": "f355fff670100dde342a2ff41964ced14cdc8c08025fbd2973e9a629ca204e03"
+        }
+      ],
+      "visual_evidence": [
+        {
+          "artifact_id": "artifact_c6574ee308104c6a8c316ef6a76e54d5",
+          "path": "artifacts/erp_73d5d8edb3_erp_conditions.png",
+          "sha256": "ff13be748681f071c205419f5a75396a714aaa5e16da23b0b7748d910b609d37"
+        },
+        {
+          "artifact_id": "artifact_178741555bdb4e13817f13805d1373b5",
+          "path": "artifacts/erp_73d5d8edb3_erp_differences.png",
+          "sha256": "f28c13a3579ad05ca5012872518db846baca51ae571fd22be47c544f20ab0645"
+        },
+        {
+          "artifact_id": "artifact_b50bc3edb7954117bcb74697fd768826",
+          "path": "artifacts/erp_73d5d8edb3_erp_topographies.png",
+          "sha256": "cfa52bf30e1ae632167ccb5347c554a4ee27dd6a4d79d5113707ca2adeb361c6"
+        }
+      ]
+    },
+    {
+      "claim_id": "narrative_claim_7",
+      "claim_text": "TFR 分析计算 theta (4–7 Hz)、alpha (8–12 Hz)、beta (13–30 Hz) 频段能量，通道 Fz、Cz、Pz，条件 1（standard）和 2（target），结果为描述性频段能量摘要，未进行条件间统计检验。",
+      "structured_evidence": [
+        {
+          "artifact_id": "artifact_e1f762847a7f4c9d84fef18778b69165",
+          "path": "artifacts/tfr_analyze_result.json",
+          "sha256": "733db904e332edcd53715d9899cd34f2a798859f69b71d93bc86916e6f3c7f9e"
+        }
+      ],
+      "visual_evidence": [
+        {
+          "artifact_id": "artifact_9d8e02736f5e4dda8256bf821bf98250",
+          "path": "artifacts/tfr_Cz_1.png",
+          "sha256": "70bb294466669a002ddbf0ca19b4b9054199aaf7111ed6cfd06eaa8777a0f5c4"
+        },
+        {
+          "artifact_id": "artifact_b8d17625d1584d2399f0c133df6d3525",
+          "path": "artifacts/tfr_Cz_2.png",
+          "sha256": "247dfd3bd764ad6f5cd4f1bd4b42a1761ee732f8cfea8dab55b0f344471a642c"
+        },
+        {
+          "artifact_id": "artifact_a18791b48f00490a9584ccf339f3cc4d",
+          "path": "artifacts/tfr_Fz_1.png",
+          "sha256": "683e9800890182229ed9dda8518f50883858d2b4f8cbec1f1e36b1d90b832195"
+        },
+        {
+          "artifact_id": "artifact_f90ff7687ad444eaa9374ffc6b28a93b",
+          "path": "artifacts/tfr_Fz_2.png",
+          "sha256": "59411279cf2518a6704b8f0a7098893c5fa0eda8490abf167418f21d103a1d17"
+        },
+        {
+          "artifact_id": "artifact_d29d6df5965144f587b158187f7b906a",
+          "path": "artifacts/tfr_Pz_1.png",
+          "sha256": "8758c1c3d67ee6544754b1ae220e33e19bab65721c7460ca14487554cb964325"
+        },
+        {
+          "artifact_id": "artifact_a9f5a2a20e2d4a19b65fab28404ddaa1",
+          "path": "artifacts/tfr_Pz_2.png",
+          "sha256": "0e10e1863d1abc9e40a70bc6daaf88cd99757d82549cc30d9a1ebfc2733ef35f"
+        }
+      ]
+    },
+    {
+      "claim_id": "narrative_claim_8",
+      "claim_text": "行为分析显示总试次 33（standard 29、target 4），所有试次因缺少有效反应事件被排除，无法计算正确率或反应时。",
+      "structured_evidence": [
+        {
+          "artifact_id": "artifact_aa9872edc99845b099b8155a8cf4f43f",
+          "path": "artifacts/behavior_dcf0fa17a0_behavior_result.json",
+          "sha256": "eac0235059815bdc57524f6144b86bd19be84ddfd3f65b8302e97bf96c1a4b26"
+        }
+      ],
+      "visual_evidence": [
+        {
+          "artifact_id": "artifact_5c07d26c7e4140ce9b307cc7886c1a00",
+          "path": "artifacts/continuous_qc_psd.png",
+          "sha256": "109bc639af5a9f3d814b7698f3e188b779b031942da64996240ca788d73678f6"
+        },
+        {
+          "artifact_id": "artifact_140c4391934446dda19586acdab91c56",
+          "path": "artifacts/continuous_analysis_psd.png",
+          "sha256": "43e528f774b945e044c0070983f543fee2d716dba6f135f1c0ea622932c85f24"
+        },
+        {
+          "artifact_id": "artifact_2950bff5fbe945a7b893d17e9df948dc",
+          "path": "artifacts/continuous_bad_channels.png",
+          "sha256": "27179738a61f1cd88107ab17071c0cfef0cb43a277dbe2f8368e72709c3cc921"
+        },
+        {
+          "artifact_id": "artifact_711661dc6a9449e6bb659b77bf784451",
+          "path": "artifacts/ica_IC07_review.png",
+          "sha256": "ce616a9c1d19bbc26a052ec41d17a43fa5785da52500024f95b7d4c92a3b206d"
+        },
+        {
+          "artifact_id": "artifact_1dbd0aa702e94bd5a1beda0a73edd036",
+          "path": "artifacts/ica_candidates.png",
+          "sha256": "ada169b68fc72eb37a1b61006fd2ac036da8d239ea86570e90a7e0cee99d6d91"
+        },
+        {
+          "artifact_id": "artifact_af9fad24e8f7456181a6801aae3b1295",
+          "path": "artifacts/epoch_candidates.png",
+          "sha256": "6e2941738de2d2915a5468d81eb7decbf0f6ef743e6e3a201909aadfde2cee70"
+        },
+        {
+          "artifact_id": "artifact_c6574ee308104c6a8c316ef6a76e54d5",
+          "path": "artifacts/erp_73d5d8edb3_erp_conditions.png",
+          "sha256": "ff13be748681f071c205419f5a75396a714aaa5e16da23b0b7748d910b609d37"
+        },
+        {
+          "artifact_id": "artifact_178741555bdb4e13817f13805d1373b5",
+          "path": "artifacts/erp_73d5d8edb3_erp_differences.png",
+          "sha256": "f28c13a3579ad05ca5012872518db846baca51ae571fd22be47c544f20ab0645"
+        },
+        {
+          "artifact_id": "artifact_b50bc3edb7954117bcb74697fd768826",
+          "path": "artifacts/erp_73d5d8edb3_erp_topographies.png",
+          "sha256": "cfa52bf30e1ae632167ccb5347c554a4ee27dd6a4d79d5113707ca2adeb361c6"
+        },
+        {
+          "artifact_id": "artifact_9d8e02736f5e4dda8256bf821bf98250",
+          "path": "artifacts/tfr_Cz_1.png",
+          "sha256": "70bb294466669a002ddbf0ca19b4b9054199aaf7111ed6cfd06eaa8777a0f5c4"
+        },
+        {
+          "artifact_id": "artifact_b8d17625d1584d2399f0c133df6d3525",
+          "path": "artifacts/tfr_Cz_2.png",
+          "sha256": "247dfd3bd764ad6f5cd4f1bd4b42a1761ee732f8cfea8dab55b0f344471a642c"
+        },
+        {
+          "artifact_id": "artifact_a18791b48f00490a9584ccf339f3cc4d",
+          "path": "artifacts/tfr_Fz_1.png",
+          "sha256": "683e9800890182229ed9dda8518f50883858d2b4f8cbec1f1e36b1d90b832195"
+        },
+        {
+          "artifact_id": "artifact_f90ff7687ad444eaa9374ffc6b28a93b",
+          "path": "artifacts/tfr_Fz_2.png",
+          "sha256": "59411279cf2518a6704b8f0a7098893c5fa0eda8490abf167418f21d103a1d17"
+        },
+        {
+          "artifact_id": "artifact_d29d6df5965144f587b158187f7b906a",
+          "path": "artifacts/tfr_Pz_1.png",
+          "sha256": "8758c1c3d67ee6544754b1ae220e33e19bab65721c7460ca14487554cb964325"
+        },
+        {
+          "artifact_id": "artifact_a9f5a2a20e2d4a19b65fab28404ddaa1",
+          "path": "artifacts/tfr_Pz_2.png",
+          "sha256": "0e10e1863d1abc9e40a70bc6daaf88cd99757d82549cc30d9a1ebfc2733ef35f"
+        }
+      ]
+    },
+    {
+      "claim_id": "narrative_claim_9",
+      "claim_text": "所有通道坐标缺失，拓扑图与平均参考的几何解释受限，不得进行源定位或精确脑区推断。",
+      "structured_evidence": [
+        {
+          "artifact_id": "artifact_e3849a180c5041888399b765d47f4b19",
+          "path": "artifacts/eeg_dataset_summary_329d3252727e.json",
+          "sha256": "a665067c94f29b0bc905fc449f99a0c82efb627d0030f996e1d9501f9f85d387"
+        }
+      ],
+      "visual_evidence": [
+        {
+          "artifact_id": "artifact_5c07d26c7e4140ce9b307cc7886c1a00",
+          "path": "artifacts/continuous_qc_psd.png",
+          "sha256": "109bc639af5a9f3d814b7698f3e188b779b031942da64996240ca788d73678f6"
+        },
+        {
+          "artifact_id": "artifact_140c4391934446dda19586acdab91c56",
+          "path": "artifacts/continuous_analysis_psd.png",
+          "sha256": "43e528f774b945e044c0070983f543fee2d716dba6f135f1c0ea622932c85f24"
+        },
+        {
+          "artifact_id": "artifact_2950bff5fbe945a7b893d17e9df948dc",
+          "path": "artifacts/continuous_bad_channels.png",
+          "sha256": "27179738a61f1cd88107ab17071c0cfef0cb43a277dbe2f8368e72709c3cc921"
+        },
+        {
+          "artifact_id": "artifact_711661dc6a9449e6bb659b77bf784451",
+          "path": "artifacts/ica_IC07_review.png",
+          "sha256": "ce616a9c1d19bbc26a052ec41d17a43fa5785da52500024f95b7d4c92a3b206d"
+        },
+        {
+          "artifact_id": "artifact_1dbd0aa702e94bd5a1beda0a73edd036",
+          "path": "artifacts/ica_candidates.png",
+          "sha256": "ada169b68fc72eb37a1b61006fd2ac036da8d239ea86570e90a7e0cee99d6d91"
+        },
+        {
+          "artifact_id": "artifact_af9fad24e8f7456181a6801aae3b1295",
+          "path": "artifacts/epoch_candidates.png",
+          "sha256": "6e2941738de2d2915a5468d81eb7decbf0f6ef743e6e3a201909aadfde2cee70"
+        },
+        {
+          "artifact_id": "artifact_c6574ee308104c6a8c316ef6a76e54d5",
+          "path": "artifacts/erp_73d5d8edb3_erp_conditions.png",
+          "sha256": "ff13be748681f071c205419f5a75396a714aaa5e16da23b0b7748d910b609d37"
+        },
+        {
+          "artifact_id": "artifact_178741555bdb4e13817f13805d1373b5",
+          "path": "artifacts/erp_73d5d8edb3_erp_differences.png",
+          "sha256": "f28c13a3579ad05ca5012872518db846baca51ae571fd22be47c544f20ab0645"
+        },
+        {
+          "artifact_id": "artifact_b50bc3edb7954117bcb74697fd768826",
+          "path": "artifacts/erp_73d5d8edb3_erp_topographies.png",
+          "sha256": "cfa52bf30e1ae632167ccb5347c554a4ee27dd6a4d79d5113707ca2adeb361c6"
+        },
+        {
+          "artifact_id": "artifact_9d8e02736f5e4dda8256bf821bf98250",
+          "path": "artifacts/tfr_Cz_1.png",
+          "sha256": "70bb294466669a002ddbf0ca19b4b9054199aaf7111ed6cfd06eaa8777a0f5c4"
+        },
+        {
+          "artifact_id": "artifact_b8d17625d1584d2399f0c133df6d3525",
+          "path": "artifacts/tfr_Cz_2.png",
+          "sha256": "247dfd3bd764ad6f5cd4f1bd4b42a1761ee732f8cfea8dab55b0f344471a642c"
+        },
+        {
+          "artifact_id": "artifact_a18791b48f00490a9584ccf339f3cc4d",
+          "path": "artifacts/tfr_Fz_1.png",
+          "sha256": "683e9800890182229ed9dda8518f50883858d2b4f8cbec1f1e36b1d90b832195"
+        },
+        {
+          "artifact_id": "artifact_f90ff7687ad444eaa9374ffc6b28a93b",
+          "path": "artifacts/tfr_Fz_2.png",
+          "sha256": "59411279cf2518a6704b8f0a7098893c5fa0eda8490abf167418f21d103a1d17"
+        },
+        {
+          "artifact_id": "artifact_d29d6df5965144f587b158187f7b906a",
+          "path": "artifacts/tfr_Pz_1.png",
+          "sha256": "8758c1c3d67ee6544754b1ae220e33e19bab65721c7460ca14487554cb964325"
+        },
+        {
+          "artifact_id": "artifact_a9f5a2a20e2d4a19b65fab28404ddaa1",
+          "path": "artifacts/tfr_Pz_2.png",
+          "sha256": "0e10e1863d1abc9e40a70bc6daaf88cd99757d82549cc30d9a1ebfc2733ef35f"
+        }
+      ]
+    },
+    {
+      "claim_id": "narrative_claim_10",
+      "claim_text": "本分析为被试内探索性分析，非总体推断；ERP 成分未检出，不得推断 P300 潜伏期、幅值或显著性；TFR 为描述性摘要，不得解释为显著效应。",
+      "structured_evidence": [
+        {
+          "artifact_id": "artifact_ee260f3d8d2d410fa38606d28ebe0ea6",
+          "path": "artifacts/erp_73d5d8edb3_erp_result.json",
+          "sha256": "f355fff670100dde342a2ff41964ced14cdc8c08025fbd2973e9a629ca204e03"
+        },
+        {
+          "artifact_id": "artifact_e1f762847a7f4c9d84fef18778b69165",
+          "path": "artifacts/tfr_analyze_result.json",
+          "sha256": "733db904e332edcd53715d9899cd34f2a798859f69b71d93bc86916e6f3c7f9e"
+        }
+      ],
+      "visual_evidence": [
+        {
+          "artifact_id": "artifact_5c07d26c7e4140ce9b307cc7886c1a00",
+          "path": "artifacts/continuous_qc_psd.png",
+          "sha256": "109bc639af5a9f3d814b7698f3e188b779b031942da64996240ca788d73678f6"
+        },
+        {
+          "artifact_id": "artifact_140c4391934446dda19586acdab91c56",
+          "path": "artifacts/continuous_analysis_psd.png",
+          "sha256": "43e528f774b945e044c0070983f543fee2d716dba6f135f1c0ea622932c85f24"
+        },
+        {
+          "artifact_id": "artifact_2950bff5fbe945a7b893d17e9df948dc",
+          "path": "artifacts/continuous_bad_channels.png",
+          "sha256": "27179738a61f1cd88107ab17071c0cfef0cb43a277dbe2f8368e72709c3cc921"
+        },
+        {
+          "artifact_id": "artifact_711661dc6a9449e6bb659b77bf784451",
+          "path": "artifacts/ica_IC07_review.png",
+          "sha256": "ce616a9c1d19bbc26a052ec41d17a43fa5785da52500024f95b7d4c92a3b206d"
+        },
+        {
+          "artifact_id": "artifact_1dbd0aa702e94bd5a1beda0a73edd036",
+          "path": "artifacts/ica_candidates.png",
+          "sha256": "ada169b68fc72eb37a1b61006fd2ac036da8d239ea86570e90a7e0cee99d6d91"
+        },
+        {
+          "artifact_id": "artifact_af9fad24e8f7456181a6801aae3b1295",
+          "path": "artifacts/epoch_candidates.png",
+          "sha256": "6e2941738de2d2915a5468d81eb7decbf0f6ef743e6e3a201909aadfde2cee70"
+        },
+        {
+          "artifact_id": "artifact_c6574ee308104c6a8c316ef6a76e54d5",
+          "path": "artifacts/erp_73d5d8edb3_erp_conditions.png",
+          "sha256": "ff13be748681f071c205419f5a75396a714aaa5e16da23b0b7748d910b609d37"
+        },
+        {
+          "artifact_id": "artifact_178741555bdb4e13817f13805d1373b5",
+          "path": "artifacts/erp_73d5d8edb3_erp_differences.png",
+          "sha256": "f28c13a3579ad05ca5012872518db846baca51ae571fd22be47c544f20ab0645"
+        },
+        {
+          "artifact_id": "artifact_b50bc3edb7954117bcb74697fd768826",
+          "path": "artifacts/erp_73d5d8edb3_erp_topographies.png",
+          "sha256": "cfa52bf30e1ae632167ccb5347c554a4ee27dd6a4d79d5113707ca2adeb361c6"
+        },
+        {
+          "artifact_id": "artifact_9d8e02736f5e4dda8256bf821bf98250",
+          "path": "artifacts/tfr_Cz_1.png",
+          "sha256": "70bb294466669a002ddbf0ca19b4b9054199aaf7111ed6cfd06eaa8777a0f5c4"
+        },
+        {
+          "artifact_id": "artifact_b8d17625d1584d2399f0c133df6d3525",
+          "path": "artifacts/tfr_Cz_2.png",
+          "sha256": "247dfd3bd764ad6f5cd4f1bd4b42a1761ee732f8cfea8dab55b0f344471a642c"
+        },
+        {
+          "artifact_id": "artifact_a18791b48f00490a9584ccf339f3cc4d",
+          "path": "artifacts/tfr_Fz_1.png",
+          "sha256": "683e9800890182229ed9dda8518f50883858d2b4f8cbec1f1e36b1d90b832195"
+        },
+        {
+          "artifact_id": "artifact_f90ff7687ad444eaa9374ffc6b28a93b",
+          "path": "artifacts/tfr_Fz_2.png",
+          "sha256": "59411279cf2518a6704b8f0a7098893c5fa0eda8490abf167418f21d103a1d17"
+        },
+        {
+          "artifact_id": "artifact_d29d6df5965144f587b158187f7b906a",
+          "path": "artifacts/tfr_Pz_1.png",
+          "sha256": "8758c1c3d67ee6544754b1ae220e33e19bab65721c7460ca14487554cb964325"
+        },
+        {
+          "artifact_id": "artifact_a9f5a2a20e2d4a19b65fab28404ddaa1",
+          "path": "artifacts/tfr_Pz_2.png",
+          "sha256": "0e10e1863d1abc9e40a70bc6daaf88cd99757d82549cc30d9a1ebfc2733ef35f"
+        }
+      ]
+    }
+  ]
+}

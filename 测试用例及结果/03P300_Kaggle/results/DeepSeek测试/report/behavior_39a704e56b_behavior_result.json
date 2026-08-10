@@ -1,0 +1,38 @@
+{
+  "total_trials": 31,
+  "conditions": {
+    "target": {
+      "trials": 4,
+      "responses": 0,
+      "correct": 0,
+      "errors": 0,
+      "excluded": 4,
+      "exclusion_reasons": {
+        "missing_response_before_next_ui_or_boundary": 4
+      },
+      "accuracy": 0.0,
+      "rt_mean_ms": null,
+      "rt_median_ms": null,
+      "rt_sd_ms": null,
+      "rt_bootstrap_ci95_ms": null
+    },
+    "standard": {
+      "trials": 27,
+      "responses": 0,
+      "correct": 0,
+      "errors": 0,
+      "excluded": 27,
+      "exclusion_reasons": {
+        "missing_response_before_next_ui_or_boundary": 27
+      },
+      "accuracy": 0.0,
+      "rt_mean_ms": null,
+      "rt_median_ms": null,
+      "rt_sd_ms": null,
+      "rt_bootstrap_ci95_ms": null
+    }
+  },
+  "paradigm_id": "p300-oddball",
+  "paradigm_name": "P300 Oddball",
+  "paradigm_hash": "890c8af2e0ca2321bfbd33be6e645db67689742cc9a0fbb3b023514c5862a3f4"
+}

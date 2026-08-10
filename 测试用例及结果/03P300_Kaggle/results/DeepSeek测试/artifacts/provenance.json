@@ -1,0 +1,208 @@
+{
+  "git_commit": "a2b17934bd518aa9c898a663ec21072c3afa614d",
+  "environment": {
+    "python": "3.12.13 (main, Jun 23 2026, 15:23:43) [MSC v.1944 64 bit (AMD64)]",
+    "implementation": "CPython",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "python_packages": {
+    "aiosqlite": "0.22.1",
+    "annotated-doc": "0.0.4",
+    "annotated-types": "0.7.0",
+    "anyio": "4.14.1",
+    "ast_serialize": "0.6.0",
+    "certifi": "2026.6.17",
+    "cfgv": "3.5.0",
+    "charset-normalizer": "3.4.9",
+    "click": "8.4.2",
+    "colorama": "0.4.6",
+    "contourpy": "1.3.3",
+    "coverage": "7.15.0",
+    "cycler": "0.12.1",
+    "decorator": "5.3.1",
+    "distlib": "0.4.3",
+    "eeg-agent": "0.1.0",
+    "et_xmlfile": "2.0.0",
+    "fastapi": "0.139.0",
+    "filelock": "3.29.7",
+    "fonttools": "4.63.0",
+    "h11": "0.16.0",
+    "h5py": "3.16.0",
+    "httpcore": "1.0.9",
+    "httptools": "0.8.0",
+    "httpx": "0.28.1",
+    "identify": "2.6.19",
+    "idna": "3.18",
+    "iniconfig": "2.3.0",
+    "Jinja2": "3.1.6",
+    "kiwisolver": "1.5.0",
+    "lazy-loader": "0.5",
+    "librt": "0.13.0",
+    "MarkupSafe": "3.0.3",
+    "matplotlib": "3.11.1",
+    "mne": "1.12.1",
+    "mypy": "2.2.0",
+    "mypy_extensions": "1.1.0",
+    "nodeenv": "1.10.0",
+    "numpy": "2.5.1",
+    "openpyxl": "3.1.5",
+    "packaging": "26.2",
+    "pandas": "3.0.3",
+    "pandas-stubs": "3.0.3.260530",
+    "pathspec": "1.1.1",
+    "pillow": "12.3.0",
+    "platformdirs": "4.10.0",
+    "pluggy": "1.6.0",
+    "pooch": "1.9.0",
+    "pre_commit": "4.6.0",
+    "pydantic": "2.13.4",
+    "pydantic-settings": "2.14.2",
+    "pydantic_core": "2.46.4",
+    "Pygments": "2.20.0",
+    "pyparsing": "3.3.2",
+    "pytest": "9.1.1",
+    "pytest-asyncio": "1.4.0",
+    "pytest-cov": "7.1.0",
+    "python-dateutil": "2.9.0.post0",
+    "python-discovery": "1.4.4",
+    "python-dotenv": "1.2.2",
+    "python-multipart": "0.0.32",
+    "PyYAML": "6.0.3",
+    "requests": "2.34.2",
+    "ruff": "0.15.21",
+    "scipy": "1.18.0",
+    "six": "1.17.0",
+    "starlette": "1.3.1",
+    "tqdm": "4.69.0",
+    "types-PyYAML": "6.0.12.20260518",
+    "typing-inspection": "0.4.2",
+    "typing_extensions": "4.16.0",
+    "tzdata": "2026.3",
+    "urllib3": "2.7.0",
+    "uvicorn": "0.51.0",
+    "virtualenv": "21.6.1",
+    "watchfiles": "1.2.0",
+    "websockets": "16.1"
+  },
+  "matlab_version": "9.5.0.1586782 (R2018b) Update 8",
+  "eeglab_version": "2019.1",
+  "paradigm_version": {
+    "paradigm_id": "p300-oddball",
+    "config_hash": "890c8af2e0ca2321bfbd33be6e645db67689742cc9a0fbb3b023514c5862a3f4"
+  },
+  "analysis_protocol": {
+    "erp": {
+      "conditions": [
+        "standard",
+        "target"
+      ],
+      "epoch_window_seconds": [
+        -0.2,
+        0.8
+      ],
+      "baseline_window_seconds": [
+        -0.2,
+        0.0
+      ],
+      "reference_condition": "standard",
+      "components": {
+        "P300": {
+          "time_window_seconds": [
+            0.3,
+            0.6
+          ],
+          "roi_channels": [
+            "Pz",
+            "Cz",
+            "CPz"
+          ]
+        }
+      },
+      "aggregates": {},
+      "plot_channels": [
+        "Fz",
+        "Cz",
+        "Pz"
+      ],
+      "difference_channel": "Pz",
+      "topography_times_seconds": [
+        0.3,
+        0.4,
+        0.5,
+        0.6
+      ],
+      "bootstrap_iterations": 2000,
+      "permutation_iterations": 5000,
+      "random_seed": 20260604
+    },
+    "tfr": {
+      "conditions": [
+        "standard",
+        "target"
+      ],
+      "channels": [
+        "Fz",
+        "Cz",
+        "Pz"
+      ],
+      "frequency_hz": [
+        3.0,
+        30.0
+      ],
+      "epoch_window_seconds": [
+        -0.8,
+        1.2
+      ],
+      "baseline_window_seconds": [
+        -0.5,
+        -0.1
+      ],
+      "summary_window_seconds": [
+        0.0,
+        0.8
+      ],
+      "cycles": [
+        3.0,
+        0.5
+      ],
+      "bands": {
+        "theta": {
+          "frequency_hz": [
+            4.0,
+            7.0
+          ]
+        },
+        "alpha": {
+          "frequency_hz": [
+            8.0,
+            12.0
+          ]
+        },
+        "beta": {
+          "frequency_hz": [
+            13.0,
+            30.0
+          ]
+        }
+      }
+    }
+  },
+  "analysis_protocol_hash": "6abc68acbb8ad66693df8e31bae63248095b90e2a0b4faba7f2fe0b09c4a0ebc",
+  "model_profile_revision": {
+    "profile": {
+      "base_url": "https://api.deepseek.com",
+      "input_modalities": [
+        "text"
+      ],
+      "max_tokens": 8000,
+      "model": "deepseek-v4-pro",
+      "profile_id": "profile_fec8694700c54e8d8421d9a1061ffce7",
+      "profile_name": "deepseek-v4-pro",
+      "provider": "openai_compatible",
+      "temperature": 0.2
+    },
+    "revision_hash": "25c98b190c2ade7c5a6a98004c461aaff212f02df123eb2bab3619ee1e199e81"
+  },
+  "prompt_hash": "ca022e4e878bb3b549c395dbd47aee103fcc21752ef539dc68cea444663d2e63",
+  "skill_hash": "ac649d9acc84076e8886ab0866eea85ce77d21ff0628bb28c72735151e27d8c9"
+}
