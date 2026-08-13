@@ -77,9 +77,7 @@ VERIFIER_SYSTEM_PROMPT = (
 
 
 def prompt_set_hash() -> str:
-    return canonical_hash(
-        {"planner": PLANNER_SYSTEM_PROMPT, "verifier": VERIFIER_SYSTEM_PROMPT}
-    )
+    return canonical_hash({"planner": PLANNER_SYSTEM_PROMPT, "verifier": VERIFIER_SYSTEM_PROMPT})
 
 
 class ModelClientError(RuntimeError):
@@ -250,9 +248,7 @@ class OpenAICompatibleModelClient:
         if not isinstance(context, dict):
             return None
         active_skills = {
-            item.get("name")
-            for item in context.get("active_skills", [])
-            if isinstance(item, dict)
+            item.get("name") for item in context.get("active_skills", []) if isinstance(item, dict)
         }
         if "markdown-report-authoring" not in active_skills:
             return None

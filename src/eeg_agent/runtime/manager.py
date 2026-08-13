@@ -108,9 +108,7 @@ class RunManager:
             }
             await self.repository.update_step(
                 answered.step_id,
-                observation=step.observation.model_copy(
-                    update={"content": merged_content}
-                ),
+                observation=step.observation.model_copy(update={"content": merged_content}),
             )
         await self._launch(
             run.run_id,

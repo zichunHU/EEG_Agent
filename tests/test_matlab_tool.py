@@ -212,7 +212,7 @@ async def test_matlab_runner_streams_stdout_before_process_exit(tmp_path: Path) 
         "#!/bin/sh\n"
         "echo '[ICA] input channels=64 points=646200 sampling_rate_hz=250 max_iterations=512'\n"
         "sleep 1\n"
-        "printf '{\"output_manifest\":[]}' > \"$EEG_AGENT_WORKBENCH_RESULT\"\n",
+        'printf \'{"output_manifest":[]}\' > "$EEG_AGENT_WORKBENCH_RESULT"\n',
         encoding="utf-8",
     )
     fake_matlab.chmod(0o755)

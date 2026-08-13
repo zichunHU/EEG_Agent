@@ -152,8 +152,7 @@ class FakeWorkbenchRunner:
         elif action == "ica_fit":
             if callable(output_callback):
                 await output_callback(
-                    "[ICA] input channels=64 points=646200 "
-                    "sampling_rate_hz=250 max_iterations=512"
+                    "[ICA] input channels=64 points=646200 sampling_rate_hz=250 max_iterations=512"
                 )
                 await output_callback(
                     "step 50 - lrate 0.001000, wchange 0.00001000, angledelta 1.0 deg"
@@ -273,7 +272,6 @@ async def test_all_mutating_stages_require_reviews_and_create_version_chain(
             created_at=utc_now(),
         )
     )
-
 
     approved_continuous = await _approve(repository, continuous_review, ["Fz"])
     assert approved_continuous.execution_config_hash != continuous_review.execution_config_hash
@@ -446,9 +444,7 @@ async def test_reviewed_event_mapping_flows_into_epoch_and_tfr_tools(
     erp_epochs = mne.EpochsArray(
         np.zeros((6, len(channels), erp_samples)),
         mne.create_info(channels, erp_sfreq, ch_types="eeg"),
-        events=np.column_stack(
-            [np.arange(6) * 200, np.zeros(6, dtype=int), np.ones(6, dtype=int)]
-        ),
+        events=np.column_stack([np.arange(6) * 200, np.zeros(6, dtype=int), np.ones(6, dtype=int)]),
         event_id={"square": 1},
         tmin=-0.2,
         verbose="ERROR",
@@ -478,9 +474,7 @@ async def test_reviewed_event_mapping_flows_into_epoch_and_tfr_tools(
     tfr_epochs = mne.EpochsArray(
         np.zeros((3, len(channels), tfr_samples)),
         mne.create_info(channels, tfr_sfreq, ch_types="eeg"),
-        events=np.column_stack(
-            [np.arange(3) * 300, np.zeros(3, dtype=int), np.ones(3, dtype=int)]
-        ),
+        events=np.column_stack([np.arange(3) * 300, np.zeros(3, dtype=int), np.ones(3, dtype=int)]),
         event_id={"square": 1},
         tmin=-0.8,
         verbose="ERROR",
@@ -822,9 +816,7 @@ async def test_behavior_erp_tfr_and_final_bundle(
     narrative_report = narrative_staging / "qwen.md"
     narrative_report.write_text("# Qwen\n\nEvidence-bound narrative.", encoding="utf-8")
     structured_path = behavior.artifacts[0].relative_path
-    visual_path = next(
-        item.relative_path for item in erp.artifacts if item.artifact_type == "png"
-    )
+    visual_path = next(item.relative_path for item in erp.artifacts if item.artifact_type == "png")
     narrative_result = narrative_staging / "qwen.json"
     narrative_result.write_text(
         json.dumps(
@@ -936,8 +928,7 @@ async def test_narrative_bundle_validation_rejects_unbound_or_cross_run_evidence
     bad_claim.write_text('{"claims": [{}]}', encoding="utf-8")
     bad_lists = source_dir / "bad-lists.json"
     bad_lists.write_text(
-        '{"claims": [{"text": "x", "structured_evidence_paths": {}, '
-        '"visual_evidence_paths": []}]}',
+        '{"claims": [{"text": "x", "structured_evidence_paths": {}, "visual_evidence_paths": []}]}',
         encoding="utf-8",
     )
     missing_path = source_dir / "missing-path.json"
@@ -961,9 +952,7 @@ async def test_narrative_bundle_validation_rejects_unbound_or_cross_run_evidence
     )
     assert analysis._load_narrative_evidence(context, artifacts, None, None) == (None, [])
     with pytest.raises(ValueError, match="supplied together"):
-        analysis._load_narrative_evidence(
-            context, artifacts, "artifacts/report.md", None
-        )
+        analysis._load_narrative_evidence(context, artifacts, "artifacts/report.md", None)
     with pytest.raises(ValueError, match="Markdown artifact"):
         analysis._load_narrative_evidence(
             context,
@@ -1021,9 +1010,7 @@ async def test_narrative_bundle_validation_rejects_unbound_or_cross_run_evidence
         run_id=context.run_id,
         step_id=context.step_id,
         entries=[
-            ArtifactPublication(
-                bad_structured, bad_structured.name, "json", "invalid result"
-            ),
+            ArtifactPublication(bad_structured, bad_structured.name, "json", "invalid result"),
             ArtifactPublication(irrelevant, irrelevant.name, "json", "irrelevant result"),
         ],
     )

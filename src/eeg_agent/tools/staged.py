@@ -146,12 +146,8 @@ class ApplyRecordingPlanTool:
                         *paradigm.responses.correct,
                         *paradigm.responses.incorrect,
                     ],
-                    "crop_after_balanced_block": (
-                        paradigm.recording.crop_after_balanced_block
-                    ),
-                    "block_boundary_events": (
-                        paradigm.recording.block_boundary_events
-                    ),
+                    "crop_after_balanced_block": (paradigm.recording.crop_after_balanced_block),
+                    "block_boundary_events": (paradigm.recording.block_boundary_events),
                 },
                 timeout_seconds=900,
             )
@@ -439,9 +435,7 @@ class FitIcaTool:
             await progress.emit(status="failed", message="ICA MATLAB action did not complete")
             raise
         await progress.emit(status=progress.completion_status, message="ICA result was published")
-        candidate_numbers = _normalize_component_numbers(
-            output.result.get("candidate_components")
-        )
+        candidate_numbers = _normalize_component_numbers(output.result.get("candidate_components"))
         candidates = [f"IC{value}" for value in candidate_numbers]
         review = await _create_review(
             context,
@@ -535,9 +529,7 @@ class EpochProposalInput(ToolInput):
     path: str
     parent_version_id: str
     event_types: list[str] | None = None
-    epoch_window_seconds: list[float] | None = Field(
-        default=None, min_length=2, max_length=2
-    )
+    epoch_window_seconds: list[float] | None = Field(default=None, min_length=2, max_length=2)
     baseline_ms: list[float] | None = Field(default=None, min_length=2, max_length=2)
     amplitude_threshold_uv: float = Field(default=150, ge=20, le=1000)
     joint_probability_z: float = Field(default=5, ge=2, le=15)
@@ -556,8 +548,7 @@ class EpochProposalInput(ToolInput):
             if start >= end:
                 raise ValueError("epoch_window_seconds must increase")
             if self.baseline_ms is not None and (
-                self.baseline_ms[0] < start * 1_000
-                or self.baseline_ms[1] > end * 1_000
+                self.baseline_ms[0] < start * 1_000 or self.baseline_ms[1] > end * 1_000
             ):
                 raise ValueError("baseline_ms must be inside the epoch window")
         if self.baseline_ms is not None and self.baseline_ms[0] >= self.baseline_ms[1]:
@@ -600,8 +591,8 @@ class ProposeEpochsTool:
                 f"Epoch events are not defined by paradigm {paradigm.paradigm_id}: "
                 f"{sorted(unknown)}"
             )
-        epoch_window_seconds = (
-            request.epoch_window_seconds or list(paradigm.erp.epoch_window_seconds)
+        epoch_window_seconds = request.epoch_window_seconds or list(
+            paradigm.erp.epoch_window_seconds
         )
         baseline_ms = request.baseline_ms or [
             value * 1_000 for value in paradigm.erp.baseline_window_seconds
@@ -628,9 +619,7 @@ class ProposeEpochsTool:
             context, self.runner, "epoch_propose", config, timeout_seconds=900
         )
         raw_candidates = result["candidate_epochs"]
-        candidate_values = (
-            raw_candidates if isinstance(raw_candidates, list) else [raw_candidates]
-        )
+        candidate_values = raw_candidates if isinstance(raw_candidates, list) else [raw_candidates]
         candidates = [f"epoch:{int(value)}" for value in candidate_values]
         review = await _create_review(
             context,
@@ -789,9 +778,7 @@ async def _require_version_artifact(
     version = await context.repository.get_dataset_version(version_id)
     if version.run_id != context.run_id or version.stage is not stage:
         raise WorkspaceError("Dataset parent does not belong to the required Run and stage")
-    references = {
-        artifact.relative_path: artifact for artifact in version.artifacts
-    }
+    references = {artifact.relative_path: artifact for artifact in version.artifacts}
     if path not in references:
         raise WorkspaceError("Dataset path is not an artifact of the declared parent version")
     if not path.endswith(suffix):

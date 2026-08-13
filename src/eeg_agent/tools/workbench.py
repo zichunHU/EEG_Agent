@@ -224,8 +224,7 @@ class RecommendAnalysisConfigTool:
                 for name, component in paradigm.erp.components.items()
             },
             tfr_bands={
-                name: band.model_dump(mode="json")
-                for name, band in paradigm.tfr.bands.items()
+                name: band.model_dump(mode="json") for name, band in paradigm.tfr.bands.items()
             },
             analysis_highpass_hz=self._item(
                 0.1, "保留慢 ERP，同时抑制直流漂移。", 0.8, [0.05, 0.5]
@@ -373,9 +372,7 @@ class RecommendAnalysisConfigTool:
 
         requested = (requested_parent_version_id or "").strip()
         versions = await context.repository.list_dataset_versions(context.run_id)
-        recording_versions = [
-            version for version in versions if version.stage.value == "recording"
-        ]
+        recording_versions = [version for version in versions if version.stage.value == "recording"]
         if requested:
             version = await context.repository.get_dataset_version(requested)
             if version.run_id != context.run_id or version.stage.value != "recording":
@@ -405,9 +402,7 @@ class RecommendAnalysisConfigTool:
             name = f"recommended_config_{config.inspection_hash[:12]}_{suffix}.json"
             counter = 2
             while context.workspace.artifact_path(context.run_id, name).exists():
-                name = (
-                    f"recommended_config_{config.inspection_hash[:12]}_{suffix}_{counter}.json"
-                )
+                name = f"recommended_config_{config.inspection_hash[:12]}_{suffix}_{counter}.json"
                 counter += 1
             path = context.workspace.artifact_path(context.run_id, name)
         payload = config.model_dump_json(indent=2).encode()

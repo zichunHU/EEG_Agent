@@ -186,44 +186,37 @@ class AnalyzeTfrTool:
         request = TfrInput.model_validate(tool_input)
         paradigm = await _run_paradigm(context, self.paradigms)
         source = context.workspace.resolve_relative(context.run_id, request.path)
-        requested_window_ms = [
-            value * 1_000 for value in paradigm.tfr.epoch_window_seconds
-        ]
+        requested_window_ms = [value * 1_000 for value in paradigm.tfr.epoch_window_seconds]
         execution_window_ms = await asyncio.to_thread(
             _effective_tfr_window_ms,
             source,
             requested_window_ms,
         )
         config = {
-                "path": str(source),
-                "channels": paradigm.tfr.channels,
-                "event_types": [
-                    code
-                    for condition_id in (paradigm.tfr.conditions or paradigm.conditions)
-                    for code in paradigm.conditions[condition_id].event_codes
-                ],
-                "frequency_hz": list(paradigm.tfr.frequency_hz),
-                "time_window_ms": execution_window_ms,
-                "requested_time_window_ms": requested_window_ms,
-                "baseline_ms": [
-                    value * 1_000 for value in paradigm.tfr.baseline_window_seconds
-                ],
-                "summary_window_ms": [
-                    value * 1_000 for value in paradigm.tfr.summary_window_seconds
-                ],
-                "cycles": list(paradigm.tfr.cycles),
-                "condition_labels": {
-                    code: paradigm.conditions[condition_id].label
-                    for condition_id in paradigm.conditions
-                    for code in paradigm.conditions[condition_id].event_codes
-                },
-                "bands": {
-                    name: band.model_dump(mode="json")
-                    for name, band in paradigm.tfr.bands.items()
-                },
-                "paradigm_id": paradigm.paradigm_id,
-                "paradigm_hash": paradigm.config_hash,
-            }
+            "path": str(source),
+            "channels": paradigm.tfr.channels,
+            "event_types": [
+                code
+                for condition_id in (paradigm.tfr.conditions or paradigm.conditions)
+                for code in paradigm.conditions[condition_id].event_codes
+            ],
+            "frequency_hz": list(paradigm.tfr.frequency_hz),
+            "time_window_ms": execution_window_ms,
+            "requested_time_window_ms": requested_window_ms,
+            "baseline_ms": [value * 1_000 for value in paradigm.tfr.baseline_window_seconds],
+            "summary_window_ms": [value * 1_000 for value in paradigm.tfr.summary_window_seconds],
+            "cycles": list(paradigm.tfr.cycles),
+            "condition_labels": {
+                code: paradigm.conditions[condition_id].label
+                for condition_id in paradigm.conditions
+                for code in paradigm.conditions[condition_id].event_codes
+            },
+            "bands": {
+                name: band.model_dump(mode="json") for name, band in paradigm.tfr.bands.items()
+            },
+            "paradigm_id": paradigm.paradigm_id,
+            "paradigm_hash": paradigm.config_hash,
+        }
         artifacts, result = await _run_action_publish_evidence(
             context,
             self.runner,
@@ -513,9 +506,7 @@ def _behavior_rows(
         rows.append(
             {
                 "condition_code": code,
-                "condition": resolved_paradigm.event_to_condition.get(
-                    code, f"event_{code}"
-                ),
+                "condition": resolved_paradigm.event_to_condition.get(code, f"event_{code}"),
                 "latency_s": onset,
                 "response": response[1] if response else None,
                 "correct": bool(response and response[1] in correct_responses),
@@ -596,16 +587,12 @@ def _analyze_erp(
     for condition_id in resolved_paradigm.erp.conditions:
         condition_config = resolved_paradigm.conditions[condition_id]
         accepted_codes = set(condition_config.event_codes)
-        matches = [
-            key for key in epochs.event_id if _normalize_event(key) in accepted_codes
-        ]
+        matches = [key for key in epochs.event_id if _normalize_event(key) in accepted_codes]
         if matches:
             condition_epochs[condition_id] = epochs[matches]
     reference_name = resolved_paradigm.erp.reference_condition
     for aggregate_name, members in resolved_paradigm.erp.aggregates.items():
-        selected = [
-            condition_epochs[name] for name in members if name in condition_epochs
-        ]
+        selected = [condition_epochs[name] for name in members if name in condition_epochs]
         if selected:
             condition_epochs[aggregate_name] = mne.concatenate_epochs(selected)
     if not condition_epochs:
@@ -650,8 +637,7 @@ def _analyze_erp(
                         "mean_difference_uv": None,
                         "cohens_d": None,
                         "bootstrap_ci95_uv": [
-                            float(value)
-                            for value in np.quantile(boots, [0.025, 0.975])
+                            float(value) for value in np.quantile(boots, [0.025, 0.975])
                         ],
                         "permutation_p_exploratory": None,
                         "permutation_p_holm": None,
@@ -686,9 +672,7 @@ def _analyze_erp(
                 permuted = rng.permutation(combined)
                 delta = abs(np.mean(permuted[: len(values)]) - np.mean(permuted[len(values) :]))
                 exceed += delta >= observed
-            permutation_p = (exceed + 1) / (
-                resolved_paradigm.erp.permutation_iterations + 1
-            )
+            permutation_p = (exceed + 1) / (resolved_paradigm.erp.permutation_iterations + 1)
             row: dict[str, Any] = {
                 "component": component,
                 "condition": condition_name,
@@ -730,9 +714,7 @@ def _analyze_erp(
         "paradigm_id": resolved_paradigm.paradigm_id,
         "paradigm_name": resolved_paradigm.name,
         "paradigm_hash": resolved_paradigm.config_hash,
-        "reference_condition": (
-            reference_name if reference_name in condition_epochs else None
-        ),
+        "reference_condition": (reference_name if reference_name in condition_epochs else None),
         "configured_reference_condition": reference_name,
         "comparison_available": comparison_available,
         "analysis_mode": (
@@ -865,9 +847,7 @@ def _plot_topographies(
     reference = conditions[reference_condition].average()
     plot_times = times
     comparisons = [
-        (name, epochs)
-        for name, epochs in conditions.items()
-        if name != reference_condition
+        (name, epochs) for name, epochs in conditions.items() if name != reference_condition
     ]
     fig, axes = plt.subplots(
         max(1, len(comparisons)),
@@ -938,8 +918,7 @@ async def _publish(
             name = f"{path.stem}_{suffix}{path.suffix}"
             counter = 2
             while (
-                context.workspace.artifact_path(context.run_id, name).exists()
-                or name in reserved
+                context.workspace.artifact_path(context.run_id, name).exists() or name in reserved
             ):
                 name = f"{path.stem}_{suffix}_{counter}{path.suffix}"
                 counter += 1
@@ -1033,9 +1012,7 @@ def _report_bindings(
             if item["artifact_id"] == artifact_id or item["path"] in evidence_paths
         ]
         visual_evidence = (
-            [item for item in visual if item["path"] in visual_paths]
-            if visual_paths
-            else visual
+            [item for item in visual if item["path"] in visual_paths] if visual_paths else visual
         )
         bound_claims.append(
             {
@@ -1159,11 +1136,7 @@ def _load_narrative_evidence(
             # which proves the last completed stage without inventing an ERP/TFR
             # result.  Claims with unknown paths remain hard failures.
             fallback = next(
-                (
-                    path
-                    for path in sorted(known_paths)
-                    if path.endswith("epoch_apply_result.json")
-                ),
+                (path for path in sorted(known_paths) if path.endswith("epoch_apply_result.json")),
                 None,
             )
             if fallback is None:

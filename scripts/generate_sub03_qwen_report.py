@@ -288,9 +288,7 @@ def main() -> None:
                 "max_turns_reached",
                 "completed",
             }:
-                raise RuntimeError(
-                    f"Qwen report publication stopped: {detail['run']['status']}"
-                )
+                raise RuntimeError(f"Qwen report publication stopped: {detail['run']['status']}")
             time.sleep(0.5)
     raise TimeoutError("Qwen report publication did not finish before timeout")
 

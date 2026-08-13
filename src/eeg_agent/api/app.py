@@ -167,12 +167,11 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
     async def model_catalog() -> ModelProfileCatalog:
         changed = await container.model_profiles.reload_if_changed()
         if changed and not container.model_overridden:
+
             async def activate_reloaded_profile() -> None:
                 active_id = container.model_profiles.active_profile_id
                 profile = (
-                    await container.model_profiles.get(active_id)
-                    if active_id is not None
-                    else None
+                    await container.model_profiles.get(active_id) if active_id is not None else None
                 )
                 await container.model.activate(profile)
 

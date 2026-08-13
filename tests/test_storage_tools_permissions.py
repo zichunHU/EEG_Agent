@@ -213,7 +213,6 @@ async def test_schema_v4_migrates_legacy_grants_and_backfills_review_hash(
         )
     )
 
-
     with sqlite3.connect(database) as connection:
         connection.executescript(
             """

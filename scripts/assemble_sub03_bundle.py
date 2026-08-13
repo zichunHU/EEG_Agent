@@ -96,9 +96,7 @@ def main() -> None:
                 )
                 return
             if status in {"failed", "cancelled", "max_turns_reached"}:
-                raise RuntimeError(
-                    f"Final bundle stopped: {status}: {detail['run'].get('error')}"
-                )
+                raise RuntimeError(f"Final bundle stopped: {status}: {detail['run'].get('error')}")
             time.sleep(0.5)
     raise TimeoutError("Final bundle did not complete before timeout")
 

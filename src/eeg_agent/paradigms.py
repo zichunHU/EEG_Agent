@@ -116,16 +116,10 @@ class ErpConfig(ParadigmModel):
         if self.baseline_window_seconds[0] >= self.baseline_window_seconds[1]:
             raise ValueError("ERP baseline window must increase")
         start, end = self.epoch_window_seconds
-        if (
-            self.baseline_window_seconds[0] < start
-            or self.baseline_window_seconds[1] > end
-        ):
+        if self.baseline_window_seconds[0] < start or self.baseline_window_seconds[1] > end:
             raise ValueError("ERP baseline window is outside the epoch window")
         for name, component in self.components.items():
-            if (
-                component.time_window_seconds[0] < start
-                or component.time_window_seconds[1] > end
-            ):
+            if component.time_window_seconds[0] < start or component.time_window_seconds[1] > end:
                 raise ValueError(f"ERP component {name} is outside the epoch window")
         if any(time < start or time > end for time in self.topography_times_seconds):
             raise ValueError("ERP topography time is outside the epoch window")
@@ -250,11 +244,7 @@ class ParadigmConfig(ParadigmModel):
 
     @property
     def analysis_event_codes(self) -> list[str]:
-        return [
-            code
-            for condition in self.conditions.values()
-            for code in condition.event_codes
-        ]
+        return [code for condition in self.conditions.values() for code in condition.event_codes]
 
     @property
     def config_hash(self) -> str:

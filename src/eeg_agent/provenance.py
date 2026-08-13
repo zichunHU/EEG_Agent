@@ -98,10 +98,12 @@ def _python_packages() -> dict[str, str]:
 def _skill_hash() -> str:
     rows = []
     for path in sorted((PROJECT_ROOT / "skills").glob("*/SKILL.md")):
-        rows.append({
-            "path": path.relative_to(PROJECT_ROOT).as_posix(),
-            "content": path.read_text(encoding="utf-8"),
-        })
+        rows.append(
+            {
+                "path": path.relative_to(PROJECT_ROOT).as_posix(),
+                "content": path.read_text(encoding="utf-8"),
+            }
+        )
     return canonical_hash(rows)
 
 

@@ -43,10 +43,7 @@ async def resolve_run_paradigm(
         execution_config = {**review.proposal, **review.config_overrides}
         reviewed_mapping = execution_config.get("event_mapping")
         if isinstance(reviewed_mapping, dict):
-            mapping = {
-                str(code): str(meaning)
-                for code, meaning in reviewed_mapping.items()
-            }
+            mapping = {str(code): str(meaning) for code, meaning in reviewed_mapping.items()}
             break
     return apply_event_mapping(
         registry.get(run.goal.constraints.paradigm_id),

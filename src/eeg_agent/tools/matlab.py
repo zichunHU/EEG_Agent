@@ -257,9 +257,7 @@ class MatlabRunner:
         argv = matlab_process_argv(self.executable, batch_command)
         process_environment = environment
         if argv[0] != str(self.executable):
-            process_environment = _posix_shell_environment(
-                environment, shell_executable=argv[0]
-            )
+            process_environment = _posix_shell_environment(environment, shell_executable=argv[0])
         try:
             process = await asyncio.create_subprocess_exec(
                 *argv,

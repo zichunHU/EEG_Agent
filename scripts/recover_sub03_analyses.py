@@ -95,13 +95,9 @@ def main() -> None:
             if status == "interrupted":
                 recent_steps = detail["steps"][-len(decisions) :]
                 observations = [
-                    step.get("observation")
-                    for step in recent_steps
-                    if step.get("observation")
+                    step.get("observation") for step in recent_steps if step.get("observation")
                 ]
-                failed = [
-                    item for item in observations if item.get("status") != "success"
-                ]
+                failed = [item for item in observations if item.get("status") != "success"]
                 if failed:
                     raise RuntimeError(f"Post-epoch analysis failed: {failed}")
                 tools = [step.get("tool_name") for step in recent_steps]
@@ -114,9 +110,7 @@ def main() -> None:
                 )
                 return
             if status in {"failed", "cancelled", "max_turns_reached", "completed"}:
-                raise RuntimeError(
-                    f"Analysis run stopped: {status}: {detail['run'].get('error')}"
-                )
+                raise RuntimeError(f"Analysis run stopped: {status}: {detail['run'].get('error')}")
             time.sleep(1)
         raise TimeoutError("Post-epoch analyses did not finish before timeout")
 

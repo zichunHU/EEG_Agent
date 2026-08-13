@@ -57,10 +57,7 @@ def main() -> None:
         "重参考到 TP9/TP10 双乳突",
     )
     report = report.replace(
-        (
-            "剔除了编号为 1 和 4 的两个成分（主要对应眼电或肌电伪影），"
-            "剩余 27 个成分用于重构信号"
-        ),
+        ("剔除了编号为 1 和 4 的两个成分（主要对应眼电或肌电伪影），剩余 27 个成分用于重构信号"),
         (
             "剔除了编号为 1 和 4 的两个眼电成分（ICLabel Eye 概率分别为 0.946 "
             "和 0.990），由 31 个成分保留 29 个用于重构信号"
@@ -120,9 +117,7 @@ def main() -> None:
     ]
     result["markdown"] = "See artifacts/qwen_final_analysis_report_v2.md"
     result["limitations"] = [
-        item
-        for item in result["limitations"]
-        if "TFR 分析仅提供了部分条件" not in item
+        item for item in result["limitations"] if "TFR 分析仅提供了部分条件" not in item
     ]
     result["limitations"].append(
         "TFR 已输出 15 组结构化结果和图片，但未执行条件间推断统计；视觉结论仅作描述。"
@@ -179,9 +174,7 @@ def main() -> None:
                 "max_turns_reached",
                 "completed",
             }:
-                raise RuntimeError(
-                    f"Evidence correction stopped: {detail['run']['status']}"
-                )
+                raise RuntimeError(f"Evidence correction stopped: {detail['run']['status']}")
             time.sleep(0.5)
     raise TimeoutError("Evidence correction publication timed out")
 
