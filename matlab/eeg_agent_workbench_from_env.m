@@ -16,6 +16,10 @@ if ~isempty(cleanRoot) && isfolder(cleanRoot)
     addpath(genpath(cleanRoot));
 end
 eeglab('nogui');
+% EEGLAB 2019.1 may not scan BVA-io plugins in nogui mode.  The
+% inspection entrypoint already guards this; keep the staged workbench
+% BrainVision loader path consistent for recording/continuous actions.
+ensure_brainvision_loader(eeglabRoot);
 
 switch action
     case "recording_probe"
@@ -61,16 +65,21 @@ for i = 1:numel(paths)
     latencies = double([sets{i}.event.latency]);
     suggested = 0;
     gapSize = 0;
-    uiCodes = ["21", "22", "23", "24", "25"];
+    uiCodes = string_list(config.event_types);
+    responseCodes = string_list(config.response_events);
+    blockBoundaries = string_list(config.block_boundary_events);
+    cropBalanced = isfield(config, 'crop_after_balanced_block') && ...
+        logical(config.crop_after_balanced_block);
     counts = zeros(1, numel(uiCodes));
     pendingUi = "";
     for eventIndex = 1:numel(types)
         if ismember(types(eventIndex), uiCodes)
             pendingUi = types(eventIndex);
-        elseif ismember(types(eventIndex), ["201", "202"]) && strlength(pendingUi) > 0
+        elseif ismember(types(eventIndex), responseCodes) && strlength(pendingUi) > 0
             counts(uiCodes == pendingUi) = counts(uiCodes == pendingUi) + 1;
-            if all(counts > 0) && isscalar(unique(counts))
-                nextPrompt = find(types == "11" & ...
+            if cropBalanced && ~isempty(blockBoundaries) && ...
+                    all(counts > 0) && isscalar(unique(counts))
+                nextPrompt = find(ismember(types, blockBoundaries) & ...
                     (1:numel(types)) > eventIndex, 1);
                 if ~isempty(nextPrompt)
                     suggested = floor( ...
@@ -99,12 +108,9 @@ if ~isempty(recordings)
     cropEnds(1) = recordings(1).suggested_crop_end_sample;
 end
 result = struct( ...
-    'recordings', recordings, ...
+    'recordings', {num2cell(recordings)}, ...
     'compatible', true, ...
-    'suggested_crop_end_samples', cropEnds, ...
-    'report_validation_sample', 422628, ...
-    'report_sample_delta', ...
-        double(cropEnds(1) - 422628));
+    'suggested_crop_end_samples', {num2cell(cropEnds)});
 end
 
 function result = recording_apply(config, staging)
@@ -141,7 +147,7 @@ result = struct( ...
     'duration_seconds', double(EEG.pnts / EEG.srate), ...
     'event_count', double(numel(EEG.event)), ...
     'boundary_count', double(sum(event_types(EEG) == "boundary")), ...
-    'crop_end_samples', cropEnds);
+    'crop_end_samples', {num2cell(cropEnds)});
 end
 
 function result = continuous_qc(config, staging)
@@ -240,23 +246,64 @@ function result = ica_fit(config, staging)
 analysis = load_continuous(string(config.analysis_path));
 icaCopy = load_continuous(string(config.ica_path));
 assert_compatible(analysis, icaCopy);
+originalSamplingRate = double(icaCopy.srate);
+originalLabels = channel_labels(icaCopy);
+excludedRequested = string_list(config.excluded_channels);
+excludedMask = ismember(lower(originalLabels), lower(excludedRequested));
+retainedAnalysisIndices = find(~excludedMask);
+excludedChannels = originalLabels(excludedMask);
+if numel(retainedAnalysisIndices) < 2
+    error('EEGAgent:InsufficientIcaChannels', ...
+        'At least two EEG channels must remain for ICA.');
+end
+if any(excludedMask)
+    icaCopy = pop_select(icaCopy, 'channel', retainedAnalysisIndices);
+end
+requestedResampleRate = double(config.resample_rate_hz);
+if ~isscalar(requestedResampleRate) || ~isfinite(requestedResampleRate) || ...
+        requestedResampleRate <= 0
+    error('EEGAgent:InvalidIcaResampleRate', ...
+        'ICA resample rate must be a positive finite scalar.');
+end
+if requestedResampleRate < double(icaCopy.srate)
+    if exist('pop_resample', 'file') ~= 2
+        error('EEGAgent:MissingResample', 'EEGLAB pop_resample is required.');
+    end
+    icaCopy = pop_resample(icaCopy, requestedResampleRate);
+end
 seed = double(config.random_seed);
 rng(seed, 'twister');
 dataRank = double(rank(double(icaCopy.data(:, 1:min(icaCopy.pnts, 200000)))'));
 if isfield(config, 'rank') && double(config.rank) > 0
     dataRank = min(dataRank, double(config.rank));
 end
+icaStartedAt = now;
+icaMaxIterations = 512; % EEGLAB 2019.1 runica DEFAULT_MAXSTEPS; telemetry only.
+icaPointCount = double(icaCopy.pnts) * double(icaCopy.trials);
+fprintf(1, '[ICA] started_at=%s\n', datestr(icaStartedAt, 'yyyy-mm-ddTHH:MM:SS.FFF'));
+fprintf(1, '[ICA] input channels=%d points=%d sampling_rate_hz=%.12g max_iterations=%d\n', ...
+    double(icaCopy.nbchan), icaPointCount, double(icaCopy.srate), icaMaxIterations);
+drawnow;
 icaCopy = pop_runica(icaCopy, 'icatype', 'runica', 'extended', 1, ...
     'pca', dataRank, 'interrupt', 'off');
+icaElapsedSeconds = (now - icaStartedAt) * 24 * 60 * 60;
+fprintf(1, '[ICA] completed status=completed elapsed_seconds=%.3f max_iterations=%d\n', ...
+    icaElapsedSeconds, icaMaxIterations);
+drawnow;
 analysis.icaweights = icaCopy.icaweights;
 analysis.icasphere = icaCopy.icasphere;
 analysis.icawinv = pinv(analysis.icaweights * analysis.icasphere);
-analysis.icachansind = icaCopy.icachansind;
+analysis.icachansind = retainedAnalysisIndices;
 analysis = eeg_checkset(analysis);
 if exist('iclabel', 'file') ~= 2
     error('EEGAgent:MissingICLabel', 'ICLabel is required.');
 end
-analysis = iclabel(analysis, 'default');
+% The default ICLabel mode computes a long-recording autocorrelation feature.
+% On multi-hour BrainVision recordings this can dominate the run and leave the
+% staged tool waiting for hours.  The lite classifier uses the same ICA
+% decomposition/topography/PSD inputs, still returns component probabilities
+% for review, and avoids that unbounded autocorrelation pass.
+analysis = iclabel(analysis, 'lite');
 classes = string(analysis.etc.ic_classification.ICLabel.classes);
 prob = double(analysis.etc.ic_classification.ICLabel.classifications);
 artifactClasses = ["Eye", "Muscle", "Heart", "Line Noise", "Channel Noise"];
@@ -279,6 +326,13 @@ save_pair(analysis, staging, 'ica_fitted');
 result = struct( ...
     'component_count', double(size(prob, 1)), ...
     'numerical_rank', dataRank, ...
+    'analysis_sampling_rate', double(analysis.srate), ...
+    'ica_sampling_rate', double(icaCopy.srate), ...
+    'requested_ica_sampling_rate', requestedResampleRate, ...
+    'analysis_channel_count', double(analysis.nbchan), ...
+    'ica_channel_count', double(icaCopy.nbchan), ...
+    'excluded_ica_channels', {cellstr(excludedChannels)}, ...
+    'original_ica_sampling_rate', originalSamplingRate, ...
     'random_seed', seed, ...
     'classes', {cellstr(classes)}, ...
     'probabilities', prob, ...
@@ -354,9 +408,13 @@ pathValue = string(config.path);
 EEG = pop_loadset('filename', char(name + ext), 'filepath', char(folder));
 channels = string_list(config.channels);
 conditions = string_list(config.event_types);
-summary = repmat(struct('channel', '', 'condition', '', 'theta_db', 0, 'alpha_db', 0), ...
-    numel(channels) * numel(conditions), 1);
+summary = struct('channel', {}, 'condition', {}, 'band_power_db', {}, ...
+    'theta_db', {}, 'alpha_db', {});
 summaryCount = 0;
+bandNames = {};
+if isfield(config, 'bands') && isstruct(config.bands)
+    bandNames = fieldnames(config.bands);
+end
 for c = 1:numel(channels)
     chan = find(strcmpi(channel_labels(EEG), channels(c)), 1);
     if isempty(chan), continue; end
@@ -364,17 +422,34 @@ for c = 1:numel(channels)
         indices = find(epoch_event_matches(EEG, conditions(k)));
         if isempty(indices), continue; end
         data = reshape(EEG.data(chan, :, indices), 1, []);
+        configuredWindow = double(config.time_window_ms);
+        actualWindow = [EEG.xmin EEG.xmax] * 1000;
+        if actualWindow(1) > configuredWindow(1) + 1 || actualWindow(2) < configuredWindow(2) - 1
+            error('EEGAgent:TfrWindowMismatch', ...
+                'Epoch data do not cover the configured TFR time window.');
+        end
         [ersp, itc, powbase, times, freqs] = newtimef(data, EEG.pnts, ...
-            [EEG.xmin EEG.xmax] * 1000, EEG.srate, [3 0.5], ...
+            actualWindow, EEG.srate, double(config.cycles), ...
             'freqs', double(config.frequency_hz), ...
             'baseline', double(config.baseline_ms), ...
             'plotersp', 'off', 'plotitc', 'off', 'verbose', 'off');
-        theta = mean(ersp(freqs >= 4 & freqs <= 7, times >= 0 & times <= 800), 'all');
-        alpha = mean(ersp(freqs >= 8 & freqs <= 12, times >= 0 & times <= 800), 'all');
+        bandPower = struct();
+        for b = 1:numel(bandNames)
+            bandConfig = config.bands.(bandNames{b});
+            range = double(bandConfig.frequency_hz);
+            bandPower.(bandNames{b}) = double(mean(ersp( ...
+                freqs >= range(1) & freqs <= range(2), ...
+                times >= double(config.summary_window_ms(1)) & ...
+                times <= double(config.summary_window_ms(2))), 'all'));
+        end
+        theta = NaN;
+        alpha = NaN;
+        if isfield(bandPower, 'theta'), theta = bandPower.theta; end
+        if isfield(bandPower, 'alpha'), alpha = bandPower.alpha; end
         summaryCount = summaryCount + 1;
         summary(summaryCount) = struct('channel', char(channels(c)), ...
             'condition', char(conditions(k)), 'theta_db', double(theta), ...
-            'alpha_db', double(alpha));
+            'alpha_db', double(alpha), 'band_power_db', bandPower);
         name = sprintf('tfr_%s_%s.png', safe_name(channels(c)), safe_name(conditions(k)));
         save_tfr(ersp, abs(itc), times, freqs, fullfile(staging, name), ...
             channels(c) + " " + conditions(k));
@@ -382,9 +457,9 @@ for c = 1:numel(channels)
             'ersp', 'itc', 'powbase', 'times', 'freqs', '-v7');
     end
 end
-summary = summary(1:summaryCount);
 result = struct('summary', summary, 'channels', {cellstr(channels)}, ...
-    'conditions', {cellstr(conditions)});
+    'conditions', {cellstr(conditions)}, 'bands', config.bands, ...
+    'paradigm_id', config.paradigm_id);
 end
 
 function [epochs, metrics, candidates] = make_epochs(EEG, config)
@@ -419,6 +494,54 @@ switch lower(ext)
 end
 if EEG.trials ~= 1
     error('EEGAgent:NotContinuous', 'Expected a continuous dataset.');
+end
+% BrainVision imports may retain labels such as "S 21" or
+% "Stimulus/S 21".  The paradigm configuration stores their canonical
+% event codes ("21"), so normalize the imported event labels before any
+% staged epoch/TFR operation.  This does not alter the signal data.
+EEG = normalize_event_types(EEG);
+end
+
+function EEG = normalize_event_types(EEG)
+%NORMALIZE_EVENT_TYPES Canonicalize common BrainVision marker spellings.
+if ~isfield(EEG, 'event') || isempty(EEG.event)
+    return;
+end
+for index = 1:numel(EEG.event)
+    value = EEG.event(index).type;
+    if isnumeric(value)
+        continue;
+    end
+    text = strtrim(char(string(value)));
+    % pop_loadbv commonly returns "S 21"; some versions include the
+    % BrainVision category prefix as "Stimulus/S 21".
+    text = regexprep(text, '^Stimulus/\s*', '', 'ignorecase');
+    text = regexprep(text, '^S\s*', '', 'ignorecase');
+    EEG.event(index).type = text;
+end
+EEG = eeg_checkset(EEG, 'eventconsistency');
+end
+
+function ensure_brainvision_loader(eeglabRoot)
+%ENSURE_BRAINVISION_LOADER Add BVA-io when EEGLAB nogui did not scan plugins.
+if exist('pop_loadbv', 'file') == 2
+    return;
+end
+pluginCandidates = dir(fullfile(eeglabRoot, 'plugins', 'bva*'));
+for index = 1:numel(pluginCandidates)
+    candidate = pluginCandidates(index);
+    if ~candidate.isdir || strcmp(candidate.name, '.') || strcmp(candidate.name, '..')
+        continue;
+    end
+    candidatePath = fullfile(candidate.folder, candidate.name);
+    if isfile(fullfile(candidatePath, 'pop_loadbv.m'))
+        addpath(candidatePath);
+        break;
+    end
+end
+if exist('pop_loadbv', 'file') ~= 2
+    error('EEGAgent:MissingBrainVisionLoader', ...
+        'BrainVision processing requires the EEGLAB BVA-io plugin.');
 end
 end
 
@@ -679,7 +802,7 @@ digest = lower(reshape(dec2hex(bytes, 2).', 1, []));
 end
 
 function write_json(pathValue, payload)
-text = jsonencode(payload, 'PrettyPrint', true);
+text = eeg_agent_jsonencode(payload);
 fileId = fopen(pathValue, 'w', 'n', 'UTF-8');
 if fileId < 0, error('EEGAgent:WriteFailed', 'Unable to write result JSON.'); end
 cleanup = onCleanup(@() fclose(fileId));

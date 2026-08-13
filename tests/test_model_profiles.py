@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import stat
 from pathlib import Path
 from typing import Any, cast
@@ -37,7 +38,8 @@ async def test_profile_store_imports_legacy_environment_once_and_persists_secret
     assert profiles[0].has_api_key is True
     assert store.active_profile_id == profiles[0].profile_id
     assert "api_key" not in profiles[0].public_dict(active_profile_id=store.active_profile_id)
-    assert stat.S_IMODE(settings.model_profiles_path.stat().st_mode) == 0o600
+    if os.name != "nt":
+        assert stat.S_IMODE(settings.model_profiles_path.stat().st_mode) == 0o600
     stored = json.loads(settings.model_profiles_path.read_text(encoding="utf-8"))
     assert stored["profiles"][0]["api_key"] == "local-secret"
 

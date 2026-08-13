@@ -15,6 +15,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
   answerInput,
+  AgentEvent,
   artifactDownloadUrl,
   cancelRun,
   continueRun,
@@ -34,6 +35,7 @@ const EVENT_NAMES = [
   'permission.requested',
   'permission.decided',
   'tool.started',
+  'fit_ica.progress',
   'tool.completed',
   'tool.failed',
   'verification.completed',
@@ -41,6 +43,9 @@ const EVENT_NAMES = [
   'user_input.received',
   'artifact.created',
   'file.uploaded',
+  'review.requested',
+  'review.decided',
+  'dataset_version.created',
 ]
 
 const TERMINAL_STATUSES = new Set([
@@ -72,7 +77,72 @@ const EEG_STAGES = [
   ['report', '报告'],
 ] as const
 
+const REVIEW_RISKS: Record<string, string> = {
+  recording: '批准后可能裁剪或合并记录，并创建新的不可变数据版本。',
+  continuous: '批准后可能执行滤波、重参考、坏道插值或 ASR；原始上传文件不会被覆盖。',
+  ica: '批准后只删除你勾选的 ICA 成分。',
+  epoch: '批准后只删除你勾选的坏 epoch，并生成 ERP/TFR 数据集。',
+  vision: '批准后可能把所选图像证据发送给当前模型。',
+}
+
 type ConnectionState = 'connecting' | 'live' | 'reconnecting' | 'polling' | 'settled'
+
+interface IcaProgress {
+  started_at: string
+  elapsed_time: number
+  iteration: number | null
+  max_iterations: number
+  status: string
+  channel_count: number | null
+  point_count: number | null
+  sampling_rate_hz: number | null
+  message: string
+}
+
+function parseIcaProgress(data: string): IcaProgress | null {
+  try {
+    const event = JSON.parse(data) as AgentEvent
+    if (event.event_type !== 'fit_ica.progress') return null
+    const payload = event.payload
+    if (typeof payload.status !== 'string' || typeof payload.elapsed_time !== 'number') return null
+    return {
+      started_at: typeof payload.started_at === 'string' ? payload.started_at : '',
+      elapsed_time: payload.elapsed_time,
+      iteration: typeof payload.iteration === 'number' ? payload.iteration : null,
+      max_iterations: typeof payload.max_iterations === 'number' ? payload.max_iterations : 512,
+      status: payload.status,
+      channel_count: typeof payload.channel_count === 'number' ? payload.channel_count : null,
+      point_count: typeof payload.point_count === 'number' ? payload.point_count : null,
+      sampling_rate_hz: typeof payload.sampling_rate_hz === 'number' ? payload.sampling_rate_hz : null,
+      message: typeof payload.message === 'string' ? payload.message : '',
+    }
+  } catch {
+    return null
+  }
+}
+
+function formatElapsed(seconds: number) {
+  const rounded = Math.max(0, Math.floor(seconds))
+  const hours = Math.floor(rounded / 3600)
+  const minutes = Math.floor((rounded % 3600) / 60)
+  const remainder = rounded % 60
+  return hours > 0
+    ? `${hours}小时 ${minutes}分 ${remainder}秒`
+    : `${minutes}分 ${remainder}秒`
+}
+
+function icaStatusLabel(status: string) {
+  const labels: Record<string, string> = {
+    starting: '准备 ICA',
+    running: '计算中',
+    converged: '已收敛',
+    max_iterations_reached: '已达到最大迭代次数',
+    completed: '计算完成',
+    not_converged: '未收敛',
+    failed: '执行失败',
+  }
+  return labels[status] ?? status
+}
 
 function statusLabel(status: string) {
   return STATUS_LABELS[status] ?? status
@@ -135,6 +205,7 @@ export default function RunWorkspacePage() {
   const [actionError, setActionError] = useState('')
   const [connection, setConnection] = useState<ConnectionState>('connecting')
   const [busyActions, setBusyActions] = useState<string[]>([])
+  const [icaProgress, setIcaProgress] = useState<IcaProgress | null>(null)
   const [reviewSelections, setReviewSelections] = useState<Record<string, string[]>>({})
   const [reviewOverrides, setReviewOverrides] = useState<Record<string, string>>({})
   const refreshSequence = useRef(0)
@@ -163,6 +234,7 @@ export default function RunWorkspacePage() {
     setAnswer('')
     setActionError('')
     setLoadError('')
+    setIcaProgress(null)
     void refresh()
   }, [refresh])
 
@@ -211,6 +283,10 @@ export default function RunWorkspacePage() {
         const message = event as MessageEvent
         const parsedId = Number(message.lastEventId)
         if (Number.isFinite(parsedId) && parsedId > lastEventId) lastEventId = parsedId
+        if (message.type === 'fit_ica.progress') {
+          const progress = parseIcaProgress(String(message.data))
+          if (progress) setIcaProgress(progress)
+        }
         scheduleRefresh()
       }
       EVENT_NAMES.forEach(name => source?.addEventListener(name, handleEvent))
@@ -257,7 +333,7 @@ export default function RunWorkspacePage() {
 
   const run = detail?.run
   const terminal = run ? TERMINAL_STATUSES.has(run.status) : false
-  const rawOnlyDataset = Boolean(detail?.files.some(file => /\.(cnt|edf|mat)$/i.test(file.original_name)))
+  const rawOnlyDataset = Boolean(detail?.files.some(file => /\.(edf|mat)$/i.test(file.original_name)))
   const canContinue = run
     ? ['created', 'interrupted'].includes(run.status) && !rawOnlyDataset
     : false
@@ -330,6 +406,34 @@ export default function RunWorkspacePage() {
       <div className="card"><strong>{detail.artifacts.length}</strong><span>Artifacts</span></div>
     </div>
 
+    {icaProgress && <section className="card run-card ica-progress-card" aria-live="polite">
+      <div className="card-header compact">
+        <div><span className="eyebrow">ICA Progress</span><h2>独立成分分析进度</h2></div>
+        <span className={`status-pill ${icaProgress.status === 'failed' ? 'danger' : ''}`}>
+          <span className="status-dot" />{icaStatusLabel(icaProgress.status)}
+        </span>
+      </div>
+      <div className="ica-progress-summary">
+        <strong>{icaProgress.iteration === null ? '等待首轮迭代' : `第 ${icaProgress.iteration} / ${icaProgress.max_iterations} 轮`}</strong>
+        <span>已运行 {formatElapsed(icaProgress.elapsed_time)}</span>
+      </div>
+      {icaProgress.iteration === null
+        ? <progress className="ica-progress-bar" aria-label="ICA 正在准备" />
+        : <progress
+          className="ica-progress-bar"
+          aria-label="ICA 迭代进度"
+          max={icaProgress.max_iterations}
+          value={icaProgress.iteration}
+        />}
+      <div className="ica-progress-metadata">
+        <span>通道：{icaProgress.channel_count ?? '读取中'}</span>
+        <span>数据点：{icaProgress.point_count?.toLocaleString('zh-CN') ?? '读取中'}</span>
+        <span>采样率：{icaProgress.sampling_rate_hz ? `${icaProgress.sampling_rate_hz} Hz` : '读取中'}</span>
+        <span>开始：{icaProgress.started_at ? formatTime(icaProgress.started_at) : '读取中'}</span>
+      </div>
+      {icaProgress.message && <code className="ica-progress-message">{icaProgress.message}</code>}
+    </section>}
+
     <section className="card run-card">
       <div className="card-header compact"><div><span className="eyebrow">EEG Pipeline</span><h2>分阶段分析工作台</h2></div></div>
       <div className="stage-strip">
@@ -345,8 +449,11 @@ export default function RunWorkspacePage() {
       {(detail.reviews ?? []).filter(item => item.status === 'pending').map(review =>
         <div className="review-card" key={review.review_id}>
           <div className="review-card-content">
-            <strong>{review.kind.toUpperCase()} 待确认</strong>
+            <strong>科学 Review：{review.kind.toUpperCase()} 待确认</strong>
+            <p>当前数据版本：{review.parent_version_id ?? '原始上传数据'}</p>
             <p>配置哈希：{review.proposal_hash.slice(0, 12)}…</p>
+            <p>执行配置哈希：{review.execution_config_hash.slice(0, 12)}…</p>
+            <div className="inline-alert"><ShieldCheck size={16} />{REVIEW_RISKS[review.kind] ?? '请核对方案及其影响后再决定。'}</div>
             {recommendationRows(review.proposal).length > 0
               ? <div className="recommendation-grid">
                 {recommendationRows(review.proposal).map(([name, raw]) => {
@@ -438,9 +545,10 @@ export default function RunWorkspacePage() {
     </div>
 
     {permission && <section className="permission-card" aria-live="polite">
-      <h2><ShieldCheck size={18} />权限请求：{permission.tool_name}</h2>
+      <h2><ShieldCheck size={18} />系统权限批准：{permission.tool_name}</h2>
       <p>{permission.reason}</p>
       <small className="muted-line">风险等级：{permission.risk_level}</small>
+      <small className="muted-line">影响范围：仅执行下方列出的规范化工具输入；Run 级授权也只复用相同输入哈希。此处不是科学参数 Review，原始上传文件保持只读。</small>
       <pre className="json-block">{formatJson(permission.tool_input)}</pre>
       <div className="run-action-row">
         <button

@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 import logging
 from dataclasses import dataclass
 from enum import StrEnum
 from uuid import uuid4
 
+from eeg_agent.canonical import canonical_hash
 from eeg_agent.domain import (
     EventType,
     Observation,
@@ -39,13 +39,7 @@ class PermissionCheck:
 
 
 def hash_tool_input(tool_input: dict[str, object]) -> str:
-    canonical = json.dumps(
-        tool_input,
-        ensure_ascii=False,
-        sort_keys=True,
-        separators=(",", ":"),
-    ).encode("utf-8")
-    return hashlib.sha256(canonical).hexdigest()
+    return canonical_hash(tool_input)
 
 
 class PermissionManager:
@@ -140,9 +134,11 @@ class PermissionManager:
             )
             return PermissionCheck(PermissionCheckKind.ALLOW)
 
-        has_grant = not tool.spec.always_confirm and (
-            tool.spec.name in run.auto_allow_tools
-            or await self.repository.has_tool_grant(run.run_id, tool.spec.name)
+        input_hash = hash_tool_input(decision.tool_input)
+        has_grant = not tool.spec.always_confirm and await self.repository.has_tool_grant(
+            run.run_id,
+            tool.spec.name,
+            input_hash,
         )
         if has_grant and level in {PermissionLevel.CONFIGURABLE, PermissionLevel.CONFIRM}:
             return PermissionCheck(PermissionCheckKind.ALLOW)
@@ -153,7 +149,7 @@ class PermissionManager:
             step_id=step_id,
             tool_name=tool.spec.name,
             tool_input=decision.tool_input,
-            input_hash=hash_tool_input(decision.tool_input),
+            input_hash=input_hash,
             reason=decision.reasoning_summary,
             risk_level=decision.risk_level,
             created_at=utc_now(),

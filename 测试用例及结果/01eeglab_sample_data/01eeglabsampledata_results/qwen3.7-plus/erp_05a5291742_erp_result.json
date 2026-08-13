@@ -1,0 +1,47 @@
+{
+  "paradigm_id": "p300-oddball",
+  "paradigm_name": "P300 Oddball",
+  "paradigm_hash": "73b452a9e285a8a820b1826df403f2c433069022a2120b4dcee264fb4c462255",
+  "reference_condition": null,
+  "configured_reference_condition": "standard",
+  "comparison_available": false,
+  "analysis_mode": "single_condition_descriptive",
+  "limitations": [
+    "The configured reference condition is absent; results are descriptive condition-locked ERP estimates without a contrast or significance test."
+  ],
+  "conditions": {
+    "target": 80
+  },
+  "components": [
+    {
+      "component": "P300",
+      "condition": "target",
+      "reference": null,
+      "n_condition": 80,
+      "n_reference": 0,
+      "condition_mean_uv": 5.614226077083539,
+      "reference_mean_uv": null,
+      "mean_difference_uv": null,
+      "cohens_d": null,
+      "bootstrap_ci95_uv": [
+        4.261726071392228,
+        7.027827768175476
+      ],
+      "permutation_p_exploratory": null,
+      "permutation_p_holm": null,
+      "analysis_mode": "single_condition_descriptive"
+    }
+  ],
+  "epoch_window_seconds": [
+    -0.2,
+    0.8
+  ],
+  "baseline_window_seconds": [
+    -0.2,
+    0.0
+  ],
+  "bootstrap_iterations": 2000,
+  "permutation_iterations": 5000,
+  "random_seed": 20260604,
+  "inference_scope": "within-subject exploratory; not population inference"
+}

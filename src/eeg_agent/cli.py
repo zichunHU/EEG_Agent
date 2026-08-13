@@ -9,7 +9,7 @@ import subprocess
 from typing import Any
 
 from eeg_agent.config import Settings, get_settings
-from eeg_agent.tools.matlab import clean_rawdata_root_is_supported
+from eeg_agent.tools.matlab import clean_rawdata_root_is_supported, matlab_process_argv
 
 _PREPROCESS_RUNTIME_PROBE = (
     "addpath(getenv('EEG_AGENT_EEGLAB_ROOT')); eeglab('nogui'); "
@@ -39,7 +39,7 @@ def preprocessing_runtime_ready(settings: Settings) -> bool:
     )
     try:
         result = subprocess.run(  # noqa: S603 -- fixed argv; executable is local admin configuration
-            [str(settings.matlab_executable), "-batch", _PREPROCESS_RUNTIME_PROBE],
+            matlab_process_argv(settings.matlab_executable, _PREPROCESS_RUNTIME_PROBE),
             check=False,
             stdin=subprocess.DEVNULL,
             stdout=subprocess.DEVNULL,

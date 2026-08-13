@@ -13,6 +13,7 @@ from uuid import uuid4
 
 import aiosqlite
 
+from eeg_agent.canonical import review_execution_hash
 from eeg_agent.domain import (
     AgentEvent,
     AgentStep,
@@ -50,6 +51,33 @@ class NotFoundError(LookupError):
 
 class StateConflictError(RuntimeError):
     pass
+
+
+_REVIEW_OVERRIDE_FIELDS: dict[ReviewKind, set[str]] = {
+    ReviewKind.RECORDING: {"paths", "crop_end_samples"},
+    ReviewKind.CONTINUOUS: {
+        "source_path",
+        "analysis_highpass_hz",
+        "analysis_lowpass_hz",
+        "ica_highpass_hz",
+        "ica_lowpass_hz",
+        "reference",
+        "reference_channels",
+        "auxiliary_channels",
+        "asr_enabled",
+        "asr_burst_criterion",
+    },
+    ReviewKind.ICA: set(),
+    ReviewKind.EPOCH: {
+        "event_types",
+        "epoch_window_seconds",
+        "baseline_ms",
+        "amplitude_threshold_uv",
+        "joint_probability_z",
+        "tfr_window_seconds",
+    },
+    ReviewKind.VISION: {"configuration"},
+}
 
 
 def _dump(value: Any) -> str:
@@ -200,8 +228,9 @@ class Repository:
                 CREATE TABLE IF NOT EXISTS run_grants (
                     run_id TEXT NOT NULL REFERENCES runs(run_id) ON DELETE CASCADE,
                     tool_name TEXT NOT NULL,
+                    input_hash TEXT NOT NULL,
                     created_at TEXT NOT NULL,
-                    PRIMARY KEY(run_id, tool_name)
+                    PRIMARY KEY(run_id, tool_name, input_hash)
                 );
 
                 CREATE TABLE IF NOT EXISTS run_skills (
@@ -232,6 +261,7 @@ class Repository:
                     run_id TEXT NOT NULL REFERENCES runs(run_id) ON DELETE CASCADE,
                     kind TEXT NOT NULL,
                     proposal_hash TEXT NOT NULL,
+                    execution_config_hash TEXT NOT NULL,
                     parent_version_id TEXT REFERENCES dataset_versions(version_id),
                     proposal_json TEXT NOT NULL,
                     candidate_ids_json TEXT NOT NULL,
@@ -268,9 +298,46 @@ class Repository:
                     granted_at TEXT NOT NULL
                 );
 
-                UPDATE schema_meta SET version = 3;
                 """
             )
+            grant_columns = {
+                str(row["name"])
+                for row in await (await db.execute("PRAGMA table_info(run_grants)")).fetchall()
+            }
+            if "input_hash" not in grant_columns:
+                # Security migration: legacy run+tool grants were too broad and are
+                # intentionally not carried forward to the policy-hash table.
+                await db.executescript(
+                    """
+                    ALTER TABLE run_grants RENAME TO run_grants_legacy;
+                    CREATE TABLE run_grants (
+                        run_id TEXT NOT NULL REFERENCES runs(run_id) ON DELETE CASCADE,
+                        tool_name TEXT NOT NULL,
+                        input_hash TEXT NOT NULL,
+                        created_at TEXT NOT NULL,
+                        PRIMARY KEY(run_id, tool_name, input_hash)
+                    );
+                    DROP TABLE run_grants_legacy;
+                    """
+                )
+            review_columns = {
+                str(row["name"])
+                for row in await (await db.execute("PRAGMA table_info(reviews)")).fetchall()
+            }
+            if "execution_config_hash" not in review_columns:
+                await db.execute("ALTER TABLE reviews ADD COLUMN execution_config_hash TEXT")
+                rows = await (await db.execute("SELECT * FROM reviews")).fetchall()
+                for row in rows:
+                    execution_hash = review_execution_hash(
+                        proposal=_load(row["proposal_json"]),
+                        selected_candidate_ids=_load(row["selected_candidate_ids_json"]),
+                        config_overrides=_load(row["config_overrides_json"]),
+                    )
+                    await db.execute(
+                        "UPDATE reviews SET execution_config_hash = ? WHERE review_id = ?",
+                        (execution_hash, row["review_id"]),
+                    )
+            await db.execute("UPDATE schema_meta SET version = 4")
             await db.commit()
 
     async def schema_version(self) -> int:
@@ -645,10 +712,11 @@ class Repository:
             if decision is PermissionDecision.APPROVE and scope is PermissionScope.RUN:
                 await db.execute(
                     """
-                    INSERT OR IGNORE INTO run_grants(run_id, tool_name, created_at)
-                    VALUES (?, ?, ?)
+                    INSERT OR IGNORE INTO run_grants(
+                        run_id, tool_name, input_hash, created_at
+                    ) VALUES (?, ?, ?, ?)
                     """,
-                    (row["run_id"], row["tool_name"], now),
+                    (row["run_id"], row["tool_name"], row["input_hash"], now),
                 )
             await self._insert_event(
                 db,
@@ -685,11 +753,14 @@ class Repository:
             )
             await db.commit()
 
-    async def has_tool_grant(self, run_id: str, tool_name: str) -> bool:
+    async def has_tool_grant(self, run_id: str, tool_name: str, input_hash: str) -> bool:
         async with self._connect() as db:
             cursor = await db.execute(
-                "SELECT 1 FROM run_grants WHERE run_id = ? AND tool_name = ?",
-                (run_id, tool_name),
+                """
+                SELECT 1 FROM run_grants
+                WHERE run_id = ? AND tool_name = ? AND input_hash = ?
+                """,
+                (run_id, tool_name, input_hash),
             )
             return await cursor.fetchone() is not None
 
@@ -925,6 +996,19 @@ class Repository:
     async def add_dataset_version(self, version: DatasetVersion) -> DatasetVersion:
         async with self._connect() as db:
             try:
+                if version.parent_version_id is not None:
+                    parent = await (
+                        await db.execute(
+                            "SELECT run_id FROM dataset_versions WHERE version_id = ?",
+                            (version.parent_version_id,),
+                        )
+                    ).fetchone()
+                    if parent is None:
+                        raise StateConflictError(
+                            f"Dataset parent does not exist: {version.parent_version_id}"
+                        )
+                    if parent["run_id"] != version.run_id:
+                        raise StateConflictError("Dataset parent belongs to another Run")
                 await db.execute(
                     """
                     INSERT INTO dataset_versions(
@@ -986,17 +1070,19 @@ class Repository:
                 await db.execute(
                     """
                     INSERT INTO reviews(
-                        review_id, run_id, kind, proposal_hash, parent_version_id,
+                        review_id, run_id, kind, proposal_hash, execution_config_hash,
+                        parent_version_id,
                         proposal_json, candidate_ids_json, status,
                         selected_candidate_ids_json, config_overrides_json, feedback,
                         created_by_step, created_at, decided_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         review.review_id,
                         review.run_id,
                         review.kind,
                         review.proposal_hash,
+                        review.execution_config_hash,
                         review.parent_version_id,
                         _dump(review.proposal),
                         _dump(review.candidate_ids),
@@ -1072,17 +1158,31 @@ class Repository:
             selected = set(decision.selected_candidate_ids)
             if not selected <= candidates:
                 raise StateConflictError("Review selected unknown candidates")
+            kind = ReviewKind(row["kind"])
+            unknown_overrides = set(decision.config_overrides) - _REVIEW_OVERRIDE_FIELDS[kind]
+            if unknown_overrides:
+                raise StateConflictError(
+                    f"Review contains unsupported configuration overrides: "
+                    f"{sorted(unknown_overrides)}"
+                )
+            execution_config_hash = review_execution_hash(
+                proposal=_load(row["proposal_json"]),
+                selected_candidate_ids=decision.selected_candidate_ids,
+                config_overrides=decision.config_overrides,
+            )
             await db.execute(
                 """
                 UPDATE reviews
                 SET status = ?, selected_candidate_ids_json = ?,
-                    config_overrides_json = ?, feedback = ?, decided_at = ?
+                    config_overrides_json = ?, execution_config_hash = ?,
+                    feedback = ?, decided_at = ?
                 WHERE review_id = ?
                 """,
                 (
                     status,
                     _dump(decision.selected_candidate_ids),
                     _dump(decision.config_overrides),
+                    execution_config_hash,
                     decision.feedback,
                     now.isoformat(),
                     review_id,
@@ -1354,6 +1454,7 @@ class Repository:
             run_id=row["run_id"],
             kind=ReviewKind(row["kind"]),
             proposal_hash=row["proposal_hash"],
+            execution_config_hash=row["execution_config_hash"],
             parent_version_id=row["parent_version_id"],
             proposal=_load(row["proposal_json"]),
             candidate_ids=_load(row["candidate_ids_json"]),

@@ -124,7 +124,7 @@ function artifactLabel(artifact: Artifact) {
   return '分析产物'
 }
 
-function progressFor(detail: RunDetail | null): ProgressCopy {
+export function progressFor(detail: RunDetail | null): ProgressCopy {
   if (!detail) return {
     title: '正在加载分析任务…',
     description: '正在连接后端并读取数据集状态。',
@@ -179,9 +179,14 @@ function progressFor(detail: RunDetail | null): ProgressCopy {
     description: '正在准备适用于当前 EEG 数据集的分析步骤。',
     kind: 'working',
   }
+  if (status === 'created') return {
+    title: '分析任务尚未启动',
+    description: '后端尚未收到执行请求；请返回 Run 工作台点击“继续执行”。',
+    kind: 'waiting',
+  }
   return {
-    title: status === 'created' ? '正在准备分析任务…' : '正在加载 EEG 数据…',
-    description: '分析会在后台继续执行，完成后结果会自动出现在这里。',
+    title: '正在加载 EEG 数据…',
+    description: '分析已在后台执行，完成后结果会自动出现在这里。',
     kind: 'working',
   }
 }
@@ -356,7 +361,7 @@ export default function AnalysisPage() {
   useEffect(() => {
     let active = true
     const summaryArtifact = runDetail?.artifacts.find(
-      artifact => /eeg_dataset_summary\.json$/i.test(artifact.relative_path),
+      artifact => /eeg_dataset_summary(?:_[a-f0-9]{12})?\.json$/i.test(artifact.relative_path),
     )
     if (!runDetail || !summaryArtifact) {
       setInspectionSummary(null)
@@ -461,6 +466,11 @@ export default function AnalysisPage() {
   const erpPlotArtifact = artifacts.find(
     item => /erp.*(?:plot|conditions|differences)\.png$/i.test(item.relative_path),
   )
+  const aggregateConditions = new Set(
+    Object.keys(runDetail?.paradigm.erp.aggregates ?? {}),
+  )
+  const conditionLabel = (condition: string) =>
+    runDetail?.paradigm.conditions[condition]?.label ?? condition
 
   const moveWindow = (direction: -1 | 1) => {
     if (!info) return
@@ -515,6 +525,7 @@ export default function AnalysisPage() {
       <div className="analysis-metric-grid">
         {[
           ['文件类型', (dataset?.format ?? inspectionSummary?.file_format ?? mainFile?.original_name.split('.').pop() ?? '—').toUpperCase()],
+          ['实验范式', runDetail?.paradigm.name ?? '加载中'],
           ['通道数量', info ? `${info.channel_count} 总数 · ${info.eeg_channel_count} EEG · ${info.auxiliary_channel_count} 辅助` : inspectionSummary?.channel_count ? `${inspectionSummary.channel_count} channels` : '加载中'],
           ['采样率', info ? `${Number(info.sampling_rate.toFixed(3))} Hz` : inspectionSummary?.sampling_rate ? `${inspectionSummary.sampling_rate} Hz` : '加载中'],
           ['记录时长', info ? `${info.duration.toFixed(2)} s` : inspectionSummary?.duration_seconds ? `${inspectionSummary.duration_seconds} s` : '加载中'],
@@ -580,19 +591,19 @@ export default function AnalysisPage() {
           {isWorkbenchErpResult(erpResult) ? <>
           <div className="analysis-metric-grid erp-metric-grid">
             {[
-              ['分析条件', `${Object.keys(erpResult.conditions).filter(name => name !== 'all_errors').length} 个基础条件`],
+              ['分析条件', `${Object.keys(erpResult.conditions).filter(name => !aggregateConditions.has(name)).length} 个基础条件`],
               ['统计条目', `${erpResult.components.length} 个组件对比`],
               ['Bootstrap', `${erpResult.bootstrap_iterations} 次`],
               ['探索置换', `${erpResult.permutation_iterations} 次`],
             ].map(([label, value]) => <div className="card metric-card" key={label}><span>{label}</span><strong className="mono">{value}</strong></div>)}
           </div>
           <div className="erp-readiness-grid">
-            {Object.entries(erpResult.conditions).map(([condition, count]) => <div key={condition}><span>{condition}</span><strong>{count} trials</strong></div>)}
+            {Object.entries(erpResult.conditions).map(([condition, count]) => <div key={condition}><span>{conditionLabel(condition)}</span><strong>{count} trials</strong></div>)}
           </div>
           <p className="erp-confidence">推断范围：{erpResult.inference_scope} · 固定随机种子 {erpResult.random_seed}</p>
           {erpResult.components.length > 0 && <div className="user-artifact-list">
             {erpResult.components.slice(0, 12).map((component, index) => <div className="artifact-row" key={`${component.component}-${component.condition}-${index}`}>
-              <div><strong>{component.component} · {component.condition} vs {component.reference}</strong><small>n={component.n_condition} vs {component.n_reference} · d={formatNumber(component.cohens_d, 3)} · Holm p={formatNumber(component.permutation_p_holm, 4)}</small></div>
+              <div><strong>{component.component} · {conditionLabel(component.condition)} vs {conditionLabel(component.reference)}</strong><small>n={component.n_condition} vs {component.n_reference} · d={formatNumber(component.cohens_d, 3)} · Holm p={formatNumber(component.permutation_p_holm, 4)}</small></div>
               <strong className="mono">{formatNumber(component.mean_difference_uv, 3, ' μV')}</strong>
             </div>)}
           </div>}
@@ -615,7 +626,7 @@ export default function AnalysisPage() {
           </>}
           {erpPlotArtifact ? <figure className="erp-plot-card"><img className="artifact-preview-image" src={artifactDownloadUrl(erpPlotArtifact.run_id, erpPlotArtifact.artifact_id)} alt="真实 ERP 平均波形" /><figcaption>ERP 波形由本次后端 Artifact 生成。</figcaption></figure> : <div className="inline-alert error"><AlertCircle size={16} />ERP 结果存在，但未找到对应的波形图 Artifact。</div>}
           <div className="user-artifact-list">{erpArtifacts.map(artifact => <div className="artifact-row" key={artifact.artifact_id}><div><strong>{artifactLabel(artifact)}</strong><small>{artifactName(artifact.relative_path)}</small></div><a className="button secondary-button" href={artifactDownloadUrl(artifact.run_id, artifact.artifact_id)} download><Download size={14} />下载</a></div>)}</div>
-        </div> : erpResultError ? <div className="inline-alert error"><AlertCircle size={16} />ERP 结果文件无法读取：{erpResultError}</div> : <div className="empty-analysis"><Activity size={23} /><strong>{runDetail?.run.status === 'completed' ? '当前Run未执行ERP分析' : '正在等待事件与 ERP 分析结果'}</strong><p>{runDetail?.run.status === 'completed' ? '未检测到 erp_result.json；页面不会绘制示例 P300 或虚构峰值。' : '后台完成数据检查和 ERP 分析后，真实 Artifact 会自动显示在这里。'}</p>
+        </div> : erpResultError ? <div className="inline-alert error"><AlertCircle size={16} />ERP 结果文件无法读取：{erpResultError}</div> : <div className="empty-analysis"><Activity size={23} /><strong>{runDetail?.run.status === 'completed' ? '当前Run未执行ERP分析' : '正在等待事件与 ERP 分析结果'}</strong><p>{runDetail?.run.status === 'completed' ? '未检测到 erp_result.json；页面不会绘制任何示例 ERP 或虚构峰值。' : '后台会按当前范式配置完成事件和 ERP 分析，真实 Artifact 生成后自动显示。'}</p>
           {inspectionSummary && <div className="erp-readiness-grid">
             <div><span>已识别事件</span><strong>{inspectionSummary.event_count ?? '—'}</strong></div>
             <div><span>事件类型</span><strong>{inspectionSummary.event_types?.length ?? '—'}</strong></div>

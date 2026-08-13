@@ -12,6 +12,9 @@ allowed-tools:
 事件锁定平均和描述性峰值检测，并生成 `erp_result.json`、`erp_plot.png`、
 `erp_report.md`。
 
+- 当前 Run 必须绑定一个已验证的 EEG paradigm configuration。事件编号、条件名称、
+  参考条件、epoch/baseline 窗口、ERP 成分和 ROI 只能来自该配置；若真实事件与配置
+  不匹配，必须暂停并请用户选择正确范式，不得套用其他实验。
 - 默认只选择实际存在且事件数最多的事件类型；若研究目标明确指定事件类型或通道，
   可将真实标签传给 Tool。
 - 不存在事件、没有可用 epoch、窗口不完整或 Tool 失败时，必须说明“当前 Run 未执行

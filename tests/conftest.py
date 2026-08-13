@@ -36,7 +36,10 @@ def client(settings: Settings) -> Iterator[TestClient]:
 
 
 def create_run(client: TestClient, **overrides: object) -> dict[str, Any]:
-    body: dict[str, object] = {"goal": "验证 EEG Agent harness 自主闭环"}
+    body: dict[str, object] = {
+        "goal": "验证 EEG Agent harness 自主闭环",
+        "constraints": {"paradigm_id": "sub03-ui"},
+    }
     body.update(overrides)
     response = client.post("/api/runs", json=body)
     assert response.status_code == 201, response.text

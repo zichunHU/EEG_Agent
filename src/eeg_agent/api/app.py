@@ -41,6 +41,7 @@ from eeg_agent.models import (
     ModelClientError,
     OpenAICompatibleModelClient,
 )
+from eeg_agent.paradigms import ParadigmConfig
 from eeg_agent.storage import NotFoundError, StateConflictError
 from eeg_agent.tools.matlab import clean_rawdata_root_is_supported
 from eeg_agent.uploads import UploadLimitError
@@ -217,8 +218,18 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
             model_configured=model_status.configured,
         )
 
+    @app.get("/api/paradigms", response_model=list[ParadigmConfig])
+    async def list_paradigms() -> list[ParadigmConfig]:
+        return container.paradigms.list()
+
     @app.post("/api/runs", response_model=RunDetail, status_code=status.HTTP_201_CREATED)
     async def create_run(request: RunCreateRequest) -> RunDetail:
+        if request.constraints.paradigm_id == "unconfigured":
+            raise HTTPException(422, detail="需要选择实验范式（paradigm_id）")
+        try:
+            container.paradigms.get(request.constraints.paradigm_id)
+        except KeyError as exc:
+            raise HTTPException(422, detail=str(exc)) from exc
         known_tools = {spec.name: spec for spec in container.registry.specs()}
         unknown = request.auto_allow_tools - known_tools.keys()
         if unknown:
@@ -765,8 +776,9 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
 
 
 async def _run_detail(container: AppContainer, run_id: str) -> RunDetail:
+    run = await container.repository.get_run(run_id)
     return RunDetail(
-        run=await container.repository.get_run(run_id),
+        run=run,
         pending_permission=await container.repository.get_pending_permission(run_id),
         pending_user_input=await container.repository.get_pending_user_request(run_id),
         files=await container.repository.list_uploaded_files(run_id),
@@ -777,6 +789,7 @@ async def _run_detail(container: AppContainer, run_id: str) -> RunDetail:
         reviews=await container.repository.list_reviews(run_id),
         visual_evidence=await container.repository.list_visual_evidence(run_id),
         vision_consent=await container.repository.get_vision_consent(run_id),
+        paradigm=container.paradigms.get(run.goal.constraints.paradigm_id),
     )
 
 

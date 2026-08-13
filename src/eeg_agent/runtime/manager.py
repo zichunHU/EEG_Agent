@@ -81,13 +81,37 @@ class RunManager:
         if run.status is not RunStatus.NEED_USER_INPUT:
             raise StateConflictError(f"Run {run.run_id} is not waiting for user input")
         answered = await self.repository.answer_user_request(request_id, answer)
-        await self.repository.update_step(
-            answered.step_id,
-            observation=Observation(
-                status=ObservationStatus.SUCCESS,
-                content={"answer_received": True},
+        step = await self.repository.get_step(answered.step_id)
+        answer_metadata = {
+            "request_id": answered.request_id,
+            "answer": answered.answer,
+            "answered_at": (
+                answered.answered_at.isoformat() if answered.answered_at is not None else None
             ),
-        )
+        }
+        if step.observation is None:
+            await self.repository.update_step(
+                answered.step_id,
+                observation=Observation(
+                    status=ObservationStatus.SUCCESS,
+                    content={
+                        "answer_received": True,
+                        "user_answer": answer_metadata,
+                    },
+                ),
+            )
+        elif isinstance(step.observation.content, dict):
+            merged_content = {
+                **step.observation.content,
+                "answer_received": True,
+                "user_answer": answer_metadata,
+            }
+            await self.repository.update_step(
+                answered.step_id,
+                observation=step.observation.model_copy(
+                    update={"content": merged_content}
+                ),
+            )
         await self._launch(
             run.run_id,
             max_steps=None,

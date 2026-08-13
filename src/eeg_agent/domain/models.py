@@ -142,6 +142,7 @@ class EventType(StrEnum):
     PERMISSION_DECIDED = "permission.decided"
     PERMISSION_AUTO_GRANTED = "permission.auto_granted"
     TOOL_STARTED = "tool.started"
+    FIT_ICA_PROGRESS = "fit_ica.progress"
     TOOL_COMPLETED = "tool.completed"
     TOOL_FAILED = "tool.failed"
     VERIFICATION_COMPLETED = "verification.completed"
@@ -164,6 +165,10 @@ class RunConstraints(DomainModel):
     permission_mode: Literal["manual", "auto"] = "manual"
     experiment_description: str | None = Field(default=None, max_length=20_000)
     event_mapping: dict[str, str] = Field(default_factory=dict)
+    paradigm_id: str = Field(
+        default="unconfigured",
+        pattern=r"^[a-z0-9][a-z0-9_-]{1,63}$",
+    )
 
     def get(self, key: str, default: Any = None) -> Any:
         """Compatibility helper for policy code while constraints remain typed."""
@@ -365,6 +370,12 @@ class RecommendationItem(DomainModel):
 class RecommendedAnalysisConfig(DomainModel):
     source_path: str
     inspection_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
+    paradigm_id: str = "unconfigured"
+    paradigm_name: str = "未指定 EEG 范式"
+    paradigm_hash: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    event_mapping: dict[str, str] = Field(default_factory=dict)
+    erp_components: dict[str, Any] = Field(default_factory=dict)
+    tfr_bands: dict[str, Any] = Field(default_factory=dict)
     analysis_highpass_hz: RecommendationItem
     analysis_lowpass_hz: RecommendationItem
     ica_highpass_hz: RecommendationItem
@@ -385,6 +396,7 @@ class ReviewRequest(DomainModel):
     run_id: str
     kind: ReviewKind
     proposal_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
+    execution_config_hash: str = Field(default="", pattern=r"^[0-9a-f]{64}$")
     parent_version_id: str | None = None
     proposal: dict[str, Any]
     candidate_ids: list[str] = Field(default_factory=list)
@@ -395,6 +407,18 @@ class ReviewRequest(DomainModel):
     created_by_step: str | None = None
     created_at: datetime
     decided_at: datetime | None = None
+
+    @model_validator(mode="after")
+    def populate_execution_config_hash(self) -> Self:
+        if not self.execution_config_hash:
+            from eeg_agent.canonical import review_execution_hash
+
+            self.execution_config_hash = review_execution_hash(
+                proposal=self.proposal,
+                selected_candidate_ids=self.selected_candidate_ids,
+                config_overrides=self.config_overrides,
+            )
+        return self
 
 
 class ReviewDecisionInput(DomainModel):

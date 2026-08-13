@@ -369,5 +369,5 @@ if fileId < 0
     error('EEGAgent:OutputOpenFailed', 'Unable to write preprocessing result: %s', pathValue);
 end
 cleanup = onCleanup(@() fclose(fileId)); %#ok<NASGU>
-fwrite(fileId, jsonencode(payload, PrettyPrint=true), 'char');
+fwrite(fileId, eeg_agent_jsonencode(payload), 'char');
 end

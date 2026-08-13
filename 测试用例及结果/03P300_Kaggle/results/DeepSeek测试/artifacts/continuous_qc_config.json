@@ -1,0 +1,11 @@
+{
+  "path": "D:\\homework project\\EEG_Agent-v2.0\\.data\\runs\\run_c3f2cfa2bd8c4c11999e75e8c924543c\\artifacts\\recording_merged.set",
+  "auxiliary_channels": [
+    "x_dir",
+    "y_dir",
+    "z_dir"
+  ],
+  "flatline_max_seconds": 5.0,
+  "channel_correlation_min": 0.8,
+  "line_noise_criterion": 4.0
+}

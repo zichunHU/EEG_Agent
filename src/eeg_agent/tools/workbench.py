@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
-import json
 from pathlib import Path
 from typing import Any, ClassVar, Literal
 from uuid import uuid4
@@ -12,6 +11,7 @@ from uuid import uuid4
 import matplotlib
 from pydantic import BaseModel, Field
 
+from eeg_agent.canonical import canonical_hash, review_execution_hash
 from eeg_agent.domain import (
     Artifact,
     PermissionLevel,
@@ -25,6 +25,11 @@ from eeg_agent.domain import (
 )
 from eeg_agent.domain.models import utc_now
 from eeg_agent.eeg import read_eeg_info, read_eeg_window
+from eeg_agent.paradigms import (
+    ParadigmRegistry,
+    default_paradigm_registry,
+    normalize_event_code,
+)
 from eeg_agent.workspace import WorkspaceError
 
 from .base import ToolContext
@@ -36,8 +41,7 @@ from matplotlib import pyplot as plt
 
 
 def _canonical_hash(value: Any) -> str:
-    payload = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-    return hashlib.sha256(payload.encode()).hexdigest()
+    return canonical_hash(value)
 
 
 async def require_approved_review(
@@ -57,6 +61,13 @@ async def require_approved_review(
         raise WorkspaceError("Approved proposal hash is stale")
     if review.parent_version_id != parent_version_id:
         raise WorkspaceError("Approved proposal targets a different parent dataset version")
+    current_execution_hash = review_execution_hash(
+        proposal=review.proposal,
+        selected_candidate_ids=review.selected_candidate_ids,
+        config_overrides=review.config_overrides,
+    )
+    if current_execution_hash != review.execution_config_hash:
+        raise WorkspaceError("Approved execution configuration hash is stale or corrupted")
     return review
 
 
@@ -135,27 +146,54 @@ class RecommendAnalysisConfigTool:
         input_schema=RecommendAnalysisConfigInput.model_json_schema(),
         output_schema=RecommendedConfigOutput.model_json_schema(),
         permission_level=PermissionLevel.AUTO,
+        timeout_seconds=300,
         required_successful_tool="inspect_eeg_bundle",
     )
 
-    def __init__(self, runner: MatlabRunner | None = None) -> None:
+    def __init__(
+        self,
+        runner: MatlabRunner | None = None,
+        paradigms: ParadigmRegistry | None = None,
+    ) -> None:
         self.runner = runner
+        self.paradigms = paradigms or default_paradigm_registry()
 
     async def execute(self, tool_input: BaseModel, context: ToolContext) -> RecommendedConfigOutput:
         request = RecommendAnalysisConfigInput.model_validate(tool_input)
+        run = await context.repository.get_run(context.run_id)
+        paradigm = self.paradigms.get(run.goal.constraints.paradigm_id)
+        parent_version_id = await self._resolve_parent_version(context, request.parent_version_id)
         inspection = await self._inspection(context, request.path)
         qc: dict[str, Any] = {}
-        if self.runner is not None and request.parent_version_id is not None:
-            qc = await self._continuous_qc(context, request)
+        if self.runner is not None and parent_version_id is not None:
+            qc_request = request.model_copy(update={"parent_version_id": parent_version_id})
+            qc = await self._continuous_qc(context, qc_request)
         sfreq = float(inspection["sampling_rate"])
         lowpass = min(30.0, max(1.0, sfreq / 2 - 1.0))
-        target = request.target_frequency_hz or [3.0, min(30.0, lowpass)]
+        configured_tfr = list(paradigm.tfr.frequency_hz)
+        target = request.target_frequency_hz or [
+            configured_tfr[0],
+            min(configured_tfr[1], lowpass),
+        ]
         locations = qc.get("channel_location_status", inspection.get("channel_location_status"))
-        event_types = inspection.get("event_types") or []
+        event_types = {
+            normalize_event_code(str(value)) for value in inspection.get("event_types") or []
+        }
+        mapping = request.event_mapping or paradigm.events
+        configured_events = set(paradigm.analysis_event_codes)
+        matched_events = event_types & configured_events
         unresolved = []
-        if event_types and not request.event_mapping:
-            unresolved.append("需要用户提供事件代码的实验语义；系统不会从编号猜测条件。")
-        unresolved.append("需要用户确认目标 ERP 成分/时间窗或 TFR 频段后才能作成分结论。")
+        if event_types and not matched_events:
+            unresolved.append(
+                f"数据事件 {sorted(event_types)} 与范式 {paradigm.name} 的分析事件 "
+                f"{sorted(configured_events)} 不匹配；请更换范式配置，不能猜测语义。"
+            )
+        unknown_events = event_types - set(mapping)
+        if unknown_events:
+            unresolved.append(
+                f"以下事件未在范式中定义，将保留为 unknown 且不进入条件分析："
+                f"{sorted(unknown_events)}。"
+            )
         channels = set(qc.get("eeg_channels", inspection.get("channel_names", [])))
         ref_value = (
             "channels"
@@ -177,6 +215,18 @@ class RecommendAnalysisConfigTool:
         cfg = RecommendedAnalysisConfig(
             source_path=request.path,
             inspection_hash=_canonical_hash(inspection),
+            paradigm_id=paradigm.paradigm_id,
+            paradigm_name=paradigm.name,
+            paradigm_hash=paradigm.config_hash,
+            event_mapping=mapping,
+            erp_components={
+                name: component.model_dump(mode="json")
+                for name, component in paradigm.erp.components.items()
+            },
+            tfr_bands={
+                name: band.model_dump(mode="json")
+                for name, band in paradigm.tfr.bands.items()
+            },
             analysis_highpass_hz=self._item(
                 0.1, "保留慢 ERP，同时抑制直流漂移。", 0.8, [0.05, 0.5]
             ),
@@ -211,13 +261,16 @@ class RecommendAnalysisConfigTool:
             ),
             asr_enabled=self._item(False, "ASR 默认关闭，避免未经审阅的数据重构。", 0.95, [True]),
             epoch_window_seconds=self._item(
-                [-0.2, 1.0],
-                "覆盖已确认的 P1/N1 至 500–800 ms P3b/LPC 窗口。",
-                0.8 if request.event_mapping else 0.45,
-                [[-0.2, 0.8]],
+                list(paradigm.erp.epoch_window_seconds),
+                f"来自已选择范式 {paradigm.name}；覆盖配置中的 ERP 成分时间窗。",
+                0.9 if matched_events else 0.55,
+                [],
             ),
             baseline_window_seconds=self._item(
-                [-0.2, 0.0], "与默认刺激前区间一致；需确认该区间无前一试次效应。", 0.55, []
+                list(paradigm.erp.baseline_window_seconds),
+                f"来自范式 {paradigm.name}；仍需确认刺激前区间无前一试次效应。",
+                0.75,
+                [],
             ),
             tfr_frequency_hz=self._item(
                 target, "受采样率、低通和用户目标频段约束。", 0.6, [[2.0, lowpass]]
@@ -225,13 +278,17 @@ class RecommendAnalysisConfigTool:
             unresolved_requirements=unresolved,
         )
         proposal = cfg.model_dump(mode="json")
+        proposal["execution_defaults"] = {
+            "reference_channels": ["TP9", "TP10"] if ref_value == "channels" else [],
+            "asr_burst_criterion": 20.0,
+        }
         proposal_hash = _canonical_hash(proposal)
         review = ReviewRequest(
             review_id=f"review_{uuid4().hex}",
             run_id=context.run_id,
             kind=ReviewKind.CONTINUOUS,
             proposal_hash=proposal_hash,
-            parent_version_id=request.parent_version_id,
+            parent_version_id=parent_version_id,
             proposal=proposal,
             candidate_ids=bad_candidates,
             created_by_step=context.step_id,
@@ -278,7 +335,8 @@ class RecommendAnalysisConfigTool:
 
     @staticmethod
     async def _inspection(context: ToolContext, path: str) -> dict[str, Any]:
-        for step in reversed(await context.repository.list_steps(context.run_id)):
+        steps = await context.repository.list_steps(context.run_id)
+        for step in reversed(steps):
             if (
                 step.plan.tool_name in {"inspect_eeg_bundle", "inspect_eeg_dataset"}
                 and step.plan.tool_input.get("path") == path
@@ -286,27 +344,91 @@ class RecommendAnalysisConfigTool:
                 and isinstance(step.observation.content, dict)
             ):
                 return step.observation.content
+        # Recording/continuous artifacts are derived from the uploaded bundle and
+        # do not have a second inspect step.  Reuse the immutable inspection only
+        # for a run-local derived SET path; never fall back for an arbitrary path.
+        if path.startswith("artifacts/"):
+            for step in reversed(steps):
+                if (
+                    step.plan.tool_name in {"inspect_eeg_bundle", "inspect_eeg_dataset"}
+                    and step.observation
+                    and isinstance(step.observation.content, dict)
+                    and step.observation.status.value == "success"
+                ):
+                    return step.observation.content
         raise WorkspaceError("A successful inspection of this exact dataset is required")
+
+    @staticmethod
+    async def _resolve_parent_version(
+        context: ToolContext, requested_parent_version_id: str | None
+    ) -> str | None:
+        """Bind recommendations to the recording DatasetVersion when available.
+
+        The planner may first discover the data before a recording DatasetVersion
+        exists.  That exploratory call is retained for backwards compatibility in
+        isolated/unit contexts, but a real uploaded run must create recording
+        first.  Once recording exists, omitted/blank parent IDs resolve to the
+        latest run-local recording version, preventing a stale null-parent review.
+        """
+
+        requested = (requested_parent_version_id or "").strip()
+        versions = await context.repository.list_dataset_versions(context.run_id)
+        recording_versions = [
+            version for version in versions if version.stage.value == "recording"
+        ]
+        if requested:
+            version = await context.repository.get_dataset_version(requested)
+            if version.run_id != context.run_id or version.stage.value != "recording":
+                raise WorkspaceError(
+                    "recommend_analysis_config parent_version_id must reference "
+                    "this run's recording DatasetVersion"
+                )
+            return requested
+        if recording_versions:
+            return recording_versions[-1].version_id
+        # A real run with uploads must establish the recording stage first.  Unit
+        # tests that only exercise recommendation logic have no uploaded files and
+        # continue to receive the historical parent-less proposal.
+        if await context.repository.list_uploaded_files(context.run_id):
+            raise WorkspaceError(
+                "Create and approve a recording DatasetVersion before "
+                "recommending continuous preprocessing"
+            )
+        return None
 
     @staticmethod
     async def _write_config(context: ToolContext, config: RecommendedAnalysisConfig) -> str:
         name = f"recommended_config_{config.inspection_hash[:12]}.json"
         path = context.workspace.artifact_path(context.run_id, name)
+        if path.exists():
+            suffix = context.step_id.removeprefix("step_")[:8]
+            name = f"recommended_config_{config.inspection_hash[:12]}_{suffix}.json"
+            counter = 2
+            while context.workspace.artifact_path(context.run_id, name).exists():
+                name = (
+                    f"recommended_config_{config.inspection_hash[:12]}_{suffix}_{counter}.json"
+                )
+                counter += 1
+            path = context.workspace.artifact_path(context.run_id, name)
         payload = config.model_dump_json(indent=2).encode()
         await asyncio.to_thread(path.write_bytes, payload)
-        await context.repository.add_artifact(
-            Artifact(
-                artifact_id=f"artifact_{uuid4().hex}",
-                run_id=context.run_id,
-                artifact_type="json",
-                relative_path=f"artifacts/{name}",
-                created_by_step=context.step_id,
-                description="Evidence-ranked recommended EEG analysis configuration",
-                size_bytes=len(payload),
-                sha256=hashlib.sha256(payload).hexdigest(),
-                created_at=utc_now(),
+        try:
+            await context.repository.add_artifact(
+                Artifact(
+                    artifact_id=f"artifact_{uuid4().hex}",
+                    run_id=context.run_id,
+                    artifact_type="json",
+                    relative_path=f"artifacts/{name}",
+                    created_by_step=context.step_id,
+                    description="Evidence-ranked recommended EEG analysis configuration",
+                    size_bytes=len(payload),
+                    sha256=hashlib.sha256(payload).hexdigest(),
+                    created_at=utc_now(),
+                )
             )
-        )
+        except Exception:
+            await asyncio.to_thread(path.unlink, missing_ok=True)
+            raise
         return f"artifacts/{name}"
 
 
@@ -465,7 +587,13 @@ class StageProposalTool:
         return StageContractOutput(status="proposal_created", review=review)
 
 
-def build_workbench_tools(runner: MatlabRunner) -> list[Any]:
+def build_workbench_tools(
+    runner: MatlabRunner,
+    paradigms: ParadigmRegistry | None = None,
+    *,
+    ica_resample_rate: float = 250.0,
+) -> list[Any]:
+    resolved_paradigms = paradigms or default_paradigm_registry()
     from .analysis import (
         AnalyzeBehaviorTool,
         AnalyzeErpWorkbenchTool,
@@ -483,17 +611,17 @@ def build_workbench_tools(runner: MatlabRunner) -> list[Any]:
 
     tools: list[Any] = [
         InspectEegBundleTool(runner),
-        RecommendAnalysisConfigTool(runner),
+        RecommendAnalysisConfigTool(runner, resolved_paradigms),
         RenderEegWindowTool(),
-        ApplyRecordingPlanTool(runner),
+        ApplyRecordingPlanTool(runner, resolved_paradigms),
         ApplyContinuousPreprocessingTool(runner),
-        FitIcaTool(runner),
+        FitIcaTool(runner, resample_rate_hz=ica_resample_rate),
         ApplyIcaDecisionTool(runner),
-        ProposeEpochsTool(runner),
-        ApplyEpochDecisionTool(runner),
-        AnalyzeBehaviorTool(),
-        AnalyzeErpWorkbenchTool(),
-        AnalyzeTfrTool(runner),
-        AssembleAnalysisBundleTool(),
+        ProposeEpochsTool(runner, resolved_paradigms),
+        ApplyEpochDecisionTool(runner, resolved_paradigms),
+        AnalyzeBehaviorTool(resolved_paradigms),
+        AnalyzeErpWorkbenchTool(resolved_paradigms),
+        AnalyzeTfrTool(runner, resolved_paradigms),
+        AssembleAnalysisBundleTool(resolved_paradigms),
     ]
     return tools

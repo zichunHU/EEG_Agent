@@ -144,8 +144,26 @@ class WriteArtifactTool:
 
     async def execute(self, tool_input: BaseModel, context: ToolContext) -> BaseModel:
         request = WriteArtifactInput.model_validate(tool_input)
-        path = context.workspace.artifact_path(context.run_id, request.name)
-        if path.exists():
+        name = request.name
+        path = context.workspace.artifact_path(context.run_id, name)
+        # Bundle JSON files are often retried after a validation failure.  Keep
+        # the immutable failed attempt and publish a run-local revision instead
+        # of overwriting it; ordinary user artifacts retain the strict duplicate
+        # error so accidental overwrites remain impossible.
+        if path.exists() and name in {
+            "report_bindings.json",
+            "manifest.json",
+            "provenance.json",
+            "dataset_versions.json",
+        }:
+            suffix = context.step_id.removeprefix("step_")[:8]
+            name = f"{path.stem}_{suffix}{path.suffix}"
+            counter = 2
+            while context.workspace.artifact_path(context.run_id, name).exists():
+                name = f"{path.stem}_{suffix}_{counter}{path.suffix}"
+                counter += 1
+            path = context.workspace.artifact_path(context.run_id, name)
+        elif path.exists():
             raise WorkspaceError(f"Artifact already exists: {request.name}")
         payload = request.content.encode("utf-8")
         if len(payload) > 1_000_000:

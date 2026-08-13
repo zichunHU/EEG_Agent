@@ -1,0 +1,19 @@
+{
+  "path": "D:\\homework project\\EEG_Agent-v2.0\\.data\\runs\\run_c3f2cfa2bd8c4c11999e75e8c924543c\\artifacts\\ica_clean.set",
+  "event_types": [
+    "1",
+    "2"
+  ],
+  "epoch_window_seconds": [
+    -0.2,
+    0.8
+  ],
+  "baseline_ms": [
+    -200.0,
+    0.0
+  ],
+  "amplitude_threshold_uv": 150.0,
+  "joint_probability_z": 5.0,
+  "paradigm_id": "p300-oddball",
+  "paradigm_hash": "890c8af2e0ca2321bfbd33be6e645db67689742cc9a0fbb3b023514c5862a3f4"
+}

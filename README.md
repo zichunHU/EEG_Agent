@@ -77,9 +77,12 @@ GET /api/runs/{run_id}/model-usage
 MATLAB/EEGLAB 配置：
 
 ```dotenv
-EEG_AGENT_MATLAB_EXECUTABLE=/Applications/MATLAB_R2025b.app/bin/matlab
-EEG_AGENT_EEGLAB_ROOT=/absolute/path/to/eeglab2026.0.0
-EEG_AGENT_CLEAN_RAWDATA_ROOT=/absolute/path/to/eeglab/plugins/clean_rawdata
+# 可省略 MATLAB 路径；程序会通过 PATH 自动查找 matlab / matlab.exe
+EEG_AGENT_MATLAB_EXECUTABLE=C:\Program Files\MATLAB\R2025b\bin\matlab.exe
+EEG_AGENT_EEGLAB_ROOT=C:\absolute\path\to\eeglab2026.0.0
+EEG_AGENT_CLEAN_RAWDATA_ROOT=C:\absolute\path\to\eeglab\plugins\clean_rawdata
+# ICA-only working copy; analysis/ERP/TFR datasets keep their original sampling rate.
+EEG_AGENT_ICA_RESAMPLE_RATE=250
 ```
 
 检查环境：

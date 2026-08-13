@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import json
 from pathlib import Path
@@ -12,14 +13,19 @@ import pytest
 from fastapi.testclient import TestClient
 
 import eeg_agent.tools.analysis as analysis
+import eeg_agent.tools.staged as staged
 from conftest import create_run
 from eeg_agent.artifacts import ArtifactPublication, ArtifactPublisher
 from eeg_agent.domain import (
+    Artifact,
+    ArtifactReference,
     DatasetStage,
     DatasetVersion,
+    EventType,
     ReviewDecisionInput,
     ReviewKind,
     ReviewRequest,
+    RunConstraints,
     RunGoal,
     VisualEvidenceRef,
 )
@@ -29,6 +35,7 @@ from eeg_agent.models.openai_compatible import (
     ModelConnectionResult,
     OpenAICompatibleModelClient,
 )
+from eeg_agent.paradigms import default_paradigm_registry
 from eeg_agent.storage import Repository
 from eeg_agent.tools.analysis import (
     AnalyzeBehaviorTool,
@@ -54,9 +61,10 @@ from eeg_agent.tools.staged import (
     FitIcaTool,
     ProposeEpochsTool,
     RecordingPlanInput,
+    _normalize_component_numbers,
 )
 from eeg_agent.tools.workbench import _canonical_hash
-from eeg_agent.workspace import WorkspaceManager
+from eeg_agent.workspace import WorkspaceError, WorkspaceManager
 
 
 @pytest.fixture
@@ -66,7 +74,12 @@ async def staged_context(
     repository = Repository(tmp_path / "state.db")
     await repository.initialize()
     run = await repository.create_run(
-        RunGoal(goal="staged analysis"), max_turns=40, auto_allow_tools=set()
+        RunGoal(
+            goal="staged analysis",
+            constraints=RunConstraints(paradigm_id="sub03-ui"),
+        ),
+        max_turns=40,
+        auto_allow_tools=set(),
     )
     workspace = WorkspaceManager(tmp_path / "runs")
     workspace.ensure_run(run.run_id)
@@ -82,7 +95,25 @@ async def staged_context(
     )
 
 
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        (1, [1]),
+        ([1, 2, 3], [1, 2, 3]),
+        (None, []),
+        ("1,2,3", [1, 2, 3]),
+        ("IC1, IC2", [1, 2]),
+    ],
+)
+def test_normalize_component_numbers(value: Any, expected: list[int]) -> None:
+    assert _normalize_component_numbers(value) == expected
+
+
 class FakeWorkbenchRunner:
+    def __init__(self) -> None:
+        self.calls: list[tuple[str, dict[str, Any]]] = []
+        self.scalar_candidate_epochs = False
+
     async def workbench(
         self,
         action: str,
@@ -90,8 +121,12 @@ class FakeWorkbenchRunner:
         staging_dir: Path,
         *,
         timeout_seconds: float | None = None,
+        output_callback: object | None = None,
     ) -> Path:
-        del config_path, timeout_seconds
+        config_text = await asyncio.to_thread(config_path.read_text, encoding="utf-8")
+        config = json.loads(config_text)
+        self.calls.append((action, config))
+        del timeout_seconds
         files: list[str] = []
         result: dict[str, Any] = {"action": action}
         if action == "recording_probe":
@@ -115,6 +150,17 @@ class FakeWorkbenchRunner:
             ]
             result.update({"numerical_rank": 3, "interpolated_channels": ["Fz"]})
         elif action == "ica_fit":
+            if callable(output_callback):
+                await output_callback(
+                    "[ICA] input channels=64 points=646200 "
+                    "sampling_rate_hz=250 max_iterations=512"
+                )
+                await output_callback(
+                    "step 50 - lrate 0.001000, wchange 0.00001000, angledelta 1.0 deg"
+                )
+                await output_callback(
+                    "[ICA] completed status=completed elapsed_seconds=12.500 max_iterations=512"
+                )
             files = ["ica_fitted.set", "ica_fitted.fdt", "ica_candidates.png"]
             result.update(
                 {
@@ -130,7 +176,7 @@ class FakeWorkbenchRunner:
             files = ["epoch_candidates.png"]
             result.update(
                 {
-                    "candidate_epochs": [2],
+                    "candidate_epochs": 2 if self.scalar_candidate_epochs else [2],
                     "max_abs_uv": [20.0, 180.0],
                     "joint_probability_z": [0.2, 6.0],
                     "abnormal_channel_fraction": [0.0, 0.5],
@@ -227,7 +273,22 @@ async def test_all_mutating_stages_require_reviews_and_create_version_chain(
             created_at=utc_now(),
         )
     )
+
+
     approved_continuous = await _approve(repository, continuous_review, ["Fz"])
+    assert approved_continuous.execution_config_hash != continuous_review.execution_config_hash
+    with pytest.raises(WorkspaceError, match="differs from the approved proposal"):
+        await ApplyContinuousPreprocessingTool(runner).execute(  # type: ignore[arg-type]
+            ContinuousApplyInput(
+                path="artifacts/recording_merged.set",
+                parent_version_id=recording.dataset_version.version_id,
+                review_id=approved_continuous.review_id,
+                proposal_hash=approved_continuous.proposal_hash,
+                analysis_lowpass_hz=29.0,
+                bad_channels=["Fz"],
+            ),
+            context,
+        )
     continuous = await ApplyContinuousPreprocessingTool(runner).execute(  # type: ignore[arg-type]
         ContinuousApplyInput(
             path="artifacts/recording_merged.set",
@@ -288,6 +349,344 @@ async def test_all_mutating_stages_require_reviews_and_create_version_chain(
         DatasetStage.EPOCHED,
     ]
     assert len(await repository.list_visual_evidence(context.run_id)) == 3
+
+
+@pytest.mark.asyncio
+async def test_reviewed_event_mapping_flows_into_epoch_and_tfr_tools(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    repository = Repository(tmp_path / "state.db")
+    await repository.initialize()
+    run = await repository.create_run(
+        RunGoal(
+            goal="P300 analysis with confirmed imported event aliases",
+            constraints=RunConstraints(paradigm_id="p300-oddball"),
+        ),
+        max_turns=30,
+        auto_allow_tools=set(),
+    )
+    workspace = WorkspaceManager(tmp_path / "runs")
+    workspace.ensure_run(run.run_id)
+    context = ToolContext(run.run_id, "step_mapping", repository, workspace)
+    proposal = {
+        "event_mapping": {"square": "target", "rt": "response"},
+        "analysis_highpass_hz": {"value": 0.1},
+    }
+    review = await repository.create_review(
+        ReviewRequest(
+            review_id="review_confirmed_mapping",
+            run_id=run.run_id,
+            kind=ReviewKind.CONTINUOUS,
+            proposal_hash=_canonical_hash(proposal),
+            proposal=proposal,
+            created_by_step=context.step_id,
+            created_at=utc_now(),
+        )
+    )
+    await _approve(repository, review)
+
+    payload = b"ica-clean"
+    clean_path = workspace.artifact_path(run.run_id, "ica_clean.set")
+    clean_path.write_bytes(payload)
+    digest = hashlib.sha256(payload).hexdigest()
+    reference = ArtifactReference(
+        relative_path="artifacts/ica_clean.set",
+        sha256=digest,
+        artifact_type="set",
+    )
+    await repository.add_artifacts(
+        [
+            Artifact(
+                artifact_id="artifact_confirmed_mapping",
+                run_id=run.run_id,
+                artifact_type="set",
+                relative_path=reference.relative_path,
+                created_by_step=context.step_id,
+                description="ICA-clean test artifact",
+                size_bytes=len(payload),
+                sha256=digest,
+                created_at=utc_now(),
+            )
+        ]
+    )
+    version = await repository.add_dataset_version(
+        DatasetVersion(
+            version_id="version_confirmed_mapping",
+            run_id=run.run_id,
+            stage=DatasetStage.ICA_CLEAN,
+            profile_name="test",
+            config_hash="a" * 64,
+            source_hashes={"source.set": "b" * 64},
+            artifacts=[reference],
+            created_by_step=context.step_id,
+            created_at=utc_now(),
+        )
+    )
+    runner = FakeWorkbenchRunner()
+    runner.scalar_candidate_epochs = True
+    epoch = await ProposeEpochsTool(runner).execute(  # type: ignore[arg-type]
+        EpochProposalInput(
+            path="artifacts/ica_clean.set",
+            parent_version_id=version.version_id,
+            event_types=["square"],
+        ),
+        context,
+    )
+
+    assert epoch.review is not None
+    assert epoch.review.candidate_ids == ["epoch:2"]
+    assert epoch.review.proposal["event_types"] == ["square"]
+    base_hash = default_paradigm_registry().get("p300-oddball").config_hash
+    assert epoch.review.proposal["paradigm_hash"] != base_hash
+
+    channels = ["Fz", "Cz", "Pz"]
+    erp_sfreq = 128.0
+    erp_samples = 129
+    erp_epochs = mne.EpochsArray(
+        np.zeros((6, len(channels), erp_samples)),
+        mne.create_info(channels, erp_sfreq, ch_types="eeg"),
+        events=np.column_stack(
+            [np.arange(6) * 200, np.zeros(6, dtype=int), np.ones(6, dtype=int)]
+        ),
+        event_id={"square": 1},
+        tmin=-0.2,
+        verbose="ERROR",
+    )
+    erp_epochs.set_montage("standard_1020")
+    monkeypatch.setattr(
+        analysis.mne,
+        "read_epochs_eeglab",
+        lambda *_args, **_kwargs: erp_epochs,
+    )
+    erp = await AnalyzeErpWorkbenchTool().execute(
+        ErpWorkbenchInput(path="artifacts/epochs_erp_clean.set"),
+        context,
+    )
+    assert erp.result["conditions"] == {"target": 6}
+    assert erp.result["reference_condition"] is None
+    assert erp.result["comparison_available"] is False
+    assert erp.result["analysis_mode"] == "single_condition_descriptive"
+    assert erp.result["components"][0]["condition"] == "target"
+    assert erp.result["components"][0]["mean_difference_uv"] is None
+    assert {item.artifact_type for item in erp.artifacts} >= {"json", "csv", "png"}
+
+    tfr_path = workspace.artifact_path(run.run_id, "epochs_tfr_clean.set")
+    tfr_path.write_bytes(b"epochs")
+    tfr_sfreq = 128.0
+    tfr_samples = 256
+    tfr_epochs = mne.EpochsArray(
+        np.zeros((3, len(channels), tfr_samples)),
+        mne.create_info(channels, tfr_sfreq, ch_types="eeg"),
+        events=np.column_stack(
+            [np.arange(3) * 300, np.zeros(3, dtype=int), np.ones(3, dtype=int)]
+        ),
+        event_id={"square": 1},
+        tmin=-0.8,
+        verbose="ERROR",
+    )
+    monkeypatch.setattr(
+        analysis.mne,
+        "read_epochs_eeglab",
+        lambda *_args, **_kwargs: tfr_epochs,
+    )
+    await AnalyzeTfrTool(runner).execute(  # type: ignore[arg-type]
+        TfrInput(path="artifacts/epochs_tfr_clean.set"),
+        context,
+    )
+    tfr_config = runner.calls[-1][1]
+    assert "square" in tfr_config["event_types"]
+    assert tfr_config["condition_labels"]["square"]
+    assert tfr_config["requested_time_window_ms"] == [-800.0, 1200.0]
+    assert tfr_config["time_window_ms"] == pytest.approx(
+        [float(tfr_epochs.times[0] * 1_000), float(tfr_epochs.times[-1] * 1_000)]
+    )
+
+
+async def _register_continuous_parent(
+    repository: Repository,
+    workspace: WorkspaceManager,
+    context: ToolContext,
+    *,
+    stage: DatasetStage = DatasetStage.CONTINUOUS,
+    run_id: str | None = None,
+) -> DatasetVersion:
+    target_run = run_id or context.run_id
+    workspace.ensure_run(target_run)
+    references: list[ArtifactReference] = []
+    artifacts: list[Artifact] = []
+    for name in ("continuous_analysis.set", "continuous_ica.set"):
+        path = workspace.artifact_path(target_run, name)
+        payload = f"content:{name}".encode()
+        path.write_bytes(payload)
+        digest = hashlib.sha256(payload).hexdigest()
+        relative = f"artifacts/{name}"
+        references.append(
+            ArtifactReference(relative_path=relative, sha256=digest, artifact_type="set")
+        )
+        artifacts.append(
+            Artifact(
+                artifact_id=f"artifact_{target_run}_{name}",
+                run_id=target_run,
+                artifact_type="set",
+                relative_path=relative,
+                created_by_step=context.step_id,
+                description="continuous test artifact",
+                size_bytes=len(payload),
+                sha256=digest,
+                created_at=utc_now(),
+            )
+        )
+    await repository.add_artifacts(artifacts)
+    version = DatasetVersion(
+        version_id=f"version_{target_run}_{stage}",
+        run_id=target_run,
+        stage=stage,
+        profile_name="test-parent",
+        config_hash="a" * 64,
+        source_hashes={"source.set": "b" * 64},
+        artifacts=references,
+        created_by_step=context.step_id,
+        created_at=utc_now(),
+    )
+    return await repository.add_dataset_version(version)
+
+
+@pytest.mark.asyncio
+async def test_fit_ica_rejects_cross_run_parent(
+    staged_context: tuple[Repository, WorkspaceManager, ToolContext],
+) -> None:
+    repository, workspace, context = staged_context
+    foreign = await repository.create_run(
+        RunGoal(goal="foreign", constraints=RunConstraints(paradigm_id="p300-oddball")),
+        max_turns=5,
+        auto_allow_tools=set(),
+    )
+    parent = await _register_continuous_parent(
+        repository, workspace, context, run_id=foreign.run_id
+    )
+    with pytest.raises(WorkspaceError, match="required Run and stage"):
+        await FitIcaTool(FakeWorkbenchRunner()).execute(  # type: ignore[arg-type]
+            FitIcaInput(
+                analysis_path="artifacts/continuous_analysis.set",
+                ica_path="artifacts/continuous_ica.set",
+                parent_version_id=parent.version_id,
+            ),
+            context,
+        )
+
+
+@pytest.mark.asyncio
+async def test_fit_ica_rejects_wrong_parent_stage(
+    staged_context: tuple[Repository, WorkspaceManager, ToolContext],
+) -> None:
+    repository, workspace, context = staged_context
+    parent = await _register_continuous_parent(
+        repository, workspace, context, stage=DatasetStage.RECORDING
+    )
+    with pytest.raises(WorkspaceError, match="required Run and stage"):
+        await FitIcaTool(FakeWorkbenchRunner()).execute(  # type: ignore[arg-type]
+            FitIcaInput(
+                analysis_path="artifacts/continuous_analysis.set",
+                ica_path="artifacts/continuous_ica.set",
+                parent_version_id=parent.version_id,
+            ),
+            context,
+        )
+
+
+@pytest.mark.asyncio
+async def test_fit_ica_rejects_artifact_not_owned_by_parent(
+    staged_context: tuple[Repository, WorkspaceManager, ToolContext],
+) -> None:
+    repository, workspace, context = staged_context
+    parent = await _register_continuous_parent(repository, workspace, context)
+    with pytest.raises(WorkspaceError, match="not an artifact"):
+        await FitIcaTool(FakeWorkbenchRunner()).execute(  # type: ignore[arg-type]
+            FitIcaInput(
+                analysis_path="artifacts/not-owned-continuous_analysis.set",
+                ica_path="artifacts/continuous_ica.set",
+                parent_version_id=parent.version_id,
+            ),
+            context,
+        )
+
+
+@pytest.mark.asyncio
+async def test_fit_ica_rejects_changed_artifact_hash(
+    staged_context: tuple[Repository, WorkspaceManager, ToolContext],
+) -> None:
+    repository, workspace, context = staged_context
+    parent = await _register_continuous_parent(repository, workspace, context)
+    workspace.artifact_path(context.run_id, "continuous_analysis.set").write_bytes(b"changed")
+    with pytest.raises(WorkspaceError, match="content hash"):
+        await FitIcaTool(FakeWorkbenchRunner()).execute(  # type: ignore[arg-type]
+            FitIcaInput(
+                analysis_path="artifacts/continuous_analysis.set",
+                ica_path="artifacts/continuous_ica.set",
+                parent_version_id=parent.version_id,
+            ),
+            context,
+        )
+
+
+@pytest.mark.asyncio
+async def test_fit_ica_passes_dedicated_copy_configuration(
+    staged_context: tuple[Repository, WorkspaceManager, ToolContext],
+) -> None:
+    repository, workspace, context = staged_context
+    parent = await _register_continuous_parent(repository, workspace, context)
+    runner = FakeWorkbenchRunner()
+
+    output = await FitIcaTool(runner, resample_rate_hz=250).execute(  # type: ignore[arg-type]
+        FitIcaInput(
+            analysis_path="artifacts/continuous_analysis.set",
+            ica_path="artifacts/continuous_ica.set",
+            parent_version_id=parent.version_id,
+        ),
+        context,
+    )
+
+    assert runner.calls[-1][0] == "ica_fit"
+    config = runner.calls[-1][1]
+    assert config["resample_rate_hz"] == 250
+    assert config["excluded_channels"] == ["HEO", "VEO", "EKG", "EMG", "Trigger"]
+    assert output.dataset_version is not None
+    assert output.dataset_version.stage == DatasetStage.ICA_FITTED
+    assert output.dataset_version.parent_version_id == parent.version_id
+    progress_events = [
+        event
+        for event in await repository.list_events(context.run_id)
+        if event.event_type is EventType.FIT_ICA_PROGRESS
+    ]
+    assert progress_events
+    assert progress_events[-1].payload["status"] == "converged"
+    assert progress_events[-1].payload["iteration"] == 50
+    assert progress_events[-1].payload["max_iterations"] == 512
+    assert progress_events[-1].payload["channel_count"] == 64
+    assert progress_events[-1].payload["point_count"] == 646200
+    assert progress_events[-1].payload["sampling_rate_hz"] == 250
+
+
+@pytest.mark.asyncio
+async def test_ica_progress_reports_start_nonconvergence_and_iteration_limit(
+    staged_context: tuple[Repository, WorkspaceManager, ToolContext],
+) -> None:
+    repository, _, context = staged_context
+    reporter = staged._IcaProgressReporter(context)
+
+    assert reporter.completion_status == "completed"
+    await reporter.handle_output("[ICA] started_at=2026-08-02T15:00:00.000")
+    await reporter.handle_output("runica(): QUITTING - weight matrix may not be invertible!")
+    reporter.iteration = 512
+    assert reporter.completion_status == "max_iterations_reached"
+
+    statuses = [
+        event.payload["status"]
+        for event in await repository.list_events(context.run_id)
+        if event.event_type is EventType.FIT_ICA_PROGRESS
+    ]
+    assert statuses == ["starting", "not_converged"]
 
 
 def _synthetic_epochs() -> mne.EpochsArray:
@@ -372,8 +771,6 @@ async def test_behavior_erp_tfr_and_final_bundle(
     erp = await AnalyzeErpWorkbenchTool().execute(
         ErpWorkbenchInput(
             path="artifacts/epochs_erp_clean.set",
-            bootstrap_iterations=100,
-            permutation_iterations=100,
         ),
         context,
     )
@@ -393,12 +790,20 @@ async def test_behavior_erp_tfr_and_final_bundle(
     real_topographies(
         {name: epochs[[key]] for key, name in analysis.CONDITIONS.items()},
         topology_dir / "topography.png",
+        "correct_ui",
+        [0.3],
     )
 
-    tfr = await AnalyzeTfrTool(FakeWorkbenchRunner()).execute(  # type: ignore[arg-type]
+    tfr_runner = FakeWorkbenchRunner()
+    tfr = await AnalyzeTfrTool(tfr_runner).execute(  # type: ignore[arg-type]
         TfrInput(path="artifacts/epochs_tfr_clean.set"), context
     )
     assert tfr.result["summary"][0]["theta_db"] == 1.0
+    tfr_config = tfr_runner.calls[-1][1]
+    paradigm_tfr = default_paradigm_registry().get("sub03-ui").tfr
+    assert tfr_config["cycles"] == list(paradigm_tfr.cycles)
+    assert tfr_config["summary_window_ms"] == [0.0, 800.0]
+    assert tfr_config["channels"] == paradigm_tfr.channels
 
     version = DatasetVersion(
         version_id="version_final",
@@ -456,20 +861,44 @@ async def test_behavior_erp_tfr_and_final_bundle(
         context,
     )
     assert bundle.result["manifest"] == "artifacts/manifest.json"
+    provenance = json.loads(
+        workspace.resolve_relative(context.run_id, bundle.result["provenance"]).read_text(
+            encoding="utf-8"
+        )
+    )
+    assert set(provenance) >= {
+        "git_commit",
+        "environment",
+        "python_packages",
+        "matlab_version",
+        "eeglab_version",
+        "paradigm_version",
+        "analysis_protocol",
+        "model_profile_revision",
+        "prompt_hash",
+        "skill_hash",
+    }
+    assert provenance["paradigm_version"]["paradigm_id"] == "sub03-ui"
     manifest = json.loads(
         workspace.resolve_relative(context.run_id, bundle.result["manifest"]).read_text()
     )
     assert any(item["path"] == "artifacts/report.md" for item in manifest["files"])
     assert manifest["superseded_artifacts"] == ["artifacts/old.md"]
     bindings = json.loads(
-        workspace.resolve_relative(context.run_id, bundle.result["bindings"]).read_text()
+        workspace.resolve_relative(context.run_id, bundle.result["bindings"]).read_text(
+            encoding="utf-8"
+        )
     )
     assert len(bindings["claims"]) >= 2
-    qwen_claim = next(item for item in bindings["claims"] if item["claim_id"] == "qwen_claim_1")
-    assert qwen_claim["structured_evidence"][0]["path"] == structured_path
-    assert qwen_claim["visual_evidence"][0]["path"] == visual_path
-    report = workspace.resolve_relative(context.run_id, bundle.result["report"]).read_text()
-    assert "Qwen 多模态综合叙述" in report
+    narrative_claim = next(
+        item for item in bindings["claims"] if item["claim_id"] == "narrative_claim_1"
+    )
+    assert narrative_claim["structured_evidence"][0]["path"] == structured_path
+    assert narrative_claim["visual_evidence"][0]["path"] == visual_path
+    report = workspace.resolve_relative(context.run_id, bundle.result["report"]).read_text(
+        encoding="utf-8"
+    )
+    assert "模型辅助综合叙述" in report
     assert "artifacts/old.md" in report
     empty_csv = workspace.staging_path(context.run_id, "empty-csv")
     empty_csv.mkdir()
@@ -477,6 +906,7 @@ async def test_behavior_erp_tfr_and_final_bundle(
     fallback_bindings = analysis._report_bindings([], [])
     fallback_report = analysis._markdown_report(
         "Fallback",
+        default_paradigm_registry().get("sub03-ui"),
         version.version_id,
         [],
         [],
@@ -691,7 +1121,7 @@ def test_behavior_reader_routes_supported_formats(
         analysis._read_raw(tmp_path / "sample.edf")
 
 
-def test_erp_workbench_rejects_epochs_without_confirmed_correct_ui(
+def test_erp_workbench_uses_descriptive_mode_without_reference_condition(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
 ) -> None:
@@ -701,16 +1131,94 @@ def test_erp_workbench_rejects_epochs_without_confirmed_correct_ui(
         "read_epochs_eeglab",
         lambda *_args, **_kwargs: epochs,
     )
-    with pytest.raises(ValueError, match="confirmed correct UI"):
-        analysis._analyze_erp(
-            tmp_path / "epochs.set",
-            ErpWorkbenchInput(
-                path="artifacts/epochs.set",
-                bootstrap_iterations=100,
-                permutation_iterations=100,
-            ),
-            tmp_path,
+    result, rows = analysis._analyze_erp(
+        tmp_path / "epochs.set",
+        tmp_path,
+    )
+    assert result["reference_condition"] is None
+    assert result["configured_reference_condition"] == "correct_ui"
+    assert result["comparison_available"] is False
+    assert result["analysis_mode"] == "single_condition_descriptive"
+    assert result["conditions"] == {"semantic_error": 4, "all_errors": 4}
+    assert rows
+    assert all(row["mean_difference_uv"] is None for row in rows)
+    assert all(row["permutation_p_exploratory"] is None for row in rows)
+
+
+def test_erp_rejects_epochs_without_any_configured_condition(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    epochs = mne.EpochsArray(
+        np.zeros((2, 3, 101)),
+        mne.create_info(["Fz", "Cz", "Pz"], 100.0, ch_types="eeg"),
+        events=np.array([[0, 0, 1], [200, 0, 1]]),
+        event_id={"unknown": 1},
+        tmin=-0.2,
+        verbose="ERROR",
+    )
+    monkeypatch.setattr(
+        analysis.mne,
+        "read_epochs_eeglab",
+        lambda *_args, **_kwargs: epochs,
+    )
+    with pytest.raises(ValueError, match="any configured analysis condition"):
+        analysis._analyze_erp(tmp_path / "epochs.set", tmp_path)
+
+
+def test_effective_tfr_window_preserves_unreadable_or_mismatched_epochs(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    requested = [-800.0, 1200.0]
+    monkeypatch.setattr(
+        analysis.mne,
+        "read_epochs_eeglab",
+        lambda *_args, **_kwargs: (_ for _ in ()).throw(OSError("unreadable")),
+    )
+    assert analysis._effective_tfr_window_ms(tmp_path / "missing.set", requested) == requested
+
+    epochs = mne.EpochsArray(
+        np.zeros((1, 1, 101)),
+        mne.create_info(["Cz"], 100.0, ch_types="eeg"),
+        events=np.array([[0, 0, 1]]),
+        event_id={"square": 1},
+        tmin=-0.2,
+        verbose="ERROR",
+    )
+    monkeypatch.setattr(
+        analysis.mne,
+        "read_epochs_eeglab",
+        lambda *_args, **_kwargs: epochs,
+    )
+    assert analysis._effective_tfr_window_ms(tmp_path / "short.set", requested) == requested
+
+
+def test_erp_plot_channel_fallback_and_condition_skip(tmp_path: Path) -> None:
+    def one_channel_epochs(channel: str) -> mne.EpochsArray:
+        return mne.EpochsArray(
+            np.zeros((1, 1, 21)),
+            mne.create_info([channel], 100.0, ch_types="eeg"),
+            events=np.array([[0, 0, 1]]),
+            event_id={"event": 1},
+            tmin=-0.1,
+            verbose="ERROR",
         )
+
+    fallback = one_channel_epochs("Cz")
+    analysis._plot_erps(
+        {"target": fallback},
+        tmp_path / "fallback.png",
+        ["Pz"],
+    )
+    assert (tmp_path / "fallback.png").is_file()
+
+    analysis._plot_erps(
+        {"target": one_channel_epochs("Pz"), "other": one_channel_epochs("Cz")},
+        tmp_path / "skip.png",
+        ["Pz"],
+    )
+    assert (tmp_path / "skip.png").is_file()
 
 
 def test_profile_vision_verification_visual_consent_and_model_context(

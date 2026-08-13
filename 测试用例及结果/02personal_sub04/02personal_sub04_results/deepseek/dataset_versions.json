@@ -1,0 +1,10 @@
+{
+  "run_id": "run_4b40cf0d186e4e3f8619ba1d96fc5df1",
+  "versions": [
+    {"stage":"recording","version_id":"version_309d690f5e9a4086b8189e25add462ff","parent_version_id":null,"sampling_rate":500,"channel_count":35,"event_count":802},
+    {"stage":"continuous","version_id":"version_e85f02e9871f46af868dfd09282906bc","parent_version_id":"version_309d690f5e9a4086b8189e25add462ff","sampling_rate":500,"channel_count":32},
+    {"stage":"ica_fitted","version_id":"version_b170c2dc35774487a6620446a3ad70c0","parent_version_id":"version_e85f02e9871f46af868dfd09282906bc","ica_sampling_rate":250,"ica_channel_count":32,"component_count":31,"candidate_components":[2,7]},
+    {"stage":"ica_clean","version_id":"version_0b8023bc31044970a54614ef1bc91015","parent_version_id":"version_b170c2dc35774487a6620446a3ad70c0","removed_components":[2,7]},
+    {"stage":"epoched","version_id":"version_359b5672262e4ff9806d8c1f45edfdaa","parent_version_id":"version_0b8023bc31044970a54614ef1bc91015","accepted_epoch_count":200,"removed_epochs":0}
+  ]
+}

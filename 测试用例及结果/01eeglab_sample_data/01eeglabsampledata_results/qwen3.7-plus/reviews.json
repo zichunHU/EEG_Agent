@@ -1,0 +1,53 @@
+[
+  {
+    "review_id": "review_0f9833deb44a4009b65e3fe3faec2361",
+    "run_id": "run_e7b1ecb175dc4b17907dd0238c9ce565",
+    "kind": "continuous",
+    "proposal_hash": "ab15eee4e700ef3fd0bef59dc294b9de7bf700b221f9846b4792df0fdb368b6a",
+    "execution_config_hash": "246a2868fab2c71b154bcb3ced541c2cf9f3120e868797e95269b8dc20476cac",
+    "parent_version_id": null,
+    "proposal_json": "{\"analysis_highpass_hz\":{\"alternatives\":[0.05,0.5],\"confidence\":0.8,\"evidence\":[],\"rationale\":\"保留慢 ERP，同时抑制直流漂移。\",\"value\":0.1},\"analysis_lowpass_hz\":{\"alternatives\":[40.0,45.0],\"confidence\":0.85,\"evidence\":[],\"rationale\":\"采样率 128 Hz；采用保守 ERP/TFR 上限并低于 Nyquist。\",\"value\":30.0},\"asr_enabled\":{\"alternatives\":[true],\"confidence\":0.95,\"evidence\":[],\"rationale\":\"ASR 默认关闭，避免未经审阅的数据重构。\",\"value\":false},\"auxiliary_channels\":{\"alternatives\":[],\"confidence\":0.95,\"evidence\":[],\"rationale\":\"根据通道标签和数据单位识别非 EEG 运动通道。\",\"value\":[]},\"bad_channels\":{\"alternatives\":[[]],\"confidence\":0.85,\"evidence\":[],\"rationale\":\"Clean Rawdata 在关闭 ASR 与窗口删除时给出的坏通道候选。\",\"value\":[]},\"baseline_window_seconds\":{\"alternatives\":[],\"confidence\":0.75,\"evidence\":[],\"rationale\":\"来自范式 P300 Oddball；仍需确认刺激前区间无前一试次效应。\",\"value\":[-0.2,0.0]},\"epoch_window_seconds\":{\"alternatives\":[],\"confidence\":0.55,\"evidence\":[],\"rationale\":\"来自已选择范式 P300 Oddball；覆盖配置中的 ERP 成分时间窗。\",\"value\":[-0.2,0.8]},\"erp_components\":{\"P300\":{\"roi_channels\":[\"Pz\",\"Cz\",\"CPz\"],\"time_window_seconds\":[0.3,0.6]}},\"event_mapping\":{\"rt\":\"response\",\"square\":\"target\"},\"execution_defaults\":{\"asr_burst_criterion\":20.0,\"reference_channels\":[]},\"ica_highpass_hz\":{\"alternatives\":[0.5,2.0],\"confidence\":0.85,\"evidence\":[],\"rationale\":\"ICA 副本提高平稳性；权重回迁到分析带宽。\",\"value\":1.0},\"ica_lowpass_hz\":{\"alternatives\":[],\"confidence\":0.75,\"evidence\":[],\"rationale\":\"与分析低通一致，避免高频噪声主导分解。\",\"value\":30.0},\"inspection_hash\":\"7ec98e4cdc80577771705d82f59ad0d176ce37b2c5ef1a16d381b8058e913099\",\"line_noise_hz\":{\"alternatives\":[60.0],\"confidence\":0.9,\"evidence\":[],\"rationale\":\"由 50/60 Hz 邻域 PSD 峰值比较得到。\",\"value\":50.0},\"paradigm_hash\":\"890c8af2e0ca2321bfbd33be6e645db67689742cc9a0fbb3b023514c5862a3f4\",\"paradigm_id\":\"p300-oddball\",\"paradigm_name\":\"P300 Oddball\",\"reference\":{\"alternatives\":[\"channels\",\"keep_existing\"],\"confidence\":0.65,\"evidence\":[],\"rationale\":\"头皮坐标完整，平均参考可作为覆盖充分时的保守建议。\",\"value\":\"average\"},\"source_path\":\"uploads/eeglab_data.set\",\"tfr_bands\":{\"alpha\":{\"frequency_hz\":[8.0,12.0]},\"beta\":{\"frequency_hz\":[13.0,30.0]},\"theta\":{\"frequency_hz\":[4.0,7.0]}},\"tfr_frequency_hz\":{\"alternatives\":[[2.0,30.0]],\"confidence\":0.6,\"evidence\":[],\"rationale\":\"受采样率、低通和用户目标频段约束。\",\"value\":[3.0,30.0]},\"unresolved_requirements\":[\"数据事件 ['rt', 'square'] 与范式 P300 Oddball 的分析事件 ['1', '2'] 不匹配；请更换范式配置，不能猜测语义。\"]}",
+    "candidate_ids_json": "[]",
+    "status": "approved",
+    "selected_candidate_ids_json": "[]",
+    "config_overrides_json": "{}",
+    "feedback": null,
+    "created_by_step": "step_58cadf337a764ed3810d66262faa415f",
+    "created_at": "2026-08-02T16:51:54.575074+00:00",
+    "decided_at": "2026-08-02T16:53:46.111981+00:00"
+  },
+  {
+    "review_id": "review_278bd15158554edb89152cbb7aaa5211",
+    "run_id": "run_e7b1ecb175dc4b17907dd0238c9ce565",
+    "kind": "recording",
+    "proposal_hash": "6b49e38f9f074323b2ae670e75c4ed4a83f44964cef26a02285f159a74fcfbd0",
+    "execution_config_hash": "30482041b699ee9a45bdd01855892e075716b0dbb3545985dc696755075edbb3",
+    "parent_version_id": null,
+    "proposal_json": "{\"crop_end_samples\":[0],\"event_integrity_evidence\":{\"action\":\"recording_probe\",\"compatible\":true,\"eeglab_version\":\"2019.1\",\"matlab_version\":\"9.5.0.1586782 (R2018b) Update 8\",\"recordings\":[{\"channel_count\":32,\"event_count\":154,\"event_types\":[\"square\",\"rt\"],\"interruption_gap_samples\":0,\"path\":\"D:\\\\homework project\\\\EEG_Agent-v2.0\\\\.data\\\\runs\\\\run_e7b1ecb175dc4b17907dd0238c9ce565\\\\uploads\\\\eeglab_data.set\",\"point_count\":30504,\"sampling_rate\":128,\"suggested_crop_end_sample\":0}],\"suggested_crop_end_samples\":[0]},\"operation\":\"crop_merge\",\"paradigm_hash\":\"890c8af2e0ca2321bfbd33be6e645db67689742cc9a0fbb3b023514c5862a3f4\",\"paradigm_id\":\"p300-oddball\",\"paths\":[\"uploads/eeglab_data.set\"]}",
+    "candidate_ids_json": "[\"recording:1\"]",
+    "status": "approved",
+    "selected_candidate_ids_json": "[]",
+    "config_overrides_json": "{}",
+    "feedback": null,
+    "created_by_step": "step_67341407f711435ba614b363392bbe08",
+    "created_at": "2026-08-02T17:04:30.957210+00:00",
+    "decided_at": "2026-08-02T17:09:06.204856+00:00"
+  },
+  {
+    "review_id": "review_f308fd6cab5d408196cc35d69affa8f6",
+    "run_id": "run_e7b1ecb175dc4b17907dd0238c9ce565",
+    "kind": "continuous",
+    "proposal_hash": "48927f9f857616296e05059569a0ac3e9cde772388ec8cc8490873b38bfb9fa0",
+    "execution_config_hash": "082cd74d3cf18c62be1c0e2ff7adb7b3035d350d91c80d15f44d1eed746b502c",
+    "parent_version_id": "version_a06c23b25d5e49dbbfc2e72ed8580453",
+    "proposal_json": "{\"analysis_highpass_hz\":{\"alternatives\":[0.05,0.5],\"confidence\":0.8,\"evidence\":[],\"rationale\":\"保留慢 ERP，同时抑制直流漂移。\",\"value\":0.1},\"analysis_lowpass_hz\":{\"alternatives\":[40.0,45.0],\"confidence\":0.85,\"evidence\":[],\"rationale\":\"采样率 128 Hz；采用保守 ERP/TFR 上限并低于 Nyquist。\",\"value\":30.0},\"asr_enabled\":{\"alternatives\":[true],\"confidence\":0.95,\"evidence\":[],\"rationale\":\"ASR 默认关闭，避免未经审阅的数据重构。\",\"value\":false},\"auxiliary_channels\":{\"alternatives\":[],\"confidence\":0.95,\"evidence\":[],\"rationale\":\"根据通道标签和数据单位识别非 EEG 运动通道。\",\"value\":[]},\"bad_channels\":{\"alternatives\":[[]],\"confidence\":0.75,\"evidence\":[],\"rationale\":\"Clean Rawdata 在关闭 ASR 与窗口删除时给出的坏通道候选。\",\"value\":[\"P8\"]},\"baseline_window_seconds\":{\"alternatives\":[],\"confidence\":0.75,\"evidence\":[],\"rationale\":\"来自范式 P300 Oddball；仍需确认刺激前区间无前一试次效应。\",\"value\":[-0.2,0.0]},\"epoch_window_seconds\":{\"alternatives\":[],\"confidence\":0.55,\"evidence\":[],\"rationale\":\"来自已选择范式 P300 Oddball；覆盖配置中的 ERP 成分时间窗。\",\"value\":[-0.2,0.8]},\"erp_components\":{\"P300\":{\"roi_channels\":[\"Pz\",\"Cz\",\"CPz\"],\"time_window_seconds\":[0.3,0.6]}},\"event_mapping\":{\"rt\":\"response\",\"square\":\"target\"},\"execution_defaults\":{\"asr_burst_criterion\":20.0,\"reference_channels\":[]},\"ica_highpass_hz\":{\"alternatives\":[0.5,2.0],\"confidence\":0.85,\"evidence\":[],\"rationale\":\"ICA 副本提高平稳性；权重回迁到分析带宽。\",\"value\":1.0},\"ica_lowpass_hz\":{\"alternatives\":[],\"confidence\":0.75,\"evidence\":[],\"rationale\":\"与分析低通一致，避免高频噪声主导分解。\",\"value\":30.0},\"inspection_hash\":\"4f6618966fa24c5ccb61e19eaede2f8b599a10b3bd80c17d7a236d8742b66a6b\",\"line_noise_hz\":{\"alternatives\":[50.0],\"confidence\":0.9,\"evidence\":[],\"rationale\":\"由 50/60 Hz 邻域 PSD 峰值比较得到。\",\"value\":60.0},\"paradigm_hash\":\"890c8af2e0ca2321bfbd33be6e645db67689742cc9a0fbb3b023514c5862a3f4\",\"paradigm_id\":\"p300-oddball\",\"paradigm_name\":\"P300 Oddball\",\"reference\":{\"alternatives\":[\"channels\",\"keep_existing\"],\"confidence\":0.65,\"evidence\":[],\"rationale\":\"头皮坐标完整，平均参考可作为覆盖充分时的保守建议。\",\"value\":\"average\"},\"source_path\":\"artifacts/recording_merged.set\",\"tfr_bands\":{\"alpha\":{\"frequency_hz\":[8.0,12.0]},\"beta\":{\"frequency_hz\":[13.0,30.0]},\"theta\":{\"frequency_hz\":[4.0,7.0]}},\"tfr_frequency_hz\":{\"alternatives\":[[2.0,30.0]],\"confidence\":0.6,\"evidence\":[],\"rationale\":\"受采样率、低通和用户目标频段约束。\",\"value\":[3.0,30.0]},\"unresolved_requirements\":[\"数据事件 ['rt', 'square'] 与范式 P300 Oddball 的分析事件 ['1', '2'] 不匹配；请更换范式配置，不能猜测语义。\"]}",
+    "candidate_ids_json": "[\"P8\"]",
+    "status": "approved",
+    "selected_candidate_ids_json": "[\"P8\"]",
+    "config_overrides_json": "{}",
+    "feedback": null,
+    "created_by_step": "step_ea661466634347d8b34854e3a7bec251",
+    "created_at": "2026-08-02T17:34:05.671148+00:00",
+    "decided_at": "2026-08-02T17:41:12.941430+00:00"
+  }
+]

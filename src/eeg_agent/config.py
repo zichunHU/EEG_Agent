@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import shutil
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -10,6 +11,13 @@ from pydantic import AliasChoices, Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+
+def discover_matlab_executable() -> Path:
+    """Resolve MATLAB from the current platform's PATH when it is not configured."""
+
+    discovered = shutil.which("matlab")
+    return Path(discovered) if discovered else Path("matlab")
 
 
 class Settings(BaseSettings):
@@ -52,10 +60,19 @@ class Settings(BaseSettings):
     eeg_max_response_values: int = Field(default=5_000_000, gt=0)
     sse_heartbeat_seconds: float = Field(default=15.0, gt=0)
     sse_poll_seconds: float = Field(default=0.25, gt=0)
-    matlab_executable: Path = Path("/Applications/MATLAB_R2025b.app/bin/matlab")
+    matlab_executable: Path = Field(default_factory=discover_matlab_executable)
     eeglab_root: Path | None = None
     clean_rawdata_root: Path | None = None
     matlab_timeout_seconds: float = Field(default=120.0, gt=0)
+    ica_resample_rate: float = Field(
+        default=250.0,
+        gt=0,
+        validation_alias=AliasChoices(
+            "ICA_RESAMPLE_RATE",
+            "EEG_AGENT_ICA_RESAMPLE_RATE",
+        ),
+    )
+    paradigms_dir: Path = PROJECT_ROOT / "config" / "paradigms"
 
     @property
     def database_path(self) -> Path:

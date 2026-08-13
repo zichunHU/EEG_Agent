@@ -1,0 +1,12 @@
+{
+  "run_id": "run_e7b1ecb175dc4b17907dd0238c9ce565",
+  "goal_json": "{\"audience\":\"EEG Dashboard\",\"constraints\":{\"avoid_overclaiming\":true,\"event_mapping\":{},\"evidence_mode\":\"auto\",\"experiment_description\":null,\"language\":\"zh-CN\",\"paradigm_id\":\"p300-oddball\",\"permission_mode\":\"manual\",\"report_format\":\"markdown\"},\"goal\":\"Event mapping: square -> target, rt -> response. Ignore events that cannot be confirmed. Run target-locked descriptive ERP/TFR analysis only. Do not invent a standard condition.\"}",
+  "status": "failed",
+  "max_turns": 20,
+  "turn_count": 13,
+  "auto_allow_json": "[]",
+  "final_response": null,
+  "error": "TypeError: 'int' object is not iterable",
+  "created_at": "2026-08-02T16:46:02.636035+00:00",
+  "updated_at": "2026-08-02T18:03:45.392963+00:00"
+}
