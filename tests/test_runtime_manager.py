@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import asyncio
 from pathlib import Path
+from types import SimpleNamespace
 from typing import cast
 from unittest.mock import AsyncMock
 
@@ -18,7 +20,7 @@ from eeg_agent.domain import (
 )
 from eeg_agent.runtime.engine import RunEngine
 from eeg_agent.runtime.manager import RunManager
-from eeg_agent.storage import Repository
+from eeg_agent.storage import Repository, StateConflictError
 from eeg_agent.workspace import WorkspaceManager
 
 
@@ -92,3 +94,43 @@ async def test_answer_user_input_preserves_tool_observation(
         max_steps=None,
         expected={RunStatus.NEED_USER_INPUT},
     )
+
+
+@pytest.mark.asyncio
+async def test_manager_detects_active_tasks_and_blocks_model_changes(tmp_path: Path) -> None:
+    repository = Repository(tmp_path / "active.db")
+    await repository.initialize()
+    run = await repository.create_run(
+        RunGoal(
+            goal="active run",
+            constraints=RunConstraints(paradigm_id="p300-oddball"),
+        ),
+        max_turns=5,
+        auto_allow_tools=set(),
+    )
+    close_model = AsyncMock()
+    engine = cast(RunEngine, SimpleNamespace(model=SimpleNamespace(close=close_model)))
+    manager = RunManager(
+        repository=repository,
+        workspace=WorkspaceManager(tmp_path / "runs"),
+        engine=engine,
+    )
+
+    assert await manager.has_active_runs() is False
+    assert manager.is_active(run.run_id) is False
+
+    blocker = asyncio.Event()
+    task = asyncio.create_task(blocker.wait())
+    manager._tasks[run.run_id] = cast(asyncio.Task[None], task)
+    try:
+        assert await manager.has_active_runs() is True
+        assert manager.is_active(run.run_id) is True
+        with pytest.raises(StateConflictError, match="Active model cannot be changed"):
+            await manager.apply_model_change(AsyncMock(return_value="unused"))
+        with pytest.raises(StateConflictError, match="already has an active task"):
+            await manager.start(run.run_id)
+        await manager.cancel(run.run_id)
+        assert task.cancelled() or task.cancelling()
+    finally:
+        await manager.shutdown()
+    close_model.assert_awaited_once()

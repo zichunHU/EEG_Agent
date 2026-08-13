@@ -5,11 +5,25 @@ from pathlib import Path
 import pytest
 
 from eeg_agent.artifacts import ArtifactPublication, ArtifactPublisher
+from eeg_agent.canonical import canonical_json
 from eeg_agent.datasets import EegDatasetBundle
 from eeg_agent.domain import EvidenceMode, ReportFormat, RunGoal
+from eeg_agent.provenance import _git_commit
 from eeg_agent.runtime import RunAcceptance
 from eeg_agent.storage import Repository
 from eeg_agent.workspace import WorkspaceError, WorkspaceManager
+
+
+def test_canonical_json_accepts_pydantic_models() -> None:
+    assert canonical_json(RunGoal(goal="canonical")) == canonical_json(
+        RunGoal(goal="canonical").model_dump(mode="json")
+    )
+
+
+def test_provenance_handles_missing_git_executable(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("eeg_agent.provenance.shutil.which", lambda _name: None)
+
+    assert _git_commit() is None
 
 
 @pytest.fixture
@@ -91,6 +105,55 @@ async def test_artifact_publisher_rolls_back_files_when_database_registration_fa
         )
 
     assert not workspace.artifact_path(run_id, "result.json").exists()
+
+
+@pytest.mark.asyncio
+async def test_artifact_publisher_rejects_invalid_or_changed_sources(
+    foundation: tuple[Repository, WorkspaceManager, str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    repository, workspace, run_id = foundation
+    publisher = ArtifactPublisher(repository, workspace)
+    source = workspace.staging_path(run_id, "publisher-invalid") / "result.json"
+    source.parent.mkdir()
+    source.write_text("{}", encoding="utf-8")
+    entry = ArtifactPublication(source, "result.json", "json", "result")
+
+    with pytest.raises(WorkspaceError, match="At least one"):
+        await publisher.publish(run_id=run_id, step_id=None, entries=[])
+    with pytest.raises(WorkspaceError, match="names must be unique"):
+        await publisher.publish(run_id=run_id, step_id=None, entries=[entry, entry])
+    with pytest.raises(WorkspaceError, match="missing or unsafe"):
+        await publisher.publish(
+            run_id=run_id,
+            step_id=None,
+            entries=[
+                ArtifactPublication(
+                    source.parent / "missing.json",
+                    "missing.json",
+                    "json",
+                    "missing",
+                )
+            ],
+        )
+
+    monkeypatch.setattr(publisher, "_hash_file", lambda _path: (99, "changed"))
+    with pytest.raises(WorkspaceError, match="changed while publishing"):
+        await publisher.publish(run_id=run_id, step_id=None, entries=[entry])
+    assert not workspace.artifact_path(run_id, "result.json").exists()
+
+
+def test_artifact_copy_rejects_zero_progress_write(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    source = tmp_path / "source.bin"
+    target = tmp_path / "target.bin"
+    source.write_bytes(b"payload")
+    monkeypatch.setattr("eeg_agent.artifacts.os.write", lambda _descriptor, _view: 0)
+
+    with pytest.raises(OSError, match="made no progress"):
+        ArtifactPublisher._copy_exclusive(source, target)
 
 
 def test_eeg_dataset_bundle_resolves_brainvision_and_detects_changes(

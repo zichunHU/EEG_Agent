@@ -12,10 +12,21 @@ from fastapi.testclient import TestClient
 from pydantic import SecretStr
 
 from conftest import create_run
+from eeg_agent.api.schemas import ModelProfileWrite
 from eeg_agent.config import Settings
 from eeg_agent.domain import RunStatus
 from eeg_agent.models import UNSET_API_KEY, ModelProfileStore
 from eeg_agent.storage import StateConflictError
+
+
+@pytest.mark.parametrize("base_url", ["file:///tmp/model", "https://user:pass@example.test/v1"])
+def test_model_profile_rejects_unsafe_base_urls(base_url: str) -> None:
+    with pytest.raises(ValueError):
+        ModelProfileWrite(
+            name="unsafe",
+            base_url=base_url,
+            model="model",
+        )
 
 
 @pytest.mark.asyncio

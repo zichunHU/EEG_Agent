@@ -9,10 +9,25 @@ import pytest
 from fastapi.testclient import TestClient
 
 from conftest import create_run
+from eeg_agent.api.schemas import RunDeleteRequest
 from eeg_agent.domain import RunGoal, RunStatus
 from eeg_agent.history import RunDeletionService
 from eeg_agent.storage import Repository
 from eeg_agent.workspace import WorkspaceManager
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"mode": "selected", "run_ids": []},
+        {"mode": "selected", "run_ids": ["run_1"], "confirmation": "清空全部"},
+        {"mode": "all", "run_ids": ["run_1"], "confirmation": "清空全部"},
+        {"mode": "all", "confirmation": "wrong"},
+    ],
+)
+def test_history_delete_request_rejects_inconsistent_modes(payload: dict[str, object]) -> None:
+    with pytest.raises(ValueError):
+        RunDeleteRequest.model_validate(payload)
 
 
 def test_selected_and_all_history_deletion_remove_database_and_files(

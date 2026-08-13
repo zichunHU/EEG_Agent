@@ -16,6 +16,7 @@ from eeg_agent.domain import RunConstraints, RunGoal
 from eeg_agent.paradigms import (
     ParadigmConfig,
     ParadigmRegistry,
+    apply_event_mapping,
     default_paradigm_registry,
     normalize_event_code,
 )
@@ -163,6 +164,33 @@ def test_event_code_normalization_handles_common_eeg_labels_without_guessing() -
     assert normalize_event_code("Response/201") == "201"
     assert normalize_event_code("s 2") == "2"
     assert normalize_event_code("Marker/custom") == "Marker/custom"
+
+
+def test_event_mapping_applies_confirmed_condition_and_response_aliases() -> None:
+    paradigm = default_paradigm_registry().get("p300-oddball")
+
+    assert apply_event_mapping(paradigm, {}) is paradigm
+
+    mapped = apply_event_mapping(
+        paradigm,
+        {
+            "Stimulus/S 21": "target",
+            "S 1": "standard",
+            "Response/210": "correct_response",
+            "Response/211": "error",
+            "New Segment/": "boundary",
+            "": "ignored",
+            "S 99": "",
+        },
+    )
+
+    assert mapped is not paradigm
+    assert mapped.conditions["target"].event_codes[-1] == "21"
+    assert mapped.conditions["standard"].event_codes.count("1") == 1
+    assert mapped.responses.correct[-1] == "210"
+    assert mapped.responses.incorrect[-1] == "211"
+    assert mapped.responses.boundary[-1] == "New Segment/"
+    assert "" not in mapped.events
 
 
 def test_tfr_schema_requires_scientific_parameters_in_paradigm() -> None:
