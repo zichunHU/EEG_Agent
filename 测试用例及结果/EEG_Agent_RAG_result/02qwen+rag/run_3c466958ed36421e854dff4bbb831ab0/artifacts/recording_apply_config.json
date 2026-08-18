@@ -1,0 +1,10 @@
+{
+  "paths": [
+    "E:\\eeg\\new\\EEG_Agent\\.data\\runs\\run_3c466958ed36421e854dff4bbb831ab0\\uploads\\sub04.vhdr"
+  ],
+  "crop_end_samples": [
+    0
+  ],
+  "paradigm_id": "sub03-ui",
+  "paradigm_hash": "0fa940799dcc04c583ac4ab9e32e8505b71fe889851048e717579256285be25a"
+}

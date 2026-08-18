@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "text": "原始数据包含 32 通道、128 Hz 采样率、238.31 秒时长、154 个事件（square 和 rt），通道位置完整，无警告。",
+      "structured_evidence_paths": ["artifacts/eeg_dataset_summary_27594dc37868.json"],
+      "visual_evidence_paths": [],
+      "literature_evidence_paths": [],
+      "citation_ids": []
+    },
+    {
+      "text": "记录版本 (version_08fcc3dd7ba04f4e8bb8a9df3f98f31e) 无裁剪，事件完整性通过。",
+      "structured_evidence_paths": ["artifacts/recording_apply_result.json"],
+      "visual_evidence_paths": [],
+      "literature_evidence_paths": [],
+      "citation_ids": []
+    },
+    {
+      "text": "连续预处理 (version_fc2388922671428e98d8bf5678cdcdf2) 应用了 0.1-30 Hz 分析带宽、1.0-30 Hz ICA 带宽、平均参考，并插值了 EOG1 和 P8 坏通道。",
+      "structured_evidence_paths": ["artifacts/continuous_apply_result.json"],
+      "visual_evidence_paths": ["artifacts/continuous_analysis_psd.png", "artifacts/continuous_bad_channels.png"],
+      "literature_evidence_paths": [],
+      "citation_ids": []
+    },
+    {
+      "text": "ICA 拟合 (version_2eb9ca3c76864b2faa645a37b065f6c0) 使用 extended Infomax + ICLabel，32 个组件中无候选成分被标记为伪迹。",
+      "structured_evidence_paths": ["artifacts/ica_fit_result.json", "artifacts/ica_apply_result.json"],
+      "visual_evidence_paths": ["artifacts/ica_candidates.png"],
+      "literature_evidence_paths": [],
+      "citation_ids": []
+    },
+    {
+      "text": "分段 (version_8627d031e5d7466bbb7ce0f28e6ae915) 从 80 个初始试次中拒绝 3 个（epoch:32、epoch:60、epoch:61），保留 77 个试次用于 ERP 和 TFR 分析。",
+      "structured_evidence_paths": ["artifacts/epoch_apply_result.json", "artifacts/trial_table_32370623.csv"],
+      "visual_evidence_paths": ["artifacts/epoch_candidates.png"],
+      "literature_evidence_paths": [],
+      "citation_ids": []
+    },
+    {
+      "text": "行为分析显示 target 条件下正确率 92.5%（反应比例），平均反应时 417.8 ms，中位反应时 406.0 ms，Bootstrap 95% CI [405.1, 432.1] ms。",
+      "structured_evidence_paths": ["artifacts/behavior_65724aa2c5_behavior_result.json", "artifacts/behavior_65724aa2c5_behavior_trials.csv"],
+      "visual_evidence_paths": [],
+      "literature_evidence_paths": [],
+      "citation_ids": []
+    },
+    {
+      "text": "ERP 分析显示 target 条件下 P300 成分在 ROI 通道（Pz、Cz、CP1、CP2）的平均振幅为 4.79 µV（95% CI [3.56, 6.13]），时间窗 300-600 ms。由于缺乏参考条件，结果为描述性估计，无法进行条件对比或显著性检验。",
+      "structured_evidence_paths": ["artifacts/erp_67db5ccee3_erp_result.json", "artifacts/erp_67db5ccee3_erp_components.csv"],
+      "visual_evidence_paths": ["artifacts/erp_67db5ccee3_erp_conditions.png"],
+      "literature_evidence_paths": ["artifacts/rag_evidence_step_77c7cedc20f941a4a80ab174741235d3.json", "artifacts/rag_evidence_step_fd49d935573f4c249026837b950570b4.json"],
+      "citation_ids": ["cit_d5ee14008687669d246a142a", "cit_6e9cb970793f6514967e8cb2", "cit_ad4a5ccd733cd6a19eb0e9aa"]
+    },
+    {
+      "text": "TFR 分析显示 theta 频段在 Fz、Cz、Pz 通道均呈现正向功率变化（ERS），alpha 频段变化较小，beta 频段呈现轻微负向变化（ERD）。",
+      "structured_evidence_paths": ["artifacts/tfr_analyze_result.json"],
+      "visual_evidence_paths": ["artifacts/tfr_Fz_square.png", "artifacts/tfr_Cz_square.png", "artifacts/tfr_Pz_square.png"],
+      "literature_evidence_paths": ["artifacts/rag_evidence_step_77c7cedc20f941a4a80ab174741235d3.json", "artifacts/rag_evidence_step_fd49d935573f4c249026837b950570b4.json"],
+      "citation_ids": ["cit_d5ee14008687669d246a142a", "cit_6e9cb970793f6514967e8cb2", "cit_ad4a5ccd733cd6a19eb0e9aa"]
+    },
+    {
+      "text": "文献证据表明 P300（尤其是 P3b）在视觉注意任务中通常在顶叶区域呈现最大振幅，alpha 频段 ERD 与 P300 振幅和潜伏期存在关联。但由于当前数据缺乏参考条件且 RAG 条件匹配为 mismatch，这些文献仅用于提供一般性背景解释，不能直接支持当前数据的具体机制性结论。",
+      "structured_evidence_paths": [],
+      "visual_evidence_paths": [],
+      "literature_evidence_paths": ["artifacts/rag_evidence_step_77c7cedc20f941a4a80ab174741235d3.json", "artifacts/rag_evidence_step_fd49d935573f4c249026837b950570b4.json"],
+      "citation_ids": ["cit_d5ee14008687669d246a142a", "cit_6e9cb970793f6514967e8cb2", "cit_ad4a5ccd733cd6a19eb0e9aa"]
+    }
+  ]
+}

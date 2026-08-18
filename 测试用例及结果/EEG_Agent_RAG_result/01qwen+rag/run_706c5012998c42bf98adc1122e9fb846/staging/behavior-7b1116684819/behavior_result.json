@@ -1,0 +1,28 @@
+{
+  "total_trials": 80,
+  "conditions": {
+    "target": {
+      "trials": 80,
+      "responses": 74,
+      "correct": 74,
+      "errors": 0,
+      "excluded": 6,
+      "exclusion_reasons": {
+        "missing_response_before_next_ui_or_boundary": 6
+      },
+      "accuracy": 0.925,
+      "response_rate": 0.925,
+      "accuracy_interpretation": "response_proportion_no_incorrect_marker_configured",
+      "rt_mean_ms": 417.8259729729741,
+      "rt_median_ms": 406.02799999999917,
+      "rt_sd_ms": 58.873079754502164,
+      "rt_bootstrap_ci95_ms": [
+        405.06768851351467,
+        432.11482297297414
+      ]
+    }
+  },
+  "paradigm_id": "selective-visual-attention",
+  "paradigm_name": "EEGLAB Selective Visual Attention",
+  "paradigm_hash": "7843b49cd148e525888899e1eded5beb47a0b3f81950cef8911d2bd3091da799"
+}

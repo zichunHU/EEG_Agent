@@ -1,0 +1,47 @@
+{
+  "paradigm_id": "selective-visual-attention",
+  "paradigm_name": "EEGLAB Selective Visual Attention",
+  "paradigm_hash": "7843b49cd148e525888899e1eded5beb47a0b3f81950cef8911d2bd3091da799",
+  "reference_condition": null,
+  "configured_reference_condition": null,
+  "comparison_available": false,
+  "analysis_mode": "single_condition_descriptive",
+  "limitations": [
+    "The configured reference condition is absent; results are descriptive condition-locked ERP estimates without a contrast or significance test."
+  ],
+  "conditions": {
+    "target": 77
+  },
+  "components": [
+    {
+      "component": "P300",
+      "condition": "target",
+      "reference": null,
+      "n_condition": 77,
+      "n_reference": 0,
+      "condition_mean_uv": 4.787920546633684,
+      "reference_mean_uv": null,
+      "mean_difference_uv": null,
+      "cohens_d": null,
+      "bootstrap_ci95_uv": [
+        3.5596445883300643,
+        6.131191687836442
+      ],
+      "permutation_p_exploratory": null,
+      "permutation_p_holm": null,
+      "analysis_mode": "single_condition_descriptive"
+    }
+  ],
+  "epoch_window_seconds": [
+    -0.2,
+    0.8
+  ],
+  "baseline_window_seconds": [
+    -0.2,
+    0.0
+  ],
+  "bootstrap_iterations": 2000,
+  "permutation_iterations": 5000,
+  "random_seed": 20260604,
+  "inference_scope": "within-subject exploratory; not population inference"
+}

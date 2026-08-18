@@ -1,0 +1,2 @@
+component,condition,reference,n_condition,n_reference,condition_mean_uv,reference_mean_uv,mean_difference_uv,cohens_d,bootstrap_ci95_uv,permutation_p_exploratory,permutation_p_holm,analysis_mode
+P300,target,,77,0,4.787920546633684,,,,"[3.5596445883300643, 6.131191687836442]",,,single_condition_descriptive

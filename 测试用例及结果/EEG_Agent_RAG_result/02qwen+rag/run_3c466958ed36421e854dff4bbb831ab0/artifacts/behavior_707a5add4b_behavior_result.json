@@ -1,0 +1,108 @@
+{
+  "total_trials": 240,
+  "conditions": {
+    "semantic_error": {
+      "trials": 48,
+      "responses": 48,
+      "correct": 43,
+      "errors": 5,
+      "excluded": 0,
+      "exclusion_reasons": {
+        "missing_response_before_next_ui_or_boundary": 0
+      },
+      "accuracy": 0.8958333333333334,
+      "response_rate": 1.0,
+      "accuracy_interpretation": "correct_response_proportion",
+      "rt_mean_ms": 3805.625000000013,
+      "rt_median_ms": 3442.0000000000073,
+      "rt_sd_ms": 1090.9424117453113,
+      "rt_bootstrap_ci95_ms": [
+        3566.644791666671,
+        4163.530208333359
+      ]
+    },
+    "attribute_error": {
+      "trials": 48,
+      "responses": 48,
+      "correct": 46,
+      "errors": 2,
+      "excluded": 0,
+      "exclusion_reasons": {
+        "missing_response_before_next_ui_or_boundary": 0
+      },
+      "accuracy": 0.9583333333333334,
+      "response_rate": 1.0,
+      "accuracy_interpretation": "correct_response_proportion",
+      "rt_mean_ms": 3695.041666666673,
+      "rt_median_ms": 3552.9999999999973,
+      "rt_sd_ms": 401.21411264360626,
+      "rt_bootstrap_ci95_ms": [
+        3580.689583333357,
+        3811.769791666665
+      ]
+    },
+    "missing_information": {
+      "trials": 48,
+      "responses": 48,
+      "correct": 47,
+      "errors": 1,
+      "excluded": 0,
+      "exclusion_reasons": {
+        "missing_response_before_next_ui_or_boundary": 0
+      },
+      "accuracy": 0.9791666666666666,
+      "response_rate": 1.0,
+      "accuracy_interpretation": "correct_response_proportion",
+      "rt_mean_ms": 3564.7499999999986,
+      "rt_median_ms": 3465.000000000032,
+      "rt_sd_ms": 297.8066272500249,
+      "rt_bootstrap_ci95_ms": [
+        3485.702083333367,
+        3650.711458333319
+      ]
+    },
+    "correct_ui": {
+      "trials": 48,
+      "responses": 48,
+      "correct": 46,
+      "errors": 2,
+      "excluded": 0,
+      "exclusion_reasons": {
+        "missing_response_before_next_ui_or_boundary": 0
+      },
+      "accuracy": 0.9583333333333334,
+      "response_rate": 1.0,
+      "accuracy_interpretation": "correct_response_proportion",
+      "rt_mean_ms": 3763.2500000000073,
+      "rt_median_ms": 3483.9999999999804,
+      "rt_sd_ms": 663.4664127527853,
+      "rt_bootstrap_ci95_ms": [
+        3585.4000000000174,
+        3957.93229166668
+      ]
+    },
+    "structure_error": {
+      "trials": 48,
+      "responses": 48,
+      "correct": 23,
+      "errors": 25,
+      "excluded": 0,
+      "exclusion_reasons": {
+        "missing_response_before_next_ui_or_boundary": 0
+      },
+      "accuracy": 0.4791666666666667,
+      "response_rate": 1.0,
+      "accuracy_interpretation": "correct_response_proportion",
+      "rt_mean_ms": 3682.666666666684,
+      "rt_median_ms": 3615.9999999999854,
+      "rt_sd_ms": 388.839043073663,
+      "rt_bootstrap_ci95_ms": [
+        3569.832291666682,
+        3793.028125000025
+      ]
+    }
+  },
+  "paradigm_id": "sub03-ui",
+  "paradigm_name": "UI 错误类型实验（原 sub03）",
+  "paradigm_hash": "0fa940799dcc04c583ac4ab9e32e8505b71fe889851048e717579256285be25a"
+}

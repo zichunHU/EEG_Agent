@@ -1,0 +1,161 @@
+{
+  "aspect_coverage": {
+    "measurement": 1.0,
+    "paradigm": 1.0,
+    "single_subject_limitation": 1.0
+  },
+  "assertions": [],
+  "citations": [
+    {
+      "canonical_url": "https://www.sciencedirect.com/science/article/pii/S0167876026001066",
+      "citation_id": "cit_6cadc9b1423fbb35cf8c1b4e",
+      "complete": true,
+      "doi": "10.1016/j.ijpsycho.2026.113423",
+      "locator": "doi:10.1016/j.ijpsycho.2026.113423",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_78ef1f34ad1e1c98084169d09eb40e03",
+      "section_title": "4. Discussion",
+      "source_id": "src_zot_2720be295fe2c3a209ec2667ff16",
+      "title": "Cognitive tasks for evoking the P300 event-related potential in Alzheimer's disease and mild cognitive impairment: A scoping review",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "https://dx.plos.org/10.1371/journal.pone.0087347",
+      "citation_id": "cit_5fc3865bd22a786b174c0278",
+      "complete": true,
+      "doi": "10.1371/journal.pone.0087347",
+      "locator": "doi:10.1371/journal.pone.0087347",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_1c863f7d6c1226fbd1c6f1f17310348f",
+      "section_title": "Characteristics of the P300",
+      "source_id": "src_zot_967152d0a95b662c1b7264b65e02",
+      "title": "P300 Development across the Lifespan: A Systematic Review and Meta-Analysis",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "https://linkinghub.elsevier.com/retrieve/pii/S1388245707001897",
+      "citation_id": "cit_35821fc2526881214ddaa965",
+      "complete": true,
+      "doi": "10.1016/j.clinph.2007.04.019",
+      "locator": "doi:10.1016/j.clinph.2007.04.019",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_e480cb842f09421074b23f4eabab1644",
+      "section_title": "2.1. A brief history",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "title": "Updating P300: An integrative theory of P3a and P3b",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    }
+  ],
+  "condition_match": {
+    "conditions": "partial",
+    "details": [
+      "conditions: literature qualifier unavailable",
+      "population: literature qualifier unavailable"
+    ],
+    "electrode_or_roi": "not_assessed",
+    "measurement": "matched",
+    "overall": "partial",
+    "paradigm": "matched",
+    "population": "partial",
+    "time_window": "not_assessed"
+  },
+  "contract_version": "1.1",
+  "degraded_components": [],
+  "evidence_excerpts": [
+    {
+      "citation_id": "cit_6cadc9b1423fbb35cf8c1b4e",
+      "evidence_role": "limitation",
+      "excerpt": "Shorter stimuli, low trial numbers, or passive-counting versions, in contrast, yielded attenuated or non-significant effects (Levada et al., 2016). Although, Chen et al. (2015) showed that short stimulus duration may still yield latency differences when sufficient number of trials is available. In the n-back task, amplitude differences between MCI and controls were strongest when task load increased (≥ 1- back), target probability was moderate (25–33%), and inter-stimulus intervals were sufficiently long (1.5–3 s) to allow full processing. Visual tasks (including visual oddball and selective-attention, executive tasks) requiring continuous monitoring or higher discriminability demands (e.g.…",
+      "locator": "section 4. Discussion; passage psg_78ef1f34ad1e1c98084169d09eb40e03",
+      "passage_id": "psg_78ef1f34ad1e1c98084169d09eb40e03",
+      "section_title": "4. Discussion",
+      "source_id": "src_zot_2720be295fe2c3a209ec2667ff16",
+      "title": "Cognitive tasks for evoking the P300 event-related potential in Alzheimer's disease and mild cognitive impairment: A scoping review"
+    },
+    {
+      "citation_id": "cit_5fc3865bd22a786b174c0278",
+      "evidence_role": "limitation",
+      "excerpt": "Vertical eye movements were recorded with electrodes placed 3 mm above the middle of the left eyebrow and 1.5 cm below the middle of the left bottom eyelid. Skin resistance was ,5 kOhms for all electrodes. A continuous acquisition system was employed and EEG data were EOG corrected offline [43]. The sampling rate of all channels was 500 Hz. A high cut-off filter at 100 Hz was employed prior to digitization. P300 latency and amplitude were quantified at Pz. Auditory oddball. The oddball paradigm consisted of a quasi-random sequence of 280 frequent background tones (500 Hz) and 60 infrequent target (1000 Hz) tones. Two targets could not appear consecutively. All stimuli (50 ms; 5 ms rise and …",
+      "locator": "section Cross-sectional dataset; passage psg_8ea68bdf2cb5c618f059a6b2d94c43e9",
+      "passage_id": "psg_8ea68bdf2cb5c618f059a6b2d94c43e9",
+      "section_title": "Cross-sectional dataset",
+      "source_id": "src_zot_967152d0a95b662c1b7264b65e02",
+      "title": "P300 Development across the Lifespan: A Systematic Review and Meta-Analysis"
+    },
+    {
+      "citation_id": "cit_35821fc2526881214ddaa965",
+      "evidence_role": "support",
+      "excerpt": "The P3a, novelty, and no-go P300 findings suggest that the type of nontarget distracter and task demands determine component amplitude portraiture (cf. Donchin et al., 1997; Friedman et al., 2001; Gaeta et al., 2003). Historically, the experimental paradigms used to elicit these potentials fostered the idea that they were distinct entities, but this view was modified when the critical factor of task difficulty was assessed systematically in the three-stimulus oddball paradigm. Katayama and Polich (1998) varied perceptual discrimination difficulty between the auditory target and standard stimulus to manipulate the amount of focal attention engaged, with a repeated tone used as the distracter…",
+      "locator": "section 3.2. P3a and stimulus context; passage psg_824f967926744082c8b7308a9afaa961",
+      "passage_id": "psg_824f967926744082c8b7308a9afaa961",
+      "section_title": "3.2. P3a and stimulus context",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "title": "Updating P300: An integrative theory of P3a and P3b"
+    }
+  ],
+  "focus_components": [],
+  "focus_conditions": [
+    "standard",
+    "target"
+  ],
+  "focus_frequency_bands": [
+    "theta",
+    "alpha"
+  ],
+  "graph_paths": [],
+  "index_versions": {
+    "assertion_model": "qwen3.7-plus",
+    "corpus": "corpus_v20260731_093831_88a9fb",
+    "embedding": "text-embedding-v4|dim=1024|format=float",
+    "graph": "graph_v20260731_111620_5eb0f4",
+    "reranker": "qwen3-rerank",
+    "schema": "4.0"
+  },
+  "normalized_query": "factors that reduce or abolish P300 amplitude in single-subject auditory oddball EEG including low target probability attentional lapses and preprocessing effects",
+  "operation_id": "run_3e5a189211ef48dcadb93afdd8836845:step_cec44552a727410e896e1b09d8b5d046:rag_retrieve",
+  "passages": [],
+  "query": "factors that reduce or abolish P300 amplitude in single-subject auditory oddball EEG including low target probability attentional lapses and preprocessing effects",
+  "query_tag": "llm-b757d01b9791",
+  "report_explanation_policy": "bounded_cited_excerpts_and_llm_paraphrase",
+  "retrieval_strategy": "fast",
+  "route": "scientific_evidence",
+  "status": "partial",
+  "timings": {
+    "fast_candidate_limit": 32.0,
+    "fusion_seconds": 2.186122399987653,
+    "graph_gate_hybrid_insufficient": 0.0,
+    "graph_gate_low_relevance": 0.0,
+    "graph_gate_missing_aspect_count": 0.0,
+    "graph_gate_relation_query": 1.0,
+    "graph_gate_simple_fast_path": 0.0,
+    "graph_gate_top_rrf_score": 0.13542765148995298,
+    "graph_seconds": 0.0,
+    "graph_seed_lookup_seconds": 0.0,
+    "graph_skipped": 1.0,
+    "graph_strategy_fast": 1.0,
+    "graph_strategy_forced": 0.0,
+    "graph_timed_out": 0.0,
+    "graph_timeout_budget_seconds": 10.0,
+    "post_prune_candidate_count": 32.0,
+    "postprocess_seconds": 0.008198299969080836,
+    "query_analysis_seconds": 0.005610499996691942,
+    "query_variant_count": 3.0,
+    "raw_fused_candidate_count": 42.0,
+    "recall_seconds": 1.5286191999912262,
+    "rerank_seconds": 1.105199299985543,
+    "retrieval_total_seconds": 3.7572652000235394,
+    "total_seconds": 4.924169299949426
+  },
+  "warnings": [
+    "PAGE_LOCATION_UNAVAILABLE"
+  ]
+}

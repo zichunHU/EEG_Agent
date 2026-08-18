@@ -1,0 +1,4216 @@
+{
+  "aspect_coverage": {
+    "cognitive_interpretation": 1.0,
+    "component": 1.0,
+    "paradigm": 1.0
+  },
+  "assertions": [
+    {
+      "assertion_id": "ast_048b14a43f2b20743d968550acc197db",
+      "bindings": [
+        {
+          "assertion_id": "ast_048b14a43f2b20743d968550acc197db",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 485,
+          "mention_start": 482,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_048b14a43f2b20743d968550acc197db",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 474,
+          "mention_start": 465,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "increased",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_59ccc1d5f43b20cc52ba65a5",
+        "ent_cda1536b9bf06b0c11653aa3"
+      ],
+      "erp_component_or_band": "P3b",
+      "evidence_char_end": 770,
+      "evidence_char_start": 461,
+      "evidence_text": "The amplitude of the P3b is modulated by several different aspects of the stimuli and task conditions. It is larger to stimuli that are relevant to the task being completed (Duncan-Johnson & Donchin, 1977) and larger to stimuli that are more salient and are being actively attended to (Donchin & Cohen, 1967).",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "amplitude",
+      "modality": "ERP",
+      "negated": false,
+      "object": "amplitude",
+      "paradigm": null,
+      "passage_id": "psg_43c039afdddbf5bf29ce45fcbca1396c",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P3b",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_2b2f22e0d37382b54506fdfd3f752612",
+      "bindings": [
+        {
+          "assertion_id": "ast_2b2f22e0d37382b54506fdfd3f752612",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_1e6a893bcfe9c7ae585ff72d",
+          "mention_end": 360,
+          "mention_start": 350,
+          "mention_text": "300–400 ms",
+          "role": "time_window"
+        },
+        {
+          "assertion_id": "ast_2b2f22e0d37382b54506fdfd3f752612",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_26fcf810cf29b6487d82a661",
+          "mention_end": 389,
+          "mention_start": 382,
+          "mention_text": "latency",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_2b2f22e0d37382b54506fdfd3f752612",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 485,
+          "mention_start": 482,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_2b2f22e0d37382b54506fdfd3f752612",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 474,
+          "mention_start": 465,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "increased",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_1e6a893bcfe9c7ae585ff72d",
+        "ent_26fcf810cf29b6487d82a661",
+        "ent_59ccc1d5f43b20cc52ba65a5",
+        "ent_cda1536b9bf06b0c11653aa3"
+      ],
+      "erp_component_or_band": "P3b",
+      "evidence_char_end": 770,
+      "evidence_char_start": 300,
+      "evidence_text": "For relatively easy discriminations, latencies of 300–400 ms are typical, and the latency gets longer as complexity/difficulty of stimulus evaluation increases. The amplitude of the P3b is modulated by several different aspects of the stimuli and task conditions. It is larger to stimuli that are relevant to the task being completed (Duncan-Johnson & Donchin, 1977) and larger to stimuli that are more salient and are being actively attended to (Donchin & Cohen, 1967).",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "latency",
+      "modality": "ERP",
+      "negated": false,
+      "object": "latency",
+      "paradigm": null,
+      "passage_id": "psg_43c039afdddbf5bf29ce45fcbca1396c",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P3b",
+      "supplement_reason": null,
+      "time_window": "300-400 ms",
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_4d5936f85eeab94122783ce9b786984c",
+      "bindings": [
+        {
+          "assertion_id": "ast_4d5936f85eeab94122783ce9b786984c",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_1e6a893bcfe9c7ae585ff72d",
+          "mention_end": 360,
+          "mention_start": 350,
+          "mention_text": "300–400 ms",
+          "role": "time_window"
+        },
+        {
+          "assertion_id": "ast_4d5936f85eeab94122783ce9b786984c",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_26fcf810cf29b6487d82a661",
+          "mention_end": 176,
+          "mention_start": 169,
+          "mention_text": "latency",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_4d5936f85eeab94122783ce9b786984c",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_26fcf810cf29b6487d82a661",
+          "mention_end": 389,
+          "mention_start": 382,
+          "mention_text": "latency",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_4d5936f85eeab94122783ce9b786984c",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 130,
+          "mention_start": 127,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_4d5936f85eeab94122783ce9b786984c",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 28,
+          "mention_start": 25,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_4d5936f85eeab94122783ce9b786984c",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_9ba61e7f6f5a400a35301da5",
+          "mention_end": 146,
+          "mention_start": 137,
+          "mention_text": "posterior",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_4d5936f85eeab94122783ce9b786984c",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 97,
+          "mention_start": 85,
+          "mention_text": "oddball task",
+          "role": "paradigm"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "posterior",
+      "entity_ids": [
+        "ent_1e6a893bcfe9c7ae585ff72d",
+        "ent_26fcf810cf29b6487d82a661",
+        "ent_59ccc1d5f43b20cc52ba65a5",
+        "ent_9ba61e7f6f5a400a35301da5",
+        "ent_e1dcf57e4dfd1c45ef522843"
+      ],
+      "erp_component_or_band": "P3b",
+      "evidence_char_end": 460,
+      "evidence_char_start": 0,
+      "evidence_text": "Figure 1 shows a classic P3b as it appears when elicited through the use of a simple oddball task. In neurotypical adults, the P3b has a posterior distribution, and its latency is variable, depending on the complexity of the dimension(s) along which stimuli are being evaluated (Kutas et al., 1977). For relatively easy discriminations, latencies of 300–400 ms are typical, and the latency gets longer as complexity/difficulty of stimulus evaluation increases.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.76,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "latency",
+      "modality": "ERP",
+      "negated": false,
+      "object": "300-400 ms",
+      "paradigm": "oddball",
+      "passage_id": "psg_43c039afdddbf5bf29ce45fcbca1396c",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "occurs_within",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P3b",
+      "supplement_reason": null,
+      "time_window": "300-400 ms",
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_acf0e83f0036c1c4eb97eea73b0bef67",
+      "bindings": [
+        {
+          "assertion_id": "ast_acf0e83f0036c1c4eb97eea73b0bef67",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 28,
+          "mention_start": 25,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_acf0e83f0036c1c4eb97eea73b0bef67",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 97,
+          "mention_start": 85,
+          "mention_text": "oddball task",
+          "role": "paradigm"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_59ccc1d5f43b20cc52ba65a5",
+        "ent_e1dcf57e4dfd1c45ef522843"
+      ],
+      "erp_component_or_band": "P3b",
+      "evidence_char_end": 98,
+      "evidence_char_start": 0,
+      "evidence_text": "Figure 1 shows a classic P3b as it appears when elicited through the use of a simple oddball task.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.64,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": null,
+      "modality": "ERP",
+      "negated": false,
+      "object": "oddball",
+      "paradigm": "oddball",
+      "passage_id": "psg_43c039afdddbf5bf29ce45fcbca1396c",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_in",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P3b",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_c98fa9391736f28b058443c8037a061e",
+      "bindings": [
+        {
+          "assertion_id": "ast_c98fa9391736f28b058443c8037a061e",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_1e6a893bcfe9c7ae585ff72d",
+          "mention_end": 360,
+          "mention_start": 350,
+          "mention_text": "300–400 ms",
+          "role": "time_window"
+        },
+        {
+          "assertion_id": "ast_c98fa9391736f28b058443c8037a061e",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_26fcf810cf29b6487d82a661",
+          "mention_end": 389,
+          "mention_start": 382,
+          "mention_text": "latency",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_c98fa9391736f28b058443c8037a061e",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 485,
+          "mention_start": 482,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_c98fa9391736f28b058443c8037a061e",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 474,
+          "mention_start": 465,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_1e6a893bcfe9c7ae585ff72d",
+        "ent_26fcf810cf29b6487d82a661",
+        "ent_59ccc1d5f43b20cc52ba65a5",
+        "ent_cda1536b9bf06b0c11653aa3"
+      ],
+      "erp_component_or_band": "P3b",
+      "evidence_char_end": 563,
+      "evidence_char_start": 300,
+      "evidence_text": "For relatively easy discriminations, latencies of 300–400 ms are typical, and the latency gets longer as complexity/difficulty of stimulus evaluation increases. The amplitude of the P3b is modulated by several different aspects of the stimuli and task conditions.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "latency",
+      "modality": "ERP",
+      "negated": false,
+      "object": "300-400 ms",
+      "paradigm": null,
+      "passage_id": "psg_43c039afdddbf5bf29ce45fcbca1396c",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "occurs_within",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P3b",
+      "supplement_reason": null,
+      "time_window": "300-400 ms",
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_cdf3c3ab63b5a262d9c013c3f7ced303",
+      "bindings": [
+        {
+          "assertion_id": "ast_cdf3c3ab63b5a262d9c013c3f7ced303",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_1e6a893bcfe9c7ae585ff72d",
+          "mention_end": 360,
+          "mention_start": 350,
+          "mention_text": "300–400 ms",
+          "role": "time_window"
+        },
+        {
+          "assertion_id": "ast_cdf3c3ab63b5a262d9c013c3f7ced303",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_26fcf810cf29b6487d82a661",
+          "mention_end": 176,
+          "mention_start": 169,
+          "mention_text": "latency",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_cdf3c3ab63b5a262d9c013c3f7ced303",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_26fcf810cf29b6487d82a661",
+          "mention_end": 389,
+          "mention_start": 382,
+          "mention_text": "latency",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_cdf3c3ab63b5a262d9c013c3f7ced303",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 130,
+          "mention_start": 127,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_cdf3c3ab63b5a262d9c013c3f7ced303",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_9ba61e7f6f5a400a35301da5",
+          "mention_end": 146,
+          "mention_start": 137,
+          "mention_text": "posterior",
+          "role": "brain_region"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "posterior",
+      "entity_ids": [
+        "ent_1e6a893bcfe9c7ae585ff72d",
+        "ent_26fcf810cf29b6487d82a661",
+        "ent_59ccc1d5f43b20cc52ba65a5",
+        "ent_9ba61e7f6f5a400a35301da5"
+      ],
+      "erp_component_or_band": "P3b",
+      "evidence_char_end": 460,
+      "evidence_char_start": 99,
+      "evidence_text": "In neurotypical adults, the P3b has a posterior distribution, and its latency is variable, depending on the complexity of the dimension(s) along which stimuli are being evaluated (Kutas et al., 1977). For relatively easy discriminations, latencies of 300–400 ms are typical, and the latency gets longer as complexity/difficulty of stimulus evaluation increases.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.72,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "latency",
+      "modality": "ERP",
+      "negated": false,
+      "object": "300-400 ms",
+      "paradigm": null,
+      "passage_id": "psg_43c039afdddbf5bf29ce45fcbca1396c",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "occurs_within",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P3b",
+      "supplement_reason": null,
+      "time_window": "300-400 ms",
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+      "bindings": [
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 1770,
+          "mention_start": 1767,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 2075,
+          "mention_start": 2072,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_9744ec384caeb6bf69246cb0",
+          "mention_end": 2151,
+          "mention_start": 2149,
+          "mention_text": "NE",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1946,
+          "mention_start": 1945,
+          "mention_text": "O",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1722,
+          "mention_start": 1721,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1743,
+          "mention_start": 1742,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1752,
+          "mention_start": 1751,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1792,
+          "mention_start": 1791,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1802,
+          "mention_start": 1801,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1817,
+          "mention_start": 1816,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1854,
+          "mention_start": 1853,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1883,
+          "mention_start": 1882,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1886,
+          "mention_start": 1885,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1902,
+          "mention_start": 1901,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1910,
+          "mention_start": 1909,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1923,
+          "mention_start": 1922,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1949,
+          "mention_start": 1948,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1990,
+          "mention_start": 1989,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1993,
+          "mention_start": 1992,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1995,
+          "mention_start": 1994,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 2025,
+          "mention_start": 2024,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 2029,
+          "mention_start": 2028,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 2040,
+          "mention_start": 2039,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 2101,
+          "mention_start": 2100,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 2106,
+          "mention_start": 2105,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 2114,
+          "mention_start": 2113,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 2120,
+          "mention_start": 2119,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 2130,
+          "mention_start": 2129,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 2190,
+          "mention_start": 2189,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 2198,
+          "mention_start": 2197,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 2220,
+          "mention_start": 2219,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 2229,
+          "mention_start": 2228,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_2e61195cce5e4d19e62c7e0672fdb737",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 2241,
+          "mention_start": 2240,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "O",
+      "entity_ids": [
+        "ent_59ccc1d5f43b20cc52ba65a5",
+        "ent_9744ec384caeb6bf69246cb0",
+        "ent_d5fc9cc2b4388376ec64f1bf"
+      ],
+      "erp_component_or_band": "ERN",
+      "evidence_char_end": 2248,
+      "evidence_char_start": 1712,
+      "evidence_text": "Whereas context updating, and other theories, view the P3b as reflecting the processing consequences associated with evaluating a stimulus, some emerging views link the component directly to decision making (Twomey, Murphy, Kelly, & O’Connell, 2015). In particular, at the neurobiological level, Nieuwenhuis, Aston-Jones, and Cohen (2005) have argued that the P3b reflects the phasic response of the locus coeruleus-norepinephrine (LC-\n\nNE) system, which, in turn, has been theorized to reflect the results of decision-making processes.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": null,
+      "modality": "ERP",
+      "negated": false,
+      "object": "O",
+      "paradigm": null,
+      "passage_id": "psg_639ee0a4d33e95c73ae8892ea4ac21d7",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "localized_to",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "ERN",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_8866d99e74d3ce4e5bcb8fb39a76c3f7",
+      "bindings": [
+        {
+          "assertion_id": "ast_8866d99e74d3ce4e5bcb8fb39a76c3f7",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 1770,
+          "mention_start": 1767,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_8866d99e74d3ce4e5bcb8fb39a76c3f7",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1946,
+          "mention_start": 1945,
+          "mention_text": "O",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_8866d99e74d3ce4e5bcb8fb39a76c3f7",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1722,
+          "mention_start": 1721,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_8866d99e74d3ce4e5bcb8fb39a76c3f7",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1743,
+          "mention_start": 1742,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_8866d99e74d3ce4e5bcb8fb39a76c3f7",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1752,
+          "mention_start": 1751,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_8866d99e74d3ce4e5bcb8fb39a76c3f7",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1792,
+          "mention_start": 1791,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_8866d99e74d3ce4e5bcb8fb39a76c3f7",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1802,
+          "mention_start": 1801,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_8866d99e74d3ce4e5bcb8fb39a76c3f7",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1817,
+          "mention_start": 1816,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_8866d99e74d3ce4e5bcb8fb39a76c3f7",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1854,
+          "mention_start": 1853,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_8866d99e74d3ce4e5bcb8fb39a76c3f7",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1883,
+          "mention_start": 1882,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_8866d99e74d3ce4e5bcb8fb39a76c3f7",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1886,
+          "mention_start": 1885,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_8866d99e74d3ce4e5bcb8fb39a76c3f7",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1902,
+          "mention_start": 1901,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_8866d99e74d3ce4e5bcb8fb39a76c3f7",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1910,
+          "mention_start": 1909,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_8866d99e74d3ce4e5bcb8fb39a76c3f7",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1923,
+          "mention_start": 1922,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_8866d99e74d3ce4e5bcb8fb39a76c3f7",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1949,
+          "mention_start": 1948,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "O",
+      "entity_ids": [
+        "ent_59ccc1d5f43b20cc52ba65a5",
+        "ent_d5fc9cc2b4388376ec64f1bf"
+      ],
+      "erp_component_or_band": "P3b",
+      "evidence_char_end": 1962,
+      "evidence_char_start": 1712,
+      "evidence_text": "Whereas context updating, and other theories, view the P3b as reflecting the processing consequences associated with evaluating a stimulus, some emerging views link the component directly to decision making (Twomey, Murphy, Kelly, & O’Connell, 2015).",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": null,
+      "modality": "ERP",
+      "negated": false,
+      "object": "O",
+      "paradigm": null,
+      "passage_id": "psg_639ee0a4d33e95c73ae8892ea4ac21d7",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "localized_to",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P3b",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_da6ca833673e5dca11470874c36f7792",
+      "bindings": [
+        {
+          "assertion_id": "ast_da6ca833673e5dca11470874c36f7792",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 945,
+          "mention_start": 942,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_da6ca833673e5dca11470874c36f7792",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_a8562e4b06c829b47d908753",
+          "mention_end": 804,
+          "mention_start": 796,
+          "mention_text": "standard",
+          "role": "condition"
+        },
+        {
+          "assertion_id": "ast_da6ca833673e5dca11470874c36f7792",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 880,
+          "mention_start": 873,
+          "mention_text": "oddball",
+          "role": "paradigm"
+        },
+        {
+          "assertion_id": "ast_da6ca833673e5dca11470874c36f7792",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 690,
+          "mention_start": 678,
+          "mention_text": "oddball task",
+          "role": "paradigm"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "increased",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_59ccc1d5f43b20cc52ba65a5",
+        "ent_a8562e4b06c829b47d908753",
+        "ent_e1dcf57e4dfd1c45ef522843"
+      ],
+      "erp_component_or_band": "P3b",
+      "evidence_char_end": 946,
+      "evidence_char_start": 844,
+      "evidence_text": "However, when the infrequent oddball is encountered, the model must be updated, yielding a larger P3b.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.64,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": null,
+      "modality": "ERP",
+      "negated": false,
+      "object": "oddball",
+      "paradigm": "oddball",
+      "passage_id": "psg_639ee0a4d33e95c73ae8892ea4ac21d7",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_in",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P3b",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_fe00892d420db3388c16aadf08ea771f",
+      "bindings": [
+        {
+          "assertion_id": "ast_fe00892d420db3388c16aadf08ea771f",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 655,
+          "mention_start": 652,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_fe00892d420db3388c16aadf08ea771f",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_a8562e4b06c829b47d908753",
+          "mention_end": 804,
+          "mention_start": 796,
+          "mention_text": "standard",
+          "role": "condition"
+        },
+        {
+          "assertion_id": "ast_fe00892d420db3388c16aadf08ea771f",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 690,
+          "mention_start": 678,
+          "mention_text": "oddball task",
+          "role": "paradigm"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_59ccc1d5f43b20cc52ba65a5",
+        "ent_a8562e4b06c829b47d908753",
+        "ent_e1dcf57e4dfd1c45ef522843"
+      ],
+      "erp_component_or_band": "P3b",
+      "evidence_char_end": 843,
+      "evidence_char_start": 593,
+      "evidence_text": "Context updating naturally explains the sensitivity of the P3b to probability. In an oddball task, for example, encountering a series of standards creates a context, such that further iterations of this standard will not provide much new information.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.64,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": null,
+      "modality": "ERP",
+      "negated": true,
+      "object": "oddball",
+      "paradigm": "oddball",
+      "passage_id": "psg_639ee0a4d33e95c73ae8892ea4ac21d7",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_in",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P3b",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_0ad43fd609542146e0d3df168dcb575d",
+      "bindings": [
+        {
+          "assertion_id": "ast_0ad43fd609542146e0d3df168dcb575d",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_09d0e314e38ca83da56f33d3",
+          "mention_end": 1877,
+          "mention_start": 1874,
+          "mention_text": "P3a",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_0ad43fd609542146e0d3df168dcb575d",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_09d0e314e38ca83da56f33d3",
+          "mention_end": 2017,
+          "mention_start": 2014,
+          "mention_text": "P3a",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_0ad43fd609542146e0d3df168dcb575d",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_09d0e314e38ca83da56f33d3",
+          "mention_end": 1750,
+          "mention_start": 1740,
+          "mention_text": "novelty P3",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_0ad43fd609542146e0d3df168dcb575d",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3abe29cf499b0d2981f5a5aa",
+          "mention_end": 1555,
+          "mention_start": 1549,
+          "mention_text": "target",
+          "role": "condition"
+        },
+        {
+          "assertion_id": "ast_0ad43fd609542146e0d3df168dcb575d",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 1560,
+          "mention_start": 1556,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_0ad43fd609542146e0d3df168dcb575d",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 1798,
+          "mention_start": 1794,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_0ad43fd609542146e0d3df168dcb575d",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 1894,
+          "mention_start": 1890,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_0ad43fd609542146e0d3df168dcb575d",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 2034,
+          "mention_start": 2030,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_0ad43fd609542146e0d3df168dcb575d",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 1558,
+          "mention_start": 1556,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_0ad43fd609542146e0d3df168dcb575d",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 1750,
+          "mention_start": 1748,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_0ad43fd609542146e0d3df168dcb575d",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 1796,
+          "mention_start": 1794,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_0ad43fd609542146e0d3df168dcb575d",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 1876,
+          "mention_start": 1874,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_0ad43fd609542146e0d3df168dcb575d",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 1892,
+          "mention_start": 1890,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_0ad43fd609542146e0d3df168dcb575d",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 2016,
+          "mention_start": 2014,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_0ad43fd609542146e0d3df168dcb575d",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 2032,
+          "mention_start": 2030,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_0ad43fd609542146e0d3df168dcb575d",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 1548,
+          "mention_start": 1541,
+          "mention_text": "oddball",
+          "role": "paradigm"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "P3",
+      "entity_ids": [
+        "ent_09d0e314e38ca83da56f33d3",
+        "ent_3abe29cf499b0d2981f5a5aa",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_85663dc5558950b2e6cdfd21",
+        "ent_e1dcf57e4dfd1c45ef522843"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 1813,
+      "evidence_char_start": 1525,
+      "evidence_text": "(1999) compared oddball target P300 with those from novel distracters in an auditory three-stimulus task by employing a large electrode array and Principal Components Analysis (PCA). The findings indicated that the novelty P3 was a different component from the classic P300. Simons et al.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.7,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": null,
+      "modality": "ERP",
+      "negated": false,
+      "object": "oddball",
+      "paradigm": "oddball",
+      "passage_id": "psg_824f967926744082c8b7308a9afaa961",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_in",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_1070ddfff2dc0951ee1f203b32ed8166",
+      "bindings": [
+        {
+          "assertion_id": "ast_1070ddfff2dc0951ee1f203b32ed8166",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_09d0e314e38ca83da56f33d3",
+          "mention_end": 7,
+          "mention_start": 4,
+          "mention_text": "P3a",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_1070ddfff2dc0951ee1f203b32ed8166",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 32,
+          "mention_start": 28,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_1070ddfff2dc0951ee1f203b32ed8166",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 134,
+          "mention_start": 125,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_1070ddfff2dc0951ee1f203b32ed8166",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 471,
+          "mention_start": 464,
+          "mention_text": "oddball",
+          "role": "paradigm"
+        },
+        {
+          "assertion_id": "ast_1070ddfff2dc0951ee1f203b32ed8166",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 471,
+          "mention_start": 449,
+          "mention_text": "three-stimulus oddball",
+          "role": "paradigm"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_09d0e314e38ca83da56f33d3",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_cda1536b9bf06b0c11653aa3",
+        "ent_e1dcf57e4dfd1c45ef522843"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 481,
+      "evidence_char_start": 0,
+      "evidence_text": "The P3a, novelty, and no-go P300 findings suggest that the type of nontarget distracter and task demands determine component amplitude portraiture (cf. Donchin et al., 1997; Friedman et al., 2001; Gaeta et al., 2003). Historically, the experimental paradigms used to elicit these potentials fostered the idea that they were distinct entities, but this view was modified when the critical factor of task difficulty was assessed systematically in the three-stimulus oddball paradigm.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.64,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": true,
+      "limitations": null,
+      "measurement": "amplitude",
+      "modality": "ERP",
+      "negated": true,
+      "object": "oddball",
+      "paradigm": "oddball",
+      "passage_id": "psg_824f967926744082c8b7308a9afaa961",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_in",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_151766bf6c04c7ae22bf4094959d8428",
+      "bindings": [
+        {
+          "assertion_id": "ast_151766bf6c04c7ae22bf4094959d8428",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_06d03e65bedc38e9ba675cdf",
+          "mention_end": 2751,
+          "mention_start": 2744,
+          "mention_text": "central",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_151766bf6c04c7ae22bf4094959d8428",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_09d0e314e38ca83da56f33d3",
+          "mention_end": 2706,
+          "mention_start": 2703,
+          "mention_text": "P3a",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_151766bf6c04c7ae22bf4094959d8428",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_09d0e314e38ca83da56f33d3",
+          "mention_end": 2846,
+          "mention_start": 2843,
+          "mention_text": "P3a",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_151766bf6c04c7ae22bf4094959d8428",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_391afaaa3d69818f4add0f4b",
+          "mention_end": 2762,
+          "mention_start": 2744,
+          "mention_text": "central electrodes",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_151766bf6c04c7ae22bf4094959d8428",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_456fdc6ba3bab50e77b7eda5",
+          "mention_end": 2971,
+          "mention_start": 2962,
+          "mention_text": "attention",
+          "role": "cognitive_process"
+        },
+        {
+          "assertion_id": "ast_151766bf6c04c7ae22bf4094959d8428",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 2871,
+          "mention_start": 2867,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_151766bf6c04c7ae22bf4094959d8428",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 2705,
+          "mention_start": 2703,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_151766bf6c04c7ae22bf4094959d8428",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 2845,
+          "mention_start": 2843,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_151766bf6c04c7ae22bf4094959d8428",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 2869,
+          "mention_start": 2867,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "central electrodes",
+      "entity_ids": [
+        "ent_06d03e65bedc38e9ba675cdf",
+        "ent_09d0e314e38ca83da56f33d3",
+        "ent_391afaaa3d69818f4add0f4b",
+        "ent_456fdc6ba3bab50e77b7eda5",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_85663dc5558950b2e6cdfd21"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 2991,
+      "evidence_char_start": 2496,
+      "evidence_text": "Combs and Polich (2006) obtained similar results for the auditory modality when distracters were white noise bursts, different novel sounds, and a high frequency tone: White noise and novel stimuli produced P3a components that were larger over the central electrodes compared to the tone distracters. Taken together, the findings suggest that the P3a, novelty, and no-go P300 are most likely variants of the same ERP that varies in scalp topography as a function of attentional and task demands.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": true,
+      "limitations": null,
+      "measurement": null,
+      "modality": "ERP",
+      "negated": true,
+      "object": "central electrodes",
+      "paradigm": null,
+      "passage_id": "psg_824f967926744082c8b7308a9afaa961",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_over",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_23e2d41d95f31eba076c113fa402a58b",
+      "bindings": [
+        {
+          "assertion_id": "ast_23e2d41d95f31eba076c113fa402a58b",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_09d0e314e38ca83da56f33d3",
+          "mention_end": 1877,
+          "mention_start": 1874,
+          "mention_text": "P3a",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_23e2d41d95f31eba076c113fa402a58b",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_09d0e314e38ca83da56f33d3",
+          "mention_end": 2017,
+          "mention_start": 2014,
+          "mention_text": "P3a",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_23e2d41d95f31eba076c113fa402a58b",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_09d0e314e38ca83da56f33d3",
+          "mention_end": 1750,
+          "mention_start": 1740,
+          "mention_text": "novelty P3",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_23e2d41d95f31eba076c113fa402a58b",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 1798,
+          "mention_start": 1794,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_23e2d41d95f31eba076c113fa402a58b",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 1894,
+          "mention_start": 1890,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_23e2d41d95f31eba076c113fa402a58b",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 2034,
+          "mention_start": 2030,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_23e2d41d95f31eba076c113fa402a58b",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 1750,
+          "mention_start": 1748,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_23e2d41d95f31eba076c113fa402a58b",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 1796,
+          "mention_start": 1794,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_23e2d41d95f31eba076c113fa402a58b",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 1876,
+          "mention_start": 1874,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_23e2d41d95f31eba076c113fa402a58b",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 1892,
+          "mention_start": 1890,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_23e2d41d95f31eba076c113fa402a58b",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 2016,
+          "mention_start": 2014,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_23e2d41d95f31eba076c113fa402a58b",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 2032,
+          "mention_start": 2030,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "P3",
+      "entity_ids": [
+        "ent_09d0e314e38ca83da56f33d3",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_85663dc5558950b2e6cdfd21"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 1813,
+      "evidence_char_start": 1708,
+      "evidence_text": "The findings indicated that the novelty P3 was a different component from the classic P300. Simons et al.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": null,
+      "modality": "ERP",
+      "negated": false,
+      "object": "P3",
+      "paradigm": null,
+      "passage_id": "psg_824f967926744082c8b7308a9afaa961",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "localized_to",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_362e76257b403cb3cff2c48fb90aef30",
+      "bindings": [
+        {
+          "assertion_id": "ast_362e76257b403cb3cff2c48fb90aef30",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_06d03e65bedc38e9ba675cdf",
+          "mention_end": 2751,
+          "mention_start": 2744,
+          "mention_text": "central",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_362e76257b403cb3cff2c48fb90aef30",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_09d0e314e38ca83da56f33d3",
+          "mention_end": 2706,
+          "mention_start": 2703,
+          "mention_text": "P3a",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_362e76257b403cb3cff2c48fb90aef30",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_391afaaa3d69818f4add0f4b",
+          "mention_end": 2762,
+          "mention_start": 2744,
+          "mention_text": "central electrodes",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_362e76257b403cb3cff2c48fb90aef30",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 2705,
+          "mention_start": 2703,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "central electrodes",
+      "entity_ids": [
+        "ent_06d03e65bedc38e9ba675cdf",
+        "ent_09d0e314e38ca83da56f33d3",
+        "ent_391afaaa3d69818f4add0f4b",
+        "ent_85663dc5558950b2e6cdfd21"
+      ],
+      "erp_component_or_band": "P3a",
+      "evidence_char_end": 2796,
+      "evidence_char_start": 2496,
+      "evidence_text": "Combs and Polich (2006) obtained similar results for the auditory modality when distracters were white noise bursts, different novel sounds, and a high frequency tone: White noise and novel stimuli produced P3a components that were larger over the central electrodes compared to the tone distracters.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": null,
+      "modality": "ERP",
+      "negated": false,
+      "object": "central electrodes",
+      "paradigm": null,
+      "passage_id": "psg_824f967926744082c8b7308a9afaa961",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_over",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P3a",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_6aa5efb3dc6bbb9a95669e65b6ff27c8",
+      "bindings": [
+        {
+          "assertion_id": "ast_6aa5efb3dc6bbb9a95669e65b6ff27c8",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_09d0e314e38ca83da56f33d3",
+          "mention_end": 1441,
+          "mention_start": 1438,
+          "mention_text": "P3a",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_6aa5efb3dc6bbb9a95669e65b6ff27c8",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3abe29cf499b0d2981f5a5aa",
+          "mention_end": 1555,
+          "mention_start": 1549,
+          "mention_text": "target",
+          "role": "condition"
+        },
+        {
+          "assertion_id": "ast_6aa5efb3dc6bbb9a95669e65b6ff27c8",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 1455,
+          "mention_start": 1451,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_6aa5efb3dc6bbb9a95669e65b6ff27c8",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 1471,
+          "mention_start": 1467,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_6aa5efb3dc6bbb9a95669e65b6ff27c8",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 1560,
+          "mention_start": 1556,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_6aa5efb3dc6bbb9a95669e65b6ff27c8",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 1558,
+          "mention_start": 1556,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_6aa5efb3dc6bbb9a95669e65b6ff27c8",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 1548,
+          "mention_start": 1541,
+          "mention_text": "oddball",
+          "role": "paradigm"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_09d0e314e38ca83da56f33d3",
+        "ent_3abe29cf499b0d2981f5a5aa",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_85663dc5558950b2e6cdfd21",
+        "ent_e1dcf57e4dfd1c45ef522843"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 1707,
+      "evidence_char_start": 1525,
+      "evidence_text": "(1999) compared oddball target P300 with those from novel distracters in an auditory three-stimulus task by employing a large electrode array and Principal Components Analysis (PCA).",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.64,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": null,
+      "modality": "ERP",
+      "negated": false,
+      "object": "oddball",
+      "paradigm": "oddball",
+      "passage_id": "psg_824f967926744082c8b7308a9afaa961",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_in",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_c5fd1fc6ef89704ac6efeceb10687d0e",
+      "bindings": [
+        {
+          "assertion_id": "ast_c5fd1fc6ef89704ac6efeceb10687d0e",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_09d0e314e38ca83da56f33d3",
+          "mention_end": 1877,
+          "mention_start": 1874,
+          "mention_text": "P3a",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_c5fd1fc6ef89704ac6efeceb10687d0e",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_09d0e314e38ca83da56f33d3",
+          "mention_end": 2017,
+          "mention_start": 2014,
+          "mention_text": "P3a",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_c5fd1fc6ef89704ac6efeceb10687d0e",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_09d0e314e38ca83da56f33d3",
+          "mention_end": 1750,
+          "mention_start": 1740,
+          "mention_text": "novelty P3",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_c5fd1fc6ef89704ac6efeceb10687d0e",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3abe29cf499b0d2981f5a5aa",
+          "mention_end": 1555,
+          "mention_start": 1549,
+          "mention_text": "target",
+          "role": "condition"
+        },
+        {
+          "assertion_id": "ast_c5fd1fc6ef89704ac6efeceb10687d0e",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 1560,
+          "mention_start": 1556,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_c5fd1fc6ef89704ac6efeceb10687d0e",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 1798,
+          "mention_start": 1794,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_c5fd1fc6ef89704ac6efeceb10687d0e",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 1894,
+          "mention_start": 1890,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_c5fd1fc6ef89704ac6efeceb10687d0e",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 2034,
+          "mention_start": 2030,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_c5fd1fc6ef89704ac6efeceb10687d0e",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 1558,
+          "mention_start": 1556,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_c5fd1fc6ef89704ac6efeceb10687d0e",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 1750,
+          "mention_start": 1748,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_c5fd1fc6ef89704ac6efeceb10687d0e",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 1796,
+          "mention_start": 1794,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_c5fd1fc6ef89704ac6efeceb10687d0e",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 1876,
+          "mention_start": 1874,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_c5fd1fc6ef89704ac6efeceb10687d0e",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 1892,
+          "mention_start": 1890,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_c5fd1fc6ef89704ac6efeceb10687d0e",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 2016,
+          "mention_start": 2014,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_c5fd1fc6ef89704ac6efeceb10687d0e",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_85663dc5558950b2e6cdfd21",
+          "mention_end": 2032,
+          "mention_start": 2030,
+          "mention_text": "P3",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_c5fd1fc6ef89704ac6efeceb10687d0e",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 1548,
+          "mention_start": 1541,
+          "mention_text": "oddball",
+          "role": "paradigm"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "P3",
+      "entity_ids": [
+        "ent_09d0e314e38ca83da56f33d3",
+        "ent_3abe29cf499b0d2981f5a5aa",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_85663dc5558950b2e6cdfd21",
+        "ent_e1dcf57e4dfd1c45ef522843"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 1813,
+      "evidence_char_start": 1525,
+      "evidence_text": "(1999) compared oddball target P300 with those from novel distracters in an auditory three-stimulus task by employing a large electrode array and Principal Components Analysis (PCA). The findings indicated that the novelty P3 was a different component from the classic P300. Simons et al.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.7,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": null,
+      "modality": "ERP",
+      "negated": false,
+      "object": "P3",
+      "paradigm": "oddball",
+      "passage_id": "psg_824f967926744082c8b7308a9afaa961",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_over",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_26de1e3b2c8d7df8343611be9c4f3d0a",
+      "bindings": [
+        {
+          "assertion_id": "ast_26de1e3b2c8d7df8343611be9c4f3d0a",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3abe29cf499b0d2981f5a5aa",
+          "mention_end": 93,
+          "mention_start": 87,
+          "mention_text": "target",
+          "role": "condition"
+        },
+        {
+          "assertion_id": "ast_26de1e3b2c8d7df8343611be9c4f3d0a",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 39,
+          "mention_start": 35,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_26de1e3b2c8d7df8343611be9c4f3d0a",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 138,
+          "mention_start": 131,
+          "mention_text": "oddball",
+          "role": "paradigm"
+        },
+        {
+          "assertion_id": "ast_26de1e3b2c8d7df8343611be9c4f3d0a",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 138,
+          "mention_start": 118,
+          "mention_text": "two-stimulus oddball",
+          "role": "paradigm"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_3abe29cf499b0d2981f5a5aa",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_e1dcf57e4dfd1c45ef522843"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 145,
+      "evidence_char_start": 0,
+      "evidence_text": "The context-updating hypothesis of P300 was derived in large measure from manipulating target stimulus probability in two-stimulus oddball tasks.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.64,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": null,
+      "modality": "ERP",
+      "negated": false,
+      "object": "oddball",
+      "paradigm": "oddball",
+      "passage_id": "psg_9ae6a6dd009a137261feb853bb38c787",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_in",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_289c482102c3a2afc5794090a2972bcf",
+      "bindings": [
+        {
+          "assertion_id": "ast_289c482102c3a2afc5794090a2972bcf",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 1014,
+          "mention_start": 1010,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_289c482102c3a2afc5794090a2972bcf",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 1024,
+          "mention_start": 1015,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_289c482102c3a2afc5794090a2972bcf",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 1046,
+          "mention_start": 1034,
+          "mention_text": "oddball task",
+          "role": "paradigm"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "increased",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_cda1536b9bf06b0c11653aa3",
+        "ent_e1dcf57e4dfd1c45ef522843"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 1191,
+      "evidence_char_start": 969,
+      "evidence_text": "As primary task difficulty is increased, P300 amplitude from the oddball task decreases regardless of modality or the motor requirements of the primary task (Isreal et al., 1980; Kramer et al., 1985; Wickens et al., 1983).",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.64,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "amplitude",
+      "modality": "ERP",
+      "negated": false,
+      "object": "amplitude",
+      "paradigm": "oddball",
+      "passage_id": "psg_9ae6a6dd009a137261feb853bb38c787",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_8e8fa6208efef00105dd1fd94426ec16",
+      "bindings": [
+        {
+          "assertion_id": "ast_8e8fa6208efef00105dd1fd94426ec16",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3abe29cf499b0d2981f5a5aa",
+          "mention_end": 951,
+          "mention_start": 945,
+          "mention_text": "target",
+          "role": "condition"
+        },
+        {
+          "assertion_id": "ast_8e8fa6208efef00105dd1fd94426ec16",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 711,
+          "mention_start": 707,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_8e8fa6208efef00105dd1fd94426ec16",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 721,
+          "mention_start": 712,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_8e8fa6208efef00105dd1fd94426ec16",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 959,
+          "mention_start": 952,
+          "mention_text": "oddball",
+          "role": "paradigm"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_3abe29cf499b0d2981f5a5aa",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_cda1536b9bf06b0c11653aa3",
+        "ent_e1dcf57e4dfd1c45ef522843"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 968,
+      "evidence_char_start": 694,
+      "evidence_text": "In addition, P300 amplitude is sensitive to the amount of attentional resources engaged during dual-task performance. A primary task that varies cognitive demands is performed while the subject also is engaged in a secondary task of mentally counting target oddball stimuli.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.64,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "amplitude",
+      "modality": "ERP",
+      "negated": false,
+      "object": "oddball",
+      "paradigm": "oddball",
+      "passage_id": "psg_9ae6a6dd009a137261feb853bb38c787",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_in",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_c51b9b651a495ed38208211a3cfeed28",
+      "bindings": [
+        {
+          "assertion_id": "ast_c51b9b651a495ed38208211a3cfeed28",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3abe29cf499b0d2981f5a5aa",
+          "mention_end": 411,
+          "mention_start": 405,
+          "mention_text": "Target",
+          "role": "condition"
+        },
+        {
+          "assertion_id": "ast_c51b9b651a495ed38208211a3cfeed28",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 489,
+          "mention_start": 485,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_c51b9b651a495ed38208211a3cfeed28",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 711,
+          "mention_start": 707,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_c51b9b651a495ed38208211a3cfeed28",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_7ffa3d6af74ede6dfd7a0aa1",
+          "mention_end": 546,
+          "mention_start": 532,
+          "mention_text": "working memory",
+          "role": "cognitive_process"
+        },
+        {
+          "assertion_id": "ast_c51b9b651a495ed38208211a3cfeed28",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 721,
+          "mention_start": 712,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_3abe29cf499b0d2981f5a5aa",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_7ffa3d6af74ede6dfd7a0aa1",
+        "ent_cda1536b9bf06b0c11653aa3"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 811,
+      "evidence_char_start": 405,
+      "evidence_text": "Target stimulus probability effects served as the basis for the suggestion that P300 originates from task conditions involving working memory (Donchin et al., 1986), and that conscious awareness may be related to stimulus sequence effects (Leuthold and Sommer, 1993; Sommer et al., 1990). In addition, P300 amplitude is sensitive to the amount of attentional resources engaged during dual-task performance.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": true,
+      "limitations": null,
+      "measurement": "amplitude",
+      "modality": "ERP",
+      "negated": false,
+      "object": "amplitude",
+      "paradigm": null,
+      "passage_id": "psg_9ae6a6dd009a137261feb853bb38c787",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_d4dd025ba68730e94da2cde25d371080",
+      "bindings": [
+        {
+          "assertion_id": "ast_d4dd025ba68730e94da2cde25d371080",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 1014,
+          "mention_start": 1010,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_d4dd025ba68730e94da2cde25d371080",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 1024,
+          "mention_start": 1015,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_d4dd025ba68730e94da2cde25d371080",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 1046,
+          "mention_start": 1034,
+          "mention_text": "oddball task",
+          "role": "paradigm"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "increased",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_cda1536b9bf06b0c11653aa3",
+        "ent_e1dcf57e4dfd1c45ef522843"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 1191,
+      "evidence_char_start": 969,
+      "evidence_text": "As primary task difficulty is increased, P300 amplitude from the oddball task decreases regardless of modality or the motor requirements of the primary task (Isreal et al., 1980; Kramer et al., 1985; Wickens et al., 1983).",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.64,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "amplitude",
+      "modality": "ERP",
+      "negated": false,
+      "object": "oddball",
+      "paradigm": "oddball",
+      "passage_id": "psg_9ae6a6dd009a137261feb853bb38c787",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_in",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_f6b63b84b43647c5e7061e2ea1f4cd30",
+      "bindings": [
+        {
+          "assertion_id": "ast_f6b63b84b43647c5e7061e2ea1f4cd30",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3abe29cf499b0d2981f5a5aa",
+          "mention_end": 411,
+          "mention_start": 405,
+          "mention_text": "Target",
+          "role": "condition"
+        },
+        {
+          "assertion_id": "ast_f6b63b84b43647c5e7061e2ea1f4cd30",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3abe29cf499b0d2981f5a5aa",
+          "mention_end": 951,
+          "mention_start": 945,
+          "mention_text": "target",
+          "role": "condition"
+        },
+        {
+          "assertion_id": "ast_f6b63b84b43647c5e7061e2ea1f4cd30",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 489,
+          "mention_start": 485,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_f6b63b84b43647c5e7061e2ea1f4cd30",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 711,
+          "mention_start": 707,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_f6b63b84b43647c5e7061e2ea1f4cd30",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_7ffa3d6af74ede6dfd7a0aa1",
+          "mention_end": 546,
+          "mention_start": 532,
+          "mention_text": "working memory",
+          "role": "cognitive_process"
+        },
+        {
+          "assertion_id": "ast_f6b63b84b43647c5e7061e2ea1f4cd30",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 721,
+          "mention_start": 712,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_f6b63b84b43647c5e7061e2ea1f4cd30",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 959,
+          "mention_start": 952,
+          "mention_text": "oddball",
+          "role": "paradigm"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_3abe29cf499b0d2981f5a5aa",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_7ffa3d6af74ede6dfd7a0aa1",
+        "ent_cda1536b9bf06b0c11653aa3",
+        "ent_e1dcf57e4dfd1c45ef522843"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 968,
+      "evidence_char_start": 405,
+      "evidence_text": "Target stimulus probability effects served as the basis for the suggestion that P300 originates from task conditions involving working memory (Donchin et al., 1986), and that conscious awareness may be related to stimulus sequence effects (Leuthold and Sommer, 1993; Sommer et al., 1990). In addition, P300 amplitude is sensitive to the amount of attentional resources engaged during dual-task performance. A primary task that varies cognitive demands is performed while the subject also is engaged in a secondary task of mentally counting target oddball stimuli.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.64,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": true,
+      "limitations": null,
+      "measurement": "amplitude",
+      "modality": "ERP",
+      "negated": false,
+      "object": "amplitude",
+      "paradigm": "oddball",
+      "passage_id": "psg_9ae6a6dd009a137261feb853bb38c787",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    }
+  ],
+  "citations": [
+    {
+      "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7934419/",
+      "citation_id": "cit_6184ddd3accdaec64be34361",
+      "complete": true,
+      "doi": "10.1111/psyp.13351",
+      "locator": "doi:10.1111/psyp.13351",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_639ee0a4d33e95c73ae8892ea4ac21d7",
+      "section_title": "2.1 | Seminal studies: The P300",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "title": "The P3b and P600(s): Positive contributions to language comprehension",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "https://linkinghub.elsevier.com/retrieve/pii/S1388245707001897",
+      "citation_id": "cit_481466983593e3c886a029b5",
+      "complete": true,
+      "doi": "10.1016/j.clinph.2007.04.019",
+      "locator": "doi:10.1016/j.clinph.2007.04.019",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_fcdd80ecfcdcc1c09491507225f33e40",
+      "section_title": "3.4. Neural origins of P3a and P3b",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "title": "Updating P300: An integrative theory of P3a and P3b",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "https://linkinghub.elsevier.com/retrieve/pii/S1388245707001897",
+      "citation_id": "cit_864a51cd231b22dbb54627fb",
+      "complete": true,
+      "doi": "10.1016/j.clinph.2007.04.019",
+      "locator": "doi:10.1016/j.clinph.2007.04.019",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_824f967926744082c8b7308a9afaa961",
+      "section_title": "3.2. P3a and stimulus context",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "title": "Updating P300: An integrative theory of P3a and P3b",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "https://linkinghub.elsevier.com/retrieve/pii/S1388245707001897",
+      "citation_id": "cit_52bdc32b5cbbd1fd018dc618",
+      "complete": true,
+      "doi": "10.1016/j.clinph.2007.04.019",
+      "locator": "doi:10.1016/j.clinph.2007.04.019",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_9ae6a6dd009a137261feb853bb38c787",
+      "section_title": "2.3. Resource allocation and P300",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "title": "Updating P300: An integrative theory of P3a and P3b",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7934419/",
+      "citation_id": "cit_94b3ed966dceef5255574109",
+      "complete": true,
+      "doi": "10.1111/psyp.13351",
+      "locator": "doi:10.1111/psyp.13351",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_43c039afdddbf5bf29ce45fcbca1396c",
+      "section_title": "2.1 | Seminal studies: The P300",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "title": "The P3b and P600(s): Positive contributions to language comprehension",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    }
+  ],
+  "condition_match": {
+    "conditions": "partial",
+    "details": [
+      "conditions: literature qualifier unavailable"
+    ],
+    "electrode_or_roi": "not_assessed",
+    "measurement": "not_assessed",
+    "overall": "partial",
+    "paradigm": "matched",
+    "population": "not_assessed",
+    "time_window": "not_assessed"
+  },
+  "contract_version": "1.1",
+  "corpus_version": "corpus_v20260731_093831_88a9fb",
+  "degraded_components": [],
+  "embedding_version": "text-embedding-v4|dim=1024|format=float",
+  "entity_matches": [
+    {
+      "canonical_name": "P3b",
+      "confidence": 1.0,
+      "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+      "entity_type": "ERPComponent",
+      "matched_text": "P3b",
+      "source": "query"
+    },
+    {
+      "canonical_name": "oddball",
+      "confidence": 1.0,
+      "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+      "entity_type": "Paradigm",
+      "matched_text": "auditory oddball",
+      "source": "query"
+    }
+  ],
+  "framework_info": {
+    "framework": "llamaindex",
+    "framework_version": "0.13.6",
+    "graph_schema_version": "4.0",
+    "property_graph_backend": "SimplePropertyGraphStore",
+    "shadow_mode": false
+  },
+  "graph_paths": [],
+  "graph_version": "graph_v20260731_111620_5eb0f4",
+  "index_versions": {
+    "assertion_model": "qwen3.7-plus",
+    "corpus": "corpus_v20260731_093831_88a9fb",
+    "embedding": "text-embedding-v4|dim=1024|format=float",
+    "graph": "graph_v20260731_111620_5eb0f4",
+    "reranker": "qwen3-rerank",
+    "schema": "4.0"
+  },
+  "normalized_query": "P3b context updating and attentional resource allocation mechanisms in two-stimulus auditory oddball tasks",
+  "operation_id": "run_3e5a189211ef48dcadb93afdd8836845:step_6efc9da9f4d44ccfbd0b180be676f934:rag_retrieve",
+  "passages": [
+    {
+      "aspect_hits": [
+        "cognitive_interpretation",
+        "component",
+        "paradigm"
+      ],
+      "bge_sparse_score": null,
+      "dense_score": 0.70219547,
+      "evidence_role": "background",
+      "fts_score": 0.03945315453656926,
+      "fusion_score": 0.044806021505376346,
+      "metadata": {
+        "aspect_coverage": 1.0,
+        "aspect_first_context_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_context_coverage": {
+          "component": 1.0,
+          "paradigm": 1.0
+        },
+        "aspect_first_context_hits": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_critical_aspects": [
+          "cognitive_interpretation"
+        ],
+        "aspect_first_critical_hits": [
+          "cognitive_interpretation"
+        ],
+        "aspect_first_effective_aspect_hits": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_full_critical_coverage": true,
+        "aspect_first_full_primary_coverage": true,
+        "aspect_first_primary_aspects": [
+          "cognitive_interpretation"
+        ],
+        "aspect_first_primary_hits": [
+          "cognitive_interpretation"
+        ],
+        "aspect_first_query_target_match": true,
+        "aspect_first_requested_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_requested_hits": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_target_alignment_level": "title",
+        "aspect_hits": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "candidate_signal_targets": [
+          "ERN",
+          "P3b"
+        ],
+        "chunk_count": 1,
+        "chunk_index": 1,
+        "claim_context_hint": "background",
+        "compatible_component_contexts": [
+          "generic_p300"
+        ],
+        "component_context": "target_p3b",
+        "component_context_multiplier": 1.05,
+        "component_contexts": [
+          "target_p3b"
+        ],
+        "component_match_kind": "exact",
+        "component_policy_version": "component-context-v3-evidence-quality",
+        "directness_abstract_target_match": true,
+        "directness_adjustment": 0.25,
+        "directness_base_score": 0.5626578706603094,
+        "directness_boosts": [
+          "target_entity_in_title",
+          "query_anchor_match",
+          "requested_aspect_match",
+          "primary_focus_matches_query"
+        ],
+        "directness_condition_coverage": 0.0,
+        "directness_condition_coverage_level": "none",
+        "directness_condition_passage_coverage": 0.0,
+        "directness_condition_source_coverage": 0.0,
+        "directness_context_requested_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "directness_critical_aspect_coverage": 1.0,
+        "directness_critical_aspect_hits": [
+          "cognitive_interpretation"
+        ],
+        "directness_critical_requested_aspects": [
+          "cognitive_interpretation"
+        ],
+        "directness_effective_aspect_hits": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "directness_effective_passage_aspect_hits": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "directness_effective_source_aspect_hits": [],
+        "directness_evidence_aspect_hits": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "directness_focus_escape": false,
+        "directness_off_target_entities": [
+          "P600"
+        ],
+        "directness_off_target_title_focus": false,
+        "directness_passage_aspect_hits": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "directness_passage_target_match": true,
+        "directness_penalties": [],
+        "directness_policy_version": "generic-eeg-directness-v7",
+        "directness_primary_aspect_coverage": 1.0,
+        "directness_primary_aspect_hits": [
+          "cognitive_interpretation"
+        ],
+        "directness_primary_requested_aspects": [
+          "cognitive_interpretation"
+        ],
+        "directness_query_anchor_coverage": 0.14285714285714285,
+        "directness_query_target_match": true,
+        "directness_raw_condition_coverage": 0.0,
+        "directness_raw_condition_passage_coverage": 0.0,
+        "directness_raw_condition_source_coverage": 0.0,
+        "directness_source_aspect_hits": [],
+        "directness_source_focus": [],
+        "directness_source_focus_origins": {},
+        "directness_target_alignment_level": "title",
+        "directness_target_bound_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "condition",
+          "direct_support",
+          "measurement",
+          "paradigm",
+          "single_subject_limitation",
+          "time_window",
+          "topography"
+        ],
+        "directness_target_entities": [
+          "ODDBALL",
+          "P3B"
+        ],
+        "directness_title_aspect_hits": [],
+        "directness_title_entities": [
+          "P3B",
+          "P600"
+        ],
+        "directness_title_target_match": true,
+        "evidence_quality_multiplier": 0.5459999999999999,
+        "evidence_role": "background",
+        "merged_block_count": 4,
+        "merged_body_blocks": true,
+        "passage_unit_index": 11,
+        "pre_evidence_quality_score": 1.0305089206232774,
+        "query_signal_target_alignment": "match",
+        "query_signal_target_alignment_version": "explicit-eeg-target-alignment-v1",
+        "query_signal_target_hits": [
+          "P3b"
+        ],
+        "query_signal_target_names": [
+          "P3b"
+        ],
+        "query_signal_target_rrf_factor": 1.12,
+        "query_variant_aspect": null,
+        "query_variant_hit_count": 2,
+        "query_variant_hits": [
+          {
+            "aspect": null,
+            "rank": 2,
+            "source": "dense",
+            "variant": "P3b context updating and attentional resource allocation mechanisms in two-stimulus auditory oddball tasks",
+            "variant_index": 0,
+            "weight": 1.0
+          },
+          {
+            "aspect": null,
+            "rank": 6,
+            "source": "fts",
+            "variant": "P3b context updating and attentional resource allocation mechanisms in two-stimulus auditory oddball tasks",
+            "variant_index": 0,
+            "weight": 0.65
+          }
+        ],
+        "query_variant_source": "original",
+        "query_variant_weight": 1.0,
+        "raw_rerank_score": 0.9814370672602641,
+        "requested_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "requested_component_context": "target_p3b",
+        "rerank_pool_reasons": [
+          "variant:original"
+        ],
+        "retrieval_query": "P3b context updating and attentional resource allocation mechanisms in two-stimulus auditory oddball tasks",
+        "section_quality_weight": 0.7,
+        "source_block_indices": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "source_title": "The P3b and P600(s): Positive contributions to language comprehension"
+      },
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_639ee0a4d33e95c73ae8892ea4ac21d7",
+      "rerank_score": 0.8126578706603094,
+      "retrieval_sources": [
+        "dense",
+        "fts"
+      ],
+      "section_title": "2.1 | Seminal studies: The P300",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "source_location": "section 2.1 | Seminal studies: The P300; passage psg_639ee0a4d33e95c73ae8892ea4ac21d7",
+      "sparse_score": 0.03945315453656926,
+      "text": "A number of theories have been put forward to explain the functional and/or neural bases of the P3b. Although an exhaustive review of these theories is beyond the scope of this article, we will highlight a few that are most relevant for comparisons with language positivities. One long-standing theory is that of context updating (Donchin, 1981). Context updating proposes that, when processing information, people develop a model of their environment, maintained in working memory. Incoming information that triggers a revision of this model (i.e., an updating of the context) elicits a P3b. Context updating naturally explains the sensitivity of the P3b to probability. In an oddball task, for example, encountering a series of standards creates a context, such that further iterations of this standard will not provide much new information. However, when the infrequent oddball is encountered, the model must be updated, yielding a larger P3b. Higher global, local, or temporal probability increases the likelihood that an oddball will already have been encountered within the span of the currently maintained context (a span that varies as a function of working memory resources: Brumback, Low, Gratton, & Fabiani, 2005), such that encountering another oddball would entail less updating.\n\nSome views also emphasize the role that attention plays in the elicitation of the P3b; whereas in tasks that are fairly nondemanding, P3b amplitudes are large and latencies are relatively short, and as attentional demands increase, P3bs get smaller and later (Kok, 2001). Thus, the P3b has been argued to arise when attentionally mediated processes promote memory operations in temporo-parietal areas (Polich, 2007).\n\nWhereas context updating, and other theories, view the P3b as reflecting the processing consequences associated with evaluating a stimulus, some emerging views link the component directly to decision making (Twomey, Murphy, Kelly, & O’Connell, 2015). In particular, at the neurobiological level, Nieuwenhuis, Aston-Jones, and Cohen (2005) have argued that the P3b reflects the phasic response of the locus coeruleus-norepinephrine (LC-\n\nNE) system, which, in turn, has been theorized to reflect the results of decision-making processes."
+    },
+    {
+      "aspect_hits": [
+        "cognitive_interpretation",
+        "component",
+        "paradigm"
+      ],
+      "bge_sparse_score": null,
+      "dense_score": 0.7022218,
+      "evidence_role": "background",
+      "fts_score": 0.046692146157753356,
+      "fusion_score": 0.11970368440094276,
+      "metadata": {
+        "aspect_coverage": 1.0,
+        "aspect_first_context_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_context_coverage": {
+          "component": 1.0,
+          "paradigm": 1.0
+        },
+        "aspect_first_context_hits": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_critical_aspects": [
+          "cognitive_interpretation"
+        ],
+        "aspect_first_critical_hits": [
+          "cognitive_interpretation"
+        ],
+        "aspect_first_effective_aspect_hits": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_full_critical_coverage": true,
+        "aspect_first_full_primary_coverage": true,
+        "aspect_first_primary_aspects": [
+          "cognitive_interpretation"
+        ],
+        "aspect_first_primary_hits": [
+          "cognitive_interpretation"
+        ],
+        "aspect_first_query_target_match": true,
+        "aspect_first_requested_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_requested_hits": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_target_alignment_level": "title",
+        "aspect_hits": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "candidate_signal_targets": [
+          "P3a",
+          "P3b"
+        ],
+        "chunk_count": 1,
+        "chunk_index": 1,
+        "claim_context_hint": "background",
+        "compatible_component_contexts": [
+          "generic_p300"
+        ],
+        "component_context": "novelty_p3a",
+        "component_context_multiplier": 1.05,
+        "component_contexts": [
+          "novelty_p3a",
+          "target_p3b"
+        ],
+        "component_match_kind": "exact",
+        "component_policy_version": "component-context-v3-evidence-quality",
+        "directness_abstract_target_match": true,
+        "directness_adjustment": 0.25,
+        "directness_base_score": 0.5449376550445465,
+        "directness_boosts": [
+          "target_entity_in_title",
+          "query_anchor_match",
+          "requested_aspect_match",
+          "primary_focus_matches_query"
+        ],
+        "directness_condition_coverage": 0.0,
+        "directness_condition_coverage_level": "none",
+        "directness_condition_passage_coverage": 0.0,
+        "directness_condition_source_coverage": 0.0,
+        "directness_context_requested_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "directness_critical_aspect_coverage": 1.0,
+        "directness_critical_aspect_hits": [
+          "cognitive_interpretation"
+        ],
+        "directness_critical_requested_aspects": [
+          "cognitive_interpretation"
+        ],
+        "directness_effective_aspect_hits": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "directness_effective_passage_aspect_hits": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "directness_effective_source_aspect_hits": [
+          "paradigm"
+        ],
+        "directness_evidence_aspect_hits": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "directness_focus_escape": false,
+        "directness_off_target_entities": [
+          "P300",
+          "P3A"
+        ],
+        "directness_off_target_title_focus": false,
+        "directness_passage_aspect_hits": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "directness_passage_target_match": true,
+        "directness_penalties": [],
+        "directness_policy_version": "generic-eeg-directness-v7",
+        "directness_primary_aspect_coverage": 1.0,
+        "directness_primary_aspect_hits": [
+          "cognitive_interpretation"
+        ],
+        "directness_primary_requested_aspects": [
+          "cognitive_interpretation"
+        ],
+        "directness_query_anchor_coverage": 0.14285714285714285,
+        "directness_query_target_match": true,
+        "directness_raw_condition_coverage": 0.0,
+        "directness_raw_condition_passage_coverage": 0.0,
+        "directness_raw_condition_source_coverage": 0.0,
+        "directness_source_aspect_hits": [
+          "paradigm"
+        ],
+        "directness_source_focus": [],
+        "directness_source_focus_origins": {},
+        "directness_target_alignment_level": "title",
+        "directness_target_bound_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "condition",
+          "direct_support",
+          "measurement",
+          "paradigm",
+          "single_subject_limitation",
+          "time_window",
+          "topography"
+        ],
+        "directness_target_entities": [
+          "ODDBALL",
+          "P3B"
+        ],
+        "directness_title_aspect_hits": [],
+        "directness_title_entities": [
+          "P300",
+          "P3A",
+          "P3B"
+        ],
+        "directness_title_target_match": true,
+        "evidence_quality_multiplier": 0.5459999999999999,
+        "evidence_role": "background",
+        "merged_block_count": 1,
+        "merged_body_blocks": false,
+        "passage_unit_index": 26,
+        "pre_evidence_quality_score": 0.9980543132684003,
+        "query_signal_target_alignment": "match",
+        "query_signal_target_alignment_version": "explicit-eeg-target-alignment-v1",
+        "query_signal_target_hits": [
+          "P3b"
+        ],
+        "query_signal_target_names": [
+          "P3b"
+        ],
+        "query_signal_target_rrf_factor": 1.12,
+        "query_variant_aspect": null,
+        "query_variant_hit_count": 5,
+        "query_variant_hits": [
+          {
+            "aspect": null,
+            "rank": 1,
+            "source": "dense",
+            "variant": "P3b context updating and attentional resource allocation mechanisms in two-stimulus auditory oddball tasks",
+            "variant_index": 0,
+            "weight": 1.0
+          },
+          {
+            "aspect": "cognitive_interpretation",
+            "rank": 11,
+            "source": "dense",
+            "variant": "P3b P300 target P3 parietal P3 oddball p300-oddball p300 oddball oddball task visual oddball target detection task target versus standard target standard rare target frequent standard auditory oddball target functional significance cognitive process mechanism interpretation reflects indexes associated with cognitive mechanism functional significance information processing attention allocation target detection context updating selective attention attentional inhibition",
+            "variant_index": 1,
+            "weight": 1.4
+          },
+          {
+            "aspect": null,
+            "rank": 9,
+            "source": "fts",
+            "variant": "P3b context updating and attentional resource allocation mechanisms in two-stimulus auditory oddball tasks",
+            "variant_index": 0,
+            "weight": 0.65
+          },
+          {
+            "aspect": "cognitive_interpretation",
+            "rank": 15,
+            "source": "fts",
+            "variant": "P3b P300 target P3 parietal P3 oddball p300-oddball p300 oddball oddball task visual oddball target detection task target versus standard target standard rare target frequent standard auditory oddball target functional significance cognitive process mechanism interpretation reflects indexes associated with cognitive mechanism functional significance information processing attention allocation target detection context updating selective attention attentional inhibition",
+            "variant_index": 1,
+            "weight": 0.9099999999999999
+          },
+          {
+            "aspect": "component",
+            "rank": 12,
+            "source": "fts",
+            "variant": "P3b P300 target P3 parietal P3 oddball p300-oddball p300 oddball oddball task visual oddball target detection task target versus standard target standard rare target frequent standard auditory oddball target ERP component definition typically observed characterized elicited",
+            "variant_index": 2,
+            "weight": 0.8450000000000001
+          }
+        ],
+        "query_variant_source": "original",
+        "query_variant_weight": 1.0,
+        "raw_rerank_score": 0.9505279173984764,
+        "requested_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "requested_component_context": "target_p3b",
+        "rerank_pool_reasons": [
+          "variant:original"
+        ],
+        "retrieval_query": "P3b context updating and attentional resource allocation mechanisms in two-stimulus auditory oddball tasks",
+        "section_quality_weight": 0.7,
+        "source_block_indices": [
+          42
+        ],
+        "source_title": "Updating P300: An integrative theory of P3a and P3b"
+      },
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_fcdd80ecfcdcc1c09491507225f33e40",
+      "rerank_score": 0.7949376550445465,
+      "retrieval_sources": [
+        "dense",
+        "fts"
+      ],
+      "section_title": "3.4. Neural origins of P3a and P3b",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "source_location": "section 3.4. Neural origins of P3a and P3b; passage psg_fcdd80ecfcdcc1c09491507225f33e40",
+      "sparse_score": 0.046692146157753356,
+      "text": "Figure 6 presents a neuropsychological model for P3a and P3b based on these results (Polich, 2003). Discrimination between target and standard stimuli in an oddball paradigm is hypothesized to initiate frontal lobe activity that is sensitive to the attentional demands induced by task performance (Pardo et al., 1991;Posner, 1992;Posner and Petersen, 1990). fMRI and ERP findings have demonstrated frontal lobe activity for the detection of rare or physically alerting stimuli (McCarthy et al., 1997;Potts et al., 1996;Verbaten et al., 1997). P3a may be generated when such stimuli are processed if sufficient attentional focus is engaged. P3b appears to occur when subsequent attentional resources activations promote memory operations in temporal-parietal areas (Brázdil et al., 2001,2003;Knight, 1996;Squire and Kandel, 1999). Indeed, elegant cellular recording studies in primates indicate that information induced by changes in frontal activation during a matching-to-sample task is shunted to inferotemporal structures that index task context updating for future stimulus presentations (Desimone et al., 1995). Thus, it is reasonable to suppose that P3a and P3b generation stems from frontal and temporal/parietal activations (Ebmeier et al., 1995;Kirino et al., 2000)."
+    },
+    {
+      "aspect_hits": [
+        "component",
+        "paradigm"
+      ],
+      "bge_sparse_score": null,
+      "dense_score": null,
+      "evidence_role": "support",
+      "fts_score": 0.014630741290399893,
+      "fusion_score": 0.054254383838383845,
+      "metadata": {
+        "aspect_coverage": 0.6666666666666666,
+        "aspect_first_context_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_context_coverage": {
+          "component": 1.0,
+          "paradigm": 1.0
+        },
+        "aspect_first_context_hits": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_critical_aspects": [
+          "cognitive_interpretation"
+        ],
+        "aspect_first_critical_hits": [],
+        "aspect_first_effective_aspect_hits": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_full_critical_coverage": false,
+        "aspect_first_full_primary_coverage": false,
+        "aspect_first_primary_aspects": [
+          "cognitive_interpretation"
+        ],
+        "aspect_first_primary_hits": [],
+        "aspect_first_query_target_match": true,
+        "aspect_first_requested_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_requested_hits": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_target_alignment_level": "title",
+        "aspect_hits": [
+          "component",
+          "paradigm"
+        ],
+        "candidate_signal_targets": [
+          "P300",
+          "P3a"
+        ],
+        "chunk_count": 1,
+        "chunk_index": 1,
+        "claim_context_hint": "result",
+        "compatible_component_contexts": [
+          "generic_p300"
+        ],
+        "component_context": "nogo_p3",
+        "component_context_multiplier": 1.05,
+        "component_contexts": [
+          "nogo_p3",
+          "novelty_p3a",
+          "target_p3b"
+        ],
+        "component_match_kind": "exact",
+        "component_policy_version": "component-context-v3-evidence-quality",
+        "directness_abstract_target_match": true,
+        "directness_adjustment": -0.06523809523809523,
+        "directness_base_score": 0.8096731293831205,
+        "directness_boosts": [
+          "target_entity_in_title",
+          "query_anchor_match",
+          "requested_aspect_match"
+        ],
+        "directness_condition_coverage": 0.0,
+        "directness_condition_coverage_level": "none",
+        "directness_condition_passage_coverage": 0.0,
+        "directness_condition_source_coverage": 0.0,
+        "directness_context_requested_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "directness_critical_aspect_coverage": 0.0,
+        "directness_critical_aspect_hits": [],
+        "directness_critical_requested_aspects": [
+          "cognitive_interpretation"
+        ],
+        "directness_effective_aspect_hits": [
+          "component",
+          "paradigm"
+        ],
+        "directness_effective_passage_aspect_hits": [
+          "component",
+          "paradigm"
+        ],
+        "directness_effective_source_aspect_hits": [
+          "paradigm"
+        ],
+        "directness_evidence_aspect_hits": [
+          "component",
+          "paradigm"
+        ],
+        "directness_focus_escape": false,
+        "directness_off_target_entities": [
+          "P300",
+          "P3A"
+        ],
+        "directness_off_target_title_focus": false,
+        "directness_passage_aspect_hits": [
+          "component",
+          "paradigm"
+        ],
+        "directness_passage_target_match": true,
+        "directness_penalties": [
+          "missing_requested_aspect:cognitive_interpretation"
+        ],
+        "directness_policy_version": "generic-eeg-directness-v7",
+        "directness_primary_aspect_coverage": 0.0,
+        "directness_primary_aspect_hits": [],
+        "directness_primary_requested_aspects": [
+          "cognitive_interpretation"
+        ],
+        "directness_query_anchor_coverage": 0.14285714285714285,
+        "directness_query_target_match": true,
+        "directness_raw_condition_coverage": 0.0,
+        "directness_raw_condition_passage_coverage": 0.0,
+        "directness_raw_condition_source_coverage": 0.0,
+        "directness_source_aspect_hits": [
+          "paradigm"
+        ],
+        "directness_source_focus": [],
+        "directness_source_focus_origins": {},
+        "directness_target_alignment_level": "title",
+        "directness_target_bound_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "condition",
+          "direct_support",
+          "measurement",
+          "paradigm",
+          "single_subject_limitation",
+          "time_window",
+          "topography"
+        ],
+        "directness_target_entities": [
+          "ODDBALL",
+          "P3B"
+        ],
+        "directness_title_aspect_hits": [],
+        "directness_title_entities": [
+          "P300",
+          "P3A",
+          "P3B"
+        ],
+        "directness_title_target_match": true,
+        "evidence_quality_multiplier": 1.0,
+        "evidence_role": "support",
+        "merged_block_count": 3,
+        "merged_body_blocks": true,
+        "passage_unit_index": 22,
+        "pre_evidence_quality_score": 0.8096731293831205,
+        "query_signal_target_alignment": "match",
+        "query_signal_target_alignment_version": "explicit-eeg-target-alignment-v1",
+        "query_signal_target_hits": [
+          "P3b"
+        ],
+        "query_signal_target_names": [
+          "P3b"
+        ],
+        "query_signal_target_rrf_factor": 1.12,
+        "query_variant_aspect": null,
+        "query_variant_hit_count": 3,
+        "query_variant_hits": [
+          {
+            "aspect": null,
+            "rank": 12,
+            "source": "fts",
+            "variant": "P3b context updating and attentional resource allocation mechanisms in two-stimulus auditory oddball tasks",
+            "variant_index": 0,
+            "weight": 0.65
+          },
+          {
+            "aspect": "cognitive_interpretation",
+            "rank": 6,
+            "source": "fts",
+            "variant": "P3b P300 target P3 parietal P3 oddball p300-oddball p300 oddball oddball task visual oddball target detection task target versus standard target standard rare target frequent standard auditory oddball target functional significance cognitive process mechanism interpretation reflects indexes associated with cognitive mechanism functional significance information processing attention allocation target detection context updating selective attention attentional inhibition",
+            "variant_index": 1,
+            "weight": 0.9099999999999999
+          },
+          {
+            "aspect": "component",
+            "rank": 6,
+            "source": "fts",
+            "variant": "P3b P300 target P3 parietal P3 oddball p300-oddball p300 oddball oddball task visual oddball target detection task target versus standard target standard rare target frequent standard auditory oddball target ERP component definition typically observed characterized elicited",
+            "variant_index": 2,
+            "weight": 0.8450000000000001
+          }
+        ],
+        "query_variant_source": "original",
+        "query_variant_weight": 1.0,
+        "raw_rerank_score": 0.7711172660791624,
+        "requested_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "requested_component_context": "target_p3b",
+        "rerank_pool_reasons": [
+          "primary_aspect:cognitive_interpretation"
+        ],
+        "retrieval_query": "P3b context updating and attentional resource allocation mechanisms in two-stimulus auditory oddball tasks",
+        "section_quality_weight": 1.0,
+        "source_block_indices": [
+          36,
+          37,
+          38
+        ],
+        "source_title": "Updating P300: An integrative theory of P3a and P3b"
+      },
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_824f967926744082c8b7308a9afaa961",
+      "rerank_score": 0.7444350341450253,
+      "retrieval_sources": [
+        "fts"
+      ],
+      "section_title": "3.2. P3a and stimulus context",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "source_location": "section 3.2. P3a and stimulus context; passage psg_824f967926744082c8b7308a9afaa961",
+      "sparse_score": 0.014630741290399893,
+      "text": "The P3a, novelty, and no-go P300 findings suggest that the type of nontarget distracter and task demands determine component amplitude portraiture (cf. Donchin et al., 1997; Friedman et al., 2001; Gaeta et al., 2003). Historically, the experimental paradigms used to elicit these potentials fostered the idea that they were distinct entities, but this view was modified when the critical factor of task difficulty was assessed systematically in the three-stimulus oddball paradigm. Katayama and Polich (1998) varied perceptual discrimination difficulty between the auditory target and standard stimulus to manipulate the amount of focal attention engaged, with a repeated tone used as the distracter stimulus. For the easy task, P300 amplitude from the distracter and target was largest over the parietal electrodes; for the difficult task, P300 from the distracter was larger than that from the target over the frontal/central electrodes. Target and distracter amplitude was largest over the parietal electrodes for all conditions. The same outcomes were observed for auditory and visual non-novel distracter stimuli evaluated separately. Easy discrimination tasks produced scalp topography similar to no-go P300 potentials, whereas difficult discrimination tasks produced P3a potentials that were similar to novelty P300 (Comerchero and Polich, 1998, 1999; Hagen et al., 2005).\n\nSubsequent studies supported the interpretation that the P3a, novelty P300, and no-go P300 are variations of the same potential. Spencer et al. (1999) compared oddball target P300 with those from novel distracters in an auditory three-stimulus task by employing a large electrode array and Principal Components Analysis (PCA). The findings indicated that the novelty P3 was a different component from the classic P300. Simons et al. (2001) carefully replicated the original non-novel auditory P3a and novelty P300 tasks, found no differences between the two components using PCA, and concluded that previous distinctions between the P3a and novelty P300 were not supported. Polich and Comerchero (2003) compared novel non-repeating abstract color stimuli and non-novel repetitive blue-square distracters. The easy task yielded a central maximum distribution for the novel stimuli and a central/parietal maximum P300 potential for the non-novel stimuli—i.e., the same topography as the no-go P300. The hard\n\ntask produced virtually identical central maximum topographies for both the novel and nonnovel distracters. Combs and Polich (2006) obtained similar results for the auditory modality when distracters were white noise bursts, different novel sounds, and a high frequency tone: White noise and novel stimuli produced P3a components that were larger over the central electrodes compared to the tone distracters. Taken together, the findings suggest that the P3a, novelty, and no-go P300 are most likely variants of the same ERP that varies in scalp topography as a function of attentional and task demands."
+    },
+    {
+      "aspect_hits": [
+        "component",
+        "paradigm"
+      ],
+      "bge_sparse_score": null,
+      "dense_score": 0.65994084,
+      "evidence_role": "background",
+      "fts_score": 0.026531065067357716,
+      "fusion_score": 0.07943258199097172,
+      "metadata": {
+        "aspect_coverage": 0.6666666666666666,
+        "aspect_first_context_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_context_coverage": {
+          "component": 1.0,
+          "paradigm": 1.0
+        },
+        "aspect_first_context_hits": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_critical_aspects": [
+          "cognitive_interpretation"
+        ],
+        "aspect_first_critical_hits": [],
+        "aspect_first_effective_aspect_hits": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_full_critical_coverage": false,
+        "aspect_first_full_primary_coverage": false,
+        "aspect_first_primary_aspects": [
+          "cognitive_interpretation"
+        ],
+        "aspect_first_primary_hits": [],
+        "aspect_first_query_target_match": true,
+        "aspect_first_requested_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_requested_hits": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_target_alignment_level": "title",
+        "aspect_hits": [
+          "component",
+          "paradigm"
+        ],
+        "candidate_signal_targets": [
+          "P300"
+        ],
+        "chunk_count": 1,
+        "chunk_index": 1,
+        "claim_context_hint": "background",
+        "compatible_component_contexts": [
+          "generic_p300"
+        ],
+        "component_context": "target_p3b",
+        "component_context_multiplier": 1.05,
+        "component_contexts": [
+          "target_p3b"
+        ],
+        "component_match_kind": "exact",
+        "component_policy_version": "component-context-v3-evidence-quality",
+        "directness_abstract_target_match": true,
+        "directness_adjustment": -0.06523809523809523,
+        "directness_base_score": 0.5591015305316948,
+        "directness_boosts": [
+          "target_entity_in_title",
+          "query_anchor_match",
+          "requested_aspect_match"
+        ],
+        "directness_condition_coverage": 0.0,
+        "directness_condition_coverage_level": "none",
+        "directness_condition_passage_coverage": 0.0,
+        "directness_condition_source_coverage": 0.0,
+        "directness_context_requested_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "directness_critical_aspect_coverage": 0.0,
+        "directness_critical_aspect_hits": [],
+        "directness_critical_requested_aspects": [
+          "cognitive_interpretation"
+        ],
+        "directness_effective_aspect_hits": [
+          "component",
+          "paradigm"
+        ],
+        "directness_effective_passage_aspect_hits": [
+          "component",
+          "paradigm"
+        ],
+        "directness_effective_source_aspect_hits": [
+          "paradigm"
+        ],
+        "directness_evidence_aspect_hits": [
+          "component",
+          "paradigm"
+        ],
+        "directness_focus_escape": false,
+        "directness_off_target_entities": [
+          "P300",
+          "P3A"
+        ],
+        "directness_off_target_title_focus": false,
+        "directness_passage_aspect_hits": [
+          "component",
+          "paradigm"
+        ],
+        "directness_passage_target_match": true,
+        "directness_penalties": [
+          "missing_requested_aspect:cognitive_interpretation"
+        ],
+        "directness_policy_version": "generic-eeg-directness-v7",
+        "directness_primary_aspect_coverage": 0.0,
+        "directness_primary_aspect_hits": [],
+        "directness_primary_requested_aspects": [
+          "cognitive_interpretation"
+        ],
+        "directness_query_anchor_coverage": 0.14285714285714285,
+        "directness_query_target_match": true,
+        "directness_raw_condition_coverage": 0.0,
+        "directness_raw_condition_passage_coverage": 0.0,
+        "directness_raw_condition_source_coverage": 0.0,
+        "directness_source_aspect_hits": [
+          "paradigm"
+        ],
+        "directness_source_focus": [],
+        "directness_source_focus_origins": {},
+        "directness_target_alignment_level": "title",
+        "directness_target_bound_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "condition",
+          "direct_support",
+          "measurement",
+          "paradigm",
+          "single_subject_limitation",
+          "time_window",
+          "topography"
+        ],
+        "directness_target_entities": [
+          "ODDBALL",
+          "P3B"
+        ],
+        "directness_title_aspect_hits": [],
+        "directness_title_entities": [
+          "P300",
+          "P3A",
+          "P3B"
+        ],
+        "directness_title_target_match": true,
+        "evidence_quality_multiplier": 0.5459999999999999,
+        "evidence_role": "background",
+        "merged_block_count": 1,
+        "merged_body_blocks": false,
+        "passage_unit_index": 10,
+        "pre_evidence_quality_score": 1.0239954771642763,
+        "query_signal_target_alignment": "match",
+        "query_signal_target_alignment_version": "explicit-eeg-target-alignment-v1",
+        "query_signal_target_hits": [
+          "P3b"
+        ],
+        "query_signal_target_names": [
+          "P3b"
+        ],
+        "query_signal_target_rrf_factor": 1.12,
+        "query_variant_aspect": null,
+        "query_variant_hit_count": 4,
+        "query_variant_hits": [
+          {
+            "aspect": null,
+            "rank": 9,
+            "source": "dense",
+            "variant": "P3b context updating and attentional resource allocation mechanisms in two-stimulus auditory oddball tasks",
+            "variant_index": 0,
+            "weight": 1.0
+          },
+          {
+            "aspect": null,
+            "rank": 1,
+            "source": "fts",
+            "variant": "P3b context updating and attentional resource allocation mechanisms in two-stimulus auditory oddball tasks",
+            "variant_index": 0,
+            "weight": 0.65
+          },
+          {
+            "aspect": "cognitive_interpretation",
+            "rank": 5,
+            "source": "fts",
+            "variant": "P3b P300 target P3 parietal P3 oddball p300-oddball p300 oddball oddball task visual oddball target detection task target versus standard target standard rare target frequent standard auditory oddball target functional significance cognitive process mechanism interpretation reflects indexes associated with cognitive mechanism functional significance information processing attention allocation target detection context updating selective attention attentional inhibition",
+            "variant_index": 1,
+            "weight": 0.9099999999999999
+          },
+          {
+            "aspect": "component",
+            "rank": 5,
+            "source": "fts",
+            "variant": "P3b P300 target P3 parietal P3 oddball p300-oddball p300 oddball oddball task visual oddball target detection task target versus standard target standard rare target frequent standard auditory oddball target ERP component definition typically observed characterized elicited",
+            "variant_index": 2,
+            "weight": 0.8450000000000001
+          }
+        ],
+        "query_variant_source": "original",
+        "query_variant_weight": 1.0,
+        "raw_rerank_score": 0.9752337877755013,
+        "requested_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "requested_component_context": "target_p3b",
+        "rerank_pool_reasons": [
+          "primary_aspect:cognitive_interpretation"
+        ],
+        "retrieval_query": "P3b context updating and attentional resource allocation mechanisms in two-stimulus auditory oddball tasks",
+        "section_quality_weight": 0.7,
+        "source_block_indices": [
+          15
+        ],
+        "source_title": "Updating P300: An integrative theory of P3a and P3b"
+      },
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_9ae6a6dd009a137261feb853bb38c787",
+      "rerank_score": 0.49386343529359955,
+      "retrieval_sources": [
+        "dense",
+        "fts"
+      ],
+      "section_title": "2.3. Resource allocation and P300",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "source_location": "section 2.3. Resource allocation and P300; passage psg_9ae6a6dd009a137261feb853bb38c787",
+      "sparse_score": 0.026531065067357716,
+      "text": "The context-updating hypothesis of P300 was derived in large measure from manipulating target stimulus probability in two-stimulus oddball tasks. Discriminating the target from the standard stimulus produces a robust P300 that increases in amplitude as the target’s global and local sequence probability decreases (Duncan-Johnson and Donchin, 1977, 1982; Johnson and Donchin, 1982; Squires et al., 1976). Target stimulus probability effects served as the basis for the suggestion that P300 originates from task conditions involving working memory (Donchin et al., 1986), and that conscious awareness may be related to stimulus sequence effects (Leuthold and Sommer, 1993; Sommer et al., 1990). In addition, P300 amplitude is sensitive to the amount of attentional resources engaged during dual-task performance. A primary task that varies cognitive demands is performed while the subject also is engaged in a secondary task of mentally counting target oddball stimuli. As primary task difficulty is increased, P300 amplitude from the oddball task decreases regardless of modality or the motor requirements of the primary task (Isreal et al., 1980; Kramer et al., 1985; Wickens et al., 1983)."
+    },
+    {
+      "aspect_hits": [
+        "component",
+        "paradigm"
+      ],
+      "bge_sparse_score": null,
+      "dense_score": 0.69630027,
+      "evidence_role": "background",
+      "fts_score": null,
+      "fusion_score": 0.024177777777777777,
+      "metadata": {
+        "aspect_coverage": 0.6666666666666666,
+        "aspect_first_context_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_context_coverage": {
+          "component": 1.0,
+          "paradigm": 1.0
+        },
+        "aspect_first_context_hits": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_critical_aspects": [
+          "cognitive_interpretation"
+        ],
+        "aspect_first_critical_hits": [],
+        "aspect_first_effective_aspect_hits": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_full_critical_coverage": false,
+        "aspect_first_full_primary_coverage": false,
+        "aspect_first_primary_aspects": [
+          "cognitive_interpretation"
+        ],
+        "aspect_first_primary_hits": [],
+        "aspect_first_query_target_match": true,
+        "aspect_first_requested_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_requested_hits": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_target_alignment_level": "title",
+        "aspect_hits": [
+          "component",
+          "paradigm"
+        ],
+        "candidate_signal_targets": [
+          "P3b"
+        ],
+        "chunk_count": 1,
+        "chunk_index": 1,
+        "claim_context_hint": "background",
+        "compatible_component_contexts": [
+          "generic_p300"
+        ],
+        "component_context": "target_p3b",
+        "component_context_multiplier": 1.05,
+        "component_contexts": [
+          "target_p3b"
+        ],
+        "component_match_kind": "exact",
+        "component_policy_version": "component-context-v3-evidence-quality",
+        "directness_abstract_target_match": true,
+        "directness_adjustment": -0.06523809523809523,
+        "directness_base_score": 0.5214127914619603,
+        "directness_boosts": [
+          "target_entity_in_title",
+          "query_anchor_match",
+          "requested_aspect_match"
+        ],
+        "directness_condition_coverage": 0.0,
+        "directness_condition_coverage_level": "none",
+        "directness_condition_passage_coverage": 0.0,
+        "directness_condition_source_coverage": 0.0,
+        "directness_context_requested_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "directness_critical_aspect_coverage": 0.0,
+        "directness_critical_aspect_hits": [],
+        "directness_critical_requested_aspects": [
+          "cognitive_interpretation"
+        ],
+        "directness_effective_aspect_hits": [
+          "component",
+          "paradigm"
+        ],
+        "directness_effective_passage_aspect_hits": [
+          "component",
+          "paradigm"
+        ],
+        "directness_effective_source_aspect_hits": [],
+        "directness_evidence_aspect_hits": [
+          "component",
+          "paradigm"
+        ],
+        "directness_focus_escape": false,
+        "directness_off_target_entities": [
+          "P600"
+        ],
+        "directness_off_target_title_focus": false,
+        "directness_passage_aspect_hits": [
+          "component",
+          "paradigm"
+        ],
+        "directness_passage_target_match": true,
+        "directness_penalties": [
+          "missing_requested_aspect:cognitive_interpretation"
+        ],
+        "directness_policy_version": "generic-eeg-directness-v7",
+        "directness_primary_aspect_coverage": 0.0,
+        "directness_primary_aspect_hits": [],
+        "directness_primary_requested_aspects": [
+          "cognitive_interpretation"
+        ],
+        "directness_query_anchor_coverage": 0.14285714285714285,
+        "directness_query_target_match": true,
+        "directness_raw_condition_coverage": 0.0,
+        "directness_raw_condition_passage_coverage": 0.0,
+        "directness_raw_condition_source_coverage": 0.0,
+        "directness_source_aspect_hits": [],
+        "directness_source_focus": [],
+        "directness_source_focus_origins": {},
+        "directness_target_alignment_level": "title",
+        "directness_target_bound_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "condition",
+          "direct_support",
+          "measurement",
+          "paradigm",
+          "single_subject_limitation",
+          "time_window",
+          "topography"
+        ],
+        "directness_target_entities": [
+          "ODDBALL",
+          "P3B"
+        ],
+        "directness_title_aspect_hits": [],
+        "directness_title_entities": [
+          "P3B",
+          "P600"
+        ],
+        "directness_title_target_match": true,
+        "evidence_quality_multiplier": 0.5459999999999999,
+        "evidence_role": "background",
+        "merged_block_count": 1,
+        "merged_body_blocks": false,
+        "passage_unit_index": 10,
+        "pre_evidence_quality_score": 0.9549684825310629,
+        "query_signal_target_alignment": "match",
+        "query_signal_target_alignment_version": "explicit-eeg-target-alignment-v1",
+        "query_signal_target_hits": [
+          "P3b"
+        ],
+        "query_signal_target_names": [
+          "P3b"
+        ],
+        "query_signal_target_rrf_factor": 1.12,
+        "query_variant_aspect": null,
+        "query_variant_hit_count": 1,
+        "query_variant_hits": [
+          {
+            "aspect": null,
+            "rank": 3,
+            "source": "dense",
+            "variant": "P3b context updating and attentional resource allocation mechanisms in two-stimulus auditory oddball tasks",
+            "variant_index": 0,
+            "weight": 1.0
+          }
+        ],
+        "query_variant_source": "original",
+        "query_variant_weight": 1.0,
+        "raw_rerank_score": 0.9094937928867266,
+        "requested_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "paradigm"
+        ],
+        "requested_component_context": "target_p3b",
+        "rerank_pool_reasons": [
+          "variant:original"
+        ],
+        "retrieval_query": "P3b context updating and attentional resource allocation mechanisms in two-stimulus auditory oddball tasks",
+        "section_quality_weight": 0.7,
+        "source_block_indices": [
+          21
+        ],
+        "source_title": "The P3b and P600(s): Positive contributions to language comprehension"
+      },
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_43c039afdddbf5bf29ce45fcbca1396c",
+      "rerank_score": 0.4561746962238651,
+      "retrieval_sources": [
+        "dense"
+      ],
+      "section_title": "2.1 | Seminal studies: The P300",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "source_location": "section 2.1 | Seminal studies: The P300; passage psg_43c039afdddbf5bf29ce45fcbca1396c",
+      "sparse_score": null,
+      "text": "Figure 1 shows a classic P3b as it appears when elicited through the use of a simple oddball task. In neurotypical adults, the P3b has a posterior distribution, and its latency is variable, depending on the complexity of the dimension(s) along which stimuli are being evaluated (Kutas et al., 1977). For relatively easy discriminations, latencies of 300–400 ms are typical, and the latency gets longer as complexity/difficulty of stimulus evaluation increases. The amplitude of the P3b is modulated by several different aspects of the stimuli and task conditions. It is larger to stimuli that are relevant to the task being completed (Duncan-Johnson & Donchin, 1977) and larger to stimuli that are more salient and are being actively attended to (Donchin & Cohen, 1967). It is also larger to stimuli that are less probable both globally and locally (Squires, Wickens, Squires, & Donchin, 1976). The P3b is specifically sensitive to subjective probability, meaning that the probability of the category to which a stimulus belongs (or is thought to belong) in the context of the task is more important than the objective probability (Courchesne, Hillyard, & Courchesne, 1977)."
+    }
+  ],
+  "query": "P3b context updating and attentional resource allocation mechanisms in two-stimulus auditory oddball tasks",
+  "query_plan": {
+    "allowed_predicates": [
+      "associated_with",
+      "characterized_by",
+      "differs_between",
+      "localized_to",
+      "observed_in",
+      "observed_over",
+      "occurs_within",
+      "predicts",
+      "reflects"
+    ],
+    "allowed_roles": [
+      "cognitive_process",
+      "erp_component_or_band",
+      "object",
+      "paradigm",
+      "time_window"
+    ],
+    "compatible_component_contexts": [
+      "generic_p300"
+    ],
+    "component_names": [
+      "P3b"
+    ],
+    "conditions": [
+      "target"
+    ],
+    "disfavored_component_contexts": [
+      "nogo_p3",
+      "novelty_p3a",
+      "n2pc",
+      "p100",
+      "n100",
+      "n200",
+      "n400",
+      "p600",
+      "mmn",
+      "ern",
+      "lrp",
+      "cnv",
+      "frn",
+      "rewp",
+      "lpp"
+    ],
+    "electrode_or_roi": null,
+    "frequency_bands": [],
+    "max_depth": 1,
+    "measurement": null,
+    "paradigm": "p300-oddball",
+    "planner_version": "llamaindex-eeg-plan-v7",
+    "population": null,
+    "preferred_component_context": "target_p3b",
+    "query_variants": [
+      {
+        "aspect": null,
+        "source": "original",
+        "text": "P3b context updating and attentional resource allocation mechanisms in two-stimulus auditory oddball tasks",
+        "weight": 1.0
+      },
+      {
+        "aspect": "cognitive_interpretation",
+        "source": "aspect",
+        "text": "P3b P300 target P3 parietal P3 oddball p300-oddball p300 oddball oddball task visual oddball target detection task target versus standard target standard rare target frequent standard auditory oddball target functional significance cognitive process mechanism interpretation reflects indexes associated with cognitive mechanism functional significance information processing attention allocation target detection context updating selective attention attentional inhibition",
+        "weight": 1.4
+      },
+      {
+        "aspect": "component",
+        "source": "aspect",
+        "text": "P3b P300 target P3 parietal P3 oddball p300-oddball p300 oddball oddball task visual oddball target detection task target versus standard target standard rare target frequent standard auditory oddball target ERP component definition typically observed characterized elicited",
+        "weight": 1.3
+      }
+    ],
+    "relation_signals": [
+      "relation_cue",
+      "multiple_entity_types",
+      "signal_to_requested_entity_type",
+      "run_context_relation"
+    ],
+    "requested_aspects": [
+      "cognitive_interpretation",
+      "component",
+      "paradigm"
+    ],
+    "requested_entity_types": [
+      "CognitiveProcess",
+      "TimeWindow"
+    ],
+    "requires_relation_reasoning": true,
+    "route": "scientific_evidence",
+    "seed_entity_ids": [
+      "ent_59ccc1d5f43b20cc52ba65a5",
+      "ent_e1dcf57e4dfd1c45ef522843"
+    ],
+    "strict_component_context": true,
+    "time_window": null
+  },
+  "query_variants": [
+    {
+      "aspect": null,
+      "source": "original",
+      "text": "P3b context updating and attentional resource allocation mechanisms in two-stimulus auditory oddball tasks",
+      "weight": 1.0
+    },
+    {
+      "aspect": "cognitive_interpretation",
+      "source": "aspect",
+      "text": "P3b P300 target P3 parietal P3 oddball p300-oddball p300 oddball oddball task visual oddball target detection task target versus standard target standard rare target frequent standard auditory oddball target functional significance cognitive process mechanism interpretation reflects indexes associated with cognitive mechanism functional significance information processing attention allocation target detection context updating selective attention attentional inhibition",
+      "weight": 1.4
+    },
+    {
+      "aspect": "component",
+      "source": "aspect",
+      "text": "P3b P300 target P3 parietal P3 oddball p300-oddball p300 oddball oddball task visual oddball target detection task target versus standard target standard rare target frequent standard auditory oddball target ERP component definition typically observed characterized elicited",
+      "weight": 1.3
+    }
+  ],
+  "requested_aspects": [
+    "cognitive_interpretation",
+    "component",
+    "paradigm"
+  ],
+  "reranker_version": "qwen3-rerank",
+  "retrieval_trace": {
+    "aspect_first_full_coverage_count": 2,
+    "candidate_count": 32,
+    "channel_hits": {
+      "dense": 4,
+      "fts": 4
+    },
+    "condition_passage_coverage_count": 0,
+    "condition_source_coverage_count": 0,
+    "degraded_components": [],
+    "directness_applied_count": 5,
+    "directness_boosted_count": 2,
+    "directness_penalized_count": 3,
+    "directness_penalty_rule_count": 3,
+    "directness_policy_version": "generic-eeg-directness-v7",
+    "final_result_count": 5,
+    "graph_gate": {
+      "candidate_count": 12,
+      "covered_aspects": [
+        "cognitive_interpretation",
+        "component",
+        "paradigm"
+      ],
+      "hybrid_evidence_insufficient": false,
+      "low_relevance": false,
+      "missing_critical_aspects": [],
+      "multi_channel_candidate_count": 10,
+      "reasons": [
+        "strategy_fast_no_graphrag",
+        "relation_query"
+      ],
+      "relation_query": true,
+      "should_run": false,
+      "simple_fast_path": false,
+      "supported_candidate_count": 12,
+      "top_rrf_score": 0.16607440710382515
+    },
+    "max_passages_per_source": 3,
+    "missing_aspects": [],
+    "off_target_final_count": 0,
+    "raw_selected_aspect_coverage": {
+      "cognitive_interpretation": 1.0,
+      "component": 1.0,
+      "paradigm": 1.0
+    },
+    "rerank_balanced_pool_count": 20,
+    "rerank_input_count": 32,
+    "rerank_pool_trace": {
+      "context_aspects": [
+        "component",
+        "paradigm"
+      ],
+      "pool_size": 20,
+      "primary_aspects": [
+        "cognitive_interpretation"
+      ],
+      "reason_counts": {
+        "context_aspect:component": 3,
+        "primary_aspect:cognitive_interpretation": 8,
+        "query_target:P3b": 1,
+        "rrf_fill": 4,
+        "variant:original": 4
+      },
+      "soft_source_cap": 4,
+      "unique_sources": 12
+    },
+    "rerank_requested_pool_size": 20,
+    "reranked_count": 16,
+    "reranked_pool_count": 16,
+    "target_aligned_final_count": 5,
+    "target_aligned_pool_count": 6,
+    "target_alignment_missing_aspects": [],
+    "unique_source_count": 2,
+    "unique_source_target": 1,
+    "weak_aspects": []
+  },
+  "route": "scientific_evidence",
+  "shadow_metrics": {},
+  "status": "partial",
+  "timings": {
+    "fast_candidate_limit": 32.0,
+    "fusion_seconds": 2.4202865999541245,
+    "graph_gate_hybrid_insufficient": 0.0,
+    "graph_gate_low_relevance": 0.0,
+    "graph_gate_missing_aspect_count": 0.0,
+    "graph_gate_relation_query": 1.0,
+    "graph_gate_simple_fast_path": 0.0,
+    "graph_gate_top_rrf_score": 0.16607440710382515,
+    "graph_seconds": 0.0,
+    "graph_seed_lookup_seconds": 0.0,
+    "graph_skipped": 1.0,
+    "graph_strategy_fast": 1.0,
+    "graph_strategy_forced": 0.0,
+    "graph_timed_out": 0.0,
+    "graph_timeout_budget_seconds": 10.0,
+    "post_prune_candidate_count": 32.0,
+    "postprocess_seconds": 0.008552799990866333,
+    "query_analysis_seconds": 0.006511299987323582,
+    "query_variant_count": 3.0,
+    "raw_fused_candidate_count": 43.0,
+    "recall_seconds": 1.5403194000246003,
+    "rerank_seconds": 1.776150299992878,
+    "retrieval_total_seconds": 3.9889929999480955,
+    "total_seconds": 5.788371400034521
+  },
+  "warnings": [
+    "PAGE_LOCATION_UNAVAILABLE"
+  ]
+}

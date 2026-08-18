@@ -1,0 +1,179 @@
+{
+  "aspect_coverage": {
+    "direct_support": 1.0,
+    "measurement": 1.0
+  },
+  "assertions": [],
+  "citations": [
+    {
+      "canonical_url": "https://www.cell.com/trends/cognitive-sciences/abstract/S1364-6613(14)00107-7",
+      "citation_id": "cit_82f6a1eafaeb94073f6132e7",
+      "complete": true,
+      "doi": "10.1016/j.tics.2014.04.012",
+      "locator": "doi:10.1016/j.tics.2014.04.012",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_4596f777512f5bc602cf49aac0beea7f",
+      "section_title": "Frontal midline theta and the realization of the need for control",
+      "source_id": "src_zot_4cb71046b6bfc803f15274a0e898",
+      "title": "Frontal theta as a mechanism for cognitive control",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "https://onlinelibrary.wiley.com/doi/abs/10.1046/j.1460-9568.2002.01975.x",
+      "citation_id": "cit_6d9176845b6f90150455c7aa",
+      "complete": true,
+      "doi": "10.1046/j.1460-9568.2002.01975.x",
+      "locator": "doi:10.1046/j.1460-9568.2002.01975.x",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_a1a4a72923c0c63bbc5cd1e9ffa14642",
+      "section_title": "Results",
+      "source_id": "src_zot_2eecfbacfd313edc28bd2ada2943",
+      "title": "Frontal theta activity in humans increases with memory load in a working memory task",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "https://www.sciencedirect.com/science/article/pii/S092842571400014X",
+      "citation_id": "cit_661ab3bb4f9d5d8a13f3d526",
+      "complete": true,
+      "doi": "10.1016/j.jphysparis.2014.04.003",
+      "locator": "doi:10.1016/j.jphysparis.2014.04.003",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_6003de2ef67accc85f78eec006bb16b3",
+      "section_title": "1.2. FMH reflects signals of the need for control",
+      "source_id": "src_zot_ac112f72f2c1f2298e7a04669eb8",
+      "title": "Frontal midline theta reflects anxiety and cognitive control: Meta-analytic evidence",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": null,
+      "citation_id": "cit_0b23afae698a8a1b6f9c2505",
+      "complete": true,
+      "doi": "10.1007/978-3-642-39454-6_30",
+      "locator": "doi:10.1007/978-3-642-39454-6_30",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_82e2e18ab9323c0d2f559c0681d0189c",
+      "section_title": "Using the EEG Error Potential to Identify Interface Design Flaws",
+      "source_id": "src_zot_77af9cca1f8256a232e5d7d49b0b",
+      "title": "Using the EEG Error Potential to Identify Interface Design Flaws",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    }
+  ],
+  "condition_match": {
+    "conditions": "partial",
+    "details": [
+      "paradigm: literature qualifier unavailable",
+      "conditions: literature qualifier unavailable"
+    ],
+    "electrode_or_roi": "not_assessed",
+    "measurement": "matched",
+    "overall": "partial",
+    "paradigm": "partial",
+    "population": "not_assessed",
+    "time_window": "not_assessed"
+  },
+  "contract_version": "1.1",
+  "degraded_components": [],
+  "evidence_excerpts": [
+    {
+      "citation_id": "cit_82f6a1eafaeb94073f6132e7",
+      "evidence_role": "background",
+      "excerpt": "Correct-related negativity (CRN): a small, obligatory component evoked by motor responses even when these are correct according to the task, and enhanced by response conflict. Error-related negativity (ERN): a massive ERP component evoked by motor commission errors. Although these ERP components (i.e., peaks and troughs in the signal locked to particular external events and averaged across trials) are related to learning and adaptive control, they represent a small fraction of ongoing neural dynamics. (B) Time-frequency plots show richer spectral dynamics of event-related neuroelectrica activity that allow one to study power following particular events without requiring signals to be phase …",
+      "locator": "section Frontal midline theta and the realization of the need for control; passage psg_4596f777512f5bc602cf49aac0beea7f",
+      "passage_id": "psg_4596f777512f5bc602cf49aac0beea7f",
+      "section_title": "Frontal midline theta and the realization of the need for control",
+      "source_id": "src_zot_4cb71046b6bfc803f15274a0e898",
+      "title": "Frontal theta as a mechanism for cognitive control"
+    },
+    {
+      "citation_id": "cit_6d9176845b6f90150455c7aa",
+      "evidence_role": "limitation",
+      "excerpt": "Interestingly, there appears to be a decrease in 7–8.5-Hz theta power over central and posterior brain regions. However, since no distinct peak in the theta band was detected in the power spectra over these regions we did not subject this observation to further analysis. In Fig. 2B and D there is a small indication of two separate regions showing significant theta band increase with load. Due to the relatively poor signal-to-noise ratio we cannot establish if this separation is real. Note that, even though the increase in theta power is observed in a relative low number of gradiometers (8 and 5 for Fig. 2B and D, respectively), this effect is unlikely to be explained by Type 1 errors when e…",
+      "locator": "section Results; passage psg_a1a4a72923c0c63bbc5cd1e9ffa14642",
+      "passage_id": "psg_a1a4a72923c0c63bbc5cd1e9ffa14642",
+      "section_title": "Results",
+      "source_id": "src_zot_2eecfbacfd313edc28bd2ada2943",
+      "title": "Frontal theta activity in humans increases with memory load in a working memory task"
+    },
+    {
+      "citation_id": "cit_661ab3bb4f9d5d8a13f3d526",
+      "evidence_role": "background",
+      "excerpt": "2B and C). It was recently proposed that this family of theta signals reflect canonical phaselocked activities that are used for the temporal organization of distributed neuronal ensembles (Cavanagh et al., 2012b). Neural reactions to conflict, punishment, and error manifest as variations of these obligatory theta band phase dynamics, particularly via power increases (Cohen and Donner, 2013). In the context of this common spectral perspective, we refer to this collection of control-sensitive EEG signals as FMH. While these ERP components are partially dissociable, emphasizing their common dominant FMH processes offers an appropriately broad methodological and theoretical perspective.",
+      "locator": "section 1.2. FMH reflects signals of the need for control; passage psg_6003de2ef67accc85f78eec006bb16b3",
+      "passage_id": "psg_6003de2ef67accc85f78eec006bb16b3",
+      "section_title": "1.2. FMH reflects signals of the need for control",
+      "source_id": "src_zot_ac112f72f2c1f2298e7a04669eb8",
+      "title": "Frontal midline theta reflects anxiety and cognitive control: Meta-analytic evidence"
+    }
+  ],
+  "focus_components": [],
+  "focus_conditions": [
+    "correct_ui",
+    "semantic_error",
+    "attribute_error",
+    "structure_error",
+    "missing_information"
+  ],
+  "focus_frequency_bands": [
+    "theta",
+    "alpha"
+  ],
+  "graph_paths": [],
+  "index_versions": {
+    "assertion_model": "qwen3.7-plus",
+    "corpus": "corpus_v20260731_093831_88a9fb",
+    "embedding": "text-embedding-v4|dim=1024|format=float",
+    "graph": "graph_v20260731_111620_5eb0f4",
+    "reranker": "qwen3-rerank",
+    "schema": "4.0"
+  },
+  "normalized_query": "theta alpha band power ERSP UI error processing cognitive load error type classification",
+  "operation_id": "run_3c466958ed36421e854dff4bbb831ab0:step_90fee45f82b24399977ca76a3fb9b33a:rag_retrieve",
+  "passages": [],
+  "query": "theta alpha band power ERSP UI error processing cognitive load error type classification",
+  "query_tag": "llm-727382325da4",
+  "report_explanation_policy": "bounded_cited_excerpts_and_llm_paraphrase",
+  "retrieval_strategy": "fast",
+  "route": "scientific_evidence",
+  "status": "partial",
+  "timings": {
+    "fast_candidate_limit": 32.0,
+    "fusion_seconds": 2.393757399986498,
+    "graph_gate_hybrid_insufficient": 0.0,
+    "graph_gate_low_relevance": 0.0,
+    "graph_gate_missing_aspect_count": 0.0,
+    "graph_gate_relation_query": 1.0,
+    "graph_gate_simple_fast_path": 0.0,
+    "graph_gate_top_rrf_score": 0.10354534847796457,
+    "graph_seconds": 0.0,
+    "graph_seed_lookup_seconds": 0.0,
+    "graph_skipped": 1.0,
+    "graph_strategy_fast": 1.0,
+    "graph_strategy_forced": 0.0,
+    "graph_timed_out": 0.0,
+    "graph_timeout_budget_seconds": 10.0,
+    "post_prune_candidate_count": 32.0,
+    "postprocess_seconds": 0.0050675999955274165,
+    "query_analysis_seconds": 0.0072169000050053,
+    "query_variant_count": 3.0,
+    "raw_fused_candidate_count": 51.0,
+    "recall_seconds": 1.5824494000407867,
+    "rerank_seconds": 1.2715762999723665,
+    "retrieval_total_seconds": 4.002946500026155,
+    "total_seconds": 5.2961841999785975
+  },
+  "warnings": [
+    "PAGE_LOCATION_UNAVAILABLE"
+  ]
+}

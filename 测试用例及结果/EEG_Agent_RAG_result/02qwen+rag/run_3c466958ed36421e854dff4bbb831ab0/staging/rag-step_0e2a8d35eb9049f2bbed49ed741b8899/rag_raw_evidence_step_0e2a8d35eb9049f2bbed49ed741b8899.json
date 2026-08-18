@@ -1,0 +1,1854 @@
+{
+  "aspect_coverage": {
+    "direct_support": 1.0
+  },
+  "assertions": [
+    {
+      "assertion_id": "ast_1fc8efd77d3763f318ed20c25174344f",
+      "bindings": [
+        {
+          "assertion_id": "ast_1fc8efd77d3763f318ed20c25174344f",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_2145b9062b1968dc451c7d75",
+          "mention_end": 423,
+          "mention_start": 419,
+          "mention_text": "N400",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_1fc8efd77d3763f318ed20c25174344f",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 411,
+          "mention_start": 402,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "decreased",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_2145b9062b1968dc451c7d75",
+        "ent_cda1536b9bf06b0c11653aa3"
+      ],
+      "erp_component_or_band": "N400",
+      "evidence_char_end": 546,
+      "evidence_char_start": 380,
+      "evidence_text": "In the first view the amplitude of the N400 is reduced when the stimulus’ representation was (partially) pre-activated by prior stimuli, facilitating semantic access.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "amplitude",
+      "modality": "ERP",
+      "negated": false,
+      "object": "amplitude",
+      "paradigm": null,
+      "passage_id": "psg_1295dd4760542e137d4e645f742e6a43",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_18b7ef1e06c6022efeea3117d0f9",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "N400",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_699fe1b414e72ea54a6b3998b2a6c7da",
+      "bindings": [
+        {
+          "assertion_id": "ast_699fe1b414e72ea54a6b3998b2a6c7da",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_2145b9062b1968dc451c7d75",
+          "mention_end": 1397,
+          "mention_start": 1393,
+          "mention_text": "N400",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_699fe1b414e72ea54a6b3998b2a6c7da",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_b5122f176fdc545c4eb83c90",
+          "mention_end": 1475,
+          "mention_start": 1465,
+          "mention_text": "600-900 ms",
+          "role": "time_window"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_2145b9062b1968dc451c7d75",
+        "ent_b5122f176fdc545c4eb83c90"
+      ],
+      "erp_component_or_band": "N400",
+      "evidence_char_end": 1482,
+      "evidence_char_start": 1318,
+      "evidence_text": "In sentence congruence paradigms, it does not occur as consistently as the N400, with various studies not finding a positivity in this late range (600-900 ms) [51].",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": null,
+      "modality": "ERP",
+      "negated": true,
+      "object": "600-900 ms",
+      "paradigm": null,
+      "passage_id": "psg_1295dd4760542e137d4e645f742e6a43",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "occurs_within",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_18b7ef1e06c6022efeea3117d0f9",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "N400",
+      "supplement_reason": null,
+      "time_window": "600-900 ms",
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_dca9b35d9daabddc30e8677104e82dbe",
+      "bindings": [
+        {
+          "assertion_id": "ast_dca9b35d9daabddc30e8677104e82dbe",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_2145b9062b1968dc451c7d75",
+          "mention_end": 931,
+          "mention_start": 927,
+          "mention_text": "N400",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_dca9b35d9daabddc30e8677104e82dbe",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1000,
+          "mention_start": 999,
+          "mention_text": "O",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_dca9b35d9daabddc30e8677104e82dbe",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1003,
+          "mention_start": 1002,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_dca9b35d9daabddc30e8677104e82dbe",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1018,
+          "mention_start": 1017,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_dca9b35d9daabddc30e8677104e82dbe",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1022,
+          "mention_start": 1021,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_dca9b35d9daabddc30e8677104e82dbe",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1024,
+          "mention_start": 1023,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_dca9b35d9daabddc30e8677104e82dbe",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1066,
+          "mention_start": 1065,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_dca9b35d9daabddc30e8677104e82dbe",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1097,
+          "mention_start": 1096,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_dca9b35d9daabddc30e8677104e82dbe",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1111,
+          "mention_start": 1110,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_dca9b35d9daabddc30e8677104e82dbe",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1115,
+          "mention_start": 1114,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_dca9b35d9daabddc30e8677104e82dbe",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1121,
+          "mention_start": 1120,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_dca9b35d9daabddc30e8677104e82dbe",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1124,
+          "mention_start": 1123,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_dca9b35d9daabddc30e8677104e82dbe",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1185,
+          "mention_start": 1184,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_dca9b35d9daabddc30e8677104e82dbe",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1188,
+          "mention_start": 1187,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_dca9b35d9daabddc30e8677104e82dbe",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 919,
+          "mention_start": 918,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_dca9b35d9daabddc30e8677104e82dbe",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 942,
+          "mention_start": 941,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_dca9b35d9daabddc30e8677104e82dbe",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 948,
+          "mention_start": 947,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_dca9b35d9daabddc30e8677104e82dbe",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 966,
+          "mention_start": 965,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_dca9b35d9daabddc30e8677104e82dbe",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 969,
+          "mention_start": 968,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_dca9b35d9daabddc30e8677104e82dbe",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 970,
+          "mention_start": 969,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_dca9b35d9daabddc30e8677104e82dbe",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 980,
+          "mention_start": 979,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_dca9b35d9daabddc30e8677104e82dbe",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 983,
+          "mention_start": 982,
+          "mention_text": "o",
+          "role": "electrode_or_roi"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "O",
+      "entity_ids": [
+        "ent_2145b9062b1968dc451c7d75",
+        "ent_d5fc9cc2b4388376ec64f1bf"
+      ],
+      "erp_component_or_band": "N400",
+      "evidence_char_end": 1198,
+      "evidence_char_start": 910,
+      "evidence_text": "Furthermore, the N400 appears to be modulated by neighborhood size (Holcomb, Grainger, & O’Rourke, 2002), morphological family size (Pylkkänen, Feintuch, Hopkins, & Marantz, 2004), and concreteness (Kounios & Holcomb, 1994; Paller, Kutas, Shimamura, & Squire, 1988; West & Holcomb, 2000).",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": true,
+      "limitations": null,
+      "measurement": null,
+      "modality": "ERP",
+      "negated": false,
+      "object": "O",
+      "paradigm": null,
+      "passage_id": "psg_2be7ca5617ef114053761d0d563618df",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "localized_to",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_3d3f825a136bfa8ac380315e880e",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "N400",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_f36a6b0d17c6b17c227bab9ed2b07139",
+      "bindings": [
+        {
+          "assertion_id": "ast_f36a6b0d17c6b17c227bab9ed2b07139",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_2145b9062b1968dc451c7d75",
+          "mention_end": 1745,
+          "mention_start": 1741,
+          "mention_text": "N400",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_f36a6b0d17c6b17c227bab9ed2b07139",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_7ffa3d6af74ede6dfd7a0aa1",
+          "mention_end": 1833,
+          "mention_start": 1819,
+          "mention_text": "working memory",
+          "role": "cognitive_process"
+        },
+        {
+          "assertion_id": "ast_f36a6b0d17c6b17c227bab9ed2b07139",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1756,
+          "mention_start": 1755,
+          "mention_text": "o",
+          "role": "cognitive_process"
+        },
+        {
+          "assertion_id": "ast_f36a6b0d17c6b17c227bab9ed2b07139",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1769,
+          "mention_start": 1768,
+          "mention_text": "o",
+          "role": "cognitive_process"
+        },
+        {
+          "assertion_id": "ast_f36a6b0d17c6b17c227bab9ed2b07139",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1773,
+          "mention_start": 1772,
+          "mention_text": "o",
+          "role": "cognitive_process"
+        },
+        {
+          "assertion_id": "ast_f36a6b0d17c6b17c227bab9ed2b07139",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1778,
+          "mention_start": 1777,
+          "mention_text": "o",
+          "role": "cognitive_process"
+        },
+        {
+          "assertion_id": "ast_f36a6b0d17c6b17c227bab9ed2b07139",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1798,
+          "mention_start": 1797,
+          "mention_text": "o",
+          "role": "cognitive_process"
+        },
+        {
+          "assertion_id": "ast_f36a6b0d17c6b17c227bab9ed2b07139",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1807,
+          "mention_start": 1806,
+          "mention_text": "o",
+          "role": "cognitive_process"
+        },
+        {
+          "assertion_id": "ast_f36a6b0d17c6b17c227bab9ed2b07139",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1821,
+          "mention_start": 1820,
+          "mention_text": "o",
+          "role": "cognitive_process"
+        },
+        {
+          "assertion_id": "ast_f36a6b0d17c6b17c227bab9ed2b07139",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1831,
+          "mention_start": 1830,
+          "mention_text": "o",
+          "role": "cognitive_process"
+        },
+        {
+          "assertion_id": "ast_f36a6b0d17c6b17c227bab9ed2b07139",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1835,
+          "mention_start": 1834,
+          "mention_text": "o",
+          "role": "cognitive_process"
+        },
+        {
+          "assertion_id": "ast_f36a6b0d17c6b17c227bab9ed2b07139",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1842,
+          "mention_start": 1841,
+          "mention_text": "o",
+          "role": "cognitive_process"
+        },
+        {
+          "assertion_id": "ast_f36a6b0d17c6b17c227bab9ed2b07139",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1848,
+          "mention_start": 1847,
+          "mention_text": "o",
+          "role": "cognitive_process"
+        },
+        {
+          "assertion_id": "ast_f36a6b0d17c6b17c227bab9ed2b07139",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1880,
+          "mention_start": 1879,
+          "mention_text": "o",
+          "role": "cognitive_process"
+        },
+        {
+          "assertion_id": "ast_f36a6b0d17c6b17c227bab9ed2b07139",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1884,
+          "mention_start": 1883,
+          "mention_text": "o",
+          "role": "cognitive_process"
+        },
+        {
+          "assertion_id": "ast_f36a6b0d17c6b17c227bab9ed2b07139",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1910,
+          "mention_start": 1909,
+          "mention_text": "o",
+          "role": "cognitive_process"
+        },
+        {
+          "assertion_id": "ast_f36a6b0d17c6b17c227bab9ed2b07139",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1924,
+          "mention_start": 1923,
+          "mention_text": "o",
+          "role": "cognitive_process"
+        },
+        {
+          "assertion_id": "ast_f36a6b0d17c6b17c227bab9ed2b07139",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_d5fc9cc2b4388376ec64f1bf",
+          "mention_end": 1931,
+          "mention_start": 1930,
+          "mention_text": "o",
+          "role": "cognitive_process"
+        }
+      ],
+      "claim_context": "background",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_2145b9062b1968dc451c7d75",
+        "ent_7ffa3d6af74ede6dfd7a0aa1",
+        "ent_d5fc9cc2b4388376ec64f1bf"
+      ],
+      "erp_component_or_band": "N400",
+      "evidence_char_end": 2018,
+      "evidence_char_start": 1741,
+      "evidence_text": "N400-like responses are also known to reflect grammar processing or syntactic working memory operations (Bornkessel & Schlesewsky, 2006; Coulson, King, & Kutas, 1998; Kotz, Frisch, von Cramon, & Friederici, 2003; Münte, Heinze, & Mangun, 1993; Münte, Heinze, & Prevedel, 1990).",
+      "evidence_type": "literature",
+      "extraction_backend": "eeg-evidence-extractor",
+      "extraction_confidence": 0.95,
+      "extraction_method": "local_model",
+      "extraction_model": "eeg-evidence-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": null,
+      "modality": "ERP",
+      "negated": false,
+      "object": "working memory",
+      "paradigm": null,
+      "passage_id": "psg_2be7ca5617ef114053761d0d563618df",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": "assertion-v5",
+      "rule_version": null,
+      "source_id": "src_zot_3d3f825a136bfa8ac380315e880e",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "N400",
+      "supplement_reason": "missing_associated_with,missing_observed_over",
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_0c5f891c6d77cba811f220e6f2621b0a",
+      "bindings": [
+        {
+          "assertion_id": "ast_0c5f891c6d77cba811f220e6f2621b0a",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_2145b9062b1968dc451c7d75",
+          "mention_end": 261,
+          "mention_start": 257,
+          "mention_text": "N400",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_0c5f891c6d77cba811f220e6f2621b0a",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_9ba61e7f6f5a400a35301da5",
+          "mention_end": 292,
+          "mention_start": 283,
+          "mention_text": "posterior",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_0c5f891c6d77cba811f220e6f2621b0a",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_c4160131fbbe1cd4fb266efe",
+          "mention_end": 292,
+          "mention_start": 283,
+          "mention_text": "posterior",
+          "role": "electrode_or_roi"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "posterior",
+      "entity_ids": [
+        "ent_2145b9062b1968dc451c7d75",
+        "ent_9ba61e7f6f5a400a35301da5",
+        "ent_c4160131fbbe1cd4fb266efe"
+      ],
+      "erp_component_or_band": "N400",
+      "evidence_char_end": 406,
+      "evidence_char_start": 115,
+      "evidence_text": "Interestingly, some of these take the form of the kind of response Kutas and Hillyard originally expected for semantic anomalies: later (post-N400) positivities with a posterior scalp distribution, elicited by stimuli that are unexpected and/or difficult to process along various dimensions.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": true,
+      "limitations": null,
+      "measurement": null,
+      "modality": "ERP",
+      "negated": false,
+      "object": "posterior",
+      "paradigm": null,
+      "passage_id": "psg_ecaa8303ab906c917940412698bdef97",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_over",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "N400",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_bd7d2033954c290e7e96eed527a63f93",
+      "bindings": [
+        {
+          "assertion_id": "ast_bd7d2033954c290e7e96eed527a63f93",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_0fef7c4ab6e306008ad35a24",
+          "mention_end": 2016,
+          "mention_start": 2012,
+          "mention_text": "P600",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_bd7d2033954c290e7e96eed527a63f93",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_0fef7c4ab6e306008ad35a24",
+          "mention_end": 2256,
+          "mention_start": 2252,
+          "mention_text": "P600",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_bd7d2033954c290e7e96eed527a63f93",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_cb9ed68be827c8c6d1cf370c",
+          "mention_end": 1953,
+          "mention_start": 1947,
+          "mention_text": "600 ms",
+          "role": "time_window"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_0fef7c4ab6e306008ad35a24",
+        "ent_cb9ed68be827c8c6d1cf370c"
+      ],
+      "erp_component_or_band": "P600",
+      "evidence_char_end": 2422,
+      "evidence_char_start": 1883,
+      "evidence_text": "The observed positivity was sustained but had a midpoint around 600 ms, a characteristic that led the component to be termed the P600.<sup>1</sup> A similar response was also seen in the Osterhout and Holcomb study to the overtly ungrammatical sentences, such as at was in “The broker hoped to sell the stock was sent to jail.” As will be described in more detail, the P600 has come to be well characterized as part of the response to syntactic violations and dispreferred syntactic structures of a variety of types, in multiple languages.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": null,
+      "modality": "ERP",
+      "negated": false,
+      "object": "600 ms",
+      "paradigm": null,
+      "passage_id": "psg_ecaa8303ab906c917940412698bdef97",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "occurs_within",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P600",
+      "supplement_reason": null,
+      "time_window": "600 ms",
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_c47290e35544f71a2c53ff91c8f4e686",
+      "bindings": [
+        {
+          "assertion_id": "ast_c47290e35544f71a2c53ff91c8f4e686",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_2145b9062b1968dc451c7d75",
+          "mention_end": 631,
+          "mention_start": 627,
+          "mention_text": "N400",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_c47290e35544f71a2c53ff91c8f4e686",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_9ba61e7f6f5a400a35301da5",
+          "mention_end": 752,
+          "mention_start": 743,
+          "mention_text": "posterior",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_c47290e35544f71a2c53ff91c8f4e686",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_c4160131fbbe1cd4fb266efe",
+          "mention_end": 752,
+          "mention_start": 743,
+          "mention_text": "posterior",
+          "role": "brain_region"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "posterior",
+      "entity_ids": [
+        "ent_2145b9062b1968dc451c7d75",
+        "ent_9ba61e7f6f5a400a35301da5",
+        "ent_c4160131fbbe1cd4fb266efe"
+      ],
+      "erp_component_or_band": "N400",
+      "evidence_char_end": 798,
+      "evidence_char_start": 605,
+      "evidence_text": "They observed a small N400 difference (larger for the violations than for appropriately marked words like <sub>g</sub>rows), as well as a posterior positivity to the morphosyntactic violations.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": null,
+      "modality": "ERP",
+      "negated": false,
+      "object": "posterior",
+      "paradigm": null,
+      "passage_id": "psg_ecaa8303ab906c917940412698bdef97",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "localized_to",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "N400",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_cfdfe91655d3ecaf34bb2261540b90c0",
+      "bindings": [
+        {
+          "assertion_id": "ast_cfdfe91655d3ecaf34bb2261540b90c0",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_0fef7c4ab6e306008ad35a24",
+          "mention_end": 2016,
+          "mention_start": 2012,
+          "mention_text": "P600",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_cfdfe91655d3ecaf34bb2261540b90c0",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_0fef7c4ab6e306008ad35a24",
+          "mention_end": 2256,
+          "mention_start": 2252,
+          "mention_text": "P600",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_cfdfe91655d3ecaf34bb2261540b90c0",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_0fef7c4ab6e306008ad35a24",
+          "mention_end": 2500,
+          "mention_start": 2496,
+          "mention_text": "P600",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_cfdfe91655d3ecaf34bb2261540b90c0",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_0fef7c4ab6e306008ad35a24",
+          "mention_end": 2697,
+          "mention_start": 2693,
+          "mention_text": "P600",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_cfdfe91655d3ecaf34bb2261540b90c0",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_17033f666e9a09f390cb58ad",
+          "mention_end": 2589,
+          "mention_start": 2570,
+          "mention_text": "semantic processing",
+          "role": "cognitive_process"
+        },
+        {
+          "assertion_id": "ast_cfdfe91655d3ecaf34bb2261540b90c0",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_2145b9062b1968dc451c7d75",
+          "mention_end": 2491,
+          "mention_start": 2487,
+          "mention_text": "N400",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_cfdfe91655d3ecaf34bb2261540b90c0",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_2145b9062b1968dc451c7d75",
+          "mention_end": 2628,
+          "mention_start": 2624,
+          "mention_text": "N400",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_cfdfe91655d3ecaf34bb2261540b90c0",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_2145b9062b1968dc451c7d75",
+          "mention_end": 2765,
+          "mention_start": 2761,
+          "mention_text": "N400",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_cfdfe91655d3ecaf34bb2261540b90c0",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_cb9ed68be827c8c6d1cf370c",
+          "mention_end": 1953,
+          "mention_start": 1947,
+          "mention_text": "600 ms",
+          "role": "time_window"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_0fef7c4ab6e306008ad35a24",
+        "ent_17033f666e9a09f390cb58ad",
+        "ent_2145b9062b1968dc451c7d75",
+        "ent_cb9ed68be827c8c6d1cf370c"
+      ],
+      "erp_component_or_band": "N400",
+      "evidence_char_end": 2895,
+      "evidence_char_start": 1883,
+      "evidence_text": "The observed positivity was sustained but had a midpoint around 600 ms, a characteristic that led the component to be termed the P600.<sup>1</sup> A similar response was also seen in the Osterhout and Holcomb study to the overtly ungrammatical sentences, such as at was in “The broker hoped to sell the stock was sent to jail.” As will be described in more detail, the P600 has come to be well characterized as part of the response to syntactic violations and dispreferred syntactic structures of a variety of types, in multiple languages.\n\nBased on these kinds of findings, initial views understood the N400 and P600 as responses that indexed different language subprocesses, such that semantic processing difficulties yield effects on the N400, whereas syntactic processing difficulties yield effects on the P600 (although syntactic violations, less consistently, also elicit N400-like effects and semantic violations sometimes elicit late positivities, usually labeled as late positive complex [LPC] effects).",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": null,
+      "modality": "ERP",
+      "negated": false,
+      "object": "600 ms",
+      "paradigm": null,
+      "passage_id": "psg_ecaa8303ab906c917940412698bdef97",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "occurs_within",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "N400",
+      "supplement_reason": null,
+      "time_window": "600 ms",
+      "validation_status": "accepted",
+      "validation_warnings": []
+    }
+  ],
+  "citations": [
+    {
+      "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7934419/",
+      "citation_id": "cit_9bd8f0fa919c50dfa53f8a91",
+      "complete": true,
+      "doi": "10.1111/psyp.13351",
+      "locator": "doi:10.1111/psyp.13351",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_ecaa8303ab906c917940412698bdef97",
+      "section_title": "2 | POSITIVITIES IN LANGUAGE",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "title": "The P3b and P600(s): Positive contributions to language comprehension",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "http://arxiv.org/abs/1908.10773",
+      "citation_id": "cit_b35edee4712ec77405fe350b",
+      "complete": true,
+      "doi": "10.48550/arXiv.1908.10773",
+      "locator": "doi:10.48550/arXiv.1908.10773",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_1295dd4760542e137d4e645f742e6a43",
+      "section_title": "The N400 for Brain Computer Interfacing",
+      "source_id": "src_zot_18b7ef1e06c6022efeea3117d0f9",
+      "title": "The N400 for Brain Computer Interfacing: complexities and opportunities",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "https://www.sciencedirect.com/science/article/pii/S0093934X08001673",
+      "citation_id": "cit_81c7318553f33b2dad56ea43",
+      "complete": true,
+      "doi": "10.1016/j.bandl.2008.12.001",
+      "locator": "doi:10.1016/j.bandl.2008.12.001",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_2be7ca5617ef114053761d0d563618df",
+      "section_title": "2. Late seriality",
+      "source_id": "src_zot_3d3f825a136bfa8ac380315e880e",
+      "title": "Understanding in an instant: Neurophysiological evidence for mechanistic language circuits in the brain",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    }
+  ],
+  "condition_match": {
+    "conditions": "partial",
+    "details": [
+      "paradigm: literature qualifier unavailable",
+      "conditions: literature qualifier unavailable"
+    ],
+    "electrode_or_roi": "not_assessed",
+    "measurement": "not_assessed",
+    "overall": "partial",
+    "paradigm": "partial",
+    "population": "not_assessed",
+    "time_window": "not_assessed"
+  },
+  "contract_version": "1.1",
+  "corpus_version": "corpus_v20260731_093831_88a9fb",
+  "degraded_components": [],
+  "embedding_version": "text-embedding-v4|dim=1024|format=float",
+  "entity_matches": [
+    {
+      "canonical_name": "information omission",
+      "confidence": 1.0,
+      "entity_id": "ent_b6898113be1a9b807e551412",
+      "entity_type": "Condition",
+      "matched_text": "information omission",
+      "source": "query"
+    },
+    {
+      "canonical_name": "information omission",
+      "confidence": 1.0,
+      "entity_id": "ent_b6898113be1a9b807e551412",
+      "entity_type": "Condition",
+      "matched_text": "missing information",
+      "source": "query"
+    },
+    {
+      "canonical_name": "N400",
+      "confidence": 1.0,
+      "entity_id": "ent_2145b9062b1968dc451c7d75",
+      "entity_type": "ERPComponent",
+      "matched_text": "N400",
+      "source": "query"
+    },
+    {
+      "canonical_name": "P3b",
+      "confidence": 1.0,
+      "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+      "entity_type": "ERPComponent",
+      "matched_text": "P3b",
+      "source": "query"
+    }
+  ],
+  "framework_info": {
+    "framework": "llamaindex",
+    "framework_version": "0.13.6",
+    "graph_schema_version": "4.0",
+    "property_graph_backend": "SimplePropertyGraphStore",
+    "shadow_mode": false
+  },
+  "graph_paths": [],
+  "graph_version": "graph_v20260731_111620_5eb0f4",
+  "index_versions": {
+    "assertion_model": "qwen3.7-plus",
+    "corpus": "corpus_v20260731_093831_88a9fb",
+    "embedding": "text-embedding-v4|dim=1024|format=float",
+    "graph": "graph_v20260731_111620_5eb0f4",
+    "reranker": "qwen3-rerank",
+    "schema": "4.0"
+  },
+  "normalized_query": "UI error type experiment ERP components P3b LPC N400 semantic attribute structure missing information information omission",
+  "operation_id": "run_3c466958ed36421e854dff4bbb831ab0:step_0e2a8d35eb9049f2bbed49ed741b8899:rag_retrieve",
+  "passages": [
+    {
+      "aspect_hits": [
+        "direct_support"
+      ],
+      "bge_sparse_score": null,
+      "dense_score": 0.593662,
+      "evidence_role": "background",
+      "fts_score": 0.046593236649241546,
+      "fusion_score": 0.06578820991815118,
+      "metadata": {
+        "aspect_coverage": 1.0,
+        "aspect_first_context_aspects": [],
+        "aspect_first_context_coverage": {},
+        "aspect_first_context_hits": [],
+        "aspect_first_critical_aspects": [
+          "direct_support"
+        ],
+        "aspect_first_critical_hits": [
+          "direct_support"
+        ],
+        "aspect_first_effective_aspect_hits": [
+          "direct_support"
+        ],
+        "aspect_first_full_critical_coverage": true,
+        "aspect_first_full_primary_coverage": true,
+        "aspect_first_primary_aspects": [
+          "direct_support"
+        ],
+        "aspect_first_primary_hits": [
+          "direct_support"
+        ],
+        "aspect_first_query_target_match": true,
+        "aspect_first_requested_aspects": [
+          "direct_support"
+        ],
+        "aspect_first_requested_hits": [
+          "direct_support"
+        ],
+        "aspect_first_target_alignment_level": "title",
+        "aspect_hits": [
+          "direct_support"
+        ],
+        "candidate_signal_targets": [
+          "N400",
+          "P600"
+        ],
+        "chunk_count": 2,
+        "chunk_index": 1,
+        "claim_context_hint": "background",
+        "directness_abstract_target_match": true,
+        "directness_adjustment": 0.25,
+        "directness_base_score": 0.4138923444207633,
+        "directness_boosts": [
+          "target_entity_in_title",
+          "query_anchor_match",
+          "requested_aspect_match",
+          "primary_focus_matches_query"
+        ],
+        "directness_condition_coverage": 0.0,
+        "directness_condition_coverage_level": "none",
+        "directness_condition_passage_coverage": 0.0,
+        "directness_condition_source_coverage": 0.0,
+        "directness_context_requested_aspects": [],
+        "directness_critical_aspect_coverage": 1.0,
+        "directness_critical_aspect_hits": [
+          "direct_support"
+        ],
+        "directness_critical_requested_aspects": [
+          "direct_support"
+        ],
+        "directness_effective_aspect_hits": [
+          "direct_support"
+        ],
+        "directness_effective_passage_aspect_hits": [
+          "direct_support"
+        ],
+        "directness_effective_source_aspect_hits": [],
+        "directness_evidence_aspect_hits": [
+          "direct_support"
+        ],
+        "directness_focus_escape": false,
+        "directness_off_target_entities": [
+          "P600"
+        ],
+        "directness_off_target_title_focus": false,
+        "directness_passage_aspect_hits": [
+          "direct_support"
+        ],
+        "directness_passage_target_match": true,
+        "directness_penalties": [],
+        "directness_policy_version": "generic-eeg-directness-v7",
+        "directness_primary_aspect_coverage": 1.0,
+        "directness_primary_aspect_hits": [
+          "direct_support"
+        ],
+        "directness_primary_requested_aspects": [
+          "direct_support"
+        ],
+        "directness_query_anchor_coverage": 0.2,
+        "directness_query_target_match": true,
+        "directness_raw_condition_coverage": 0.0,
+        "directness_raw_condition_passage_coverage": 0.0,
+        "directness_raw_condition_source_coverage": 0.0,
+        "directness_source_aspect_hits": [],
+        "directness_source_focus": [],
+        "directness_source_focus_origins": {},
+        "directness_target_alignment_level": "title",
+        "directness_target_bound_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "condition",
+          "direct_support",
+          "measurement",
+          "paradigm",
+          "single_subject_limitation",
+          "time_window",
+          "topography"
+        ],
+        "directness_target_entities": [
+          "N400",
+          "P3B"
+        ],
+        "directness_title_aspect_hits": [],
+        "directness_title_entities": [
+          "P3B",
+          "P600"
+        ],
+        "directness_title_target_match": true,
+        "evidence_quality_multiplier": 0.5459999999999999,
+        "evidence_role": "background",
+        "merged_block_count": 6,
+        "merged_body_blocks": true,
+        "passage_unit_index": 7,
+        "pre_evidence_quality_score": 0.7580445868512149,
+        "query_signal_target_alignment": "match",
+        "query_signal_target_alignment_version": "explicit-eeg-target-alignment-v1",
+        "query_signal_target_hits": [
+          "N400"
+        ],
+        "query_signal_target_names": [
+          "P3b_LPC",
+          "N400",
+          "N2",
+          "late_occipital",
+          "P3b"
+        ],
+        "query_signal_target_rrf_factor": 1.088,
+        "query_variant_aspect": "direct_support",
+        "query_variant_hit_count": 3,
+        "query_variant_hits": [
+          {
+            "aspect": "direct_support",
+            "rank": 7,
+            "source": "dense",
+            "variant": "N400 P3b P300 target P3 parietal P3 sub03-ui sub03 ui user interface error experiment user interface graphical user interface human-computer interaction HCI visual interface interface design error interface design flaw user expectation violation correct_ui semantic_error attribute_error structure_error missing_information correct ui correct interface normal interface expected interface control interface congruent interface semantic error semantic violation semantic incongruity semantic mismatch semantically incongruent expectancy violation attribute error attribute violation feature mismatch property mismatch interface attribute inconsistency structure error structural error structural violation layout inconsistency interface structure violation interface layout error missing information information omission missing element incomplete information omission error P3b_LPC N2 late_occipital graphical user interface UI HCI visual semantic error semantic incongruity N400 ERP direct empirical result discussion",
+            "variant_index": 1,
+            "weight": 1.45
+          },
+          {
+            "aspect": "component",
+            "rank": 8,
+            "source": "dense",
+            "variant": "N400 P3b P300 target P3 parietal P3 sub03-ui sub03 ui user interface error experiment user interface graphical user interface human-computer interaction HCI visual interface interface design error interface design flaw user expectation violation correct_ui semantic_error attribute_error structure_error missing_information correct ui correct interface normal interface expected interface control interface congruent interface semantic error semantic violation semantic incongruity semantic mismatch semantically incongruent expectancy violation attribute error attribute violation feature mismatch property mismatch interface attribute inconsistency structure error structural error structural violation layout inconsistency interface structure violation interface layout error missing information information omission missing element incomplete information omission error P3b_LPC N2 late_occipital ERP component definition typically observed characterized elicited",
+            "variant_index": 2,
+            "weight": 1.3
+          },
+          {
+            "aspect": null,
+            "rank": 2,
+            "source": "fts",
+            "variant": "UI error type experiment ERP components P3b LPC N400 semantic attribute structure missing information information omission",
+            "variant_index": 0,
+            "weight": 0.65
+          }
+        ],
+        "query_variant_source": "aspect",
+        "query_variant_weight": 1.45,
+        "requested_aspects": [
+          "direct_support"
+        ],
+        "rerank_pool_reasons": [
+          "query_target:N400"
+        ],
+        "retrieval_query": "N400 P3b P300 target P3 parietal P3 sub03-ui sub03 ui user interface error experiment user interface graphical user interface human-computer interaction HCI visual interface interface design error interface design flaw user expectation violation correct_ui semantic_error attribute_error structure_error missing_information correct ui correct interface normal interface expected interface control interface congruent interface semantic error semantic violation semantic incongruity semantic mismatch semantically incongruent expectancy violation attribute error attribute violation feature mismatch property mismatch interface attribute inconsistency structure error structural error structural violation layout inconsistency interface structure violation interface layout error missing information information omission missing element incomplete information omission error P3b_LPC N2 late_occipital graphical user interface UI HCI visual semantic error semantic incongruity N400 ERP direct empirical result discussion",
+        "section_quality_weight": 0.7,
+        "source_block_indices": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "source_title": "The P3b and P600(s): Positive contributions to language comprehension"
+      },
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_ecaa8303ab906c917940412698bdef97",
+      "rerank_score": 0.6638923444207633,
+      "retrieval_sources": [
+        "dense",
+        "fts"
+      ],
+      "section_title": "2 | POSITIVITIES IN LANGUAGE",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "source_location": "section 2 | POSITIVITIES IN LANGUAGE; passage psg_ecaa8303ab906c917940412698bdef97",
+      "sparse_score": 0.046593236649241546,
+      "text": "Following the discovery of the N400, a number of other language-related ERP components and effects were described. Interestingly, some of these take the form of the kind of response Kutas and Hillyard originally expected for semantic anomalies: later (post-N400) positivities with a posterior scalp distribution, elicited by stimuli that are unexpected and/or difficult to process along various dimensions. The first such study was done by Kutas and Hillyard (1983), who presented participants with sentences containing violations of tense or number marking (e.g., As a turtle grows, its shell grow too). They observed a small N400 difference (larger for the violations than for appropriately marked words like <sub>g</sub>rows), as well as a posterior positivity to the morphosyntactic violations.\n\nIn 1992, Osterhout and Holcomb designed an experiment to look at syntactic processing at the level of phrase structure. They showed participants nonambiguous sentences (e.g., The broker hoped to sell the stock) along with initially structurally similar sentences that were syntactically ambiguous (e.g., The broker persuaded to sell the stock was sent to jail). For these second types of sentences, readers prefer to attach the verb (<sub>p</sub>ersuaded) to the main clause (as in “the broker persuaded [someone to do something]”) rather than attaching it to the reduced relative clause (“the broker [who was] persuaded to sell the stock”). When the reader is confronted with the less expected outcome of the ambiguity (i.e., when they get the word to after <sub>p</sub>ersuaded), it was theorized that they would need to reanalyze (Frazier & Rayner, 1982). Osterhout and Holcomb time-locked the ERP to the word to in both sentence types and found that a positive-going component was seen in response to the more unexpected reduced relative sentences; see Figure 1 for an example.\n\nThe observed positivity was sustained but had a midpoint around 600 ms, a characteristic that led the component to be termed the P600.<sup>1</sup> A similar response was also seen in the Osterhout and Holcomb study to the overtly ungrammatical sentences, such as at was in “The broker hoped to sell the stock was sent to jail.” As will be described in more detail, the P600 has come to be well characterized as part of the response to syntactic violations and dispreferred syntactic structures of a variety of types, in multiple languages.\n\nBased on these kinds of findings, initial views understood the N400 and P600 as responses that indexed different language subprocesses, such that semantic processing difficulties yield effects on the N400, whereas syntactic processing difficulties yield effects on the P600 (although syntactic violations, less consistently, also elicit N400-like effects and semantic violations sometimes elicit late positivities, usually labeled as late positive complex [LPC] effects)."
+    },
+    {
+      "aspect_hits": [
+        "direct_support"
+      ],
+      "bge_sparse_score": null,
+      "dense_score": 0.5669941,
+      "evidence_role": "background",
+      "fts_score": 0.055346452580043975,
+      "fusion_score": 0.03695121203007519,
+      "metadata": {
+        "aspect_coverage": 1.0,
+        "aspect_first_context_aspects": [],
+        "aspect_first_context_coverage": {},
+        "aspect_first_context_hits": [],
+        "aspect_first_critical_aspects": [
+          "direct_support"
+        ],
+        "aspect_first_critical_hits": [
+          "direct_support"
+        ],
+        "aspect_first_effective_aspect_hits": [
+          "direct_support"
+        ],
+        "aspect_first_full_critical_coverage": true,
+        "aspect_first_full_primary_coverage": true,
+        "aspect_first_primary_aspects": [
+          "direct_support"
+        ],
+        "aspect_first_primary_hits": [
+          "direct_support"
+        ],
+        "aspect_first_query_target_match": true,
+        "aspect_first_requested_aspects": [
+          "direct_support"
+        ],
+        "aspect_first_requested_hits": [
+          "direct_support"
+        ],
+        "aspect_first_target_alignment_level": "title",
+        "aspect_hits": [
+          "direct_support"
+        ],
+        "candidate_signal_targets": [
+          "N400",
+          "P300",
+          "P3b",
+          "P600"
+        ],
+        "chunk_count": 2,
+        "chunk_index": 1,
+        "claim_context_hint": "background",
+        "directness_abstract_target_match": true,
+        "directness_adjustment": -0.033999999999999975,
+        "directness_base_score": 0.41130603719282804,
+        "directness_boosts": [
+          "target_entity_in_title",
+          "query_anchor_match",
+          "requested_aspect_match"
+        ],
+        "directness_condition_coverage": 0.0,
+        "directness_condition_coverage_level": "none",
+        "directness_condition_passage_coverage": 0.0,
+        "directness_condition_source_coverage": 0.0,
+        "directness_context_requested_aspects": [],
+        "directness_critical_aspect_coverage": 1.0,
+        "directness_critical_aspect_hits": [
+          "direct_support"
+        ],
+        "directness_critical_requested_aspects": [
+          "direct_support"
+        ],
+        "directness_effective_aspect_hits": [
+          "direct_support"
+        ],
+        "directness_effective_passage_aspect_hits": [
+          "direct_support"
+        ],
+        "directness_effective_source_aspect_hits": [],
+        "directness_evidence_aspect_hits": [
+          "direct_support"
+        ],
+        "directness_focus_escape": false,
+        "directness_off_target_entities": [],
+        "directness_off_target_title_focus": false,
+        "directness_passage_aspect_hits": [
+          "direct_support"
+        ],
+        "directness_passage_target_match": true,
+        "directness_penalties": [
+          "unrequested_primary_focus:application"
+        ],
+        "directness_policy_version": "generic-eeg-directness-v7",
+        "directness_primary_aspect_coverage": 1.0,
+        "directness_primary_aspect_hits": [
+          "direct_support"
+        ],
+        "directness_primary_requested_aspects": [
+          "direct_support"
+        ],
+        "directness_query_anchor_coverage": 0.2,
+        "directness_query_target_match": true,
+        "directness_raw_condition_coverage": 0.0,
+        "directness_raw_condition_passage_coverage": 0.0,
+        "directness_raw_condition_source_coverage": 0.0,
+        "directness_source_aspect_hits": [],
+        "directness_source_focus": [
+          "application"
+        ],
+        "directness_source_focus_origins": {
+          "application": [
+            "title",
+            "section",
+            "abstract"
+          ]
+        },
+        "directness_target_alignment_level": "title",
+        "directness_target_bound_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "condition",
+          "direct_support",
+          "measurement",
+          "paradigm",
+          "single_subject_limitation",
+          "time_window",
+          "topography"
+        ],
+        "directness_target_entities": [
+          "N400",
+          "P3B"
+        ],
+        "directness_title_aspect_hits": [],
+        "directness_title_entities": [
+          "N400"
+        ],
+        "directness_title_target_match": true,
+        "evidence_quality_multiplier": 0.5459999999999999,
+        "evidence_role": "background",
+        "merged_block_count": 4,
+        "merged_body_blocks": true,
+        "passage_unit_index": 9,
+        "pre_evidence_quality_score": 0.7533077604264251,
+        "query_signal_target_alignment": "match",
+        "query_signal_target_alignment_version": "explicit-eeg-target-alignment-v1",
+        "query_signal_target_hits": [
+          "P3b_LPC",
+          "N400",
+          "P3b"
+        ],
+        "query_signal_target_names": [
+          "P3b_LPC",
+          "N400",
+          "N2",
+          "late_occipital",
+          "P3b"
+        ],
+        "query_signal_target_rrf_factor": 1.104,
+        "query_variant_aspect": "direct_support",
+        "query_variant_hit_count": 2,
+        "query_variant_hits": [
+          {
+            "aspect": "direct_support",
+            "rank": 16,
+            "source": "dense",
+            "variant": "N400 P3b P300 target P3 parietal P3 sub03-ui sub03 ui user interface error experiment user interface graphical user interface human-computer interaction HCI visual interface interface design error interface design flaw user expectation violation correct_ui semantic_error attribute_error structure_error missing_information correct ui correct interface normal interface expected interface control interface congruent interface semantic error semantic violation semantic incongruity semantic mismatch semantically incongruent expectancy violation attribute error attribute violation feature mismatch property mismatch interface attribute inconsistency structure error structural error structural violation layout inconsistency interface structure violation interface layout error missing information information omission missing element incomplete information omission error P3b_LPC N2 late_occipital graphical user interface UI HCI visual semantic error semantic incongruity N400 ERP direct empirical result discussion",
+            "variant_index": 1,
+            "weight": 1.45
+          },
+          {
+            "aspect": null,
+            "rank": 10,
+            "source": "fts",
+            "variant": "UI error type experiment ERP components P3b LPC N400 semantic attribute structure missing information information omission",
+            "variant_index": 0,
+            "weight": 0.65
+          }
+        ],
+        "query_variant_source": "aspect",
+        "query_variant_weight": 1.45,
+        "requested_aspects": [
+          "direct_support"
+        ],
+        "rerank_pool_reasons": [
+          "variant:original"
+        ],
+        "retrieval_query": "N400 P3b P300 target P3 parietal P3 sub03-ui sub03 ui user interface error experiment user interface graphical user interface human-computer interaction HCI visual interface interface design error interface design flaw user expectation violation correct_ui semantic_error attribute_error structure_error missing_information correct ui correct interface normal interface expected interface control interface congruent interface semantic error semantic violation semantic incongruity semantic mismatch semantically incongruent expectancy violation attribute error attribute violation feature mismatch property mismatch interface attribute inconsistency structure error structural error structural violation layout inconsistency interface structure violation interface layout error missing information information omission missing element incomplete information omission error P3b_LPC N2 late_occipital graphical user interface UI HCI visual semantic error semantic incongruity N400 ERP direct empirical result discussion",
+        "section_quality_weight": 0.7,
+        "source_block_indices": [
+          24,
+          25,
+          26,
+          27
+        ],
+        "source_title": "The N400 for Brain Computer Interfacing: complexities and opportunities"
+      },
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_1295dd4760542e137d4e645f742e6a43",
+      "rerank_score": 0.37730603719282807,
+      "retrieval_sources": [
+        "dense",
+        "fts"
+      ],
+      "section_title": "The N400 for Brain Computer Interfacing",
+      "source_id": "src_zot_18b7ef1e06c6022efeea3117d0f9",
+      "source_location": "section The N400 for Brain Computer Interfacing; passage psg_1295dd4760542e137d4e645f742e6a43",
+      "sparse_score": 0.055346452580043975,
+      "text": "The functional explanation of the N400 is still a matter of debate. To summarise the main views, the N400 has been suggested to reflect brain activity from the activation of (the representation of) the stimulus in long term memory, to reflect activity of the integration of the stimulus in the active mental context, or, to reflect a combination of such processes [7, 34, 47–49]. In the first view the amplitude of the N400 is reduced when the stimulus’ representation was (partially) pre-activated by prior stimuli, facilitating semantic access. In the integration account the N400 amplitude reflects the dificulty with which the stimulus can be incorporated into the previously accrued context. There have also been attempts at building a computational model of the N400: a recent paper models the N400 as reflecting the degree of change in probabilities in an update of the mental model in response to the presentation of a given stimulus. This computational model subsequently exhibits a considerable number of the N400 efects outlined above\n\n[50].\n\nIn addition to the N400, language manipulations sometimes elicit a later positive ERP: the late positive component or complex (LPC), or P600 [51–54]. It can co-occur with the N400 [51], or be elicited independently, e.g., in response to syntactic violations [52]. In sentence congruence paradigms, it does not occur as consistently as the N400, with various studies not finding a positivity in this late range (600-900 ms) [51]. Some studies attempt to interpret this late response as a late P300 (P3b) [55]. In fact, it is unclear whether these late efects represent a single brain response, or multiple functionally dissociable responses [53]. Furthermore, in a study by Kos et al. [54] only about half the participants (n = 72) exhibited a LPC, while others showed an extended negativity of the N400. This may cause the efect to be averaged out in grand average ERPs, while there may yet be a signal present for individual subjects.\n\nIn summary, the N400 is a complex response that has been shown sensitive to many parameters of the user or user’s mental context, ranging from general-world-knowledge and subject age, to stimulus properties (such as word frequency, orthographic or phonological neighbourhood size and concreteness), from long range document-context efects, to short range sentence congruency efects and direct prime-probe relations or repetition efects. These multiple levels of interaction make the N400 response both potentially attractive for many possible BCI applications, and particularly challenging for these possible applications to control for all the other possible interactions."
+    },
+    {
+      "aspect_hits": [],
+      "bge_sparse_score": null,
+      "dense_score": 0.5750559,
+      "evidence_role": "background",
+      "fts_score": null,
+      "fusion_score": 0.04159506077561258,
+      "metadata": {
+        "aspect_coverage": 0.0,
+        "aspect_first_context_aspects": [],
+        "aspect_first_context_coverage": {},
+        "aspect_first_context_hits": [],
+        "aspect_first_critical_aspects": [
+          "direct_support"
+        ],
+        "aspect_first_critical_hits": [],
+        "aspect_first_effective_aspect_hits": [],
+        "aspect_first_full_critical_coverage": false,
+        "aspect_first_full_primary_coverage": false,
+        "aspect_first_primary_aspects": [
+          "direct_support"
+        ],
+        "aspect_first_primary_hits": [],
+        "aspect_first_query_target_match": true,
+        "aspect_first_requested_aspects": [
+          "direct_support"
+        ],
+        "aspect_first_requested_hits": [],
+        "aspect_first_target_alignment_level": "abstract",
+        "aspect_hits": [],
+        "candidate_signal_targets": [
+          "N350",
+          "N400",
+          "P600"
+        ],
+        "chunk_count": 2,
+        "chunk_index": 1,
+        "claim_context_hint": "background",
+        "directness_abstract_target_match": true,
+        "directness_adjustment": -0.174,
+        "directness_base_score": 0.38580954332369327,
+        "directness_boosts": [
+          "target_entity_in_abstract",
+          "query_anchor_match"
+        ],
+        "directness_condition_coverage": 0.0,
+        "directness_condition_coverage_level": "none",
+        "directness_condition_passage_coverage": 0.0,
+        "directness_condition_source_coverage": 0.0,
+        "directness_context_requested_aspects": [],
+        "directness_critical_aspect_coverage": 0.0,
+        "directness_critical_aspect_hits": [],
+        "directness_critical_requested_aspects": [
+          "direct_support"
+        ],
+        "directness_effective_aspect_hits": [],
+        "directness_effective_passage_aspect_hits": [],
+        "directness_effective_source_aspect_hits": [],
+        "directness_evidence_aspect_hits": [],
+        "directness_focus_escape": false,
+        "directness_off_target_entities": [],
+        "directness_off_target_title_focus": false,
+        "directness_passage_aspect_hits": [],
+        "directness_passage_target_match": true,
+        "directness_penalties": [
+          "missing_requested_aspect:direct_support"
+        ],
+        "directness_policy_version": "generic-eeg-directness-v7",
+        "directness_primary_aspect_coverage": 0.0,
+        "directness_primary_aspect_hits": [],
+        "directness_primary_requested_aspects": [
+          "direct_support"
+        ],
+        "directness_query_anchor_coverage": 0.2,
+        "directness_query_target_match": true,
+        "directness_raw_condition_coverage": 0.0,
+        "directness_raw_condition_passage_coverage": 0.0,
+        "directness_raw_condition_source_coverage": 0.0,
+        "directness_source_aspect_hits": [],
+        "directness_source_focus": [],
+        "directness_source_focus_origins": {},
+        "directness_target_alignment_level": "abstract",
+        "directness_target_bound_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "condition",
+          "direct_support",
+          "measurement",
+          "paradigm",
+          "single_subject_limitation",
+          "time_window",
+          "topography"
+        ],
+        "directness_target_entities": [
+          "N400",
+          "P3B"
+        ],
+        "directness_title_aspect_hits": [],
+        "directness_title_entities": [],
+        "directness_title_target_match": false,
+        "evidence_quality_multiplier": 0.5459999999999999,
+        "evidence_role": "background",
+        "merged_block_count": 7,
+        "merged_body_blocks": true,
+        "passage_unit_index": 8,
+        "pre_evidence_quality_score": 0.7066108852082296,
+        "query_signal_target_alignment": "match",
+        "query_signal_target_alignment_version": "explicit-eeg-target-alignment-v1",
+        "query_signal_target_hits": [
+          "N400"
+        ],
+        "query_signal_target_names": [
+          "P3b_LPC",
+          "N400",
+          "N2",
+          "late_occipital",
+          "P3b"
+        ],
+        "query_signal_target_rrf_factor": 1.088,
+        "query_variant_aspect": "direct_support",
+        "query_variant_hit_count": 2,
+        "query_variant_hits": [
+          {
+            "aspect": "direct_support",
+            "rank": 11,
+            "source": "dense",
+            "variant": "N400 P3b P300 target P3 parietal P3 sub03-ui sub03 ui user interface error experiment user interface graphical user interface human-computer interaction HCI visual interface interface design error interface design flaw user expectation violation correct_ui semantic_error attribute_error structure_error missing_information correct ui correct interface normal interface expected interface control interface congruent interface semantic error semantic violation semantic incongruity semantic mismatch semantically incongruent expectancy violation attribute error attribute violation feature mismatch property mismatch interface attribute inconsistency structure error structural error structural violation layout inconsistency interface structure violation interface layout error missing information information omission missing element incomplete information omission error P3b_LPC N2 late_occipital graphical user interface UI HCI visual semantic error semantic incongruity N400 ERP direct empirical result discussion",
+            "variant_index": 1,
+            "weight": 1.45
+          },
+          {
+            "aspect": "component",
+            "rank": 13,
+            "source": "dense",
+            "variant": "N400 P3b P300 target P3 parietal P3 sub03-ui sub03 ui user interface error experiment user interface graphical user interface human-computer interaction HCI visual interface interface design error interface design flaw user expectation violation correct_ui semantic_error attribute_error structure_error missing_information correct ui correct interface normal interface expected interface control interface congruent interface semantic error semantic violation semantic incongruity semantic mismatch semantically incongruent expectancy violation attribute error attribute violation feature mismatch property mismatch interface attribute inconsistency structure error structural error structural violation layout inconsistency interface structure violation interface layout error missing information information omission missing element incomplete information omission error P3b_LPC N2 late_occipital ERP component definition typically observed characterized elicited",
+            "variant_index": 2,
+            "weight": 1.3
+          }
+        ],
+        "query_variant_source": "aspect",
+        "query_variant_weight": 1.45,
+        "requested_aspects": [
+          "direct_support"
+        ],
+        "rerank_pool_reasons": [
+          "rrf_fill"
+        ],
+        "retrieval_query": "N400 P3b P300 target P3 parietal P3 sub03-ui sub03 ui user interface error experiment user interface graphical user interface human-computer interaction HCI visual interface interface design error interface design flaw user expectation violation correct_ui semantic_error attribute_error structure_error missing_information correct ui correct interface normal interface expected interface control interface congruent interface semantic error semantic violation semantic incongruity semantic mismatch semantically incongruent expectancy violation attribute error attribute violation feature mismatch property mismatch interface attribute inconsistency structure error structural error structural violation layout inconsistency interface structure violation interface layout error missing information information omission missing element incomplete information omission error P3b_LPC N2 late_occipital graphical user interface UI HCI visual semantic error semantic incongruity N400 ERP direct empirical result discussion",
+        "section_quality_weight": 0.7,
+        "source_block_indices": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "source_title": "Understanding in an instant: Neurophysiological evidence for mechanistic language circuits in the brain"
+      },
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_2be7ca5617ef114053761d0d563618df",
+      "rerank_score": 0.21180954332369328,
+      "retrieval_sources": [
+        "dense"
+      ],
+      "section_title": "2. Late seriality",
+      "source_id": "src_zot_3d3f825a136bfa8ac380315e880e",
+      "source_location": "section 2. Late seriality; passage psg_2be7ca5617ef114053761d0d563618df",
+      "sparse_score": null,
+      "text": "In this section, we will briefly review previous evidence based on ‘‘classical” ERP components for serial processing of semantic and syntactic information. Probably the most extensively studied ERP component related to language is the N400 (Kutas & Hillyard, 1980), which is maximal 1/3 to 1/2 of a second after onset of the critical stimulus word. Originally, the N400 was reported in response to words that appear in sentences where they do not fit semantically (‘‘The fish swam in the fee”). However, it has since been reported to be elicited by single words out of context as well (Holcomb & Neville, 1990).\n\nA range of psycholinguistic features have been found to be reflected in the N400. This component is larger to meaningless pseudowords than it is to words (Holcomb & Neville, 1990) and similarly larger to rare words than to common ones (Fig. 2, Kutas & Federmeier, 2000; Van Petten & Kutas, 1990). Furthermore, the N400 appears to be modulated by neighborhood size (Holcomb, Grainger, & O’Rourke, 2002), morphological family size (Pylkkänen, Feintuch, Hopkins, & Marantz, 2004), and concreteness (Kounios & Holcomb, 1994; Paller, Kutas, Shimamura, & Squire, 1988; West & Holcomb, 2000). The N400 can distinguish between syntactically or semantically defined word kinds, for example nouns and verbs (Federmeier, Segal, Lombrozo, & Kutas, 2000) or animal and tool names (Kiefer, 2001). It was proposed that an early part of the N400, called N350 or, in magnetic field recordings, M350, reflects lexical processing (Pylkkänen & Marantz, 2003), and can be separated from the N400 proper, which is best characterized as an index of semantic memory use during language comprehension and context integration (Kutas & Federmeier, 2000). N400-like responses are also known to reflect grammar processing or syntactic working memory operations (Bornkessel & Schlesewsky, 2006; Coulson, King, & Kutas, 1998; Kotz, Frisch, von Cramon, & Friederici, 2003; Münte, Heinze, & Mangun, 1993; Münte, Heinze, & Prevedel, 1990). Discourse context has also been shown to have an influence on the N400 (Nieuwland & Van Berkum, 2006; van Berkum, Hagoort, & Brown, 1999). Furthermore, it has been found to be modulated even by nonlinguistic stimuli such as pictures (Barrett & Rugg, 1990), sounds (Van Petten & Rheinfelder, 1995), and odours (Grigor, Van Toller, Behan, & Richardson, 1999).\n\nThe brain generators of the N400 components have not been unambiguously identified. The scalp topography of the N400 with its parietal negativity maximum may be generated in left frontotemporal cortex (Salmelin & Kujala, 2006; Tse et al., 2007; Van Petten & Luka, 2006), but inferior-temporal and bilateral hippocampal sources have also been discussed (Curran, Tucker, Kutas, & Posner, 1993; Nobre & McCarthy, 1995).\n\nAn even later ERP component, the P600, is related to syntax and grammar processing."
+    }
+  ],
+  "query": "UI error type experiment ERP components P3b LPC N400 semantic attribute structure missing information",
+  "query_plan": {
+    "allowed_predicates": [
+      "associated_with",
+      "characterized_by",
+      "differs_between",
+      "localized_to",
+      "observed_in",
+      "observed_over",
+      "occurs_within",
+      "predicts",
+      "reflects"
+    ],
+    "allowed_roles": [
+      "condition",
+      "erp_component_or_band",
+      "paradigm"
+    ],
+    "compatible_component_contexts": [],
+    "component_names": [
+      "P3b_LPC",
+      "N400",
+      "N2",
+      "late_occipital",
+      "P3b"
+    ],
+    "conditions": [
+      "correct_ui",
+      "semantic_error",
+      "attribute_error",
+      "structure_error",
+      "missing_information",
+      "information omission"
+    ],
+    "disfavored_component_contexts": [],
+    "electrode_or_roi": null,
+    "frequency_bands": [],
+    "max_depth": 1,
+    "measurement": null,
+    "paradigm": "sub03-ui",
+    "planner_version": "llamaindex-eeg-plan-v7",
+    "population": null,
+    "preferred_component_context": null,
+    "query_variants": [
+      {
+        "aspect": null,
+        "source": "original",
+        "text": "UI error type experiment ERP components P3b LPC N400 semantic attribute structure missing information information omission",
+        "weight": 1.0
+      },
+      {
+        "aspect": "direct_support",
+        "source": "aspect",
+        "text": "N400 P3b P300 target P3 parietal P3 sub03-ui sub03 ui user interface error experiment user interface graphical user interface human-computer interaction HCI visual interface interface design error interface design flaw user expectation violation correct_ui semantic_error attribute_error structure_error missing_information correct ui correct interface normal interface expected interface control interface congruent interface semantic error semantic violation semantic incongruity semantic mismatch semantically incongruent expectancy violation attribute error attribute violation feature mismatch property mismatch interface attribute inconsistency structure error structural error structural violation layout inconsistency interface structure violation interface layout error missing information information omission missing element incomplete information omission error P3b_LPC N2 late_occipital graphical user interface UI HCI visual semantic error semantic incongruity N400 ERP direct empirical result discussion",
+        "weight": 1.45
+      },
+      {
+        "aspect": "component",
+        "source": "aspect",
+        "text": "N400 P3b P300 target P3 parietal P3 sub03-ui sub03 ui user interface error experiment user interface graphical user interface human-computer interaction HCI visual interface interface design error interface design flaw user expectation violation correct_ui semantic_error attribute_error structure_error missing_information correct ui correct interface normal interface expected interface control interface congruent interface semantic error semantic violation semantic incongruity semantic mismatch semantically incongruent expectancy violation attribute error attribute violation feature mismatch property mismatch interface attribute inconsistency structure error structural error structural violation layout inconsistency interface structure violation interface layout error missing information information omission missing element incomplete information omission error P3b_LPC N2 late_occipital ERP component definition typically observed characterized elicited",
+        "weight": 1.3
+      }
+    ],
+    "relation_signals": [
+      "multiple_entity_types",
+      "signal_to_requested_entity_type"
+    ],
+    "requested_aspects": [
+      "direct_support"
+    ],
+    "requested_entity_types": [
+      "Paradigm"
+    ],
+    "requires_relation_reasoning": true,
+    "route": "scientific_evidence",
+    "seed_entity_ids": [
+      "ent_b6898113be1a9b807e551412",
+      "ent_2145b9062b1968dc451c7d75",
+      "ent_59ccc1d5f43b20cc52ba65a5"
+    ],
+    "strict_component_context": false,
+    "time_window": null
+  },
+  "query_variants": [
+    {
+      "aspect": null,
+      "source": "original",
+      "text": "UI error type experiment ERP components P3b LPC N400 semantic attribute structure missing information information omission",
+      "weight": 1.0
+    },
+    {
+      "aspect": "direct_support",
+      "source": "aspect",
+      "text": "N400 P3b P300 target P3 parietal P3 sub03-ui sub03 ui user interface error experiment user interface graphical user interface human-computer interaction HCI visual interface interface design error interface design flaw user expectation violation correct_ui semantic_error attribute_error structure_error missing_information correct ui correct interface normal interface expected interface control interface congruent interface semantic error semantic violation semantic incongruity semantic mismatch semantically incongruent expectancy violation attribute error attribute violation feature mismatch property mismatch interface attribute inconsistency structure error structural error structural violation layout inconsistency interface structure violation interface layout error missing information information omission missing element incomplete information omission error P3b_LPC N2 late_occipital graphical user interface UI HCI visual semantic error semantic incongruity N400 ERP direct empirical result discussion",
+      "weight": 1.45
+    },
+    {
+      "aspect": "component",
+      "source": "aspect",
+      "text": "N400 P3b P300 target P3 parietal P3 sub03-ui sub03 ui user interface error experiment user interface graphical user interface human-computer interaction HCI visual interface interface design error interface design flaw user expectation violation correct_ui semantic_error attribute_error structure_error missing_information correct ui correct interface normal interface expected interface control interface congruent interface semantic error semantic violation semantic incongruity semantic mismatch semantically incongruent expectancy violation attribute error attribute violation feature mismatch property mismatch interface attribute inconsistency structure error structural error structural violation layout inconsistency interface structure violation interface layout error missing information information omission missing element incomplete information omission error P3b_LPC N2 late_occipital ERP component definition typically observed characterized elicited",
+      "weight": 1.3
+    }
+  ],
+  "requested_aspects": [
+    "direct_support"
+  ],
+  "reranker_version": "qwen3-rerank",
+  "retrieval_trace": {
+    "aspect_first_full_coverage_count": 2,
+    "candidate_count": 32,
+    "channel_hits": {
+      "dense": 3,
+      "fts": 2
+    },
+    "condition_passage_coverage_count": 0,
+    "condition_source_coverage_count": 0,
+    "degraded_components": [],
+    "directness_applied_count": 3,
+    "directness_boosted_count": 1,
+    "directness_penalized_count": 2,
+    "directness_penalty_rule_count": 2,
+    "directness_policy_version": "generic-eeg-directness-v7",
+    "final_result_count": 3,
+    "graph_gate": {
+      "candidate_count": 12,
+      "covered_aspects": [
+        "direct_support"
+      ],
+      "hybrid_evidence_insufficient": false,
+      "low_relevance": false,
+      "missing_critical_aspects": [],
+      "multi_channel_candidate_count": 8,
+      "reasons": [
+        "strategy_fast_no_graphrag",
+        "relation_query"
+      ],
+      "relation_query": true,
+      "should_run": false,
+      "simple_fast_path": false,
+      "supported_candidate_count": 12,
+      "top_rrf_score": 0.11592158233235125
+    },
+    "max_passages_per_source": 3,
+    "missing_aspects": [],
+    "off_target_final_count": 0,
+    "raw_selected_aspect_coverage": {
+      "direct_support": 1.0
+    },
+    "rerank_balanced_pool_count": 20,
+    "rerank_input_count": 32,
+    "rerank_pool_trace": {
+      "context_aspects": [],
+      "pool_size": 20,
+      "primary_aspects": [
+        "direct_support"
+      ],
+      "reason_counts": {
+        "primary_aspect:direct_support": 8,
+        "query_target:N2": 1,
+        "query_target:N400": 1,
+        "query_target:P3b": 1,
+        "query_target:P3b_LPC": 1,
+        "rrf_fill": 6,
+        "variant:original": 2
+      },
+      "soft_source_cap": 4,
+      "unique_sources": 11
+    },
+    "rerank_requested_pool_size": 20,
+    "reranked_count": 14,
+    "reranked_pool_count": 14,
+    "target_aligned_final_count": 3,
+    "target_aligned_pool_count": 7,
+    "target_alignment_missing_aspects": [],
+    "unique_source_count": 3,
+    "unique_source_target": 1,
+    "weak_aspects": []
+  },
+  "route": "scientific_evidence",
+  "shadow_metrics": {},
+  "status": "partial",
+  "timings": {
+    "fast_candidate_limit": 32.0,
+    "fusion_seconds": 3.1229753000079654,
+    "graph_gate_hybrid_insufficient": 0.0,
+    "graph_gate_low_relevance": 0.0,
+    "graph_gate_missing_aspect_count": 0.0,
+    "graph_gate_relation_query": 1.0,
+    "graph_gate_simple_fast_path": 0.0,
+    "graph_gate_top_rrf_score": 0.11592158233235125,
+    "graph_seconds": 0.0,
+    "graph_seed_lookup_seconds": 0.0,
+    "graph_skipped": 1.0,
+    "graph_strategy_fast": 1.0,
+    "graph_strategy_forced": 0.0,
+    "graph_timed_out": 0.0,
+    "graph_timeout_budget_seconds": 10.0,
+    "post_prune_candidate_count": 32.0,
+    "postprocess_seconds": 0.010133800038602203,
+    "query_analysis_seconds": 0.007349299965426326,
+    "query_variant_count": 3.0,
+    "raw_fused_candidate_count": 54.0,
+    "recall_seconds": 1.6266132000018843,
+    "rerank_seconds": 1.3820942000020295,
+    "retrieval_total_seconds": 4.786670400004368,
+    "total_seconds": 6.1874327000114135
+  },
+  "warnings": [
+    "PAGE_LOCATION_UNAVAILABLE",
+    "RAG_NO_DIRECT_UI_HCI_EVIDENCE"
+  ]
+}

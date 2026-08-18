@@ -1,0 +1,161 @@
+{
+  "aspect_coverage": {
+    "component": 1.0,
+    "measurement": 1.0,
+    "paradigm": 1.0,
+    "time_window": 1.0
+  },
+  "assertions": [],
+  "citations": [
+    {
+      "canonical_url": "https://linkinghub.elsevier.com/retrieve/pii/S1388245707001897",
+      "citation_id": "cit_35821fc2526881214ddaa965",
+      "complete": true,
+      "doi": "10.1016/j.clinph.2007.04.019",
+      "locator": "doi:10.1016/j.clinph.2007.04.019",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_e480cb842f09421074b23f4eabab1644",
+      "section_title": "2.1. A brief history",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "title": "Updating P300: An integrative theory of P3a and P3b",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "https://dx.plos.org/10.1371/journal.pone.0087347",
+      "citation_id": "cit_5fc3865bd22a786b174c0278",
+      "complete": true,
+      "doi": "10.1371/journal.pone.0087347",
+      "locator": "doi:10.1371/journal.pone.0087347",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_1c863f7d6c1226fbd1c6f1f17310348f",
+      "section_title": "Characteristics of the P300",
+      "source_id": "src_zot_967152d0a95b662c1b7264b65e02",
+      "title": "P300 Development across the Lifespan: A Systematic Review and Meta-Analysis",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "https://linkinghub.elsevier.com/retrieve/pii/S0301051124000164",
+      "citation_id": "cit_8bb700da45275eab0bb5f452",
+      "complete": true,
+      "doi": "10.1016/j.biopsycho.2024.108757",
+      "locator": "doi:10.1016/j.biopsycho.2024.108757",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_09689b2be0935b0997421fb814fd7ea4",
+      "section_title": "A BRIEF OVERVIEW OF P300",
+      "source_id": "src_zot_2aa44ccc49886f6784960706d567",
+      "title": "P300 in schizophrenia: Then and now",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    }
+  ],
+  "condition_match": {
+    "conditions": "mismatch",
+    "details": [
+      "conditions: run context does not match retrieved literature"
+    ],
+    "electrode_or_roi": "not_assessed",
+    "measurement": "matched",
+    "overall": "mismatch",
+    "paradigm": "matched",
+    "population": "not_assessed",
+    "time_window": "not_assessed"
+  },
+  "contract_version": "1.1",
+  "degraded_components": [],
+  "evidence_excerpts": [
+    {
+      "citation_id": "cit_35821fc2526881214ddaa965",
+      "evidence_role": "background",
+      "excerpt": "Figure 1 illustrates variants of the oddball task. The single-stimulus procedure infrequently presents the target with no other stimuli occurring (top). The traditional two-stimulus oddball presents an infrequent target in a background of frequent standard stimuli (middle). The threestimulus oddball presents an infrequent target in a background of frequently occurring standard stimuli and infrequently occurring distracter stimuli (bottom). In each case, the subject is instructed to respond mentally or physically to the target stimulus and not respond otherwise. The P300 component is measured by assessing its amplitude and latency. Amplitude (μV) is defined as the difference between the mean…",
+      "locator": "section 2.1. A brief history; passage psg_e480cb842f09421074b23f4eabab1644",
+      "passage_id": "psg_e480cb842f09421074b23f4eabab1644",
+      "section_title": "2.1. A brief history",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "title": "Updating P300: An integrative theory of P3a and P3b"
+    },
+    {
+      "citation_id": "cit_5fc3865bd22a786b174c0278",
+      "evidence_role": "limitation",
+      "excerpt": "Vertical eye movements were recorded with electrodes placed 3 mm above the middle of the left eyebrow and 1.5 cm below the middle of the left bottom eyelid. Skin resistance was ,5 kOhms for all electrodes. A continuous acquisition system was employed and EEG data were EOG corrected offline [43]. The sampling rate of all channels was 500 Hz. A high cut-off filter at 100 Hz was employed prior to digitization. P300 latency and amplitude were quantified at Pz. Auditory oddball. The oddball paradigm consisted of a quasi-random sequence of 280 frequent background tones (500 Hz) and 60 infrequent target (1000 Hz) tones. Two targets could not appear consecutively. All stimuli (50 ms; 5 ms rise and …",
+      "locator": "section Cross-sectional dataset; passage psg_8ea68bdf2cb5c618f059a6b2d94c43e9",
+      "passage_id": "psg_8ea68bdf2cb5c618f059a6b2d94c43e9",
+      "section_title": "Cross-sectional dataset",
+      "source_id": "src_zot_967152d0a95b662c1b7264b65e02",
+      "title": "P300 Development across the Lifespan: A Systematic Review and Meta-Analysis"
+    },
+    {
+      "citation_id": "cit_8bb700da45275eab0bb5f452",
+      "evidence_role": "background",
+      "excerpt": "Early studies of P300 largely focused on determining how ERP signatures varied according to stimulus features (Sutton et al., 1965; Sutton et al., 1967) and ultimately revealed the critical role of stimulus probability and task relevance in the generation of P300. These studies laid the foundation for the development of the “oddball” paradigm (Donchin, 1981; Duncan-Johnson & Donchin, 1977; Pritchard, 1981), which has been the most common approach to measuring P300. In the oddball paradigm, P300 is elicited by behaviorally relevant or salient infrequent stimuli that are presented within a stream of frequent “standard” stimuli. While the cognitive significance of P300 continues to be debated,…",
+      "locator": "section A BRIEF OVERVIEW OF P300; passage psg_09689b2be0935b0997421fb814fd7ea4",
+      "passage_id": "psg_09689b2be0935b0997421fb814fd7ea4",
+      "section_title": "A BRIEF OVERVIEW OF P300",
+      "source_id": "src_zot_2aa44ccc49886f6784960706d567",
+      "title": "P300 in schizophrenia: Then and now"
+    }
+  ],
+  "focus_components": [],
+  "focus_conditions": [
+    "standard",
+    "target"
+  ],
+  "focus_frequency_bands": [
+    "theta",
+    "alpha"
+  ],
+  "graph_paths": [],
+  "index_versions": {
+    "assertion_model": "qwen3.7-plus",
+    "corpus": "corpus_v20260731_093831_88a9fb",
+    "embedding": "text-embedding-v4|dim=1024|format=float",
+    "graph": "graph_v20260731_111620_5eb0f4",
+    "reranker": "qwen3-rerank",
+    "schema": "4.0"
+  },
+  "normalized_query": "P300 amplitude and latency differences between standard and target stimuli in auditory oddball paradigm, and associated theta/alpha band power changes",
+  "operation_id": "run_3e5a189211ef48dcadb93afdd8836845:step_11065c83c6ae4d5b86ef7c2fadb54474:rag_retrieve",
+  "passages": [],
+  "query": "P300 amplitude and latency differences between standard and target stimuli in auditory oddball paradigm, and associated theta/alpha band power changes",
+  "query_tag": "llm-233ea8dbf9e1",
+  "report_explanation_policy": "bounded_cited_excerpts_and_llm_paraphrase",
+  "retrieval_strategy": "fast",
+  "route": "scientific_evidence",
+  "status": "partial",
+  "timings": {
+    "fast_candidate_limit": 32.0,
+    "fusion_seconds": 2.420410099963192,
+    "graph_gate_hybrid_insufficient": 0.0,
+    "graph_gate_low_relevance": 0.0,
+    "graph_gate_missing_aspect_count": 0.0,
+    "graph_gate_relation_query": 1.0,
+    "graph_gate_simple_fast_path": 0.0,
+    "graph_gate_top_rrf_score": 0.16975720484760162,
+    "graph_seconds": 0.0,
+    "graph_seed_lookup_seconds": 0.0,
+    "graph_skipped": 1.0,
+    "graph_strategy_fast": 1.0,
+    "graph_strategy_forced": 0.0,
+    "graph_timed_out": 0.0,
+    "graph_timeout_budget_seconds": 10.0,
+    "post_prune_candidate_count": 32.0,
+    "postprocess_seconds": 0.00974150002002716,
+    "query_analysis_seconds": 0.010051700053736567,
+    "query_variant_count": 3.0,
+    "raw_fused_candidate_count": 38.0,
+    "recall_seconds": 1.5815476999850944,
+    "rerank_seconds": 1.8130612999666482,
+    "retrieval_total_seconds": 4.041569399996661,
+    "total_seconds": 5.875224800023716
+  },
+  "warnings": [
+    "PAGE_LOCATION_UNAVAILABLE"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "path": "E:\\eeg\\new\\EEG_Agent\\.data\\runs\\run_3c466958ed36421e854dff4bbb831ab0\\artifacts\\ica_clean.set",
+  "event_types": [
+    "21",
+    "22",
+    "23",
+    "24",
+    "25"
+  ],
+  "attach_response_metadata": true,
+  "epoch_window_seconds": [
+    -0.2,
+    1.0
+  ],
+  "baseline_ms": [
+    -200.0,
+    0.0
+  ],
+  "amplitude_threshold_uv": 150.0,
+  "joint_probability_z": 5.0,
+  "selected_epochs": [
+    1,
+    5,
+    18,
+    34,
+    79,
+    117,
+    157,
+    159,
+    160,
+    164,
+    165,
+    167,
+    172,
+    173,
+    177,
+    182,
+    183,
+    187,
+    188,
+    189,
+    197,
+    210,
+    211,
+    212,
+    214,
+    218,
+    219,
+    221,
+    222,
+    223,
+    224,
+    226,
+    227,
+    231,
+    232,
+    233,
+    234,
+    235,
+    237,
+    238
+  ],
+  "tfr_window_seconds": [
+    -1.0,
+    1.5
+  ],
+  "paradigm_id": "sub03-ui",
+  "paradigm_hash": "0fa940799dcc04c583ac4ab9e32e8505b71fe889851048e717579256285be25a",
+  "output_suffix": "",
+  "correct_response_events": [
+    "201"
+  ],
+  "incorrect_response_events": [
+    "202"
+  ],
+  "trial_boundary_events": [
+    "boundary",
+    "11"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "path": "E:\\eeg\\new\\EEG_Agent\\.data\\runs\\run_706c5012998c42bf98adc1122e9fb846\\artifacts\\recording_merged.set",
+  "analysis_highpass_hz": 0.1,
+  "analysis_lowpass_hz": 30.0,
+  "ica_highpass_hz": 1.0,
+  "ica_lowpass_hz": 30.0,
+  "reference_mode": "average",
+  "reference_channels": [],
+  "auxiliary_channels": [],
+  "bad_channels": [
+    "EOG1",
+    "P8"
+  ],
+  "asr_enabled": false,
+  "asr_burst_criterion": 20.0
+}
