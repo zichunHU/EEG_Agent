@@ -1,0 +1,109 @@
+{
+  "aspect_coverage": {
+    "component": 1.0,
+    "measurement": 1.0,
+    "paradigm": 1.0,
+    "time_window": 1.0
+  },
+  "assertions": [],
+  "citations": [
+    {
+      "canonical_url": "https://linkinghub.elsevier.com/retrieve/pii/S1388245707001897",
+      "citation_id": "cit_d5ee14008687669d246a142a",
+      "complete": true,
+      "doi": "10.1016/j.clinph.2007.04.019",
+      "locator": "doi:10.1016/j.clinph.2007.04.019",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_1ac73b6dead0c883c4df98060ab7c133",
+      "section_title": "3.3. Theoretical perspective",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "title": "Updating P300: An integrative theory of P3a and P3b",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    }
+  ],
+  "condition_match": {
+    "conditions": "partial",
+    "details": [
+      "paradigm: run context does not match retrieved literature",
+      "conditions: literature qualifier unavailable"
+    ],
+    "electrode_or_roi": "not_assessed",
+    "measurement": "matched",
+    "overall": "mismatch",
+    "paradigm": "mismatch",
+    "population": "not_assessed",
+    "time_window": "not_assessed"
+  },
+  "contract_version": "1.1",
+  "degraded_components": [],
+  "evidence_excerpts": [
+    {
+      "citation_id": "cit_d5ee14008687669d246a142a",
+      "evidence_role": "support",
+      "excerpt": "Figure 5 illustrates P3a and P3b data using a difficult target/standard discrimination task in a three-stimulus paradigm from 120 healthy young adults. The distracter was a large black/white checkerboard square, and the target was a blue circle that was slightly larger than the standard (not shown) blue circle (Conroy and Polich, 2007). Figure 5a illustrates the grand averages for the P3a from the checkerboard distracter (thick line) and P3b from the target circle (thin line); the vertical lines indicate the peak latencies and mean response time. Figure 5b illustrates the topographic distributions of the mean amplitude and latency for the distracter (top) and target (bottom) stimuli. P3a ha…",
+      "locator": "section 3.3. Theoretical perspective; passage psg_1ac73b6dead0c883c4df98060ab7c133",
+      "passage_id": "psg_1ac73b6dead0c883c4df98060ab7c133",
+      "section_title": "3.3. Theoretical perspective",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "title": "Updating P300: An integrative theory of P3a and P3b"
+    }
+  ],
+  "focus_components": [
+    "P300"
+  ],
+  "focus_conditions": [
+    "target"
+  ],
+  "focus_frequency_bands": [],
+  "graph_paths": [],
+  "index_versions": {
+    "assertion_model": "qwen3.7-plus",
+    "corpus": "corpus_v20260731_093831_88a9fb",
+    "embedding": "text-embedding-v4|dim=1024|format=float",
+    "graph": "graph_v20260731_111620_5eb0f4",
+    "reranker": "qwen3-rerank",
+    "schema": "4.0"
+  },
+  "normalized_query": "P300 amplitude and latency in selective visual attention tasks with target stimuli",
+  "operation_id": "run_706c5012998c42bf98adc1122e9fb846:step_77c7cedc20f941a4a80ab174741235d3:rag_retrieve",
+  "passages": [],
+  "query": "P300 amplitude and latency in selective visual attention tasks with target stimuli",
+  "query_tag": null,
+  "report_explanation_policy": "bounded_cited_excerpts_and_llm_paraphrase",
+  "retrieval_strategy": "fast",
+  "route": "scientific_evidence",
+  "status": "partial",
+  "timings": {
+    "fast_candidate_limit": 32.0,
+    "fusion_seconds": 3.4900051999720745,
+    "graph_gate_hybrid_insufficient": 0.0,
+    "graph_gate_low_relevance": 0.0,
+    "graph_gate_missing_aspect_count": 0.0,
+    "graph_gate_relation_query": 1.0,
+    "graph_gate_simple_fast_path": 0.0,
+    "graph_gate_top_rrf_score": 0.15573944419338817,
+    "graph_seconds": 0.0,
+    "graph_seed_lookup_seconds": 0.0,
+    "graph_skipped": 1.0,
+    "graph_strategy_fast": 1.0,
+    "graph_strategy_forced": 0.0,
+    "graph_timed_out": 0.0,
+    "graph_timeout_budget_seconds": 10.0,
+    "post_prune_candidate_count": 32.0,
+    "postprocess_seconds": 0.00788960000500083,
+    "query_analysis_seconds": 0.005638600036036223,
+    "query_variant_count": 3.0,
+    "raw_fused_candidate_count": 48.0,
+    "recall_seconds": 1.550043600029312,
+    "rerank_seconds": 14.27365639997879,
+    "retrieval_total_seconds": 5.117935299989767,
+    "total_seconds": 19.417274999956135
+  },
+  "warnings": [
+    "PAGE_LOCATION_UNAVAILABLE",
+    "RAG_TOP_K_BELOW_ASPECT_COUNT"
+  ]
+}

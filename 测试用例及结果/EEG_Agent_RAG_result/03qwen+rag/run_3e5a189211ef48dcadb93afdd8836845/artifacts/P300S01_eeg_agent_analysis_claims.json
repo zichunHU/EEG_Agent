@@ -1,0 +1,67 @@
+{
+  "claims": [
+    {
+      "text": "原始数据集包含 8 个 EEG 通道（FZ, CZ, P3, PZ, P4, PO7, PO8, OZ），采样率 250 Hz，记录时长 1433.49 秒，共 4200 个事件（标准刺激 event 1，目标刺激 event 2）。",
+      "structured_evidence_paths": ["artifacts/eeg_dataset_summary_ee4e63334692.json"],
+      "visual_evidence_paths": [],
+      "literature_evidence_paths": [],
+      "citation_ids": []
+    },
+    {
+      "text": "Recording 阶段未进行裁剪（crop_end_samples = 0），事件完整性通过，生成不可变 DatasetVersion version_40343b109ac3420fb6745cea3ec4a70a。",
+      "structured_evidence_paths": ["artifacts/recording_apply_result.json"],
+      "visual_evidence_paths": [],
+      "literature_evidence_paths": [],
+      "citation_ids": []
+    },
+    {
+      "text": "连续预处理采用分析带通 0.1–30 Hz、ICA 带通 1.0–30 Hz、平均参考、ASR 关闭、线噪 50 Hz，生成分析带和 ICA 带数据集（version_408dc3e560d74828a85e45a680f183ef）。",
+      "structured_evidence_paths": ["artifacts/continuous_apply_result.json"],
+      "visual_evidence_paths": ["artifacts/continuous_analysis_psd.png", "artifacts/continuous_bad_channels.png"],
+      "literature_evidence_paths": [],
+      "citation_ids": []
+    },
+    {
+      "text": "ICA 分解产生 8 个成分，IC7 被 ICLabel 分类为 Eye（概率 0.971），经审批后移除，生成 ICA 清洁数据集（version_a169159fff3244398053d63b17e508b9）。",
+      "structured_evidence_paths": ["artifacts/ica_fit_result.json", "artifacts/ica_apply_result.json"],
+      "visual_evidence_paths": ["artifacts/ica_IC07_review.png", "artifacts/ica_candidates.png"],
+      "literature_evidence_paths": [],
+      "citation_ids": []
+    },
+    {
+      "text": "Epoch 阶段共生成 4200 个 epoch（窗口 [-0.2, 0.8] s，基线 [-0.2, 0.0] s），识别出 268 个坏 epoch 候选，但审批决定保留全部 epoch，生成 ERP 和 TFR epoch 数据集（version_f6f4a40f1b0f49cdb9ca60156b504d91）。",
+      "structured_evidence_paths": ["artifacts/epoch_apply_result.json"],
+      "visual_evidence_paths": ["artifacts/epoch_candidates.png"],
+      "literature_evidence_paths": [],
+      "citation_ids": []
+    },
+    {
+      "text": "ERP 分析在 P300 时间窗（300–600 ms）内对比 standard（4196 epoch）与 target（2338 epoch）条件，但 components 列表为空，未提取到满足自动阈值条件的 P300 峰值成分。",
+      "structured_evidence_paths": ["artifacts/erp_7c0ecd83e4_erp_result.json", "artifacts/erp_7c0ecd83e4_erp_components.csv"],
+      "visual_evidence_paths": ["artifacts/erp_7c0ecd83e4_erp_conditions.png", "artifacts/erp_7c0ecd83e4_erp_differences.png", "artifacts/erp_7c0ecd83e4_erp_topographies.png"],
+      "literature_evidence_paths": [],
+      "citation_ids": []
+    },
+    {
+      "text": "TFR 分析显示 theta、alpha、beta 频段在 standard 与 target 条件间的能量差异较小（均在 ±0.4 dB 范围内），未观察到显著的频段能量分离。",
+      "structured_evidence_paths": ["artifacts/tfr_analyze_result.json"],
+      "visual_evidence_paths": ["artifacts/tfr_Fz_1.png", "artifacts/tfr_Fz_2.png", "artifacts/tfr_Cz_1.png", "artifacts/tfr_Cz_2.png", "artifacts/tfr_Pz_1.png", "artifacts/tfr_Pz_2.png"],
+      "literature_evidence_paths": [],
+      "citation_ids": []
+    },
+    {
+      "text": "文献背景表明 P300 成分通常在 Oddball 范式中由低频目标刺激诱发，在顶叶区域呈现正向偏转，潜伏期约 300–500 ms；P3b 子成分与上下文更新和工作记忆操作相关。",
+      "structured_evidence_paths": [],
+      "visual_evidence_paths": [],
+      "literature_evidence_paths": ["artifacts/rag_evidence_step_716ee4e92c094f5d8937bcbea5db5898.json", "artifacts/rag_evidence_step_11065c83c6ae4d5b86ef7c2fadb54474.json", "artifacts/rag_evidence_step_6efc9da9f4d44ccfbd0b180be676f934.json"],
+      "citation_ids": ["cit_5fc3865bd22a786b174c0278", "cit_35821fc2526881214ddaa965", "cit_6184ddd3accdaec64be34361"]
+    },
+    {
+      "text": "当前证据不足以支持机制性结论：ERP 成分列表为空，TFR 频段能量差异较小，无法直接断言该被试表现出典型的 P300 效应或显著的 theta/alpha 调制。",
+      "structured_evidence_paths": ["artifacts/erp_7c0ecd83e4_erp_result.json", "artifacts/tfr_analyze_result.json"],
+      "visual_evidence_paths": [],
+      "literature_evidence_paths": [],
+      "citation_ids": []
+    }
+  ]
+}

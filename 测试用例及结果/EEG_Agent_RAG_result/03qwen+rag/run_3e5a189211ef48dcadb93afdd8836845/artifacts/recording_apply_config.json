@@ -1,0 +1,10 @@
+{
+  "paths": [
+    "E:\\eeg\\new\\EEG_Agent\\.data\\runs\\run_3e5a189211ef48dcadb93afdd8836845\\uploads\\P300S01_eeg_agent.set"
+  ],
+  "crop_end_samples": [
+    0
+  ],
+  "paradigm_id": "p300-oddball",
+  "paradigm_hash": "cba6f322372a6525d4a655e195227726d39336f1f2c76915e54cf2daa127c88a"
+}

@@ -1,0 +1,165 @@
+{
+  "aspect_coverage": {
+    "direct_support": 1.0
+  },
+  "assertions": [],
+  "citations": [
+    {
+      "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7934419/",
+      "citation_id": "cit_9bd8f0fa919c50dfa53f8a91",
+      "complete": true,
+      "doi": "10.1111/psyp.13351",
+      "locator": "doi:10.1111/psyp.13351",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_ecaa8303ab906c917940412698bdef97",
+      "section_title": "2 | POSITIVITIES IN LANGUAGE",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "title": "The P3b and P600(s): Positive contributions to language comprehension",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "http://arxiv.org/abs/1908.10773",
+      "citation_id": "cit_b35edee4712ec77405fe350b",
+      "complete": true,
+      "doi": "10.48550/arXiv.1908.10773",
+      "locator": "doi:10.48550/arXiv.1908.10773",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_1295dd4760542e137d4e645f742e6a43",
+      "section_title": "The N400 for Brain Computer Interfacing",
+      "source_id": "src_zot_18b7ef1e06c6022efeea3117d0f9",
+      "title": "The N400 for Brain Computer Interfacing: complexities and opportunities",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "https://www.sciencedirect.com/science/article/pii/S0093934X08001673",
+      "citation_id": "cit_81c7318553f33b2dad56ea43",
+      "complete": true,
+      "doi": "10.1016/j.bandl.2008.12.001",
+      "locator": "doi:10.1016/j.bandl.2008.12.001",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_2be7ca5617ef114053761d0d563618df",
+      "section_title": "2. Late seriality",
+      "source_id": "src_zot_3d3f825a136bfa8ac380315e880e",
+      "title": "Understanding in an instant: Neurophysiological evidence for mechanistic language circuits in the brain",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    }
+  ],
+  "condition_match": {
+    "conditions": "partial",
+    "details": [
+      "paradigm: literature qualifier unavailable",
+      "conditions: literature qualifier unavailable"
+    ],
+    "electrode_or_roi": "not_assessed",
+    "measurement": "not_assessed",
+    "overall": "partial",
+    "paradigm": "partial",
+    "population": "not_assessed",
+    "time_window": "not_assessed"
+  },
+  "contract_version": "1.1",
+  "degraded_components": [],
+  "evidence_excerpts": [
+    {
+      "citation_id": "cit_9bd8f0fa919c50dfa53f8a91",
+      "evidence_role": "background",
+      "excerpt": "Following the discovery of the N400, a number of other language-related ERP components and effects were described. Interestingly, some of these take the form of the kind of response Kutas and Hillyard originally expected for semantic anomalies: later (post-N400) positivities with a posterior scalp distribution, elicited by stimuli that are unexpected and/or difficult to process along various dimensions. The first such study was done by Kutas and Hillyard (1983), who presented participants with sentences containing violations of tense or number marking (e.g., As a turtle grows, its shell grow too). They observed a small N400 difference (larger for the violations than for appropriately marked…",
+      "locator": "section 2 | POSITIVITIES IN LANGUAGE; passage psg_ecaa8303ab906c917940412698bdef97",
+      "passage_id": "psg_ecaa8303ab906c917940412698bdef97",
+      "section_title": "2 | POSITIVITIES IN LANGUAGE",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "title": "The P3b and P600(s): Positive contributions to language comprehension"
+    },
+    {
+      "citation_id": "cit_b35edee4712ec77405fe350b",
+      "evidence_role": "background",
+      "excerpt": "The functional explanation of the N400 is still a matter of debate. To summarise the main views, the N400 has been suggested to reflect brain activity from the activation of (the representation of) the stimulus in long term memory, to reflect activity of the integration of the stimulus in the active mental context, or, to reflect a combination of such processes [7, 34, 47–49]. In the first view the amplitude of the N400 is reduced when the stimulus’ representation was (partially) pre-activated by prior stimuli, facilitating semantic access. In the integration account the N400 amplitude reflects the dificulty with which the stimulus can be incorporated into the previously accrued context. Th…",
+      "locator": "section The N400 for Brain Computer Interfacing; passage psg_1295dd4760542e137d4e645f742e6a43",
+      "passage_id": "psg_1295dd4760542e137d4e645f742e6a43",
+      "section_title": "The N400 for Brain Computer Interfacing",
+      "source_id": "src_zot_18b7ef1e06c6022efeea3117d0f9",
+      "title": "The N400 for Brain Computer Interfacing: complexities and opportunities"
+    },
+    {
+      "citation_id": "cit_81c7318553f33b2dad56ea43",
+      "evidence_role": "background",
+      "excerpt": "In this section, we will briefly review previous evidence based on ‘‘classical” ERP components for serial processing of semantic and syntactic information. Probably the most extensively studied ERP component related to language is the N400 (Kutas & Hillyard, 1980), which is maximal 1/3 to 1/2 of a second after onset of the critical stimulus word. Originally, the N400 was reported in response to words that appear in sentences where they do not fit semantically (‘‘The fish swam in the fee”). However, it has since been reported to be elicited by single words out of context as well (Holcomb & Neville, 1990). A range of psycholinguistic features have been found to be reflected in the N400. This …",
+      "locator": "section 2. Late seriality; passage psg_2be7ca5617ef114053761d0d563618df",
+      "passage_id": "psg_2be7ca5617ef114053761d0d563618df",
+      "section_title": "2. Late seriality",
+      "source_id": "src_zot_3d3f825a136bfa8ac380315e880e",
+      "title": "Understanding in an instant: Neurophysiological evidence for mechanistic language circuits in the brain"
+    }
+  ],
+  "focus_components": [
+    "P3b_LPC",
+    "N400",
+    "N2",
+    "late_occipital"
+  ],
+  "focus_conditions": [
+    "correct_ui",
+    "semantic_error",
+    "attribute_error",
+    "structure_error",
+    "missing_information"
+  ],
+  "focus_frequency_bands": [],
+  "graph_paths": [],
+  "index_versions": {
+    "assertion_model": "qwen3.7-plus",
+    "corpus": "corpus_v20260731_093831_88a9fb",
+    "embedding": "text-embedding-v4|dim=1024|format=float",
+    "graph": "graph_v20260731_111620_5eb0f4",
+    "reranker": "qwen3-rerank",
+    "schema": "4.0"
+  },
+  "normalized_query": "UI error type experiment ERP components P3b LPC N400 semantic attribute structure missing information information omission",
+  "operation_id": "run_3c466958ed36421e854dff4bbb831ab0:step_0e2a8d35eb9049f2bbed49ed741b8899:rag_retrieve",
+  "passages": [],
+  "query": "UI error type experiment ERP components P3b LPC N400 semantic attribute structure missing information",
+  "query_tag": "post_analysis_interpretation",
+  "report_explanation_policy": "bounded_cited_excerpts_and_llm_paraphrase",
+  "retrieval_strategy": "fast",
+  "route": "scientific_evidence",
+  "status": "partial",
+  "timings": {
+    "fast_candidate_limit": 32.0,
+    "fusion_seconds": 3.1229753000079654,
+    "graph_gate_hybrid_insufficient": 0.0,
+    "graph_gate_low_relevance": 0.0,
+    "graph_gate_missing_aspect_count": 0.0,
+    "graph_gate_relation_query": 1.0,
+    "graph_gate_simple_fast_path": 0.0,
+    "graph_gate_top_rrf_score": 0.11592158233235125,
+    "graph_seconds": 0.0,
+    "graph_seed_lookup_seconds": 0.0,
+    "graph_skipped": 1.0,
+    "graph_strategy_fast": 1.0,
+    "graph_strategy_forced": 0.0,
+    "graph_timed_out": 0.0,
+    "graph_timeout_budget_seconds": 10.0,
+    "post_prune_candidate_count": 32.0,
+    "postprocess_seconds": 0.010133800038602203,
+    "query_analysis_seconds": 0.007349299965426326,
+    "query_variant_count": 3.0,
+    "raw_fused_candidate_count": 54.0,
+    "recall_seconds": 1.6266132000018843,
+    "rerank_seconds": 1.3820942000020295,
+    "retrieval_total_seconds": 4.786670400004368,
+    "total_seconds": 6.1874327000114135
+  },
+  "warnings": [
+    "PAGE_LOCATION_UNAVAILABLE",
+    "RAG_NO_DIRECT_UI_HCI_EVIDENCE"
+  ]
+}

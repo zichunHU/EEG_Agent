@@ -1,0 +1,3147 @@
+{
+  "aspect_coverage": {
+    "component": 1.0,
+    "measurement": 1.0,
+    "paradigm": 1.0,
+    "time_window": 1.0
+  },
+  "assertions": [
+    {
+      "assertion_id": "ast_62c60560954ed9b352487300edaef6de",
+      "bindings": [
+        {
+          "assertion_id": "ast_62c60560954ed9b352487300edaef6de",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_06d03e65bedc38e9ba675cdf",
+          "mention_end": 710,
+          "mention_start": 703,
+          "mention_text": "central",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_62c60560954ed9b352487300edaef6de",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_09d0e314e38ca83da56f33d3",
+          "mention_end": 696,
+          "mention_start": 693,
+          "mention_text": "P3a",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_62c60560954ed9b352487300edaef6de",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 731,
+          "mention_start": 728,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_62c60560954ed9b352487300edaef6de",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_994ea0f9bbbdf1e002c27cab",
+          "mention_end": 746,
+          "mention_start": 738,
+          "mention_text": "parietal",
+          "role": "brain_region"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "central, parietal cortex",
+      "entity_ids": [
+        "ent_06d03e65bedc38e9ba675cdf",
+        "ent_09d0e314e38ca83da56f33d3",
+        "ent_59ccc1d5f43b20cc52ba65a5",
+        "ent_994ea0f9bbbdf1e002c27cab"
+      ],
+      "erp_component_or_band": "P3a",
+      "evidence_char_end": 755,
+      "evidence_char_start": 693,
+      "evidence_text": "P3a has a central maximum, whereas P3b has a parietal maximum.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": null,
+      "modality": "ERP",
+      "negated": false,
+      "object": "central, parietal cortex",
+      "paradigm": null,
+      "passage_id": "psg_1ac73b6dead0c883c4df98060ab7c133",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "localized_to",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P3a",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_6a13f44832d0f3c315a4bbbc6ecd65e4",
+      "bindings": [
+        {
+          "assertion_id": "ast_6a13f44832d0f3c315a4bbbc6ecd65e4",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_09d0e314e38ca83da56f33d3",
+          "mention_end": 1075,
+          "mention_start": 1072,
+          "mention_text": "P3a",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_6a13f44832d0f3c315a4bbbc6ecd65e4",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_09d0e314e38ca83da56f33d3",
+          "mention_end": 959,
+          "mention_start": 956,
+          "mention_text": "P3a",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_6a13f44832d0f3c315a4bbbc6ecd65e4",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_26fcf810cf29b6487d82a661",
+          "mention_end": 1083,
+          "mention_start": 1076,
+          "mention_text": "latency",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_6a13f44832d0f3c315a4bbbc6ecd65e4",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_26fcf810cf29b6487d82a661",
+          "mention_end": 1155,
+          "mention_start": 1148,
+          "mention_text": "latency",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_6a13f44832d0f3c315a4bbbc6ecd65e4",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 1147,
+          "mention_start": 1144,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_6a13f44832d0f3c315a4bbbc6ecd65e4",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 973,
+          "mention_start": 970,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_6a13f44832d0f3c315a4bbbc6ecd65e4",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_994ea0f9bbbdf1e002c27cab",
+          "mention_end": 1235,
+          "mention_start": 1227,
+          "mention_text": "parietal",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_6a13f44832d0f3c315a4bbbc6ecd65e4",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 987,
+          "mention_start": 983,
+          "mention_text": "peak",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_6a13f44832d0f3c315a4bbbc6ecd65e4",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_db3a9ea44a9066f70d17af36",
+          "mention_end": 1061,
+          "mention_start": 1052,
+          "mention_text": "electrode",
+          "role": "electrode_or_roi"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "electrode",
+      "entity_ids": [
+        "ent_09d0e314e38ca83da56f33d3",
+        "ent_26fcf810cf29b6487d82a661",
+        "ent_59ccc1d5f43b20cc52ba65a5",
+        "ent_994ea0f9bbbdf1e002c27cab",
+        "ent_cda1536b9bf06b0c11653aa3",
+        "ent_db3a9ea44a9066f70d17af36"
+      ],
+      "erp_component_or_band": "P3a",
+      "evidence_char_end": 1242,
+      "evidence_char_start": 864,
+      "evidence_text": "Figure 5c illustrates the topographic distributions of the correlation coefficients between P3a (top) and P3b (bottom) peak latencies and response time calculated across subjects for each electrode position. P3a latency and response time are weakly and widely associated, whereas P3b latency and response time are positively and significantly correlated over the parietal areas.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "peak",
+      "modality": "ERP",
+      "negated": false,
+      "object": "electrode",
+      "paradigm": null,
+      "passage_id": "psg_1ac73b6dead0c883c4df98060ab7c133",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_over",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P3a",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_d486c6446d0986c756dc84c59008260f",
+      "bindings": [
+        {
+          "assertion_id": "ast_d486c6446d0986c756dc84c59008260f",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_06d03e65bedc38e9ba675cdf",
+          "mention_end": 710,
+          "mention_start": 703,
+          "mention_text": "central",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_d486c6446d0986c756dc84c59008260f",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_09d0e314e38ca83da56f33d3",
+          "mention_end": 696,
+          "mention_start": 693,
+          "mention_text": "P3a",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_d486c6446d0986c756dc84c59008260f",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_26fcf810cf29b6487d82a661",
+          "mention_end": 768,
+          "mention_start": 756,
+          "mention_text": "Peak latency",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_d486c6446d0986c756dc84c59008260f",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 731,
+          "mention_start": 728,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_d486c6446d0986c756dc84c59008260f",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_7f917f967a2949a39517ba8f",
+          "mention_end": 817,
+          "mention_start": 810,
+          "mention_text": "frontal",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_d486c6446d0986c756dc84c59008260f",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_994ea0f9bbbdf1e002c27cab",
+          "mention_end": 746,
+          "mention_start": 738,
+          "mention_text": "parietal",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_d486c6446d0986c756dc84c59008260f",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_994ea0f9bbbdf1e002c27cab",
+          "mention_end": 846,
+          "mention_start": 838,
+          "mention_text": "parietal",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_d486c6446d0986c756dc84c59008260f",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_c82bde8105133d70cc7e22ab",
+          "mention_end": 856,
+          "mention_start": 838,
+          "mention_text": "parietal electrode",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_d486c6446d0986c756dc84c59008260f",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 760,
+          "mention_start": 756,
+          "mention_text": "Peak",
+          "role": "measurement"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "parietal electrode",
+      "entity_ids": [
+        "ent_06d03e65bedc38e9ba675cdf",
+        "ent_09d0e314e38ca83da56f33d3",
+        "ent_26fcf810cf29b6487d82a661",
+        "ent_59ccc1d5f43b20cc52ba65a5",
+        "ent_7f917f967a2949a39517ba8f",
+        "ent_994ea0f9bbbdf1e002c27cab",
+        "ent_c82bde8105133d70cc7e22ab",
+        "ent_cda1536b9bf06b0c11653aa3"
+      ],
+      "erp_component_or_band": "P3a",
+      "evidence_char_end": 863,
+      "evidence_char_start": 693,
+      "evidence_text": "P3a has a central maximum, whereas P3b has a parietal maximum. Peak latency for both potentials was shorter over the frontal and longer over the parietal electrode sites.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "peak",
+      "modality": "ERP",
+      "negated": false,
+      "object": "parietal electrode",
+      "paradigm": null,
+      "passage_id": "psg_1ac73b6dead0c883c4df98060ab7c133",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_over",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P3a",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_f5286f81e6ca20a3e1adabd8f237008d",
+      "bindings": [
+        {
+          "assertion_id": "ast_f5286f81e6ca20a3e1adabd8f237008d",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_06d03e65bedc38e9ba675cdf",
+          "mention_end": 710,
+          "mention_start": 703,
+          "mention_text": "central",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_f5286f81e6ca20a3e1adabd8f237008d",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_09d0e314e38ca83da56f33d3",
+          "mention_end": 696,
+          "mention_start": 693,
+          "mention_text": "P3a",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_f5286f81e6ca20a3e1adabd8f237008d",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_26fcf810cf29b6487d82a661",
+          "mention_end": 768,
+          "mention_start": 756,
+          "mention_text": "Peak latency",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_f5286f81e6ca20a3e1adabd8f237008d",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_26fcf810cf29b6487d82a661",
+          "mention_end": 638,
+          "mention_start": 631,
+          "mention_text": "latency",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_f5286f81e6ca20a3e1adabd8f237008d",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3abe29cf499b0d2981f5a5aa",
+          "mention_end": 674,
+          "mention_start": 668,
+          "mention_text": "target",
+          "role": "condition"
+        },
+        {
+          "assertion_id": "ast_f5286f81e6ca20a3e1adabd8f237008d",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 731,
+          "mention_start": 728,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_f5286f81e6ca20a3e1adabd8f237008d",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_7f917f967a2949a39517ba8f",
+          "mention_end": 817,
+          "mention_start": 810,
+          "mention_text": "frontal",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_f5286f81e6ca20a3e1adabd8f237008d",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_994ea0f9bbbdf1e002c27cab",
+          "mention_end": 746,
+          "mention_start": 738,
+          "mention_text": "parietal",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_f5286f81e6ca20a3e1adabd8f237008d",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_994ea0f9bbbdf1e002c27cab",
+          "mention_end": 846,
+          "mention_start": 838,
+          "mention_text": "parietal",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_f5286f81e6ca20a3e1adabd8f237008d",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_c82bde8105133d70cc7e22ab",
+          "mention_end": 856,
+          "mention_start": 838,
+          "mention_text": "parietal electrode",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_f5286f81e6ca20a3e1adabd8f237008d",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 626,
+          "mention_start": 617,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_f5286f81e6ca20a3e1adabd8f237008d",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 626,
+          "mention_start": 612,
+          "mention_text": "mean amplitude",
+          "role": "measurement"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "parietal electrode",
+      "entity_ids": [
+        "ent_06d03e65bedc38e9ba675cdf",
+        "ent_09d0e314e38ca83da56f33d3",
+        "ent_26fcf810cf29b6487d82a661",
+        "ent_3abe29cf499b0d2981f5a5aa",
+        "ent_59ccc1d5f43b20cc52ba65a5",
+        "ent_7f917f967a2949a39517ba8f",
+        "ent_994ea0f9bbbdf1e002c27cab",
+        "ent_c82bde8105133d70cc7e22ab",
+        "ent_cda1536b9bf06b0c11653aa3"
+      ],
+      "erp_component_or_band": "P3a",
+      "evidence_char_end": 863,
+      "evidence_char_start": 553,
+      "evidence_text": "Figure 5b illustrates the topographic distributions of the mean amplitude and latency for the distracter (top) and target (bottom) stimuli. P3a has a central maximum, whereas P3b has a parietal maximum. Peak latency for both potentials was shorter over the frontal and longer over the parietal electrode sites.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "amplitude",
+      "modality": "ERP",
+      "negated": false,
+      "object": "parietal electrode",
+      "paradigm": null,
+      "passage_id": "psg_1ac73b6dead0c883c4df98060ab7c133",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_over",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P3a",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_071d227accb3da4d163eaffeb89e69d1",
+      "bindings": [
+        {
+          "assertion_id": "ast_071d227accb3da4d163eaffeb89e69d1",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_10e4daa1bdbd1e4dc95d63dc",
+          "mention_end": 84,
+          "mention_start": 79,
+          "mention_text": "alpha",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_071d227accb3da4d163eaffeb89e69d1",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_26fcf810cf29b6487d82a661",
+          "mention_end": 137,
+          "mention_start": 130,
+          "mention_text": "latency",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_071d227accb3da4d163eaffeb89e69d1",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 115,
+          "mention_start": 111,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_071d227accb3da4d163eaffeb89e69d1",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 125,
+          "mention_start": 116,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_071d227accb3da4d163eaffeb89e69d1",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 171,
+          "mention_start": 155,
+          "mention_text": "auditory oddball",
+          "role": "paradigm"
+        },
+        {
+          "assertion_id": "ast_071d227accb3da4d163eaffeb89e69d1",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 176,
+          "mention_start": 164,
+          "mention_text": "oddball task",
+          "role": "paradigm"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_10e4daa1bdbd1e4dc95d63dc",
+        "ent_26fcf810cf29b6487d82a661",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_cda1536b9bf06b0c11653aa3",
+        "ent_e1dcf57e4dfd1c45ef522843"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 202,
+      "evidence_char_start": 0,
+      "evidence_text": "Figure 12 summarizes how ERD is calculated and illustrates the relationship of alpha frequency deactivation to P300 amplitude and latency elicited with an auditory oddball task (Yordanova et al., 2001).",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.64,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "amplitude",
+      "modality": "ERP",
+      "negated": false,
+      "object": "oddball",
+      "paradigm": "oddball",
+      "passage_id": "psg_5c34515c0d180cff355de22c6d7f3179",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_in",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_094278295052a201cb362147142fa384",
+      "bindings": [
+        {
+          "assertion_id": "ast_094278295052a201cb362147142fa384",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 308,
+          "mention_start": 304,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_094278295052a201cb362147142fa384",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 376,
+          "mention_start": 372,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_094278295052a201cb362147142fa384",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 313,
+          "mention_start": 310,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_094278295052a201cb362147142fa384",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 386,
+          "mention_start": 377,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_094278295052a201cb362147142fa384",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 449,
+          "mention_start": 440,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "increased",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_59ccc1d5f43b20cc52ba65a5",
+        "ent_cda1536b9bf06b0c11653aa3"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 450,
+      "evidence_char_start": 267,
+      "evidence_text": "Strong relationships between ERD and P300 (P3b) were found: (1) ERD onset was negatively associated with P300 amplitude—the shorter the onset time, the larger the component amplitude.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "amplitude",
+      "modality": "ERP",
+      "negated": false,
+      "object": "amplitude",
+      "paradigm": null,
+      "passage_id": "psg_5c34515c0d180cff355de22c6d7f3179",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_27e5793fba8ecb19af669c8c99380254",
+      "bindings": [
+        {
+          "assertion_id": "ast_27e5793fba8ecb19af669c8c99380254",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_10e4daa1bdbd1e4dc95d63dc",
+          "mention_end": 259,
+          "mention_start": 254,
+          "mention_text": "alpha",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_27e5793fba8ecb19af669c8c99380254",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3a8c131c31c01fa9542702dc",
+          "mention_end": 265,
+          "mention_start": 260,
+          "mention_text": "power",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_27e5793fba8ecb19af669c8c99380254",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 308,
+          "mention_start": 304,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_27e5793fba8ecb19af669c8c99380254",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 376,
+          "mention_start": 372,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_27e5793fba8ecb19af669c8c99380254",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 313,
+          "mention_start": 310,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_27e5793fba8ecb19af669c8c99380254",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 386,
+          "mention_start": 377,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_27e5793fba8ecb19af669c8c99380254",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 449,
+          "mention_start": 440,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "increased",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_10e4daa1bdbd1e4dc95d63dc",
+        "ent_3a8c131c31c01fa9542702dc",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_59ccc1d5f43b20cc52ba65a5",
+        "ent_cda1536b9bf06b0c11653aa3"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 450,
+      "evidence_char_start": 203,
+      "evidence_text": "ERD measures were obtained from post-stimulus late alpha power. Strong relationships between ERD and P300 (P3b) were found: (1) ERD onset was negatively associated with P300 amplitude—the shorter the onset time, the larger the component amplitude.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "power",
+      "modality": "ERP",
+      "negated": false,
+      "object": "power",
+      "paradigm": null,
+      "passage_id": "psg_5c34515c0d180cff355de22c6d7f3179",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+      "bindings": [
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_10e4daa1bdbd1e4dc95d63dc",
+          "mention_end": 259,
+          "mention_start": 254,
+          "mention_text": "alpha",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_10e4daa1bdbd1e4dc95d63dc",
+          "mention_end": 84,
+          "mention_start": 79,
+          "mention_text": "alpha",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_26fcf810cf29b6487d82a661",
+          "mention_end": 137,
+          "mention_start": 130,
+          "mention_text": "latency",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3a8c131c31c01fa9542702dc",
+          "mention_end": 265,
+          "mention_start": 260,
+          "mention_text": "power",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 115,
+          "mention_start": 111,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 308,
+          "mention_start": 304,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 376,
+          "mention_start": 372,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 313,
+          "mention_start": 310,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 125,
+          "mention_start": 116,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 386,
+          "mention_start": 377,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 449,
+          "mention_start": 440,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 171,
+          "mention_start": 155,
+          "mention_text": "auditory oddball",
+          "role": "paradigm"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 176,
+          "mention_start": 164,
+          "mention_text": "oddball task",
+          "role": "paradigm"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "increased",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_10e4daa1bdbd1e4dc95d63dc",
+        "ent_26fcf810cf29b6487d82a661",
+        "ent_3a8c131c31c01fa9542702dc",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_59ccc1d5f43b20cc52ba65a5",
+        "ent_cda1536b9bf06b0c11653aa3",
+        "ent_e1dcf57e4dfd1c45ef522843"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 450,
+      "evidence_char_start": 0,
+      "evidence_text": "Figure 12 summarizes how ERD is calculated and illustrates the relationship of alpha frequency deactivation to P300 amplitude and latency elicited with an auditory oddball task (Yordanova et al., 2001). ERD measures were obtained from post-stimulus late alpha power. Strong relationships between ERD and P300 (P3b) were found: (1) ERD onset was negatively associated with P300 amplitude—the shorter the onset time, the larger the component amplitude.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.64,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "amplitude",
+      "modality": "ERP",
+      "negated": false,
+      "object": "oddball",
+      "paradigm": "oddball",
+      "passage_id": "psg_5c34515c0d180cff355de22c6d7f3179",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_in",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+      "bindings": [
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_10e4daa1bdbd1e4dc95d63dc",
+          "mention_end": 259,
+          "mention_start": 254,
+          "mention_text": "alpha",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_10e4daa1bdbd1e4dc95d63dc",
+          "mention_end": 84,
+          "mention_start": 79,
+          "mention_text": "alpha",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_26fcf810cf29b6487d82a661",
+          "mention_end": 137,
+          "mention_start": 130,
+          "mention_text": "latency",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3a8c131c31c01fa9542702dc",
+          "mention_end": 265,
+          "mention_start": 260,
+          "mention_text": "power",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 115,
+          "mention_start": 111,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 308,
+          "mention_start": 304,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 376,
+          "mention_start": 372,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 313,
+          "mention_start": 310,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 125,
+          "mention_start": 116,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 386,
+          "mention_start": 377,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 449,
+          "mention_start": 440,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 171,
+          "mention_start": 155,
+          "mention_text": "auditory oddball",
+          "role": "paradigm"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 176,
+          "mention_start": 164,
+          "mention_text": "oddball task",
+          "role": "paradigm"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "increased",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_10e4daa1bdbd1e4dc95d63dc",
+        "ent_26fcf810cf29b6487d82a661",
+        "ent_3a8c131c31c01fa9542702dc",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_59ccc1d5f43b20cc52ba65a5",
+        "ent_cda1536b9bf06b0c11653aa3",
+        "ent_e1dcf57e4dfd1c45ef522843"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 450,
+      "evidence_char_start": 0,
+      "evidence_text": "Figure 12 summarizes how ERD is calculated and illustrates the relationship of alpha frequency deactivation to P300 amplitude and latency elicited with an auditory oddball task (Yordanova et al., 2001). ERD measures were obtained from post-stimulus late alpha power. Strong relationships between ERD and P300 (P3b) were found: (1) ERD onset was negatively associated with P300 amplitude—the shorter the onset time, the larger the component amplitude.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.64,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "amplitude",
+      "modality": "ERP",
+      "negated": false,
+      "object": "amplitude",
+      "paradigm": "oddball",
+      "passage_id": "psg_5c34515c0d180cff355de22c6d7f3179",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_11eacc0358a8e93960e29ebb35abd418",
+      "bindings": [
+        {
+          "assertion_id": "ast_11eacc0358a8e93960e29ebb35abd418",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_0472779c8d8173ca0b8333f4",
+          "mention_end": 1141,
+          "mention_start": 1139,
+          "mention_text": "Pz",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_11eacc0358a8e93960e29ebb35abd418",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_0b3a0e9fbd8b7139ed668b60",
+          "mention_end": 1118,
+          "mention_start": 1111,
+          "mention_text": "midline",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_11eacc0358a8e93960e29ebb35abd418",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 1047,
+          "mention_start": 1043,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_11eacc0358a8e93960e29ebb35abd418",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_6324c2f9ea5fafa6c921797e",
+          "mention_end": 1137,
+          "mention_start": 1135,
+          "mention_text": "Cz",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_11eacc0358a8e93960e29ebb35abd418",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_7f917f967a2949a39517ba8f",
+          "mention_end": 1199,
+          "mention_start": 1192,
+          "mention_text": "frontal",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_11eacc0358a8e93960e29ebb35abd418",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_994ea0f9bbbdf1e002c27cab",
+          "mention_end": 1211,
+          "mention_start": 1203,
+          "mention_text": "parietal",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_11eacc0358a8e93960e29ebb35abd418",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_b57e62c3ecbb71d5e2440c4f",
+          "mention_end": 1133,
+          "mention_start": 1131,
+          "mention_text": "Fz",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_11eacc0358a8e93960e29ebb35abd418",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 1094,
+          "mention_start": 1085,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        }
+      ],
+      "claim_context": "method",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "Cz, Fz, Pz",
+      "entity_ids": [
+        "ent_0472779c8d8173ca0b8333f4",
+        "ent_0b3a0e9fbd8b7139ed668b60",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_6324c2f9ea5fafa6c921797e",
+        "ent_7f917f967a2949a39517ba8f",
+        "ent_994ea0f9bbbdf1e002c27cab",
+        "ent_b57e62c3ecbb71d5e2440c4f",
+        "ent_cda1536b9bf06b0c11653aa3"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 1244,
+      "evidence_char_start": 1043,
+      "evidence_text": "P300 scalp distribution is defined as the amplitude change over the midline electrodes (Fz, Cz, Pz), which typically increases in magnitude from the frontal to parietal electrode sites (Johnson, 1993).",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "amplitude",
+      "modality": "ERP",
+      "negated": false,
+      "object": "Cz, Fz, Pz",
+      "paradigm": null,
+      "passage_id": "psg_e480cb842f09421074b23f4eabab1644",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_over",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_413496131d40f836d446e21b250e10a9",
+      "bindings": [
+        {
+          "assertion_id": "ast_413496131d40f836d446e21b250e10a9",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_26fcf810cf29b6487d82a661",
+          "mention_end": 637,
+          "mention_start": 630,
+          "mention_text": "latency",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_413496131d40f836d446e21b250e10a9",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3abe29cf499b0d2981f5a5aa",
+          "mention_end": 531,
+          "mention_start": 525,
+          "mention_text": "target",
+          "role": "condition"
+        },
+        {
+          "assertion_id": "ast_413496131d40f836d446e21b250e10a9",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 586,
+          "mention_start": 572,
+          "mention_text": "P300 component",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_413496131d40f836d446e21b250e10a9",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_5d0f7a20feb9c54f9bdb120e",
+          "mention_end": 823,
+          "mention_start": 813,
+          "mention_text": "250–500 ms",
+          "role": "time_window"
+        },
+        {
+          "assertion_id": "ast_413496131d40f836d446e21b250e10a9",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 648,
+          "mention_start": 639,
+          "mention_text": "Amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_413496131d40f836d446e21b250e10a9",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 625,
+          "mention_start": 616,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        }
+      ],
+      "claim_context": "method",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_26fcf810cf29b6487d82a661",
+        "ent_3abe29cf499b0d2981f5a5aa",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_5d0f7a20feb9c54f9bdb120e",
+        "ent_cda1536b9bf06b0c11653aa3"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 921,
+      "evidence_char_start": 568,
+      "evidence_text": "The P300 component is measured by assessing its amplitude and latency. Amplitude (μV) is defined as the difference between the mean prestimulus baseline voltage and the largest positive-going peak of the ERP waveform within a time window (e.g., 250–500 ms, although the range can vary depending on stimulus modality, task conditions, subject age, etc.).",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "amplitude",
+      "modality": "ERP",
+      "negated": false,
+      "object": "250-500 ms",
+      "paradigm": null,
+      "passage_id": "psg_e480cb842f09421074b23f4eabab1644",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "occurs_within",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": "250-500 ms",
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_b7c34003eefcb37d94fdec7c44e4fbba",
+      "bindings": [
+        {
+          "assertion_id": "ast_b7c34003eefcb37d94fdec7c44e4fbba",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_0472779c8d8173ca0b8333f4",
+          "mention_end": 1141,
+          "mention_start": 1139,
+          "mention_text": "Pz",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_b7c34003eefcb37d94fdec7c44e4fbba",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_0b3a0e9fbd8b7139ed668b60",
+          "mention_end": 1118,
+          "mention_start": 1111,
+          "mention_text": "midline",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_b7c34003eefcb37d94fdec7c44e4fbba",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_26fcf810cf29b6487d82a661",
+          "mention_end": 929,
+          "mention_start": 922,
+          "mention_text": "Latency",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_b7c34003eefcb37d94fdec7c44e4fbba",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 1047,
+          "mention_start": 1043,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_b7c34003eefcb37d94fdec7c44e4fbba",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_5d0f7a20feb9c54f9bdb120e",
+          "mention_end": 823,
+          "mention_start": 813,
+          "mention_text": "250–500 ms",
+          "role": "time_window"
+        },
+        {
+          "assertion_id": "ast_b7c34003eefcb37d94fdec7c44e4fbba",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_6324c2f9ea5fafa6c921797e",
+          "mention_end": 1137,
+          "mention_start": 1135,
+          "mention_text": "Cz",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_b7c34003eefcb37d94fdec7c44e4fbba",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_7f917f967a2949a39517ba8f",
+          "mention_end": 1199,
+          "mention_start": 1192,
+          "mention_text": "frontal",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_b7c34003eefcb37d94fdec7c44e4fbba",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_994ea0f9bbbdf1e002c27cab",
+          "mention_end": 1211,
+          "mention_start": 1203,
+          "mention_text": "parietal",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_b7c34003eefcb37d94fdec7c44e4fbba",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_b57e62c3ecbb71d5e2440c4f",
+          "mention_end": 1133,
+          "mention_start": 1131,
+          "mention_text": "Fz",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_b7c34003eefcb37d94fdec7c44e4fbba",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 648,
+          "mention_start": 639,
+          "mention_text": "Amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_b7c34003eefcb37d94fdec7c44e4fbba",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 1020,
+          "mention_start": 1011,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_b7c34003eefcb37d94fdec7c44e4fbba",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 1094,
+          "mention_start": 1085,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        }
+      ],
+      "claim_context": "method",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "Cz, Fz, Pz",
+      "entity_ids": [
+        "ent_0472779c8d8173ca0b8333f4",
+        "ent_0b3a0e9fbd8b7139ed668b60",
+        "ent_26fcf810cf29b6487d82a661",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_5d0f7a20feb9c54f9bdb120e",
+        "ent_6324c2f9ea5fafa6c921797e",
+        "ent_7f917f967a2949a39517ba8f",
+        "ent_994ea0f9bbbdf1e002c27cab",
+        "ent_b57e62c3ecbb71d5e2440c4f",
+        "ent_cda1536b9bf06b0c11653aa3"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 1244,
+      "evidence_char_start": 639,
+      "evidence_text": "Amplitude (μV) is defined as the difference between the mean prestimulus baseline voltage and the largest positive-going peak of the ERP waveform within a time window (e.g., 250–500 ms, although the range can vary depending on stimulus modality, task conditions, subject age, etc.). Latency (ms) is defined as the time from stimulus onset to the point of maximum positive amplitude within a time window. P300 scalp distribution is defined as the amplitude change over the midline electrodes (Fz, Cz, Pz), which typically increases in magnitude from the frontal to parietal electrode sites (Johnson, 1993).",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.72,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "amplitude",
+      "modality": "ERP",
+      "negated": false,
+      "object": "Cz, Fz, Pz",
+      "paradigm": null,
+      "passage_id": "psg_e480cb842f09421074b23f4eabab1644",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_over",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": "250-500 ms",
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_c745ad5de39991c9ecebacf74f7c021a",
+      "bindings": [
+        {
+          "assertion_id": "ast_c745ad5de39991c9ecebacf74f7c021a",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_0472779c8d8173ca0b8333f4",
+          "mention_end": 1141,
+          "mention_start": 1139,
+          "mention_text": "Pz",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_c745ad5de39991c9ecebacf74f7c021a",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_0b3a0e9fbd8b7139ed668b60",
+          "mention_end": 1118,
+          "mention_start": 1111,
+          "mention_text": "midline",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_c745ad5de39991c9ecebacf74f7c021a",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_26fcf810cf29b6487d82a661",
+          "mention_end": 929,
+          "mention_start": 922,
+          "mention_text": "Latency",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_c745ad5de39991c9ecebacf74f7c021a",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 1047,
+          "mention_start": 1043,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_c745ad5de39991c9ecebacf74f7c021a",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_5d0f7a20feb9c54f9bdb120e",
+          "mention_end": 823,
+          "mention_start": 813,
+          "mention_text": "250–500 ms",
+          "role": "time_window"
+        },
+        {
+          "assertion_id": "ast_c745ad5de39991c9ecebacf74f7c021a",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_6324c2f9ea5fafa6c921797e",
+          "mention_end": 1137,
+          "mention_start": 1135,
+          "mention_text": "Cz",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_c745ad5de39991c9ecebacf74f7c021a",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_7f917f967a2949a39517ba8f",
+          "mention_end": 1199,
+          "mention_start": 1192,
+          "mention_text": "frontal",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_c745ad5de39991c9ecebacf74f7c021a",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_994ea0f9bbbdf1e002c27cab",
+          "mention_end": 1211,
+          "mention_start": 1203,
+          "mention_text": "parietal",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_c745ad5de39991c9ecebacf74f7c021a",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_b57e62c3ecbb71d5e2440c4f",
+          "mention_end": 1133,
+          "mention_start": 1131,
+          "mention_text": "Fz",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_c745ad5de39991c9ecebacf74f7c021a",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 648,
+          "mention_start": 639,
+          "mention_text": "Amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_c745ad5de39991c9ecebacf74f7c021a",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 1020,
+          "mention_start": 1011,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_c745ad5de39991c9ecebacf74f7c021a",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 1094,
+          "mention_start": 1085,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        }
+      ],
+      "claim_context": "method",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "Cz, Fz, Pz",
+      "entity_ids": [
+        "ent_0472779c8d8173ca0b8333f4",
+        "ent_0b3a0e9fbd8b7139ed668b60",
+        "ent_26fcf810cf29b6487d82a661",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_5d0f7a20feb9c54f9bdb120e",
+        "ent_6324c2f9ea5fafa6c921797e",
+        "ent_7f917f967a2949a39517ba8f",
+        "ent_994ea0f9bbbdf1e002c27cab",
+        "ent_b57e62c3ecbb71d5e2440c4f",
+        "ent_cda1536b9bf06b0c11653aa3"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 1244,
+      "evidence_char_start": 639,
+      "evidence_text": "Amplitude (μV) is defined as the difference between the mean prestimulus baseline voltage and the largest positive-going peak of the ERP waveform within a time window (e.g., 250–500 ms, although the range can vary depending on stimulus modality, task conditions, subject age, etc.). Latency (ms) is defined as the time from stimulus onset to the point of maximum positive amplitude within a time window. P300 scalp distribution is defined as the amplitude change over the midline electrodes (Fz, Cz, Pz), which typically increases in magnitude from the frontal to parietal electrode sites (Johnson, 1993).",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.72,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "amplitude",
+      "modality": "ERP",
+      "negated": false,
+      "object": "250-500 ms",
+      "paradigm": null,
+      "passage_id": "psg_e480cb842f09421074b23f4eabab1644",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "occurs_within",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": "250-500 ms",
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_db6413e3a4978efc008f0a82eceb35c2",
+      "bindings": [
+        {
+          "assertion_id": "ast_db6413e3a4978efc008f0a82eceb35c2",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_26fcf810cf29b6487d82a661",
+          "mention_end": 637,
+          "mention_start": 630,
+          "mention_text": "latency",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_db6413e3a4978efc008f0a82eceb35c2",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3abe29cf499b0d2981f5a5aa",
+          "mention_end": 330,
+          "mention_start": 324,
+          "mention_text": "target",
+          "role": "condition"
+        },
+        {
+          "assertion_id": "ast_db6413e3a4978efc008f0a82eceb35c2",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3abe29cf499b0d2981f5a5aa",
+          "mention_end": 531,
+          "mention_start": 525,
+          "mention_text": "target",
+          "role": "condition"
+        },
+        {
+          "assertion_id": "ast_db6413e3a4978efc008f0a82eceb35c2",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 586,
+          "mention_start": 572,
+          "mention_text": "P300 component",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_db6413e3a4978efc008f0a82eceb35c2",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_a8562e4b06c829b47d908753",
+          "mention_end": 379,
+          "mention_start": 371,
+          "mention_text": "standard",
+          "role": "condition"
+        },
+        {
+          "assertion_id": "ast_db6413e3a4978efc008f0a82eceb35c2",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 625,
+          "mention_start": 616,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_db6413e3a4978efc008f0a82eceb35c2",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 300,
+          "mention_start": 293,
+          "mention_text": "oddball",
+          "role": "paradigm"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_26fcf810cf29b6487d82a661",
+        "ent_3abe29cf499b0d2981f5a5aa",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_a8562e4b06c829b47d908753",
+        "ent_cda1536b9bf06b0c11653aa3",
+        "ent_e1dcf57e4dfd1c45ef522843"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 638,
+      "evidence_char_start": 275,
+      "evidence_text": "The threestimulus oddball presents an infrequent target in a background of frequently occurring standard stimuli and infrequently occurring distracter stimuli (bottom). In each case, the subject is instructed to respond mentally or physically to the target stimulus and not respond otherwise. The P300 component is measured by assessing its amplitude and latency.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.64,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "amplitude",
+      "modality": "ERP",
+      "negated": true,
+      "object": "oddball",
+      "paradigm": "oddball",
+      "passage_id": "psg_e480cb842f09421074b23f4eabab1644",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_in",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_e67522d138748bc1e31b1f79fa1952bd",
+      "bindings": [
+        {
+          "assertion_id": "ast_e67522d138748bc1e31b1f79fa1952bd",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_0472779c8d8173ca0b8333f4",
+          "mention_end": 1141,
+          "mention_start": 1139,
+          "mention_text": "Pz",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_e67522d138748bc1e31b1f79fa1952bd",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_0b3a0e9fbd8b7139ed668b60",
+          "mention_end": 1118,
+          "mention_start": 1111,
+          "mention_text": "midline",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_e67522d138748bc1e31b1f79fa1952bd",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_26fcf810cf29b6487d82a661",
+          "mention_end": 929,
+          "mention_start": 922,
+          "mention_text": "Latency",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_e67522d138748bc1e31b1f79fa1952bd",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 1047,
+          "mention_start": 1043,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_e67522d138748bc1e31b1f79fa1952bd",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_6324c2f9ea5fafa6c921797e",
+          "mention_end": 1137,
+          "mention_start": 1135,
+          "mention_text": "Cz",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_e67522d138748bc1e31b1f79fa1952bd",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_7f917f967a2949a39517ba8f",
+          "mention_end": 1199,
+          "mention_start": 1192,
+          "mention_text": "frontal",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_e67522d138748bc1e31b1f79fa1952bd",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_994ea0f9bbbdf1e002c27cab",
+          "mention_end": 1211,
+          "mention_start": 1203,
+          "mention_text": "parietal",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_e67522d138748bc1e31b1f79fa1952bd",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_b57e62c3ecbb71d5e2440c4f",
+          "mention_end": 1133,
+          "mention_start": 1131,
+          "mention_text": "Fz",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_e67522d138748bc1e31b1f79fa1952bd",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 1020,
+          "mention_start": 1011,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_e67522d138748bc1e31b1f79fa1952bd",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 1094,
+          "mention_start": 1085,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        }
+      ],
+      "claim_context": "method",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "Cz, Fz, Pz",
+      "entity_ids": [
+        "ent_0472779c8d8173ca0b8333f4",
+        "ent_0b3a0e9fbd8b7139ed668b60",
+        "ent_26fcf810cf29b6487d82a661",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_6324c2f9ea5fafa6c921797e",
+        "ent_7f917f967a2949a39517ba8f",
+        "ent_994ea0f9bbbdf1e002c27cab",
+        "ent_b57e62c3ecbb71d5e2440c4f",
+        "ent_cda1536b9bf06b0c11653aa3"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 1244,
+      "evidence_char_start": 922,
+      "evidence_text": "Latency (ms) is defined as the time from stimulus onset to the point of maximum positive amplitude within a time window. P300 scalp distribution is defined as the amplitude change over the midline electrodes (Fz, Cz, Pz), which typically increases in magnitude from the frontal to parietal electrode sites (Johnson, 1993).",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "latency",
+      "modality": "ERP",
+      "negated": false,
+      "object": "Cz, Fz, Pz",
+      "paradigm": null,
+      "passage_id": "psg_e480cb842f09421074b23f4eabab1644",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_over",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    }
+  ],
+  "citations": [
+    {
+      "canonical_url": "https://linkinghub.elsevier.com/retrieve/pii/S1388245707001897",
+      "citation_id": "cit_d5ee14008687669d246a142a",
+      "complete": true,
+      "doi": "10.1016/j.clinph.2007.04.019",
+      "locator": "doi:10.1016/j.clinph.2007.04.019",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_1ac73b6dead0c883c4df98060ab7c133",
+      "section_title": "3.3. Theoretical perspective",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "title": "Updating P300: An integrative theory of P3a and P3b",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "https://linkinghub.elsevier.com/retrieve/pii/S1388245707001897",
+      "citation_id": "cit_5e402a2682b90983bdd38182",
+      "complete": true,
+      "doi": "10.1016/j.clinph.2007.04.019",
+      "locator": "doi:10.1016/j.clinph.2007.04.019",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_5c34515c0d180cff355de22c6d7f3179",
+      "section_title": "5.3. Event-related desynchronization and P300",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "title": "Updating P300: An integrative theory of P3a and P3b",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "https://linkinghub.elsevier.com/retrieve/pii/S1388245707001897",
+      "citation_id": "cit_35821fc2526881214ddaa965",
+      "complete": true,
+      "doi": "10.1016/j.clinph.2007.04.019",
+      "locator": "doi:10.1016/j.clinph.2007.04.019",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_e480cb842f09421074b23f4eabab1644",
+      "section_title": "2.1. A brief history",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "title": "Updating P300: An integrative theory of P3a and P3b",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    }
+  ],
+  "condition_match": {
+    "conditions": "partial",
+    "details": [
+      "paradigm: run context does not match retrieved literature",
+      "conditions: literature qualifier unavailable"
+    ],
+    "electrode_or_roi": "not_assessed",
+    "measurement": "matched",
+    "overall": "mismatch",
+    "paradigm": "mismatch",
+    "population": "not_assessed",
+    "time_window": "not_assessed"
+  },
+  "contract_version": "1.1",
+  "corpus_version": "corpus_v20260731_093831_88a9fb",
+  "degraded_components": [],
+  "embedding_version": "text-embedding-v4|dim=1024|format=float",
+  "entity_matches": [
+    {
+      "canonical_name": "attention",
+      "confidence": 1.0,
+      "entity_id": "ent_456fdc6ba3bab50e77b7eda5",
+      "entity_type": "CognitiveProcess",
+      "matched_text": "attention",
+      "source": "query"
+    },
+    {
+      "canonical_name": "target",
+      "confidence": 1.0,
+      "entity_id": "ent_3abe29cf499b0d2981f5a5aa",
+      "entity_type": "Condition",
+      "matched_text": "target",
+      "source": "query"
+    },
+    {
+      "canonical_name": "P300",
+      "confidence": 1.0,
+      "entity_id": "ent_590f9c9150b573cbb89dee73",
+      "entity_type": "ERPComponent",
+      "matched_text": "P300",
+      "source": "query"
+    },
+    {
+      "canonical_name": "amplitude",
+      "confidence": 1.0,
+      "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+      "entity_type": "Measurement",
+      "matched_text": "amplitude",
+      "source": "query"
+    },
+    {
+      "canonical_name": "latency",
+      "confidence": 1.0,
+      "entity_id": "ent_26fcf810cf29b6487d82a661",
+      "entity_type": "Measurement",
+      "matched_text": "latency",
+      "source": "query"
+    }
+  ],
+  "framework_info": {
+    "framework": "llamaindex",
+    "framework_version": "0.13.6",
+    "graph_schema_version": "4.0",
+    "property_graph_backend": "SimplePropertyGraphStore",
+    "shadow_mode": false
+  },
+  "graph_paths": [],
+  "graph_version": "graph_v20260731_111620_5eb0f4",
+  "index_versions": {
+    "assertion_model": "qwen3.7-plus",
+    "corpus": "corpus_v20260731_093831_88a9fb",
+    "embedding": "text-embedding-v4|dim=1024|format=float",
+    "graph": "graph_v20260731_111620_5eb0f4",
+    "reranker": "qwen3-rerank",
+    "schema": "4.0"
+  },
+  "normalized_query": "P300 amplitude and latency in selective visual attention tasks with target stimuli",
+  "operation_id": "run_706c5012998c42bf98adc1122e9fb846:step_77c7cedc20f941a4a80ab174741235d3:rag_retrieve",
+  "passages": [
+    {
+      "aspect_hits": [
+        "component",
+        "measurement",
+        "paradigm",
+        "time_window"
+      ],
+      "bge_sparse_score": null,
+      "dense_score": 0.68674004,
+      "evidence_role": "support",
+      "fts_score": 0.03677247049220988,
+      "fusion_score": 0.11494420291060292,
+      "metadata": {
+        "aspect_coverage": 1.0,
+        "aspect_first_context_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_context_coverage": {
+          "component": 1.0,
+          "paradigm": 1.0
+        },
+        "aspect_first_context_hits": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_critical_aspects": [
+          "measurement",
+          "time_window"
+        ],
+        "aspect_first_critical_hits": [
+          "measurement",
+          "time_window"
+        ],
+        "aspect_first_effective_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "aspect_first_full_critical_coverage": true,
+        "aspect_first_full_primary_coverage": true,
+        "aspect_first_primary_aspects": [
+          "measurement",
+          "time_window"
+        ],
+        "aspect_first_primary_hits": [
+          "measurement",
+          "time_window"
+        ],
+        "aspect_first_query_target_match": true,
+        "aspect_first_requested_aspects": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "aspect_first_requested_hits": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "aspect_first_target_alignment_level": "title",
+        "aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "candidate_signal_targets": [
+          "P300",
+          "P3a",
+          "P3b"
+        ],
+        "chunk_count": 1,
+        "chunk_index": 1,
+        "claim_context_hint": "result",
+        "compatible_component_contexts": [
+          "generic_p300"
+        ],
+        "component_context": "novelty_p3a",
+        "component_context_multiplier": 1.05,
+        "component_contexts": [
+          "novelty_p3a",
+          "target_p3b"
+        ],
+        "component_match_kind": "exact",
+        "component_policy_version": "component-context-v3-evidence-quality",
+        "directness_abstract_target_match": true,
+        "directness_adjustment": 0.25,
+        "directness_base_score": 0.9101448511595271,
+        "directness_boosts": [
+          "target_entity_in_title",
+          "query_anchor_match",
+          "requested_aspect_match",
+          "primary_focus_matches_query"
+        ],
+        "directness_condition_coverage": 0.0,
+        "directness_condition_coverage_level": "none",
+        "directness_condition_passage_coverage": 0.0,
+        "directness_condition_source_coverage": 0.0,
+        "directness_context_requested_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "directness_critical_aspect_coverage": 1.0,
+        "directness_critical_aspect_hits": [
+          "measurement",
+          "time_window"
+        ],
+        "directness_critical_requested_aspects": [
+          "measurement",
+          "time_window"
+        ],
+        "directness_effective_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "directness_effective_passage_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "directness_effective_source_aspect_hits": [
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "directness_evidence_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "directness_focus_escape": false,
+        "directness_off_target_entities": [
+          "P3A",
+          "P3B"
+        ],
+        "directness_off_target_title_focus": false,
+        "directness_passage_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "directness_passage_target_match": false,
+        "directness_penalties": [],
+        "directness_policy_version": "generic-eeg-directness-v7",
+        "directness_primary_aspect_coverage": 1.0,
+        "directness_primary_aspect_hits": [
+          "measurement",
+          "time_window"
+        ],
+        "directness_primary_requested_aspects": [
+          "measurement",
+          "time_window"
+        ],
+        "directness_query_anchor_coverage": 0.6,
+        "directness_query_target_match": true,
+        "directness_raw_condition_coverage": 0.0,
+        "directness_raw_condition_passage_coverage": 0.0,
+        "directness_raw_condition_source_coverage": 0.0,
+        "directness_source_aspect_hits": [
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "directness_source_focus": [],
+        "directness_source_focus_origins": {},
+        "directness_target_alignment_level": "title",
+        "directness_target_bound_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "condition",
+          "direct_support",
+          "measurement",
+          "paradigm",
+          "single_subject_limitation",
+          "time_window",
+          "topography"
+        ],
+        "directness_target_entities": [
+          "P300"
+        ],
+        "directness_title_aspect_hits": [],
+        "directness_title_entities": [
+          "P300",
+          "P3A",
+          "P3B"
+        ],
+        "directness_title_target_match": true,
+        "evidence_quality_multiplier": 1.0,
+        "evidence_role": "support",
+        "merged_block_count": 1,
+        "merged_body_blocks": false,
+        "passage_unit_index": 23,
+        "pre_evidence_quality_score": 0.9101448511595271,
+        "query_signal_target_alignment": "match",
+        "query_signal_target_alignment_version": "explicit-eeg-target-alignment-v1",
+        "query_signal_target_hits": [
+          "P300"
+        ],
+        "query_signal_target_names": [
+          "P300"
+        ],
+        "query_signal_target_rrf_factor": 1.12,
+        "query_variant_aspect": "time_window",
+        "query_variant_hit_count": 4,
+        "query_variant_hits": [
+          {
+            "aspect": "time_window",
+            "rank": 5,
+            "source": "dense",
+            "variant": "P300 P3 P3b selective-visual-attention selective visual attention target typical latency peak time window post-stimulus onset milliseconds",
+            "variant_index": 1,
+            "weight": 1.35
+          },
+          {
+            "aspect": "measurement",
+            "rank": 14,
+            "source": "dense",
+            "variant": "P300 P3 P3b selective-visual-attention selective visual attention target ERP amplitude latency peak mean amplitude measurement quantification",
+            "variant_index": 2,
+            "weight": 1.15
+          },
+          {
+            "aspect": "time_window",
+            "rank": 14,
+            "source": "fts",
+            "variant": "P300 P3 P3b selective-visual-attention selective visual attention target typical latency peak time window post-stimulus onset milliseconds",
+            "variant_index": 1,
+            "weight": 0.8775000000000001
+          },
+          {
+            "aspect": "measurement",
+            "rank": 5,
+            "source": "fts",
+            "variant": "P300 P3 P3b selective-visual-attention selective visual attention target ERP amplitude latency peak mean amplitude measurement quantification",
+            "variant_index": 2,
+            "weight": 0.7474999999999999
+          }
+        ],
+        "query_variant_source": "aspect",
+        "query_variant_weight": 1.35,
+        "raw_rerank_score": 0.8668046201519306,
+        "requested_aspects": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "requested_component_context": "target_p3b",
+        "rerank_pool_reasons": [
+          "primary_aspect:time_window"
+        ],
+        "retrieval_query": "P300 P3 P3b selective-visual-attention selective visual attention target typical latency peak time window post-stimulus onset milliseconds",
+        "section_quality_weight": 1.0,
+        "source_block_indices": [
+          39
+        ],
+        "source_title": "Updating P300: An integrative theory of P3a and P3b"
+      },
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_1ac73b6dead0c883c4df98060ab7c133",
+      "rerank_score": 1.1601448511595271,
+      "retrieval_sources": [
+        "dense",
+        "fts"
+      ],
+      "section_title": "3.3. Theoretical perspective",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "source_location": "section 3.3. Theoretical perspective; passage psg_1ac73b6dead0c883c4df98060ab7c133",
+      "sparse_score": 0.03677247049220988,
+      "text": "Figure 5 illustrates P3a and P3b data using a difficult target/standard discrimination task in a three-stimulus paradigm from 120 healthy young adults. The distracter was a large black/white checkerboard square, and the target was a blue circle that was slightly larger than the standard (not shown) blue circle (Conroy and Polich, 2007). Figure 5a illustrates the grand averages for the P3a from the checkerboard distracter (thick line) and P3b from the target circle (thin line); the vertical lines indicate the peak latencies and mean response time. Figure 5b illustrates the topographic distributions of the mean amplitude and latency for the distracter (top) and target (bottom) stimuli. P3a has a central maximum, whereas P3b has a parietal maximum. Peak latency for both potentials was shorter over the frontal and longer over the parietal electrode sites. Figure 5c illustrates the topographic distributions of the correlation coefficients between P3a (top) and P3b (bottom) peak latencies and response time calculated across subjects for each electrode position. P3a latency and response time are weakly and widely associated, whereas P3b latency and response time are positively and significantly correlated over the parietal areas."
+    },
+    {
+      "aspect_hits": [
+        "component",
+        "measurement",
+        "paradigm",
+        "time_window"
+      ],
+      "bge_sparse_score": null,
+      "dense_score": null,
+      "evidence_role": "support",
+      "fts_score": 0.039896131219607354,
+      "fusion_score": 0.026832,
+      "metadata": {
+        "aspect_coverage": 1.0,
+        "aspect_first_context_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_context_coverage": {
+          "component": 1.0,
+          "paradigm": 1.0
+        },
+        "aspect_first_context_hits": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_critical_aspects": [
+          "measurement",
+          "time_window"
+        ],
+        "aspect_first_critical_hits": [
+          "measurement",
+          "time_window"
+        ],
+        "aspect_first_effective_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "aspect_first_full_critical_coverage": true,
+        "aspect_first_full_primary_coverage": true,
+        "aspect_first_primary_aspects": [
+          "measurement",
+          "time_window"
+        ],
+        "aspect_first_primary_hits": [
+          "measurement",
+          "time_window"
+        ],
+        "aspect_first_query_target_match": true,
+        "aspect_first_requested_aspects": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "aspect_first_requested_hits": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "aspect_first_target_alignment_level": "title",
+        "aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "candidate_signal_targets": [
+          "P300",
+          "P3a",
+          "P3b",
+          "alpha"
+        ],
+        "chunk_count": 1,
+        "chunk_index": 1,
+        "claim_context_hint": "result",
+        "compatible_component_contexts": [
+          "generic_p300"
+        ],
+        "component_context": "novelty_p3a",
+        "component_context_multiplier": 1.05,
+        "component_contexts": [
+          "novelty_p3a",
+          "target_p3b"
+        ],
+        "component_match_kind": "exact",
+        "component_policy_version": "component-context-v3-evidence-quality",
+        "directness_abstract_target_match": true,
+        "directness_adjustment": 0.25,
+        "directness_base_score": 0.8427100560337587,
+        "directness_boosts": [
+          "target_entity_in_title",
+          "query_anchor_match",
+          "requested_aspect_match",
+          "primary_focus_matches_query"
+        ],
+        "directness_condition_coverage": 0.0,
+        "directness_condition_coverage_level": "none",
+        "directness_condition_passage_coverage": 0.0,
+        "directness_condition_source_coverage": 0.0,
+        "directness_context_requested_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "directness_critical_aspect_coverage": 1.0,
+        "directness_critical_aspect_hits": [
+          "measurement",
+          "time_window"
+        ],
+        "directness_critical_requested_aspects": [
+          "measurement",
+          "time_window"
+        ],
+        "directness_effective_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "directness_effective_passage_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "directness_effective_source_aspect_hits": [
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "directness_evidence_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "directness_focus_escape": false,
+        "directness_off_target_entities": [
+          "P3A",
+          "P3B"
+        ],
+        "directness_off_target_title_focus": false,
+        "directness_passage_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "directness_passage_target_match": true,
+        "directness_penalties": [],
+        "directness_policy_version": "generic-eeg-directness-v7",
+        "directness_primary_aspect_coverage": 1.0,
+        "directness_primary_aspect_hits": [
+          "measurement",
+          "time_window"
+        ],
+        "directness_primary_requested_aspects": [
+          "measurement",
+          "time_window"
+        ],
+        "directness_query_anchor_coverage": 0.6,
+        "directness_query_target_match": true,
+        "directness_raw_condition_coverage": 0.0,
+        "directness_raw_condition_passage_coverage": 0.0,
+        "directness_raw_condition_source_coverage": 0.0,
+        "directness_source_aspect_hits": [
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "directness_source_focus": [],
+        "directness_source_focus_origins": {},
+        "directness_target_alignment_level": "title",
+        "directness_target_bound_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "condition",
+          "direct_support",
+          "measurement",
+          "paradigm",
+          "single_subject_limitation",
+          "time_window",
+          "topography"
+        ],
+        "directness_target_entities": [
+          "P300"
+        ],
+        "directness_title_aspect_hits": [],
+        "directness_title_entities": [
+          "P300",
+          "P3A",
+          "P3B"
+        ],
+        "directness_title_target_match": true,
+        "evidence_quality_multiplier": 1.0,
+        "evidence_role": "support",
+        "merged_block_count": 1,
+        "merged_body_blocks": false,
+        "passage_unit_index": 42,
+        "pre_evidence_quality_score": 0.8427100560337587,
+        "query_signal_target_alignment": "match",
+        "query_signal_target_alignment_version": "explicit-eeg-target-alignment-v1",
+        "query_signal_target_hits": [
+          "P300"
+        ],
+        "query_signal_target_names": [
+          "P300"
+        ],
+        "query_signal_target_rrf_factor": 1.12,
+        "query_variant_aspect": "time_window",
+        "query_variant_hit_count": 1,
+        "query_variant_hits": [
+          {
+            "aspect": "time_window",
+            "rank": 3,
+            "source": "fts",
+            "variant": "P300 P3 P3b selective-visual-attention selective visual attention target typical latency peak time window post-stimulus onset milliseconds",
+            "variant_index": 1,
+            "weight": 0.8775000000000001
+          }
+        ],
+        "query_variant_source": "aspect",
+        "query_variant_weight": 1.35,
+        "raw_rerank_score": 0.8025810057464369,
+        "requested_aspects": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "requested_component_context": "target_p3b",
+        "rerank_pool_reasons": [
+          "primary_aspect:time_window"
+        ],
+        "retrieval_query": "P300 P3 P3b selective-visual-attention selective visual attention target typical latency peak time window post-stimulus onset milliseconds",
+        "section_quality_weight": 1.0,
+        "source_block_indices": [
+          61
+        ],
+        "source_title": "Updating P300: An integrative theory of P3a and P3b"
+      },
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_5c34515c0d180cff355de22c6d7f3179",
+      "rerank_score": 1.0927100560337588,
+      "retrieval_sources": [
+        "fts"
+      ],
+      "section_title": "5.3. Event-related desynchronization and P300",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "source_location": "section 5.3. Event-related desynchronization and P300; passage psg_5c34515c0d180cff355de22c6d7f3179",
+      "sparse_score": 0.039896131219607354,
+      "text": "Figure 12 summarizes how ERD is calculated and illustrates the relationship of alpha frequency deactivation to P300 amplitude and latency elicited with an auditory oddball task (Yordanova et al., 2001). ERD measures were obtained from post-stimulus late alpha power. Strong relationships between ERD and P300 (P3b) were found: (1) ERD onset was negatively associated with P300 amplitude—the shorter the onset time, the larger the component amplitude. (2) ERD onset was positively associated with P300 latency—the shorter the onset time, the shorter the component latency. (3) Homogenous variability for each measurement pairing was observed across subjects. Assuming that ERD is related to neural inhibition by virtue of its desynchronization origins, P300 amplitude and latency could therefore stem from alpha-band deactivation. Whether P3a is regulated by this process is unknown, but P3b is clearly related to desynchronization of late alpha frequency EEG."
+    },
+    {
+      "aspect_hits": [
+        "component",
+        "measurement",
+        "paradigm",
+        "time_window"
+      ],
+      "bge_sparse_score": null,
+      "dense_score": 0.73261964,
+      "evidence_role": "background",
+      "fts_score": 0.04021983903636767,
+      "fusion_score": 0.15573944419338817,
+      "metadata": {
+        "aspect_coverage": 1.0,
+        "aspect_first_context_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_context_coverage": {
+          "component": 1.0,
+          "paradigm": 1.0
+        },
+        "aspect_first_context_hits": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_critical_aspects": [
+          "measurement",
+          "time_window"
+        ],
+        "aspect_first_critical_hits": [
+          "measurement",
+          "time_window"
+        ],
+        "aspect_first_effective_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "aspect_first_full_critical_coverage": true,
+        "aspect_first_full_primary_coverage": true,
+        "aspect_first_primary_aspects": [
+          "measurement",
+          "time_window"
+        ],
+        "aspect_first_primary_hits": [
+          "measurement",
+          "time_window"
+        ],
+        "aspect_first_query_target_match": true,
+        "aspect_first_requested_aspects": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "aspect_first_requested_hits": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "aspect_first_target_alignment_level": "title",
+        "aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "candidate_signal_targets": [
+          "P300"
+        ],
+        "chunk_count": 1,
+        "chunk_index": 1,
+        "claim_context_hint": "background",
+        "compatible_component_contexts": [
+          "generic_p300"
+        ],
+        "component_context": "target_p3b",
+        "component_context_multiplier": 1.05,
+        "component_contexts": [
+          "target_p3b"
+        ],
+        "component_match_kind": "exact",
+        "component_policy_version": "component-context-v3-evidence-quality",
+        "directness_abstract_target_match": true,
+        "directness_adjustment": 0.25,
+        "directness_base_score": 0.5392468903002905,
+        "directness_boosts": [
+          "target_entity_in_title",
+          "query_anchor_match",
+          "requested_aspect_match",
+          "primary_focus_matches_query"
+        ],
+        "directness_condition_coverage": 0.0,
+        "directness_condition_coverage_level": "none",
+        "directness_condition_passage_coverage": 0.0,
+        "directness_condition_source_coverage": 0.0,
+        "directness_context_requested_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "directness_critical_aspect_coverage": 1.0,
+        "directness_critical_aspect_hits": [
+          "measurement",
+          "time_window"
+        ],
+        "directness_critical_requested_aspects": [
+          "measurement",
+          "time_window"
+        ],
+        "directness_effective_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "directness_effective_passage_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "directness_effective_source_aspect_hits": [
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "directness_evidence_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "directness_focus_escape": false,
+        "directness_off_target_entities": [
+          "P3A",
+          "P3B"
+        ],
+        "directness_off_target_title_focus": false,
+        "directness_passage_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "directness_passage_target_match": true,
+        "directness_penalties": [],
+        "directness_policy_version": "generic-eeg-directness-v7",
+        "directness_primary_aspect_coverage": 1.0,
+        "directness_primary_aspect_hits": [
+          "measurement",
+          "time_window"
+        ],
+        "directness_primary_requested_aspects": [
+          "measurement",
+          "time_window"
+        ],
+        "directness_query_anchor_coverage": 0.6,
+        "directness_query_target_match": true,
+        "directness_raw_condition_coverage": 0.0,
+        "directness_raw_condition_passage_coverage": 0.0,
+        "directness_raw_condition_source_coverage": 0.0,
+        "directness_source_aspect_hits": [
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "directness_source_focus": [],
+        "directness_source_focus_origins": {},
+        "directness_target_alignment_level": "title",
+        "directness_target_bound_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "condition",
+          "direct_support",
+          "measurement",
+          "paradigm",
+          "single_subject_limitation",
+          "time_window",
+          "topography"
+        ],
+        "directness_target_entities": [
+          "P300"
+        ],
+        "directness_title_aspect_hits": [],
+        "directness_title_entities": [
+          "P300",
+          "P3A",
+          "P3B"
+        ],
+        "directness_title_target_match": true,
+        "evidence_quality_multiplier": 0.5459999999999999,
+        "evidence_role": "background",
+        "merged_block_count": 1,
+        "merged_body_blocks": false,
+        "passage_unit_index": 7,
+        "pre_evidence_quality_score": 0.9876316672166494,
+        "query_signal_target_alignment": "match",
+        "query_signal_target_alignment_version": "explicit-eeg-target-alignment-v1",
+        "query_signal_target_hits": [
+          "P300"
+        ],
+        "query_signal_target_names": [
+          "P300"
+        ],
+        "query_signal_target_rrf_factor": 1.12,
+        "query_variant_aspect": null,
+        "query_variant_hit_count": 5,
+        "query_variant_hits": [
+          {
+            "aspect": null,
+            "rank": 1,
+            "source": "dense",
+            "variant": "P300 amplitude and latency in selective visual attention tasks with target stimuli",
+            "variant_index": 0,
+            "weight": 1.0
+          },
+          {
+            "aspect": "time_window",
+            "rank": 2,
+            "source": "dense",
+            "variant": "P300 P3 P3b selective-visual-attention selective visual attention target typical latency peak time window post-stimulus onset milliseconds",
+            "variant_index": 1,
+            "weight": 1.35
+          },
+          {
+            "aspect": "measurement",
+            "rank": 2,
+            "source": "dense",
+            "variant": "P300 P3 P3b selective-visual-attention selective visual attention target ERP amplitude latency peak mean amplitude measurement quantification",
+            "variant_index": 2,
+            "weight": 1.15
+          },
+          {
+            "aspect": "time_window",
+            "rank": 6,
+            "source": "fts",
+            "variant": "P300 P3 P3b selective-visual-attention selective visual attention target typical latency peak time window post-stimulus onset milliseconds",
+            "variant_index": 1,
+            "weight": 0.8775000000000001
+          },
+          {
+            "aspect": "measurement",
+            "rank": 9,
+            "source": "fts",
+            "variant": "P300 P3 P3b selective-visual-attention selective visual attention target ERP amplitude latency peak mean amplitude measurement quantification",
+            "variant_index": 2,
+            "weight": 0.7474999999999999
+          }
+        ],
+        "query_variant_source": "original",
+        "query_variant_weight": 1.0,
+        "raw_rerank_score": 0.9406015878253804,
+        "requested_aspects": [
+          "component",
+          "measurement",
+          "paradigm",
+          "time_window"
+        ],
+        "requested_component_context": "target_p3b",
+        "rerank_pool_reasons": [
+          "query_target:P300"
+        ],
+        "retrieval_query": "P300 amplitude and latency in selective visual attention tasks with target stimuli",
+        "section_quality_weight": 0.7,
+        "source_block_indices": [
+          10
+        ],
+        "source_title": "Updating P300: An integrative theory of P3a and P3b"
+      },
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_e480cb842f09421074b23f4eabab1644",
+      "rerank_score": 0.7892468903002905,
+      "retrieval_sources": [
+        "dense",
+        "fts"
+      ],
+      "section_title": "2.1. A brief history",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "source_location": "section 2.1. A brief history; passage psg_e480cb842f09421074b23f4eabab1644",
+      "sparse_score": 0.04021983903636767,
+      "text": "Figure 1 illustrates variants of the oddball task. The single-stimulus procedure infrequently presents the target with no other stimuli occurring (top). The traditional two-stimulus oddball presents an infrequent target in a background of frequent standard stimuli (middle). The threestimulus oddball presents an infrequent target in a background of frequently occurring standard stimuli and infrequently occurring distracter stimuli (bottom). In each case, the subject is instructed to respond mentally or physically to the target stimulus and not respond otherwise. The P300 component is measured by assessing its amplitude and latency. Amplitude (μV) is defined as the difference between the mean prestimulus baseline voltage and the largest positive-going peak of the ERP waveform within a time window (e.g., 250–500 ms, although the range can vary depending on stimulus modality, task conditions, subject age, etc.). Latency (ms) is defined as the time from stimulus onset to the point of maximum positive amplitude within a time window. P300 scalp distribution is defined as the amplitude change over the midline electrodes (Fz, Cz, Pz), which typically increases in magnitude from the frontal to parietal electrode sites (Johnson, 1993)."
+    }
+  ],
+  "query": "P300 amplitude and latency in selective visual attention tasks with target stimuli",
+  "query_plan": {
+    "allowed_predicates": [
+      "associated_with",
+      "characterized_by",
+      "differs_between",
+      "localized_to",
+      "observed_in",
+      "observed_over",
+      "occurs_within",
+      "predicts",
+      "reflects"
+    ],
+    "allowed_roles": [
+      "cognitive_process",
+      "condition",
+      "erp_component_or_band",
+      "measurement",
+      "time_window"
+    ],
+    "compatible_component_contexts": [
+      "generic_p300"
+    ],
+    "component_names": [
+      "P300"
+    ],
+    "conditions": [
+      "target"
+    ],
+    "disfavored_component_contexts": [
+      "nogo_p3",
+      "novelty_p3a",
+      "n2pc",
+      "p100",
+      "n100",
+      "n200",
+      "n400",
+      "p600",
+      "mmn",
+      "ern",
+      "lrp",
+      "cnv",
+      "frn",
+      "rewp",
+      "lpp"
+    ],
+    "electrode_or_roi": null,
+    "frequency_bands": [],
+    "max_depth": 1,
+    "measurement": "amplitude",
+    "paradigm": "selective-visual-attention",
+    "planner_version": "llamaindex-eeg-plan-v7",
+    "population": null,
+    "preferred_component_context": "target_p3b",
+    "query_variants": [
+      {
+        "aspect": null,
+        "source": "original",
+        "text": "P300 amplitude and latency in selective visual attention tasks with target stimuli",
+        "weight": 1.0
+      },
+      {
+        "aspect": "time_window",
+        "source": "aspect",
+        "text": "P300 P3 P3b selective-visual-attention selective visual attention target typical latency peak time window post-stimulus onset milliseconds",
+        "weight": 1.35
+      },
+      {
+        "aspect": "measurement",
+        "source": "aspect",
+        "text": "P300 P3 P3b selective-visual-attention selective visual attention target ERP amplitude latency peak mean amplitude measurement quantification",
+        "weight": 1.15
+      }
+    ],
+    "relation_signals": [
+      "multiple_entity_types",
+      "signal_to_requested_entity_type"
+    ],
+    "requested_aspects": [
+      "component",
+      "measurement",
+      "paradigm",
+      "time_window"
+    ],
+    "requested_entity_types": [
+      "Measurement",
+      "TimeWindow"
+    ],
+    "requires_relation_reasoning": true,
+    "route": "scientific_evidence",
+    "seed_entity_ids": [
+      "ent_456fdc6ba3bab50e77b7eda5",
+      "ent_3abe29cf499b0d2981f5a5aa",
+      "ent_590f9c9150b573cbb89dee73",
+      "ent_cda1536b9bf06b0c11653aa3",
+      "ent_26fcf810cf29b6487d82a661"
+    ],
+    "strict_component_context": true,
+    "time_window": null
+  },
+  "query_variants": [
+    {
+      "aspect": null,
+      "source": "original",
+      "text": "P300 amplitude and latency in selective visual attention tasks with target stimuli",
+      "weight": 1.0
+    },
+    {
+      "aspect": "time_window",
+      "source": "aspect",
+      "text": "P300 P3 P3b selective-visual-attention selective visual attention target typical latency peak time window post-stimulus onset milliseconds",
+      "weight": 1.35
+    },
+    {
+      "aspect": "measurement",
+      "source": "aspect",
+      "text": "P300 P3 P3b selective-visual-attention selective visual attention target ERP amplitude latency peak mean amplitude measurement quantification",
+      "weight": 1.15
+    }
+  ],
+  "requested_aspects": [
+    "component",
+    "measurement",
+    "paradigm",
+    "time_window"
+  ],
+  "reranker_version": "qwen3-rerank",
+  "retrieval_trace": {
+    "aspect_first_full_coverage_count": 3,
+    "candidate_count": 32,
+    "channel_hits": {
+      "dense": 2,
+      "fts": 3
+    },
+    "condition_passage_coverage_count": 0,
+    "condition_source_coverage_count": 0,
+    "degraded_components": [],
+    "directness_applied_count": 3,
+    "directness_boosted_count": 3,
+    "directness_penalized_count": 0,
+    "directness_penalty_rule_count": 0,
+    "directness_policy_version": "generic-eeg-directness-v7",
+    "final_result_count": 3,
+    "graph_gate": {
+      "candidate_count": 12,
+      "covered_aspects": [
+        "component",
+        "measurement",
+        "paradigm",
+        "time_window"
+      ],
+      "hybrid_evidence_insufficient": false,
+      "low_relevance": false,
+      "missing_critical_aspects": [],
+      "multi_channel_candidate_count": 8,
+      "reasons": [
+        "strategy_fast_no_graphrag",
+        "relation_query"
+      ],
+      "relation_query": true,
+      "should_run": false,
+      "simple_fast_path": false,
+      "supported_candidate_count": 12,
+      "top_rrf_score": 0.15573944419338817
+    },
+    "max_passages_per_source": 3,
+    "missing_aspects": [],
+    "off_target_final_count": 0,
+    "raw_selected_aspect_coverage": {
+      "component": 1.0,
+      "measurement": 1.0,
+      "paradigm": 1.0,
+      "time_window": 1.0
+    },
+    "rerank_balanced_pool_count": 20,
+    "rerank_input_count": 32,
+    "rerank_pool_trace": {
+      "context_aspects": [
+        "component",
+        "paradigm"
+      ],
+      "pool_size": 20,
+      "primary_aspects": [
+        "measurement",
+        "time_window"
+      ],
+      "reason_counts": {
+        "primary_aspect:measurement": 6,
+        "primary_aspect:time_window": 6,
+        "query_target:P300": 1,
+        "rrf_fill": 3,
+        "variant:original": 4
+      },
+      "soft_source_cap": 4,
+      "unique_sources": 10
+    },
+    "rerank_requested_pool_size": 20,
+    "reranked_count": 20,
+    "reranked_pool_count": 20,
+    "target_aligned_final_count": 3,
+    "target_aligned_pool_count": 16,
+    "target_alignment_missing_aspects": [],
+    "unique_source_count": 1,
+    "unique_source_target": 1,
+    "weak_aspects": []
+  },
+  "route": "scientific_evidence",
+  "shadow_metrics": {},
+  "status": "partial",
+  "timings": {
+    "fast_candidate_limit": 32.0,
+    "fusion_seconds": 3.4900051999720745,
+    "graph_gate_hybrid_insufficient": 0.0,
+    "graph_gate_low_relevance": 0.0,
+    "graph_gate_missing_aspect_count": 0.0,
+    "graph_gate_relation_query": 1.0,
+    "graph_gate_simple_fast_path": 0.0,
+    "graph_gate_top_rrf_score": 0.15573944419338817,
+    "graph_seconds": 0.0,
+    "graph_seed_lookup_seconds": 0.0,
+    "graph_skipped": 1.0,
+    "graph_strategy_fast": 1.0,
+    "graph_strategy_forced": 0.0,
+    "graph_timed_out": 0.0,
+    "graph_timeout_budget_seconds": 10.0,
+    "post_prune_candidate_count": 32.0,
+    "postprocess_seconds": 0.00788960000500083,
+    "query_analysis_seconds": 0.005638600036036223,
+    "query_variant_count": 3.0,
+    "raw_fused_candidate_count": 48.0,
+    "recall_seconds": 1.550043600029312,
+    "rerank_seconds": 14.27365639997879,
+    "retrieval_total_seconds": 5.117935299989767,
+    "total_seconds": 19.417274999956135
+  },
+  "warnings": [
+    "PAGE_LOCATION_UNAVAILABLE",
+    "RAG_TOP_K_BELOW_ASPECT_COUNT"
+  ]
+}

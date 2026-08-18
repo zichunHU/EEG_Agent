@@ -1,0 +1,62 @@
+{
+  "path": "E:\\eeg\\new\\EEG_Agent\\.data\\runs\\run_3c466958ed36421e854dff4bbb831ab0\\artifacts\\epochs_tfr_clean.set",
+  "channels": [
+    "Fz",
+    "Pz",
+    "Oz"
+  ],
+  "event_types": [
+    "21",
+    "22",
+    "23",
+    "24",
+    "25"
+  ],
+  "frequency_hz": [
+    3.0,
+    30.0
+  ],
+  "time_window_ms": [
+    -1000.0,
+    1498.0
+  ],
+  "requested_time_window_ms": [
+    -1000.0,
+    1500.0
+  ],
+  "baseline_ms": [
+    -500.0,
+    -100.0
+  ],
+  "summary_window_ms": [
+    0.0,
+    800.0
+  ],
+  "cycles": [
+    3.0,
+    0.5
+  ],
+  "condition_labels": {
+    "21": "正确界面",
+    "22": "语义错误",
+    "23": "属性错误",
+    "24": "结构错误",
+    "25": "信息缺失"
+  },
+  "bands": {
+    "theta": {
+      "frequency_hz": [
+        4.0,
+        7.0
+      ]
+    },
+    "alpha": {
+      "frequency_hz": [
+        8.0,
+        12.0
+      ]
+    }
+  },
+  "paradigm_id": "sub03-ui",
+  "paradigm_hash": "0fa940799dcc04c583ac4ab9e32e8505b71fe889851048e717579256285be25a"
+}

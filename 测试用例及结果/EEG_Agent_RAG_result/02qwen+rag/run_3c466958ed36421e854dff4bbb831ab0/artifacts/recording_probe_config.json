@@ -1,0 +1,20 @@
+{
+  "paths": [
+    "E:\\eeg\\new\\EEG_Agent\\.data\\runs\\run_3c466958ed36421e854dff4bbb831ab0\\uploads\\sub04.vhdr"
+  ],
+  "event_types": [
+    "21",
+    "22",
+    "23",
+    "24",
+    "25"
+  ],
+  "response_events": [
+    "201",
+    "202"
+  ],
+  "crop_after_balanced_block": false,
+  "block_boundary_events": [
+    "11"
+  ]
+}

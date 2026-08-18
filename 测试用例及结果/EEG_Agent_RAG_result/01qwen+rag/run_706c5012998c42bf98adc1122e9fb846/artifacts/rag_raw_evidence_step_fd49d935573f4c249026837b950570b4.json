@@ -1,0 +1,2721 @@
+{
+  "aspect_coverage": {
+    "component": 1.0,
+    "measurement": 1.0,
+    "paradigm": 1.0
+  },
+  "assertions": [
+    {
+      "assertion_id": "ast_b658e6f6a51b3e1d2bd803f726dc6d13",
+      "bindings": [
+        {
+          "assertion_id": "ast_b658e6f6a51b3e1d2bd803f726dc6d13",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_10e4daa1bdbd1e4dc95d63dc",
+          "mention_end": 14,
+          "mention_start": 4,
+          "mention_text": "alpha band",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_b658e6f6a51b3e1d2bd803f726dc6d13",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_10e4daa1bdbd1e4dc95d63dc",
+          "mention_end": 656,
+          "mention_start": 646,
+          "mention_text": "alpha band",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_b658e6f6a51b3e1d2bd803f726dc6d13",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3a8c131c31c01fa9542702dc",
+          "mention_end": 502,
+          "mention_start": 497,
+          "mention_text": "power",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_b658e6f6a51b3e1d2bd803f726dc6d13",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_456fdc6ba3bab50e77b7eda5",
+          "mention_end": 331,
+          "mention_start": 322,
+          "mention_text": "attention",
+          "role": "cognitive_process"
+        },
+        {
+          "assertion_id": "ast_b658e6f6a51b3e1d2bd803f726dc6d13",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_96288ddec95763bca15582e9",
+          "mention_end": 9,
+          "mention_start": 4,
+          "mention_text": "alpha",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_b658e6f6a51b3e1d2bd803f726dc6d13",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_96288ddec95763bca15582e9",
+          "mention_end": 651,
+          "mention_start": 646,
+          "mention_text": "alpha",
+          "role": "erp_component_or_band"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "increased",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_10e4daa1bdbd1e4dc95d63dc",
+        "ent_3a8c131c31c01fa9542702dc",
+        "ent_456fdc6ba3bab50e77b7eda5",
+        "ent_96288ddec95763bca15582e9"
+      ],
+      "erp_component_or_band": "alpha",
+      "evidence_char_end": 703,
+      "evidence_char_start": 288,
+      "evidence_text": "An increase of task complexity or attention results in an increased magnitude of ERD (Boiten et al., 1992; Dujardin et al., 1993). It has to be kept in mind, however, that the ERD is measured in percentage of power relative to the reference interval and therefore it depends on the amount of rhythmic activity in this interval.\n\nIt is important to note that alpha band desynchronization is not a unitary phenomenon.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "power",
+      "modality": "EEG",
+      "negated": true,
+      "object": "power",
+      "paradigm": null,
+      "passage_id": "psg_23546938765d65c9753fc259f4846163",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_24d497005614f9c29e38c480dd5f",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "alpha",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_071d227accb3da4d163eaffeb89e69d1",
+      "bindings": [
+        {
+          "assertion_id": "ast_071d227accb3da4d163eaffeb89e69d1",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_10e4daa1bdbd1e4dc95d63dc",
+          "mention_end": 84,
+          "mention_start": 79,
+          "mention_text": "alpha",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_071d227accb3da4d163eaffeb89e69d1",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_26fcf810cf29b6487d82a661",
+          "mention_end": 137,
+          "mention_start": 130,
+          "mention_text": "latency",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_071d227accb3da4d163eaffeb89e69d1",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 115,
+          "mention_start": 111,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_071d227accb3da4d163eaffeb89e69d1",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 125,
+          "mention_start": 116,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_071d227accb3da4d163eaffeb89e69d1",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 171,
+          "mention_start": 155,
+          "mention_text": "auditory oddball",
+          "role": "paradigm"
+        },
+        {
+          "assertion_id": "ast_071d227accb3da4d163eaffeb89e69d1",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 176,
+          "mention_start": 164,
+          "mention_text": "oddball task",
+          "role": "paradigm"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_10e4daa1bdbd1e4dc95d63dc",
+        "ent_26fcf810cf29b6487d82a661",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_cda1536b9bf06b0c11653aa3",
+        "ent_e1dcf57e4dfd1c45ef522843"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 202,
+      "evidence_char_start": 0,
+      "evidence_text": "Figure 12 summarizes how ERD is calculated and illustrates the relationship of alpha frequency deactivation to P300 amplitude and latency elicited with an auditory oddball task (Yordanova et al., 2001).",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.64,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "amplitude",
+      "modality": "ERP",
+      "negated": false,
+      "object": "oddball",
+      "paradigm": "oddball",
+      "passage_id": "psg_5c34515c0d180cff355de22c6d7f3179",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_in",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_094278295052a201cb362147142fa384",
+      "bindings": [
+        {
+          "assertion_id": "ast_094278295052a201cb362147142fa384",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 308,
+          "mention_start": 304,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_094278295052a201cb362147142fa384",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 376,
+          "mention_start": 372,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_094278295052a201cb362147142fa384",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 313,
+          "mention_start": 310,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_094278295052a201cb362147142fa384",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 386,
+          "mention_start": 377,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_094278295052a201cb362147142fa384",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 449,
+          "mention_start": 440,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "increased",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_59ccc1d5f43b20cc52ba65a5",
+        "ent_cda1536b9bf06b0c11653aa3"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 450,
+      "evidence_char_start": 267,
+      "evidence_text": "Strong relationships between ERD and P300 (P3b) were found: (1) ERD onset was negatively associated with P300 amplitude—the shorter the onset time, the larger the component amplitude.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "amplitude",
+      "modality": "ERP",
+      "negated": false,
+      "object": "amplitude",
+      "paradigm": null,
+      "passage_id": "psg_5c34515c0d180cff355de22c6d7f3179",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_27e5793fba8ecb19af669c8c99380254",
+      "bindings": [
+        {
+          "assertion_id": "ast_27e5793fba8ecb19af669c8c99380254",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_10e4daa1bdbd1e4dc95d63dc",
+          "mention_end": 259,
+          "mention_start": 254,
+          "mention_text": "alpha",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_27e5793fba8ecb19af669c8c99380254",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3a8c131c31c01fa9542702dc",
+          "mention_end": 265,
+          "mention_start": 260,
+          "mention_text": "power",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_27e5793fba8ecb19af669c8c99380254",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 308,
+          "mention_start": 304,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_27e5793fba8ecb19af669c8c99380254",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 376,
+          "mention_start": 372,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_27e5793fba8ecb19af669c8c99380254",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 313,
+          "mention_start": 310,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_27e5793fba8ecb19af669c8c99380254",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 386,
+          "mention_start": 377,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_27e5793fba8ecb19af669c8c99380254",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 449,
+          "mention_start": 440,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "increased",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_10e4daa1bdbd1e4dc95d63dc",
+        "ent_3a8c131c31c01fa9542702dc",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_59ccc1d5f43b20cc52ba65a5",
+        "ent_cda1536b9bf06b0c11653aa3"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 450,
+      "evidence_char_start": 203,
+      "evidence_text": "ERD measures were obtained from post-stimulus late alpha power. Strong relationships between ERD and P300 (P3b) were found: (1) ERD onset was negatively associated with P300 amplitude—the shorter the onset time, the larger the component amplitude.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "power",
+      "modality": "ERP",
+      "negated": false,
+      "object": "power",
+      "paradigm": null,
+      "passage_id": "psg_5c34515c0d180cff355de22c6d7f3179",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+      "bindings": [
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_10e4daa1bdbd1e4dc95d63dc",
+          "mention_end": 259,
+          "mention_start": 254,
+          "mention_text": "alpha",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_10e4daa1bdbd1e4dc95d63dc",
+          "mention_end": 84,
+          "mention_start": 79,
+          "mention_text": "alpha",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_26fcf810cf29b6487d82a661",
+          "mention_end": 137,
+          "mention_start": 130,
+          "mention_text": "latency",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3a8c131c31c01fa9542702dc",
+          "mention_end": 265,
+          "mention_start": 260,
+          "mention_text": "power",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 115,
+          "mention_start": 111,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 308,
+          "mention_start": 304,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 376,
+          "mention_start": 372,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 313,
+          "mention_start": 310,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 125,
+          "mention_start": 116,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 386,
+          "mention_start": 377,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 449,
+          "mention_start": 440,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 171,
+          "mention_start": 155,
+          "mention_text": "auditory oddball",
+          "role": "paradigm"
+        },
+        {
+          "assertion_id": "ast_28cb05ee87e7ae6beb9c6c66320af815",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 176,
+          "mention_start": 164,
+          "mention_text": "oddball task",
+          "role": "paradigm"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "increased",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_10e4daa1bdbd1e4dc95d63dc",
+        "ent_26fcf810cf29b6487d82a661",
+        "ent_3a8c131c31c01fa9542702dc",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_59ccc1d5f43b20cc52ba65a5",
+        "ent_cda1536b9bf06b0c11653aa3",
+        "ent_e1dcf57e4dfd1c45ef522843"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 450,
+      "evidence_char_start": 0,
+      "evidence_text": "Figure 12 summarizes how ERD is calculated and illustrates the relationship of alpha frequency deactivation to P300 amplitude and latency elicited with an auditory oddball task (Yordanova et al., 2001). ERD measures were obtained from post-stimulus late alpha power. Strong relationships between ERD and P300 (P3b) were found: (1) ERD onset was negatively associated with P300 amplitude—the shorter the onset time, the larger the component amplitude.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.64,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "amplitude",
+      "modality": "ERP",
+      "negated": false,
+      "object": "oddball",
+      "paradigm": "oddball",
+      "passage_id": "psg_5c34515c0d180cff355de22c6d7f3179",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_in",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+      "bindings": [
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_10e4daa1bdbd1e4dc95d63dc",
+          "mention_end": 259,
+          "mention_start": 254,
+          "mention_text": "alpha",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_10e4daa1bdbd1e4dc95d63dc",
+          "mention_end": 84,
+          "mention_start": 79,
+          "mention_text": "alpha",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_26fcf810cf29b6487d82a661",
+          "mention_end": 137,
+          "mention_start": 130,
+          "mention_text": "latency",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3a8c131c31c01fa9542702dc",
+          "mention_end": 265,
+          "mention_start": 260,
+          "mention_text": "power",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 115,
+          "mention_start": 111,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 308,
+          "mention_start": 304,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 376,
+          "mention_start": 372,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_59ccc1d5f43b20cc52ba65a5",
+          "mention_end": 313,
+          "mention_start": 310,
+          "mention_text": "P3b",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 125,
+          "mention_start": 116,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 386,
+          "mention_start": 377,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 449,
+          "mention_start": 440,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 171,
+          "mention_start": 155,
+          "mention_text": "auditory oddball",
+          "role": "paradigm"
+        },
+        {
+          "assertion_id": "ast_aaba1f0add3cfee8ea878d75eb1a9e75",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+          "mention_end": 176,
+          "mention_start": 164,
+          "mention_text": "oddball task",
+          "role": "paradigm"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "increased",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_10e4daa1bdbd1e4dc95d63dc",
+        "ent_26fcf810cf29b6487d82a661",
+        "ent_3a8c131c31c01fa9542702dc",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_59ccc1d5f43b20cc52ba65a5",
+        "ent_cda1536b9bf06b0c11653aa3",
+        "ent_e1dcf57e4dfd1c45ef522843"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 450,
+      "evidence_char_start": 0,
+      "evidence_text": "Figure 12 summarizes how ERD is calculated and illustrates the relationship of alpha frequency deactivation to P300 amplitude and latency elicited with an auditory oddball task (Yordanova et al., 2001). ERD measures were obtained from post-stimulus late alpha power. Strong relationships between ERD and P300 (P3b) were found: (1) ERD onset was negatively associated with P300 amplitude—the shorter the onset time, the larger the component amplitude.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.64,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "amplitude",
+      "modality": "ERP",
+      "negated": false,
+      "object": "amplitude",
+      "paradigm": "oddball",
+      "passage_id": "psg_5c34515c0d180cff355de22c6d7f3179",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_5e6f34df07771d2fc79e6cdab6f76e3a",
+      "bindings": [
+        {
+          "assertion_id": "ast_5e6f34df07771d2fc79e6cdab6f76e3a",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_10e4daa1bdbd1e4dc95d63dc",
+          "mention_end": 5,
+          "mention_start": 0,
+          "mention_text": "Alpha",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_5e6f34df07771d2fc79e6cdab6f76e3a",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_10e4daa1bdbd1e4dc95d63dc",
+          "mention_end": 150,
+          "mention_start": 145,
+          "mention_text": "alpha",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_5e6f34df07771d2fc79e6cdab6f76e3a",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3a8c131c31c01fa9542702dc",
+          "mention_end": 280,
+          "mention_start": 275,
+          "mention_text": "power",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_5e6f34df07771d2fc79e6cdab6f76e3a",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_96288ddec95763bca15582e9",
+          "mention_end": 5,
+          "mention_start": 0,
+          "mention_text": "Alpha",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_5e6f34df07771d2fc79e6cdab6f76e3a",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_96288ddec95763bca15582e9",
+          "mention_end": 150,
+          "mention_start": 145,
+          "mention_text": "alpha",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_5e6f34df07771d2fc79e6cdab6f76e3a",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 274,
+          "mention_start": 265,
+          "mention_text": "amplitude",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_5e6f34df07771d2fc79e6cdab6f76e3a",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_f475fcad4ffa81273ca57bdb",
+          "mention_end": 119,
+          "mention_start": 115,
+          "mention_text": "beta",
+          "role": "erp_component_or_band"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "increased",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_10e4daa1bdbd1e4dc95d63dc",
+        "ent_3a8c131c31c01fa9542702dc",
+        "ent_96288ddec95763bca15582e9",
+        "ent_cda1536b9bf06b0c11653aa3",
+        "ent_f475fcad4ffa81273ca57bdb"
+      ],
+      "erp_component_or_band": "alpha",
+      "evidence_char_end": 371,
+      "evidence_char_start": 0,
+      "evidence_text": "Alpha-band activity is particularly interesting because it is the only frequency domain (with the exception ofslow beta, a frequency higher than alpha, up to approximately 20 Hz) that responds to a stimulus and/or task demands either with a decrease or increase in amplitude/power, termed event-related desynchronization and synchronization, or ERD and ERS, respectively.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "amplitude",
+      "modality": "EEG",
+      "negated": false,
+      "object": "amplitude",
+      "paradigm": null,
+      "passage_id": "psg_927047fa9256541f69b0e46004458de4",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_a75464fefd60dbc66decd9c9b540",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "alpha",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_b8720894095f0bfcce9a2a531872b588",
+      "bindings": [
+        {
+          "assertion_id": "ast_b8720894095f0bfcce9a2a531872b588",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_0448d99ba81fe30720706af1",
+          "mention_end": 890,
+          "mention_start": 882,
+          "mention_text": "10–12 Hz",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_b8720894095f0bfcce9a2a531872b588",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_10e4daa1bdbd1e4dc95d63dc",
+          "mention_end": 1139,
+          "mention_start": 1134,
+          "mention_text": "alpha",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_b8720894095f0bfcce9a2a531872b588",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_10e4daa1bdbd1e4dc95d63dc",
+          "mention_end": 760,
+          "mention_start": 755,
+          "mention_text": "alpha",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_b8720894095f0bfcce9a2a531872b588",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_10e4daa1bdbd1e4dc95d63dc",
+          "mention_end": 818,
+          "mention_start": 813,
+          "mention_text": "alpha",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_b8720894095f0bfcce9a2a531872b588",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_10e4daa1bdbd1e4dc95d63dc",
+          "mention_end": 876,
+          "mention_start": 871,
+          "mention_text": "alpha",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_b8720894095f0bfcce9a2a531872b588",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3a8c131c31c01fa9542702dc",
+          "mention_end": 1154,
+          "mention_start": 1149,
+          "mention_text": "power",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_b8720894095f0bfcce9a2a531872b588",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_456fdc6ba3bab50e77b7eda5",
+          "mention_end": 861,
+          "mention_start": 852,
+          "mention_text": "attention",
+          "role": "cognitive_process"
+        },
+        {
+          "assertion_id": "ast_b8720894095f0bfcce9a2a531872b588",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_8bf63d075b4222ea691a48f2",
+          "mention_end": 831,
+          "mention_start": 824,
+          "mention_text": "8–10 Hz",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_b8720894095f0bfcce9a2a531872b588",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_a814e9226dc41844f25cae85",
+          "mention_end": 890,
+          "mention_start": 882,
+          "mention_text": "10–12 Hz",
+          "role": "erp_component_or_band"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_0448d99ba81fe30720706af1",
+        "ent_10e4daa1bdbd1e4dc95d63dc",
+        "ent_3a8c131c31c01fa9542702dc",
+        "ent_456fdc6ba3bab50e77b7eda5",
+        "ent_8bf63d075b4222ea691a48f2",
+        "ent_a814e9226dc41844f25cae85"
+      ],
+      "erp_component_or_band": "10–12 Hz",
+      "evidence_char_end": 1271,
+      "evidence_char_start": 742,
+      "evidence_text": "Task-induced alpha frequencies have specific functional meanings: slow alpha ERD (8–10 Hz) is associated with attention and fast alpha ERD (10–12 Hz) is associated with memory (Klimesch, 2003; Schack et al., 2005) operations, although stimulus and task demands affect specific outcomes (cf. Klimesch et al., 2006; Ward, 2003). ERD could therefore index the effects of cognitive operations on alpha activity power and frequency (Klimesch et al., 1998; Spencer and Polich, 1999; Yordanova and Kolev, 1998b; Yordanova et al., 2000).",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": true,
+      "limitations": null,
+      "measurement": "power",
+      "modality": "EEG",
+      "negated": false,
+      "object": "power",
+      "paradigm": null,
+      "passage_id": "psg_afed9cac2bb5e7f80f45caf65a70f7ce",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "10–12 Hz",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_e82ece4f6fa2f31072393c72c0ed7d0b",
+      "bindings": [
+        {
+          "assertion_id": "ast_e82ece4f6fa2f31072393c72c0ed7d0b",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_10e4daa1bdbd1e4dc95d63dc",
+          "mention_end": 266,
+          "mention_start": 261,
+          "mention_text": "Alpha",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_e82ece4f6fa2f31072393c72c0ed7d0b",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_456fdc6ba3bab50e77b7eda5",
+          "mention_end": 357,
+          "mention_start": 348,
+          "mention_text": "attention",
+          "role": "cognitive_process"
+        },
+        {
+          "assertion_id": "ast_e82ece4f6fa2f31072393c72c0ed7d0b",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_590f9c9150b573cbb89dee73",
+          "mention_end": 538,
+          "mention_start": 534,
+          "mention_text": "P300",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_e82ece4f6fa2f31072393c72c0ed7d0b",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_a7a6cef94bfa2ca0d080e040",
+          "mention_end": 582,
+          "mention_start": 577,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_e82ece4f6fa2f31072393c72c0ed7d0b",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_c6de07dc70095cdfc08d3466",
+          "mention_end": 572,
+          "mention_start": 567,
+          "mention_text": "delta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_e82ece4f6fa2f31072393c72c0ed7d0b",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_c9942db93eb7be59aa54dad3",
+          "mention_end": 504,
+          "mention_start": 499,
+          "mention_text": "phase",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_e82ece4f6fa2f31072393c72c0ed7d0b",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_c9942db93eb7be59aa54dad3",
+          "mention_end": 559,
+          "mention_start": 554,
+          "mention_text": "phase",
+          "role": "measurement"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_10e4daa1bdbd1e4dc95d63dc",
+        "ent_456fdc6ba3bab50e77b7eda5",
+        "ent_590f9c9150b573cbb89dee73",
+        "ent_a7a6cef94bfa2ca0d080e040",
+        "ent_c6de07dc70095cdfc08d3466",
+        "ent_c9942db93eb7be59aa54dad3"
+      ],
+      "erp_component_or_band": "P300",
+      "evidence_char_end": 741,
+      "evidence_char_start": 261,
+      "evidence_text": "Alpha ERD also occurs during cognitive processing invoked by task conditions requiring attention and memory (Boiten et al., 1992; Pfurtscheller and Klimesch, 1991, 1992; Sergeant et al., 1987). ERD originates from a reduction of fast non-phase-locked oscillations, whereas P300 is composed of phase-locked delta and theta-range synchronized oscillations (Başar-Eroglu et al., 1992; Kolev et al., 1997; Lopes da Silva, 1999; Pfurtscheller et al., 1996; Yordanova and Kolev, 1998a).",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "phase",
+      "modality": "ERP",
+      "negated": false,
+      "object": "phase",
+      "paradigm": null,
+      "passage_id": "psg_afed9cac2bb5e7f80f45caf65a70f7ce",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "P300",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    }
+  ],
+  "citations": [
+    {
+      "canonical_url": "https://linkinghub.elsevier.com/retrieve/pii/S1388245707001897",
+      "citation_id": "cit_5e402a2682b90983bdd38182",
+      "complete": true,
+      "doi": "10.1016/j.clinph.2007.04.019",
+      "locator": "doi:10.1016/j.clinph.2007.04.019",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_5c34515c0d180cff355de22c6d7f3179",
+      "section_title": "5.3. Event-related desynchronization and P300",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "title": "Updating P300: An integrative theory of P3a and P3b",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "https://www.sciencedirect.com/science/article/pii/S1388245799001418",
+      "citation_id": "cit_6e9cb970793f6514967e8cb2",
+      "complete": true,
+      "doi": "10.1016/S1388-2457(99)00141-8",
+      "locator": "doi:10.1016/S1388-2457(99)00141-8",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_23546938765d65c9753fc259f4846163",
+      "section_title": "5. ERD in memory and movement tasks",
+      "source_id": "src_zot_24d497005614f9c29e38c480dd5f",
+      "title": "Event-related EEG/MEG synchronization and desynchronization: basic principles",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "https://www.cell.com/trends/cognitive-sciences/abstract/S1364-6613(12)00243-4",
+      "citation_id": "cit_ad4a5ccd733cd6a19eb0e9aa",
+      "complete": true,
+      "doi": "10.1016/j.tics.2012.10.007",
+      "locator": "doi:10.1016/j.tics.2012.10.007",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_42a53e22f86ef908353825f53f74f55a",
+      "section_title": "Anticipatory attention and prestimulus ERD",
+      "source_id": "src_zot_a75464fefd60dbc66decd9c9b540",
+      "title": "Alpha-band oscillations, attention, and controlled access to stored information",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "https://www.cell.com/trends/cognitive-sciences/abstract/S1364-6613(12)00243-4",
+      "citation_id": "cit_303254b1a9575fd3daf30e9c",
+      "complete": true,
+      "doi": "10.1016/j.tics.2012.10.007",
+      "locator": "doi:10.1016/j.tics.2012.10.007",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_927047fa9256541f69b0e46004458de4",
+      "section_title": "Alpha-band oscillations and two types of event-related amplitude responses",
+      "source_id": "src_zot_a75464fefd60dbc66decd9c9b540",
+      "title": "Alpha-band oscillations, attention, and controlled access to stored information",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "https://linkinghub.elsevier.com/retrieve/pii/S1388245707001897",
+      "citation_id": "cit_a36302cce1d9b4fb1bb32522",
+      "complete": true,
+      "doi": "10.1016/j.clinph.2007.04.019",
+      "locator": "doi:10.1016/j.clinph.2007.04.019",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_afed9cac2bb5e7f80f45caf65a70f7ce",
+      "section_title": "5.3. Event-related desynchronization and P300",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "title": "Updating P300: An integrative theory of P3a and P3b",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    }
+  ],
+  "condition_match": {
+    "conditions": "partial",
+    "details": [
+      "paradigm: run context does not match retrieved literature",
+      "conditions: literature qualifier unavailable"
+    ],
+    "electrode_or_roi": "not_assessed",
+    "measurement": "matched",
+    "overall": "mismatch",
+    "paradigm": "mismatch",
+    "population": "not_assessed",
+    "time_window": "not_assessed"
+  },
+  "contract_version": "1.1",
+  "corpus_version": "corpus_v20260731_093831_88a9fb",
+  "degraded_components": [],
+  "embedding_version": "text-embedding-v4|dim=1024|format=float",
+  "entity_matches": [
+    {
+      "canonical_name": "attention",
+      "confidence": 1.0,
+      "entity_id": "ent_456fdc6ba3bab50e77b7eda5",
+      "entity_type": "CognitiveProcess",
+      "matched_text": "attention",
+      "source": "query"
+    },
+    {
+      "canonical_name": "P300",
+      "confidence": 1.0,
+      "entity_id": "ent_590f9c9150b573cbb89dee73",
+      "entity_type": "ERPComponent",
+      "matched_text": "P300",
+      "source": "query"
+    },
+    {
+      "canonical_name": "alpha",
+      "confidence": 1.0,
+      "entity_id": "ent_10e4daa1bdbd1e4dc95d63dc",
+      "entity_type": "FrequencyBand",
+      "matched_text": "alpha band",
+      "source": "query"
+    },
+    {
+      "canonical_name": "amplitude",
+      "confidence": 1.0,
+      "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+      "entity_type": "Measurement",
+      "matched_text": "amplitude",
+      "source": "query"
+    },
+    {
+      "canonical_name": "oddball",
+      "confidence": 1.0,
+      "entity_id": "ent_e1dcf57e4dfd1c45ef522843",
+      "entity_type": "Paradigm",
+      "matched_text": "oddball",
+      "source": "query"
+    }
+  ],
+  "framework_info": {
+    "framework": "llamaindex",
+    "framework_version": "0.13.6",
+    "graph_schema_version": "4.0",
+    "property_graph_backend": "SimplePropertyGraphStore",
+    "shadow_mode": false
+  },
+  "graph_paths": [],
+  "graph_version": "graph_v20260731_111620_5eb0f4",
+  "index_versions": {
+    "assertion_model": "qwen3.7-plus",
+    "corpus": "corpus_v20260731_093831_88a9fb",
+    "embedding": "text-embedding-v4|dim=1024|format=float",
+    "graph": "graph_v20260731_111620_5eb0f4",
+    "reranker": "qwen3-rerank",
+    "schema": "4.0"
+  },
+  "normalized_query": "alpha band desynchronization ERD relationship to P300 amplitude in visual attention and oddball tasks",
+  "operation_id": "run_706c5012998c42bf98adc1122e9fb846:step_fd49d935573f4c249026837b950570b4:rag_retrieve",
+  "passages": [
+    {
+      "aspect_hits": [
+        "component",
+        "measurement",
+        "paradigm"
+      ],
+      "bge_sparse_score": null,
+      "dense_score": 0.80191827,
+      "evidence_role": "support",
+      "fts_score": 0.027157300223880996,
+      "fusion_score": 0.07345875055383252,
+      "metadata": {
+        "aspect_coverage": 1.0,
+        "aspect_first_context_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_context_coverage": {
+          "component": 1.0,
+          "paradigm": 1.0
+        },
+        "aspect_first_context_hits": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_critical_aspects": [
+          "measurement"
+        ],
+        "aspect_first_critical_hits": [
+          "measurement"
+        ],
+        "aspect_first_effective_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "aspect_first_full_critical_coverage": true,
+        "aspect_first_full_primary_coverage": true,
+        "aspect_first_primary_aspects": [
+          "measurement"
+        ],
+        "aspect_first_primary_hits": [
+          "measurement"
+        ],
+        "aspect_first_query_target_match": true,
+        "aspect_first_requested_aspects": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "aspect_first_requested_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "aspect_first_target_alignment_level": "title",
+        "aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "candidate_signal_targets": [
+          "P300",
+          "P3a",
+          "P3b",
+          "alpha"
+        ],
+        "chunk_count": 1,
+        "chunk_index": 1,
+        "claim_context_hint": "result",
+        "compatible_component_contexts": [
+          "generic_p300"
+        ],
+        "component_context": "novelty_p3a",
+        "component_context_multiplier": 1.05,
+        "component_contexts": [
+          "novelty_p3a",
+          "target_p3b"
+        ],
+        "component_match_kind": "exact",
+        "component_policy_version": "component-context-v3-evidence-quality",
+        "directness_abstract_target_match": true,
+        "directness_adjustment": 0.25,
+        "directness_base_score": 1.0009094962656964,
+        "directness_boosts": [
+          "target_entity_in_title",
+          "query_anchor_match",
+          "requested_aspect_match",
+          "primary_focus_matches_query"
+        ],
+        "directness_condition_coverage": 0.0,
+        "directness_condition_coverage_level": "none",
+        "directness_condition_passage_coverage": 0.0,
+        "directness_condition_source_coverage": 0.0,
+        "directness_context_requested_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "directness_critical_aspect_coverage": 1.0,
+        "directness_critical_aspect_hits": [
+          "measurement"
+        ],
+        "directness_critical_requested_aspects": [
+          "measurement"
+        ],
+        "directness_effective_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "directness_effective_passage_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "directness_effective_source_aspect_hits": [
+          "measurement",
+          "paradigm"
+        ],
+        "directness_evidence_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "directness_focus_escape": false,
+        "directness_off_target_entities": [
+          "P3A",
+          "P3B"
+        ],
+        "directness_off_target_title_focus": false,
+        "directness_passage_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "directness_passage_target_match": true,
+        "directness_penalties": [],
+        "directness_policy_version": "generic-eeg-directness-v7",
+        "directness_primary_aspect_coverage": 1.0,
+        "directness_primary_aspect_hits": [
+          "measurement"
+        ],
+        "directness_primary_requested_aspects": [
+          "measurement"
+        ],
+        "directness_query_anchor_coverage": 0.6,
+        "directness_query_target_match": true,
+        "directness_raw_condition_coverage": 0.0,
+        "directness_raw_condition_passage_coverage": 0.0,
+        "directness_raw_condition_source_coverage": 0.0,
+        "directness_source_aspect_hits": [
+          "measurement",
+          "paradigm"
+        ],
+        "directness_source_focus": [],
+        "directness_source_focus_origins": {},
+        "directness_target_alignment_level": "title",
+        "directness_target_bound_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "condition",
+          "direct_support",
+          "measurement",
+          "paradigm",
+          "single_subject_limitation",
+          "time_window",
+          "topography"
+        ],
+        "directness_target_entities": [
+          "ALPHA",
+          "ODDBALL",
+          "P300"
+        ],
+        "directness_title_aspect_hits": [],
+        "directness_title_entities": [
+          "P300",
+          "P3A",
+          "P3B"
+        ],
+        "directness_title_target_match": true,
+        "evidence_quality_multiplier": 1.0,
+        "evidence_role": "support",
+        "merged_block_count": 1,
+        "merged_body_blocks": false,
+        "passage_unit_index": 42,
+        "pre_evidence_quality_score": 1.0009094962656964,
+        "query_signal_target_alignment": "match",
+        "query_signal_target_alignment_version": "explicit-eeg-target-alignment-v1",
+        "query_signal_target_hits": [
+          "P300",
+          "alpha"
+        ],
+        "query_signal_target_names": [
+          "P300",
+          "alpha"
+        ],
+        "query_signal_target_rrf_factor": 1.12,
+        "query_variant_aspect": null,
+        "query_variant_hit_count": 3,
+        "query_variant_hits": [
+          {
+            "aspect": null,
+            "rank": 1,
+            "source": "dense",
+            "variant": "alpha band desynchronization ERD relationship to P300 amplitude in visual attention and oddball tasks",
+            "variant_index": 0,
+            "weight": 1.0
+          },
+          {
+            "aspect": "measurement",
+            "rank": 14,
+            "source": "dense",
+            "variant": "P300 P3 P3b alpha oddball selective-visual-attention selective visual attention target standard rare target frequent standard auditory oddball visual oddball square target ERP amplitude latency peak mean amplitude measurement quantification",
+            "variant_index": 1,
+            "weight": 1.15
+          },
+          {
+            "aspect": null,
+            "rank": 1,
+            "source": "fts",
+            "variant": "alpha band desynchronization ERD relationship to P300 amplitude in visual attention and oddball tasks",
+            "variant_index": 0,
+            "weight": 0.65
+          }
+        ],
+        "query_variant_source": "original",
+        "query_variant_weight": 1.0,
+        "raw_rerank_score": 0.9532471393006632,
+        "requested_aspects": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "requested_component_context": "target_p3b",
+        "rerank_pool_reasons": [
+          "query_target:alpha"
+        ],
+        "retrieval_query": "alpha band desynchronization ERD relationship to P300 amplitude in visual attention and oddball tasks",
+        "section_quality_weight": 1.0,
+        "source_block_indices": [
+          61
+        ],
+        "source_title": "Updating P300: An integrative theory of P3a and P3b"
+      },
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_5c34515c0d180cff355de22c6d7f3179",
+      "rerank_score": 1.2509094962656964,
+      "retrieval_sources": [
+        "dense",
+        "fts"
+      ],
+      "section_title": "5.3. Event-related desynchronization and P300",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "source_location": "section 5.3. Event-related desynchronization and P300; passage psg_5c34515c0d180cff355de22c6d7f3179",
+      "sparse_score": 0.027157300223880996,
+      "text": "Figure 12 summarizes how ERD is calculated and illustrates the relationship of alpha frequency deactivation to P300 amplitude and latency elicited with an auditory oddball task (Yordanova et al., 2001). ERD measures were obtained from post-stimulus late alpha power. Strong relationships between ERD and P300 (P3b) were found: (1) ERD onset was negatively associated with P300 amplitude—the shorter the onset time, the larger the component amplitude. (2) ERD onset was positively associated with P300 latency—the shorter the onset time, the shorter the component latency. (3) Homogenous variability for each measurement pairing was observed across subjects. Assuming that ERD is related to neural inhibition by virtue of its desynchronization origins, P300 amplitude and latency could therefore stem from alpha-band deactivation. Whether P3a is regulated by this process is unknown, but P3b is clearly related to desynchronization of late alpha frequency EEG."
+    },
+    {
+      "aspect_hits": [
+        "component",
+        "measurement",
+        "paradigm"
+      ],
+      "bge_sparse_score": null,
+      "dense_score": 0.7207211,
+      "evidence_role": "support",
+      "fts_score": 0.03327466099102858,
+      "fusion_score": 0.04422842741935484,
+      "metadata": {
+        "aspect_coverage": 1.0,
+        "aspect_first_context_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_context_coverage": {
+          "component": 1.0,
+          "paradigm": 1.0
+        },
+        "aspect_first_context_hits": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_critical_aspects": [
+          "measurement"
+        ],
+        "aspect_first_critical_hits": [
+          "measurement"
+        ],
+        "aspect_first_effective_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "aspect_first_full_critical_coverage": true,
+        "aspect_first_full_primary_coverage": true,
+        "aspect_first_primary_aspects": [
+          "measurement"
+        ],
+        "aspect_first_primary_hits": [
+          "measurement"
+        ],
+        "aspect_first_query_target_match": true,
+        "aspect_first_requested_aspects": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "aspect_first_requested_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "aspect_first_target_alignment_level": "passage",
+        "aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "candidate_signal_targets": [
+          "10–12 Hz",
+          "7–10 Hz",
+          "alpha",
+          "beta",
+          "theta"
+        ],
+        "chunk_count": 2,
+        "chunk_index": 1,
+        "claim_context_hint": "result",
+        "compatible_component_contexts": [
+          "generic_p300"
+        ],
+        "component_context": "unknown",
+        "component_context_multiplier": 1.0,
+        "component_contexts": [],
+        "component_match_kind": "unlabeled",
+        "component_policy_version": "component-context-v3-evidence-quality",
+        "directness_abstract_target_match": false,
+        "directness_adjustment": 0.04000000000000001,
+        "directness_base_score": 0.8714130287431465,
+        "directness_boosts": [
+          "requested_aspect_match"
+        ],
+        "directness_condition_coverage": 0.0,
+        "directness_condition_coverage_level": "none",
+        "directness_condition_passage_coverage": 0.0,
+        "directness_condition_source_coverage": 0.0,
+        "directness_context_requested_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "directness_critical_aspect_coverage": 1.0,
+        "directness_critical_aspect_hits": [
+          "measurement"
+        ],
+        "directness_critical_requested_aspects": [
+          "measurement"
+        ],
+        "directness_effective_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "directness_effective_passage_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "directness_effective_source_aspect_hits": [
+          "measurement"
+        ],
+        "directness_evidence_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "directness_focus_escape": false,
+        "directness_off_target_entities": [],
+        "directness_off_target_title_focus": false,
+        "directness_passage_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "directness_passage_target_match": true,
+        "directness_penalties": [
+          "target_only_incidental_in_passage"
+        ],
+        "directness_policy_version": "generic-eeg-directness-v7",
+        "directness_primary_aspect_coverage": 1.0,
+        "directness_primary_aspect_hits": [
+          "measurement"
+        ],
+        "directness_primary_requested_aspects": [
+          "measurement"
+        ],
+        "directness_query_anchor_coverage": 0.0,
+        "directness_query_target_match": true,
+        "directness_raw_condition_coverage": 0.0,
+        "directness_raw_condition_passage_coverage": 0.0,
+        "directness_raw_condition_source_coverage": 0.0,
+        "directness_source_aspect_hits": [
+          "measurement"
+        ],
+        "directness_source_focus": [],
+        "directness_source_focus_origins": {},
+        "directness_target_alignment_level": "passage",
+        "directness_target_bound_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "condition",
+          "direct_support",
+          "measurement",
+          "paradigm",
+          "single_subject_limitation",
+          "time_window",
+          "topography"
+        ],
+        "directness_target_entities": [
+          "ALPHA",
+          "ODDBALL",
+          "P300"
+        ],
+        "directness_title_aspect_hits": [],
+        "directness_title_entities": [],
+        "directness_title_target_match": false,
+        "evidence_quality_multiplier": 1.0,
+        "evidence_role": "support",
+        "merged_block_count": 7,
+        "merged_body_blocks": true,
+        "passage_unit_index": 14,
+        "pre_evidence_quality_score": 0.8714130287431465,
+        "query_signal_target_alignment": "match",
+        "query_signal_target_alignment_version": "explicit-eeg-target-alignment-v1",
+        "query_signal_target_hits": [
+          "alpha"
+        ],
+        "query_signal_target_names": [
+          "P300",
+          "alpha"
+        ],
+        "query_signal_target_rrf_factor": 1.1,
+        "query_variant_aspect": null,
+        "query_variant_hit_count": 2,
+        "query_variant_hits": [
+          {
+            "aspect": null,
+            "rank": 4,
+            "source": "dense",
+            "variant": "alpha band desynchronization ERD relationship to P300 amplitude in visual attention and oddball tasks",
+            "variant_index": 0,
+            "weight": 1.0
+          },
+          {
+            "aspect": null,
+            "rank": 2,
+            "source": "fts",
+            "variant": "alpha band desynchronization ERD relationship to P300 amplitude in visual attention and oddball tasks",
+            "variant_index": 0,
+            "weight": 0.65
+          }
+        ],
+        "query_variant_source": "original",
+        "query_variant_weight": 1.0,
+        "raw_rerank_score": 0.8714130287431465,
+        "requested_aspects": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "requested_component_context": "target_p3b",
+        "rerank_pool_reasons": [
+          "variant:original"
+        ],
+        "retrieval_query": "alpha band desynchronization ERD relationship to P300 amplitude in visual attention and oddball tasks",
+        "section_quality_weight": 1.0,
+        "source_block_indices": [
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66
+        ],
+        "source_title": "Event-related EEG/MEG synchronization and desynchronization: basic principles"
+      },
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_23546938765d65c9753fc259f4846163",
+      "rerank_score": 0.9114130287431466,
+      "retrieval_sources": [
+        "dense",
+        "fts"
+      ],
+      "section_title": "5. ERD in memory and movement tasks",
+      "source_id": "src_zot_24d497005614f9c29e38c480dd5f",
+      "source_location": "section 5. ERD in memory and movement tasks; passage psg_23546938765d65c9753fc259f4846163",
+      "sparse_score": 0.03327466099102858,
+      "text": "The alpha band rhythms demonstrate a relatively widespread desynchronization (ERD) in perceptual, judgement and memory tasks (Van Winsum et al., 1984; Sergeant et al., 1987; Pfurtscheller and Klimesch, 1992; Klimesch et al., 1992, 1993, 1994; Aftanas et al., 1996; Sterman et al., 1996). An increase of task complexity or attention results in an increased magnitude of ERD (Boiten et al., 1992; Dujardin et al., 1993). It has to be kept in mind, however, that the ERD is measured in percentage of power relative to the reference interval and therefore it depends on the amount of rhythmic activity in this interval.\n\nIt is important to note that alpha band desynchronization is not a unitary phenomenon. If different frequency bands within the range of the extended alpha band are distinguished, at least two distinct patterns of alpha desynchronization can be observed. Lower alpha desynchronization (in the range of about 7–10 Hz) is obtained in response to almost any type of task. It is topographically widespread over wide areas of the scalp and probably reflects general task demands and attentional processes. Upper alpha (mu) desynchronization (in the range of about 10–12 Hz) is very often topographically restricted and develops during the processing of sensory-semantic information above parieto-occipital areas (Klimesch et al., 1993, 1994, 1996a, 1997). The degree of desynchronization is closely linked to semantic memory processes. For example, during semantic encoding of words, good memory performers showed a significantly larger ERD in the lower alpha band as compared to bad performers (Klimesch et al., 1996a; Sterman et al., 1996). An explanation for this finding may be that a higher level of attention and alertness is required during encoding. In contrast to the alpha band activities, the activity in the theta band may be responsible for the encoding of new information (Klimesch et al., 1996b; Klimesch, 1999).\n\nIn an auditory memory task, no localized alpha band ERD was found in ongoing EEG (Krause et al., 1996; Karrasch et al., 1998). This absence of an alpha band desynchronization in EEG during the memory set presentation may be explained by the anatomical localization of the auditory cortex in the supratemporal plane. EEG desynchronization due to direct auditory processing alone is, therefore, hard to detect in scalp-recorded EEG. On the contrary, a desynchronization localized to the auditory cortex following auditory stimuli was reported in MEG recordings (Tiihonen et al., 1991).\n\nVoluntary movement results in a circumscribed desynchronization in the upper alpha and lower beta bands, localized close to sensorimotor areas (Pfurtscheller and Aranibar, 1979; Pfurtscheller and Berghold, 1989; Derambure et al., 1993; Toro et al., 1994; Stancák and Pfurtscheller, 1996b; Leocani et al., 1997)."
+    },
+    {
+      "aspect_hits": [
+        "component",
+        "measurement",
+        "paradigm"
+      ],
+      "bge_sparse_score": null,
+      "dense_score": 0.66603726,
+      "evidence_role": "background",
+      "fts_score": 0.03585246134698363,
+      "fusion_score": 0.04248826958955224,
+      "metadata": {
+        "aspect_coverage": 1.0,
+        "aspect_first_context_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_context_coverage": {
+          "component": 1.0,
+          "paradigm": 1.0
+        },
+        "aspect_first_context_hits": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_critical_aspects": [
+          "measurement"
+        ],
+        "aspect_first_critical_hits": [
+          "measurement"
+        ],
+        "aspect_first_effective_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "aspect_first_full_critical_coverage": true,
+        "aspect_first_full_primary_coverage": true,
+        "aspect_first_primary_aspects": [
+          "measurement"
+        ],
+        "aspect_first_primary_hits": [
+          "measurement"
+        ],
+        "aspect_first_query_target_match": true,
+        "aspect_first_requested_aspects": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "aspect_first_requested_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "aspect_first_target_alignment_level": "title",
+        "aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "candidate_signal_targets": [
+          "alpha"
+        ],
+        "chunk_count": 1,
+        "chunk_index": 1,
+        "claim_context_hint": "background",
+        "compatible_component_contexts": [
+          "generic_p300"
+        ],
+        "component_context": "unknown",
+        "component_context_multiplier": 1.0,
+        "component_contexts": [],
+        "component_match_kind": "unlabeled",
+        "component_policy_version": "component-context-v3-evidence-quality",
+        "directness_abstract_target_match": false,
+        "directness_adjustment": 0.25,
+        "directness_base_score": 0.4915123774228603,
+        "directness_boosts": [
+          "target_entity_in_title",
+          "query_anchor_match",
+          "requested_aspect_match",
+          "primary_focus_matches_query"
+        ],
+        "directness_condition_coverage": 0.0,
+        "directness_condition_coverage_level": "none",
+        "directness_condition_passage_coverage": 0.0,
+        "directness_condition_source_coverage": 0.0,
+        "directness_context_requested_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "directness_critical_aspect_coverage": 1.0,
+        "directness_critical_aspect_hits": [
+          "measurement"
+        ],
+        "directness_critical_requested_aspects": [
+          "measurement"
+        ],
+        "directness_effective_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "directness_effective_passage_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "directness_effective_source_aspect_hits": [],
+        "directness_evidence_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "directness_focus_escape": false,
+        "directness_off_target_entities": [],
+        "directness_off_target_title_focus": false,
+        "directness_passage_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "directness_passage_target_match": true,
+        "directness_penalties": [],
+        "directness_policy_version": "generic-eeg-directness-v7",
+        "directness_primary_aspect_coverage": 1.0,
+        "directness_primary_aspect_hits": [
+          "measurement"
+        ],
+        "directness_primary_requested_aspects": [
+          "measurement"
+        ],
+        "directness_query_anchor_coverage": 0.2,
+        "directness_query_target_match": true,
+        "directness_raw_condition_coverage": 0.0,
+        "directness_raw_condition_passage_coverage": 0.0,
+        "directness_raw_condition_source_coverage": 0.0,
+        "directness_source_aspect_hits": [],
+        "directness_source_focus": [],
+        "directness_source_focus_origins": {},
+        "directness_target_alignment_level": "title",
+        "directness_target_bound_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "condition",
+          "direct_support",
+          "measurement",
+          "paradigm",
+          "single_subject_limitation",
+          "time_window",
+          "topography"
+        ],
+        "directness_target_entities": [
+          "ALPHA",
+          "ODDBALL",
+          "P300"
+        ],
+        "directness_title_aspect_hits": [],
+        "directness_title_entities": [
+          "ALPHA"
+        ],
+        "directness_title_target_match": true,
+        "evidence_quality_multiplier": 0.5459999999999999,
+        "evidence_role": "background",
+        "merged_block_count": 2,
+        "merged_body_blocks": true,
+        "passage_unit_index": 13,
+        "pre_evidence_quality_score": 0.9002058194557883,
+        "query_signal_target_alignment": "match",
+        "query_signal_target_alignment_version": "explicit-eeg-target-alignment-v1",
+        "query_signal_target_hits": [
+          "alpha"
+        ],
+        "query_signal_target_names": [
+          "P300",
+          "alpha"
+        ],
+        "query_signal_target_rrf_factor": 1.1,
+        "query_variant_aspect": null,
+        "query_variant_hit_count": 2,
+        "query_variant_hits": [
+          {
+            "aspect": null,
+            "rank": 7,
+            "source": "dense",
+            "variant": "alpha band desynchronization ERD relationship to P300 amplitude in visual attention and oddball tasks",
+            "variant_index": 0,
+            "weight": 1.0
+          },
+          {
+            "aspect": null,
+            "rank": 4,
+            "source": "fts",
+            "variant": "alpha band desynchronization ERD relationship to P300 amplitude in visual attention and oddball tasks",
+            "variant_index": 0,
+            "weight": 0.65
+          }
+        ],
+        "query_variant_source": "original",
+        "query_variant_weight": 1.0,
+        "raw_rerank_score": 0.9002058194557883,
+        "requested_aspects": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "requested_component_context": "target_p3b",
+        "rerank_pool_reasons": [
+          "variant:original"
+        ],
+        "retrieval_query": "alpha band desynchronization ERD relationship to P300 amplitude in visual attention and oddball tasks",
+        "section_quality_weight": 0.7,
+        "source_block_indices": [
+          31,
+          32
+        ],
+        "source_title": "Alpha-band oscillations, attention, and controlled access to stored information"
+      },
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_42a53e22f86ef908353825f53f74f55a",
+      "rerank_score": 0.7415123774228602,
+      "retrieval_sources": [
+        "dense",
+        "fts"
+      ],
+      "section_title": "Anticipatory attention and prestimulus ERD",
+      "source_id": "src_zot_a75464fefd60dbc66decd9c9b540",
+      "source_location": "section Anticipatory attention and prestimulus ERD; passage psg_42a53e22f86ef908353825f53f74f55a",
+      "sparse_score": 0.03585246134698363,
+      "text": "The traditional argument for an involvement of alpha band activity in attention is provided by findings showing that alpha-band activity desynchronizes in response to anticipatory attention and in the absence of stimulation (e.g., [36]). This type of ERD will be termed ‘prestimulus, anticipatory ERD’ and is well documented in discrimination tasks with well defined targets under difficult presentation conditions.\n\nIt is interesting that the anticipatory ERD is related to good discrimination performance. In discrimination tasks, requiring the identification of a visual target (e.g., the letter ‘p’ or ‘q’) under difficult perceptual conditions (a very short target exposure time and an immediately following mask), a large prestimulus ERD is related to good detec tion performance ([37,38]; for related findings, see [39,40]). This type of prestimulus ERD reflects anticipatory attention, which may be interpreted to reflect the maintenance of target information in an attentional buffer that is not part of WM, but is understood as a selectively activated part of the KS. Thus, anticipatory attention is focused attention on information stored in the KS. This means that the respective (target-) information does not need to be retrieved when the target is presented. Because there is good evidence that the onset of ERD reflects the onset of the retrieval process [41], the prediction is that in discrim ination tasks with well defined targets no ERD should develop. This is indeed the case as, for instance, the results in Hanslmayr et al. [38] have shown. In other words, in this type of tasks, there is a lack of ERD, despite visual stimulation. It should also be noted that, in memory tasks, the relationship between pre- and post-stimulus power is reversed (for a review see [5]): large pre-stimulus power is indicative of good memory performance. This may reflect an attentional mode of suppressing or blocking the processing of distracting information in memory tasks, which means blocking access to the KS in the pre-stimulus period, in order to enable selective access during the post-stimulus period."
+    },
+    {
+      "aspect_hits": [
+        "component",
+        "measurement",
+        "paradigm"
+      ],
+      "bge_sparse_score": null,
+      "dense_score": 0.68486464,
+      "evidence_role": "background",
+      "fts_score": 0.03705424064887326,
+      "fusion_score": 0.04300153846153847,
+      "metadata": {
+        "aspect_coverage": 1.0,
+        "aspect_first_context_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_context_coverage": {
+          "component": 1.0,
+          "paradigm": 1.0
+        },
+        "aspect_first_context_hits": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_critical_aspects": [
+          "measurement"
+        ],
+        "aspect_first_critical_hits": [
+          "measurement"
+        ],
+        "aspect_first_effective_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "aspect_first_full_critical_coverage": true,
+        "aspect_first_full_primary_coverage": true,
+        "aspect_first_primary_aspects": [
+          "measurement"
+        ],
+        "aspect_first_primary_hits": [
+          "measurement"
+        ],
+        "aspect_first_query_target_match": true,
+        "aspect_first_requested_aspects": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "aspect_first_requested_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "aspect_first_target_alignment_level": "title",
+        "aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "candidate_signal_targets": [
+          "alpha",
+          "beta",
+          "delta",
+          "gamma",
+          "theta"
+        ],
+        "chunk_count": 1,
+        "chunk_index": 1,
+        "claim_context_hint": "background",
+        "compatible_component_contexts": [
+          "generic_p300"
+        ],
+        "component_context": "unknown",
+        "component_context_multiplier": 1.0,
+        "component_contexts": [],
+        "component_match_kind": "unlabeled",
+        "component_policy_version": "component-context-v3-evidence-quality",
+        "directness_abstract_target_match": false,
+        "directness_adjustment": 0.25,
+        "directness_base_score": 0.47100049534048727,
+        "directness_boosts": [
+          "target_entity_in_title",
+          "query_anchor_match",
+          "requested_aspect_match",
+          "primary_focus_matches_query"
+        ],
+        "directness_condition_coverage": 0.0,
+        "directness_condition_coverage_level": "none",
+        "directness_condition_passage_coverage": 0.0,
+        "directness_condition_source_coverage": 0.0,
+        "directness_context_requested_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "directness_critical_aspect_coverage": 1.0,
+        "directness_critical_aspect_hits": [
+          "measurement"
+        ],
+        "directness_critical_requested_aspects": [
+          "measurement"
+        ],
+        "directness_effective_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "directness_effective_passage_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "directness_effective_source_aspect_hits": [],
+        "directness_evidence_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "directness_focus_escape": false,
+        "directness_off_target_entities": [],
+        "directness_off_target_title_focus": false,
+        "directness_passage_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "directness_passage_target_match": true,
+        "directness_penalties": [],
+        "directness_policy_version": "generic-eeg-directness-v7",
+        "directness_primary_aspect_coverage": 1.0,
+        "directness_primary_aspect_hits": [
+          "measurement"
+        ],
+        "directness_primary_requested_aspects": [
+          "measurement"
+        ],
+        "directness_query_anchor_coverage": 0.2,
+        "directness_query_target_match": true,
+        "directness_raw_condition_coverage": 0.0,
+        "directness_raw_condition_passage_coverage": 0.0,
+        "directness_raw_condition_source_coverage": 0.0,
+        "directness_source_aspect_hits": [],
+        "directness_source_focus": [],
+        "directness_source_focus_origins": {},
+        "directness_target_alignment_level": "title",
+        "directness_target_bound_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "condition",
+          "direct_support",
+          "measurement",
+          "paradigm",
+          "single_subject_limitation",
+          "time_window",
+          "topography"
+        ],
+        "directness_target_entities": [
+          "ALPHA",
+          "ODDBALL",
+          "P300"
+        ],
+        "directness_title_aspect_hits": [],
+        "directness_title_entities": [
+          "ALPHA"
+        ],
+        "directness_title_target_match": true,
+        "evidence_quality_multiplier": 0.5459999999999999,
+        "evidence_role": "background",
+        "merged_block_count": 1,
+        "merged_body_blocks": false,
+        "passage_unit_index": 4,
+        "pre_evidence_quality_score": 0.8626382698543724,
+        "query_signal_target_alignment": "match",
+        "query_signal_target_alignment_version": "explicit-eeg-target-alignment-v1",
+        "query_signal_target_hits": [
+          "alpha"
+        ],
+        "query_signal_target_names": [
+          "P300",
+          "alpha"
+        ],
+        "query_signal_target_rrf_factor": 1.1,
+        "query_variant_aspect": null,
+        "query_variant_hit_count": 2,
+        "query_variant_hits": [
+          {
+            "aspect": null,
+            "rank": 5,
+            "source": "dense",
+            "variant": "alpha band desynchronization ERD relationship to P300 amplitude in visual attention and oddball tasks",
+            "variant_index": 0,
+            "weight": 1.0
+          },
+          {
+            "aspect": null,
+            "rank": 5,
+            "source": "fts",
+            "variant": "alpha band desynchronization ERD relationship to P300 amplitude in visual attention and oddball tasks",
+            "variant_index": 0,
+            "weight": 0.65
+          }
+        ],
+        "query_variant_source": "original",
+        "query_variant_weight": 1.0,
+        "raw_rerank_score": 0.8626382698543724,
+        "requested_aspects": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "requested_component_context": "target_p3b",
+        "rerank_pool_reasons": [
+          "variant:original"
+        ],
+        "retrieval_query": "alpha band desynchronization ERD relationship to P300 amplitude in visual attention and oddball tasks",
+        "section_quality_weight": 0.7,
+        "source_block_indices": [
+          6
+        ],
+        "source_title": "Alpha-band oscillations, attention, and controlled access to stored information"
+      },
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_927047fa9256541f69b0e46004458de4",
+      "rerank_score": 0.7210004953404873,
+      "retrieval_sources": [
+        "dense",
+        "fts"
+      ],
+      "section_title": "Alpha-band oscillations and two types of event-related amplitude responses",
+      "source_id": "src_zot_a75464fefd60dbc66decd9c9b540",
+      "source_location": "section Alpha-band oscillations and two types of event-related amplitude responses; passage psg_927047fa9256541f69b0e46004458de4",
+      "sparse_score": 0.03705424064887326,
+      "text": "Alpha-band activity is particularly interesting because it is the only frequency domain (with the exception ofslow beta, a frequency higher than alpha, up to approximately 20 Hz) that responds to a stimulus and/or task demands either with a decrease or increase in amplitude/power, termed event-related desynchronization and synchronization, or ERD and ERS, respectively. The response ofother frequencies (particularly in the delta, theta and gamma frequency range) is ‘simply’ characterized by ERS (see [4,5]). This is interesting because one implicit assumption in EEG research is that oscillations have an impact on information processing that is proportional to their magnitude. In this sense, ERS, but not ERD, would have to be considered the ‘active’ task-relevant alpha-band response. This, however, is in contradiction with the classical view (e.g., [6]) which holds that suppression of alpha-band activity (ERD) is the"
+    },
+    {
+      "aspect_hits": [
+        "component",
+        "measurement",
+        "paradigm"
+      ],
+      "bge_sparse_score": null,
+      "dense_score": 0.7825927,
+      "evidence_role": "background",
+      "fts_score": 0.03733582199725677,
+      "fusion_score": 0.044806021505376346,
+      "metadata": {
+        "aspect_coverage": 1.0,
+        "aspect_first_context_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_context_coverage": {
+          "component": 1.0,
+          "paradigm": 1.0
+        },
+        "aspect_first_context_hits": [
+          "component",
+          "paradigm"
+        ],
+        "aspect_first_critical_aspects": [
+          "measurement"
+        ],
+        "aspect_first_critical_hits": [
+          "measurement"
+        ],
+        "aspect_first_effective_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "aspect_first_full_critical_coverage": true,
+        "aspect_first_full_primary_coverage": true,
+        "aspect_first_primary_aspects": [
+          "measurement"
+        ],
+        "aspect_first_primary_hits": [
+          "measurement"
+        ],
+        "aspect_first_query_target_match": true,
+        "aspect_first_requested_aspects": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "aspect_first_requested_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "aspect_first_target_alignment_level": "title",
+        "aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "candidate_signal_targets": [
+          "10–12 Hz",
+          "8–10 Hz",
+          "P300",
+          "alpha",
+          "delta",
+          "theta"
+        ],
+        "chunk_count": 1,
+        "chunk_index": 1,
+        "claim_context_hint": "background",
+        "compatible_component_contexts": [
+          "generic_p300"
+        ],
+        "component_context": "generic_p300",
+        "component_context_multiplier": 0.9,
+        "component_contexts": [
+          "generic_p300"
+        ],
+        "component_match_kind": "compatible",
+        "component_policy_version": "component-context-v3-evidence-quality",
+        "directness_abstract_target_match": true,
+        "directness_adjustment": 0.25,
+        "directness_base_score": 0.46562613914265916,
+        "directness_boosts": [
+          "target_entity_in_title",
+          "query_anchor_match",
+          "requested_aspect_match",
+          "primary_focus_matches_query"
+        ],
+        "directness_condition_coverage": 0.0,
+        "directness_condition_coverage_level": "none",
+        "directness_condition_passage_coverage": 0.0,
+        "directness_condition_source_coverage": 0.0,
+        "directness_context_requested_aspects": [
+          "component",
+          "paradigm"
+        ],
+        "directness_critical_aspect_coverage": 1.0,
+        "directness_critical_aspect_hits": [
+          "measurement"
+        ],
+        "directness_critical_requested_aspects": [
+          "measurement"
+        ],
+        "directness_effective_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "directness_effective_passage_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "directness_effective_source_aspect_hits": [
+          "measurement",
+          "paradigm"
+        ],
+        "directness_evidence_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "directness_focus_escape": false,
+        "directness_off_target_entities": [
+          "P3A",
+          "P3B"
+        ],
+        "directness_off_target_title_focus": false,
+        "directness_passage_aspect_hits": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "directness_passage_target_match": true,
+        "directness_penalties": [],
+        "directness_policy_version": "generic-eeg-directness-v7",
+        "directness_primary_aspect_coverage": 1.0,
+        "directness_primary_aspect_hits": [
+          "measurement"
+        ],
+        "directness_primary_requested_aspects": [
+          "measurement"
+        ],
+        "directness_query_anchor_coverage": 0.6,
+        "directness_query_target_match": true,
+        "directness_raw_condition_coverage": 0.0,
+        "directness_raw_condition_passage_coverage": 0.0,
+        "directness_raw_condition_source_coverage": 0.0,
+        "directness_source_aspect_hits": [
+          "measurement",
+          "paradigm"
+        ],
+        "directness_source_focus": [],
+        "directness_source_focus_origins": {},
+        "directness_target_alignment_level": "title",
+        "directness_target_bound_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "condition",
+          "direct_support",
+          "measurement",
+          "paradigm",
+          "single_subject_limitation",
+          "time_window",
+          "topography"
+        ],
+        "directness_target_entities": [
+          "ALPHA",
+          "ODDBALL",
+          "P300"
+        ],
+        "directness_title_aspect_hits": [],
+        "directness_title_entities": [
+          "P300",
+          "P3A",
+          "P3B"
+        ],
+        "directness_title_target_match": true,
+        "evidence_quality_multiplier": 0.5459999999999999,
+        "evidence_role": "background",
+        "merged_block_count": 1,
+        "merged_body_blocks": false,
+        "passage_unit_index": 41,
+        "pre_evidence_quality_score": 0.852795126634907,
+        "query_signal_target_alignment": "match",
+        "query_signal_target_alignment_version": "explicit-eeg-target-alignment-v1",
+        "query_signal_target_hits": [
+          "P300",
+          "alpha"
+        ],
+        "query_signal_target_names": [
+          "P300",
+          "alpha"
+        ],
+        "query_signal_target_rrf_factor": 1.12,
+        "query_variant_aspect": null,
+        "query_variant_hit_count": 2,
+        "query_variant_hits": [
+          {
+            "aspect": null,
+            "rank": 2,
+            "source": "dense",
+            "variant": "alpha band desynchronization ERD relationship to P300 amplitude in visual attention and oddball tasks",
+            "variant_index": 0,
+            "weight": 1.0
+          },
+          {
+            "aspect": null,
+            "rank": 6,
+            "source": "fts",
+            "variant": "alpha band desynchronization ERD relationship to P300 amplitude in visual attention and oddball tasks",
+            "variant_index": 0,
+            "weight": 0.65
+          }
+        ],
+        "query_variant_source": "original",
+        "query_variant_weight": 1.0,
+        "raw_rerank_score": 0.9475501407054522,
+        "requested_aspects": [
+          "component",
+          "measurement",
+          "paradigm"
+        ],
+        "requested_component_context": "target_p3b",
+        "rerank_pool_reasons": [
+          "variant:original"
+        ],
+        "retrieval_query": "alpha band desynchronization ERD relationship to P300 amplitude in visual attention and oddball tasks",
+        "section_quality_weight": 0.7,
+        "source_block_indices": [
+          60
+        ],
+        "source_title": "Updating P300: An integrative theory of P3a and P3b"
+      },
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_afed9cac2bb5e7f80f45caf65a70f7ce",
+      "rerank_score": 0.7156261391426592,
+      "retrieval_sources": [
+        "dense",
+        "fts"
+      ],
+      "section_title": "5.3. Event-related desynchronization and P300",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "source_location": "section 5.3. Event-related desynchronization and P300; passage psg_afed9cac2bb5e7f80f45caf65a70f7ce",
+      "sparse_score": 0.03733582199725677,
+      "text": "Alpha suppression (or desynchronization) was first observed by Berger (1929). Phasic alpha event-related desynchronization (ERD) can be induced by sensory stimulation across modalities (Aranibar and Pfurtscheller, 1978; Krause et al., 1994; Mann et al., 1996). Alpha ERD also occurs during cognitive processing invoked by task conditions requiring attention and memory (Boiten et al., 1992; Pfurtscheller and Klimesch, 1991, 1992; Sergeant et al., 1987). ERD originates from a reduction of fast non-phase-locked oscillations, whereas P300 is composed of phase-locked delta and theta-range synchronized oscillations (Başar-Eroglu et al., 1992; Kolev et al., 1997; Lopes da Silva, 1999; Pfurtscheller et al., 1996; Yordanova and Kolev, 1998a). Task-induced alpha frequencies have specific functional meanings: slow alpha ERD (8–10 Hz) is associated with attention and fast alpha ERD (10–12 Hz) is associated with memory (Klimesch, 2003; Schack et al., 2005) operations, although stimulus and task demands affect specific outcomes (cf. Klimesch et al., 2006; Ward, 2003). ERD could therefore index the effects of cognitive operations on alpha activity power and frequency (Klimesch et al., 1998; Spencer and Polich, 1999; Yordanova and Kolev, 1998b; Yordanova et al., 2000)."
+    }
+  ],
+  "query": "alpha band desynchronization ERD relationship to P300 amplitude in visual attention and oddball tasks",
+  "query_plan": {
+    "allowed_predicates": [
+      "associated_with",
+      "characterized_by",
+      "differs_between",
+      "localized_to",
+      "observed_in",
+      "observed_over",
+      "occurs_within",
+      "predicts",
+      "reflects"
+    ],
+    "allowed_roles": [
+      "cognitive_process",
+      "erp_component_or_band",
+      "measurement",
+      "paradigm"
+    ],
+    "compatible_component_contexts": [
+      "generic_p300"
+    ],
+    "component_names": [
+      "P300"
+    ],
+    "conditions": [
+      "square",
+      "target"
+    ],
+    "disfavored_component_contexts": [
+      "nogo_p3",
+      "novelty_p3a",
+      "n2pc",
+      "p100",
+      "n100",
+      "n200",
+      "n400",
+      "p600",
+      "mmn",
+      "ern",
+      "lrp",
+      "cnv",
+      "frn",
+      "rewp",
+      "lpp"
+    ],
+    "electrode_or_roi": null,
+    "frequency_bands": [
+      "alpha"
+    ],
+    "max_depth": 1,
+    "measurement": "amplitude",
+    "paradigm": "selective-visual-attention",
+    "planner_version": "llamaindex-eeg-plan-v7",
+    "population": null,
+    "preferred_component_context": "target_p3b",
+    "query_variants": [
+      {
+        "aspect": null,
+        "source": "original",
+        "text": "alpha band desynchronization ERD relationship to P300 amplitude in visual attention and oddball tasks",
+        "weight": 1.0
+      },
+      {
+        "aspect": "measurement",
+        "source": "aspect",
+        "text": "P300 P3 P3b alpha oddball selective-visual-attention selective visual attention target standard rare target frequent standard auditory oddball visual oddball square target ERP amplitude latency peak mean amplitude measurement quantification",
+        "weight": 1.15
+      },
+      {
+        "aspect": "component",
+        "source": "aspect",
+        "text": "P300 P3 P3b alpha oddball selective-visual-attention selective visual attention target standard rare target frequent standard auditory oddball visual oddball square target ERP component definition typically observed characterized elicited",
+        "weight": 1.3
+      }
+    ],
+    "relation_signals": [
+      "relation_cue",
+      "multiple_entity_types",
+      "signal_to_requested_entity_type",
+      "run_context_relation"
+    ],
+    "requested_aspects": [
+      "component",
+      "measurement",
+      "paradigm"
+    ],
+    "requested_entity_types": [
+      "Measurement"
+    ],
+    "requires_relation_reasoning": true,
+    "route": "scientific_evidence",
+    "seed_entity_ids": [
+      "ent_456fdc6ba3bab50e77b7eda5",
+      "ent_590f9c9150b573cbb89dee73",
+      "ent_10e4daa1bdbd1e4dc95d63dc",
+      "ent_cda1536b9bf06b0c11653aa3",
+      "ent_e1dcf57e4dfd1c45ef522843"
+    ],
+    "strict_component_context": true,
+    "time_window": null
+  },
+  "query_variants": [
+    {
+      "aspect": null,
+      "source": "original",
+      "text": "alpha band desynchronization ERD relationship to P300 amplitude in visual attention and oddball tasks",
+      "weight": 1.0
+    },
+    {
+      "aspect": "measurement",
+      "source": "aspect",
+      "text": "P300 P3 P3b alpha oddball selective-visual-attention selective visual attention target standard rare target frequent standard auditory oddball visual oddball square target ERP amplitude latency peak mean amplitude measurement quantification",
+      "weight": 1.15
+    },
+    {
+      "aspect": "component",
+      "source": "aspect",
+      "text": "P300 P3 P3b alpha oddball selective-visual-attention selective visual attention target standard rare target frequent standard auditory oddball visual oddball square target ERP component definition typically observed characterized elicited",
+      "weight": 1.3
+    }
+  ],
+  "requested_aspects": [
+    "component",
+    "measurement",
+    "paradigm"
+  ],
+  "reranker_version": "qwen3-rerank",
+  "retrieval_trace": {
+    "aspect_first_full_coverage_count": 5,
+    "candidate_count": 32,
+    "channel_hits": {
+      "dense": 5,
+      "fts": 5
+    },
+    "condition_passage_coverage_count": 0,
+    "condition_source_coverage_count": 0,
+    "degraded_components": [],
+    "directness_applied_count": 5,
+    "directness_boosted_count": 5,
+    "directness_penalized_count": 0,
+    "directness_penalty_rule_count": 1,
+    "directness_policy_version": "generic-eeg-directness-v7",
+    "final_result_count": 5,
+    "graph_gate": {
+      "candidate_count": 12,
+      "covered_aspects": [
+        "component",
+        "measurement",
+        "paradigm"
+      ],
+      "hybrid_evidence_insufficient": false,
+      "low_relevance": false,
+      "missing_critical_aspects": [],
+      "multi_channel_candidate_count": 9,
+      "reasons": [
+        "strategy_fast_no_graphrag",
+        "relation_query"
+      ],
+      "relation_query": true,
+      "should_run": false,
+      "simple_fast_path": false,
+      "supported_candidate_count": 12,
+      "top_rrf_score": 0.11118244506140199
+    },
+    "max_passages_per_source": 3,
+    "missing_aspects": [],
+    "off_target_final_count": 0,
+    "raw_selected_aspect_coverage": {
+      "component": 1.0,
+      "measurement": 1.0,
+      "paradigm": 1.0
+    },
+    "rerank_balanced_pool_count": 20,
+    "rerank_input_count": 32,
+    "rerank_pool_trace": {
+      "context_aspects": [
+        "component",
+        "paradigm"
+      ],
+      "pool_size": 20,
+      "primary_aspects": [
+        "measurement"
+      ],
+      "reason_counts": {
+        "context_aspect:component": 3,
+        "primary_aspect:measurement": 8,
+        "query_target:P300": 1,
+        "query_target:alpha": 1,
+        "rrf_fill": 3,
+        "variant:original": 4
+      },
+      "soft_source_cap": 4,
+      "unique_sources": 12
+    },
+    "rerank_requested_pool_size": 20,
+    "reranked_count": 19,
+    "reranked_pool_count": 19,
+    "target_aligned_final_count": 5,
+    "target_aligned_pool_count": 15,
+    "target_alignment_missing_aspects": [],
+    "unique_source_count": 3,
+    "unique_source_target": 1,
+    "weak_aspects": []
+  },
+  "route": "scientific_evidence",
+  "shadow_metrics": {},
+  "status": "partial",
+  "timings": {
+    "fast_candidate_limit": 32.0,
+    "fusion_seconds": 2.8322043999796733,
+    "graph_gate_hybrid_insufficient": 0.0,
+    "graph_gate_low_relevance": 0.0,
+    "graph_gate_missing_aspect_count": 0.0,
+    "graph_gate_relation_query": 1.0,
+    "graph_gate_simple_fast_path": 0.0,
+    "graph_gate_top_rrf_score": 0.11118244506140199,
+    "graph_seconds": 0.0,
+    "graph_seed_lookup_seconds": 0.0,
+    "graph_skipped": 1.0,
+    "graph_strategy_fast": 1.0,
+    "graph_strategy_forced": 0.0,
+    "graph_timed_out": 0.0,
+    "graph_timeout_budget_seconds": 10.0,
+    "post_prune_candidate_count": 32.0,
+    "postprocess_seconds": 0.009955600020475686,
+    "query_analysis_seconds": 0.008122599974740297,
+    "query_variant_count": 3.0,
+    "raw_fused_candidate_count": 54.0,
+    "recall_seconds": 1.5230126000242308,
+    "rerank_seconds": 1.2153706999961287,
+    "retrieval_total_seconds": 4.386884500039741,
+    "total_seconds": 5.624627600016538
+  },
+  "warnings": [
+    "PAGE_LOCATION_UNAVAILABLE"
+  ]
+}

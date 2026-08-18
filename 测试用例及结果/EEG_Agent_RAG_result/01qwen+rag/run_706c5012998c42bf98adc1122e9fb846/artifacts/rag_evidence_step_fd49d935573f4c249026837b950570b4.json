@@ -1,0 +1,159 @@
+{
+  "aspect_coverage": {
+    "component": 1.0,
+    "measurement": 1.0,
+    "paradigm": 1.0
+  },
+  "assertions": [],
+  "citations": [
+    {
+      "canonical_url": "https://linkinghub.elsevier.com/retrieve/pii/S1388245707001897",
+      "citation_id": "cit_d5ee14008687669d246a142a",
+      "complete": true,
+      "doi": "10.1016/j.clinph.2007.04.019",
+      "locator": "doi:10.1016/j.clinph.2007.04.019",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_1ac73b6dead0c883c4df98060ab7c133",
+      "section_title": "3.3. Theoretical perspective",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "title": "Updating P300: An integrative theory of P3a and P3b",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "https://www.sciencedirect.com/science/article/pii/S1388245799001418",
+      "citation_id": "cit_6e9cb970793f6514967e8cb2",
+      "complete": true,
+      "doi": "10.1016/S1388-2457(99)00141-8",
+      "locator": "doi:10.1016/S1388-2457(99)00141-8",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_23546938765d65c9753fc259f4846163",
+      "section_title": "5. ERD in memory and movement tasks",
+      "source_id": "src_zot_24d497005614f9c29e38c480dd5f",
+      "title": "Event-related EEG/MEG synchronization and desynchronization: basic principles",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "https://www.cell.com/trends/cognitive-sciences/abstract/S1364-6613(12)00243-4",
+      "citation_id": "cit_ad4a5ccd733cd6a19eb0e9aa",
+      "complete": true,
+      "doi": "10.1016/j.tics.2012.10.007",
+      "locator": "doi:10.1016/j.tics.2012.10.007",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_42a53e22f86ef908353825f53f74f55a",
+      "section_title": "Anticipatory attention and prestimulus ERD",
+      "source_id": "src_zot_a75464fefd60dbc66decd9c9b540",
+      "title": "Alpha-band oscillations, attention, and controlled access to stored information",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    }
+  ],
+  "condition_match": {
+    "conditions": "partial",
+    "details": [
+      "paradigm: run context does not match retrieved literature",
+      "conditions: literature qualifier unavailable"
+    ],
+    "electrode_or_roi": "not_assessed",
+    "measurement": "matched",
+    "overall": "mismatch",
+    "paradigm": "mismatch",
+    "population": "not_assessed",
+    "time_window": "not_assessed"
+  },
+  "contract_version": "1.1",
+  "degraded_components": [],
+  "evidence_excerpts": [
+    {
+      "citation_id": "cit_d5ee14008687669d246a142a",
+      "evidence_role": "support",
+      "excerpt": "Figure 12 summarizes how ERD is calculated and illustrates the relationship of alpha frequency deactivation to P300 amplitude and latency elicited with an auditory oddball task (Yordanova et al., 2001). ERD measures were obtained from post-stimulus late alpha power. Strong relationships between ERD and P300 (P3b) were found: (1) ERD onset was negatively associated with P300 amplitude—the shorter the onset time, the larger the component amplitude. (2) ERD onset was positively associated with P300 latency—the shorter the onset time, the shorter the component latency. (3) Homogenous variability for each measurement pairing was observed across subjects. Assuming that ERD is related to neural in…",
+      "locator": "section 5.3. Event-related desynchronization and P300; passage psg_5c34515c0d180cff355de22c6d7f3179",
+      "passage_id": "psg_5c34515c0d180cff355de22c6d7f3179",
+      "section_title": "5.3. Event-related desynchronization and P300",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "title": "Updating P300: An integrative theory of P3a and P3b"
+    },
+    {
+      "citation_id": "cit_6e9cb970793f6514967e8cb2",
+      "evidence_role": "support",
+      "excerpt": "The alpha band rhythms demonstrate a relatively widespread desynchronization (ERD) in perceptual, judgement and memory tasks (Van Winsum et al., 1984; Sergeant et al., 1987; Pfurtscheller and Klimesch, 1992; Klimesch et al., 1992, 1993, 1994; Aftanas et al., 1996; Sterman et al., 1996). An increase of task complexity or attention results in an increased magnitude of ERD (Boiten et al., 1992; Dujardin et al., 1993). It has to be kept in mind, however, that the ERD is measured in percentage of power relative to the reference interval and therefore it depends on the amount of rhythmic activity in this interval. It is important to note that alpha band desynchronization is not a unitary phenomen…",
+      "locator": "section 5. ERD in memory and movement tasks; passage psg_23546938765d65c9753fc259f4846163",
+      "passage_id": "psg_23546938765d65c9753fc259f4846163",
+      "section_title": "5. ERD in memory and movement tasks",
+      "source_id": "src_zot_24d497005614f9c29e38c480dd5f",
+      "title": "Event-related EEG/MEG synchronization and desynchronization: basic principles"
+    },
+    {
+      "citation_id": "cit_ad4a5ccd733cd6a19eb0e9aa",
+      "evidence_role": "background",
+      "excerpt": "The traditional argument for an involvement of alpha band activity in attention is provided by findings showing that alpha-band activity desynchronizes in response to anticipatory attention and in the absence of stimulation (e.g., [36]). This type of ERD will be termed ‘prestimulus, anticipatory ERD’ and is well documented in discrimination tasks with well defined targets under difficult presentation conditions. It is interesting that the anticipatory ERD is related to good discrimination performance. In discrimination tasks, requiring the identification of a visual target (e.g., the letter ‘p’ or ‘q’) under difficult perceptual conditions (a very short target exposure time and an immediate…",
+      "locator": "section Anticipatory attention and prestimulus ERD; passage psg_42a53e22f86ef908353825f53f74f55a",
+      "passage_id": "psg_42a53e22f86ef908353825f53f74f55a",
+      "section_title": "Anticipatory attention and prestimulus ERD",
+      "source_id": "src_zot_a75464fefd60dbc66decd9c9b540",
+      "title": "Alpha-band oscillations, attention, and controlled access to stored information"
+    }
+  ],
+  "focus_components": [
+    "P300"
+  ],
+  "focus_conditions": [],
+  "focus_frequency_bands": [
+    "alpha"
+  ],
+  "graph_paths": [],
+  "index_versions": {
+    "assertion_model": "qwen3.7-plus",
+    "corpus": "corpus_v20260731_093831_88a9fb",
+    "embedding": "text-embedding-v4|dim=1024|format=float",
+    "graph": "graph_v20260731_111620_5eb0f4",
+    "reranker": "qwen3-rerank",
+    "schema": "4.0"
+  },
+  "normalized_query": "alpha band desynchronization ERD relationship to P300 amplitude in visual attention and oddball tasks",
+  "operation_id": "run_706c5012998c42bf98adc1122e9fb846:step_fd49d935573f4c249026837b950570b4:rag_retrieve",
+  "passages": [],
+  "query": "alpha band desynchronization ERD relationship to P300 amplitude in visual attention and oddball tasks",
+  "query_tag": "llm-993551d3d8ed",
+  "report_explanation_policy": "bounded_cited_excerpts_and_llm_paraphrase",
+  "retrieval_strategy": "fast",
+  "route": "scientific_evidence",
+  "status": "partial",
+  "timings": {
+    "fast_candidate_limit": 32.0,
+    "fusion_seconds": 2.8322043999796733,
+    "graph_gate_hybrid_insufficient": 0.0,
+    "graph_gate_low_relevance": 0.0,
+    "graph_gate_missing_aspect_count": 0.0,
+    "graph_gate_relation_query": 1.0,
+    "graph_gate_simple_fast_path": 0.0,
+    "graph_gate_top_rrf_score": 0.11118244506140199,
+    "graph_seconds": 0.0,
+    "graph_seed_lookup_seconds": 0.0,
+    "graph_skipped": 1.0,
+    "graph_strategy_fast": 1.0,
+    "graph_strategy_forced": 0.0,
+    "graph_timed_out": 0.0,
+    "graph_timeout_budget_seconds": 10.0,
+    "post_prune_candidate_count": 32.0,
+    "postprocess_seconds": 0.009955600020475686,
+    "query_analysis_seconds": 0.008122599974740297,
+    "query_variant_count": 3.0,
+    "raw_fused_candidate_count": 54.0,
+    "recall_seconds": 1.5230126000242308,
+    "rerank_seconds": 1.2153706999961287,
+    "retrieval_total_seconds": 4.386884500039741,
+    "total_seconds": 5.624627600016538
+  },
+  "warnings": [
+    "PAGE_LOCATION_UNAVAILABLE"
+  ]
+}

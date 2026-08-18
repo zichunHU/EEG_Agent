@@ -1,0 +1,34 @@
+{
+  "path": "E:\\eeg\\new\\EEG_Agent\\.data\\runs\\run_706c5012998c42bf98adc1122e9fb846\\artifacts\\ica_clean.set",
+  "event_types": [
+    "square"
+  ],
+  "attach_response_metadata": true,
+  "epoch_window_seconds": [
+    -0.2,
+    0.8
+  ],
+  "baseline_ms": [
+    -200.0,
+    0.0
+  ],
+  "amplitude_threshold_uv": 150.0,
+  "joint_probability_z": 5.0,
+  "selected_epochs": [
+    32,
+    60,
+    61
+  ],
+  "tfr_window_seconds": [
+    -0.8,
+    1.2
+  ],
+  "paradigm_id": "selective-visual-attention",
+  "paradigm_hash": "7843b49cd148e525888899e1eded5beb47a0b3f81950cef8911d2bd3091da799",
+  "output_suffix": "",
+  "correct_response_events": [
+    "rt"
+  ],
+  "incorrect_response_events": [],
+  "trial_boundary_events": []
+}

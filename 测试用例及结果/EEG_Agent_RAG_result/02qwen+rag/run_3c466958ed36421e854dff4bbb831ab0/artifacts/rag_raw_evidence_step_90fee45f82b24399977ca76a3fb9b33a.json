@@ -1,0 +1,2457 @@
+{
+  "aspect_coverage": {
+    "direct_support": 1.0,
+    "measurement": 1.0
+  },
+  "assertions": [
+    {
+      "assertion_id": "ast_82316951a4e31e1c92447858f87727c9",
+      "bindings": [
+        {
+          "assertion_id": "ast_82316951a4e31e1c92447858f87727c9",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_0b3a0e9fbd8b7139ed668b60",
+          "mention_end": 991,
+          "mention_start": 984,
+          "mention_text": "midline",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_82316951a4e31e1c92447858f87727c9",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3a8c131c31c01fa9542702dc",
+          "mention_end": 935,
+          "mention_start": 930,
+          "mention_text": "power",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_82316951a4e31e1c92447858f87727c9",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_7f917f967a2949a39517ba8f",
+          "mention_end": 983,
+          "mention_start": 976,
+          "mention_text": "frontal",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_82316951a4e31e1c92447858f87727c9",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_a18311d8f57a3feddfaf7340",
+          "mention_end": 929,
+          "mention_start": 924,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_82316951a4e31e1c92447858f87727c9",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_a7a6cef94bfa2ca0d080e040",
+          "mention_end": 929,
+          "mention_start": 924,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "frontal cortex, midline",
+      "entity_ids": [
+        "ent_0b3a0e9fbd8b7139ed668b60",
+        "ent_3a8c131c31c01fa9542702dc",
+        "ent_7f917f967a2949a39517ba8f",
+        "ent_a18311d8f57a3feddfaf7340",
+        "ent_a7a6cef94bfa2ca0d080e040"
+      ],
+      "erp_component_or_band": "theta",
+      "evidence_char_end": 992,
+      "evidence_char_start": 904,
+      "evidence_text": "The distribution of theta power bursts is consistently maximal over the frontal midline.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "power",
+      "modality": "EEG",
+      "negated": false,
+      "object": "frontal cortex, midline",
+      "paradigm": null,
+      "passage_id": "psg_4596f777512f5bc602cf49aac0beea7f",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "localized_to",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_4cb71046b6bfc803f15274a0e898",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "theta",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_cbea3287e173bc252456a5439fb96b4c",
+      "bindings": [
+        {
+          "assertion_id": "ast_cbea3287e173bc252456a5439fb96b4c",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_0b3a0e9fbd8b7139ed668b60",
+          "mention_end": 991,
+          "mention_start": 984,
+          "mention_text": "midline",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_cbea3287e173bc252456a5439fb96b4c",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3a8c131c31c01fa9542702dc",
+          "mention_end": 935,
+          "mention_start": 930,
+          "mention_text": "power",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_cbea3287e173bc252456a5439fb96b4c",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_7f917f967a2949a39517ba8f",
+          "mention_end": 983,
+          "mention_start": 976,
+          "mention_text": "frontal",
+          "role": "electrode_or_roi"
+        },
+        {
+          "assertion_id": "ast_cbea3287e173bc252456a5439fb96b4c",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_a18311d8f57a3feddfaf7340",
+          "mention_end": 893,
+          "mention_start": 888,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_cbea3287e173bc252456a5439fb96b4c",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_a18311d8f57a3feddfaf7340",
+          "mention_end": 929,
+          "mention_start": 924,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_cbea3287e173bc252456a5439fb96b4c",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_a7a6cef94bfa2ca0d080e040",
+          "mention_end": 893,
+          "mention_start": 888,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_cbea3287e173bc252456a5439fb96b4c",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_a7a6cef94bfa2ca0d080e040",
+          "mention_end": 929,
+          "mention_start": 924,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "frontal cortex, midline",
+      "entity_ids": [
+        "ent_0b3a0e9fbd8b7139ed668b60",
+        "ent_3a8c131c31c01fa9542702dc",
+        "ent_7f917f967a2949a39517ba8f",
+        "ent_a18311d8f57a3feddfaf7340",
+        "ent_a7a6cef94bfa2ca0d080e040"
+      ],
+      "erp_component_or_band": "theta",
+      "evidence_char_end": 992,
+      "evidence_char_start": 850,
+      "evidence_text": "(C) Scalp topography of event-related theta activity. The distribution of theta power bursts is consistently maximal over the frontal midline.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "power",
+      "modality": "EEG",
+      "negated": false,
+      "object": "frontal cortex, midline",
+      "paradigm": null,
+      "passage_id": "psg_4596f777512f5bc602cf49aac0beea7f",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "observed_over",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_4cb71046b6bfc803f15274a0e898",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "theta",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_0c3657385ad1eff2539c1daa41924b7f",
+      "bindings": [
+        {
+          "assertion_id": "ast_0c3657385ad1eff2539c1daa41924b7f",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3a8c131c31c01fa9542702dc",
+          "mention_end": 539,
+          "mention_start": 534,
+          "mention_text": "power",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_0c3657385ad1eff2539c1daa41924b7f",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_a18311d8f57a3feddfaf7340",
+          "mention_end": 533,
+          "mention_start": 528,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_0c3657385ad1eff2539c1daa41924b7f",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_a7a6cef94bfa2ca0d080e040",
+          "mention_end": 533,
+          "mention_start": 528,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "increased",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_3a8c131c31c01fa9542702dc",
+        "ent_a18311d8f57a3feddfaf7340",
+        "ent_a7a6cef94bfa2ca0d080e040"
+      ],
+      "erp_component_or_band": "theta",
+      "evidence_char_end": 610,
+      "evidence_char_start": 489,
+      "evidence_text": "Note that, even though the increase in theta power is observed in a relative low number of gradiometers (8 and 5 for Fig.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "power",
+      "modality": "EEG",
+      "negated": false,
+      "object": "power",
+      "paradigm": null,
+      "passage_id": "psg_a1a4a72923c0c63bbc5cd1e9ffa14642",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_2eecfbacfd313edc28bd2ada2943",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "theta",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_259eb2750d85d863ec48c9b093e9a163",
+      "bindings": [
+        {
+          "assertion_id": "ast_259eb2750d85d863ec48c9b093e9a163",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_06d03e65bedc38e9ba675cdf",
+          "mention_end": 933,
+          "mention_start": 926,
+          "mention_text": "central",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_259eb2750d85d863ec48c9b093e9a163",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3a8c131c31c01fa9542702dc",
+          "mention_end": 1004,
+          "mention_start": 999,
+          "mention_text": "power",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_259eb2750d85d863ec48c9b093e9a163",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_7f917f967a2949a39517ba8f",
+          "mention_end": 1119,
+          "mention_start": 1105,
+          "mention_text": "frontal region",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_259eb2750d85d863ec48c9b093e9a163",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_9ba61e7f6f5a400a35301da5",
+          "mention_end": 947,
+          "mention_start": 938,
+          "mention_text": "posterior",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_259eb2750d85d863ec48c9b093e9a163",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_a18311d8f57a3feddfaf7340",
+          "mention_end": 998,
+          "mention_start": 993,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_259eb2750d85d863ec48c9b093e9a163",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_a7a6cef94bfa2ca0d080e040",
+          "mention_end": 998,
+          "mention_start": 993,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_259eb2750d85d863ec48c9b093e9a163",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_ea3c80f46dfef801c855aea0",
+          "mention_end": 1112,
+          "mention_start": 1105,
+          "mention_text": "frontal",
+          "role": "brain_region"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "decreased",
+      "electrode_or_roi": "central, frontal, frontal cortex, posterior",
+      "entity_ids": [
+        "ent_06d03e65bedc38e9ba675cdf",
+        "ent_3a8c131c31c01fa9542702dc",
+        "ent_7f917f967a2949a39517ba8f",
+        "ent_9ba61e7f6f5a400a35301da5",
+        "ent_a18311d8f57a3feddfaf7340",
+        "ent_a7a6cef94bfa2ca0d080e040",
+        "ent_ea3c80f46dfef801c855aea0"
+      ],
+      "erp_component_or_band": "theta",
+      "evidence_char_end": 1120,
+      "evidence_char_start": 912,
+      "evidence_text": "Secondly, the central and posterior gradiometers show a decrease in the 7–8.5-Hz theta power with memory load, thus constraining the relevant set of gradiometers to be tested to those over the frontal region.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "power",
+      "modality": "EEG",
+      "negated": false,
+      "object": "power",
+      "paradigm": null,
+      "passage_id": "psg_a1a4a72923c0c63bbc5cd1e9ffa14642",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_2eecfbacfd313edc28bd2ada2943",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "theta",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_2cb941eefab6a3223d3591f5cbe89a56",
+      "bindings": [
+        {
+          "assertion_id": "ast_2cb941eefab6a3223d3591f5cbe89a56",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3a8c131c31c01fa9542702dc",
+          "mention_end": 187,
+          "mention_start": 182,
+          "mention_text": "power",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_2cb941eefab6a3223d3591f5cbe89a56",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_a18311d8f57a3feddfaf7340",
+          "mention_end": 156,
+          "mention_start": 151,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_2cb941eefab6a3223d3591f5cbe89a56",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_a18311d8f57a3feddfaf7340",
+          "mention_end": 366,
+          "mention_start": 361,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_2cb941eefab6a3223d3591f5cbe89a56",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_a7a6cef94bfa2ca0d080e040",
+          "mention_end": 161,
+          "mention_start": 151,
+          "mention_text": "theta band",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_2cb941eefab6a3223d3591f5cbe89a56",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_a7a6cef94bfa2ca0d080e040",
+          "mention_end": 371,
+          "mention_start": 361,
+          "mention_text": "theta band",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_2cb941eefab6a3223d3591f5cbe89a56",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_cda1536b9bf06b0c11653aa3",
+          "mention_end": 143,
+          "mention_start": 139,
+          "mention_text": "peak",
+          "role": "measurement"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "increased",
+      "electrode_or_roi": null,
+      "entity_ids": [
+        "ent_3a8c131c31c01fa9542702dc",
+        "ent_a18311d8f57a3feddfaf7340",
+        "ent_a7a6cef94bfa2ca0d080e040",
+        "ent_cda1536b9bf06b0c11653aa3"
+      ],
+      "erp_component_or_band": "theta",
+      "evidence_char_end": 391,
+      "evidence_char_start": 112,
+      "evidence_text": "However, since no distinct peak in the theta band was detected in the power spectra over these regions we did not subject this observation to further analysis. In Fig. 2B and D there is a small indication of two separate regions showing significant theta band increase with load.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "peak",
+      "modality": "EEG",
+      "negated": true,
+      "object": "peak",
+      "paradigm": null,
+      "passage_id": "psg_a1a4a72923c0c63bbc5cd1e9ffa14642",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_2eecfbacfd313edc28bd2ada2943",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "theta",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_3fc6c58c8bdbde3040162000b8c33c88",
+      "bindings": [
+        {
+          "assertion_id": "ast_3fc6c58c8bdbde3040162000b8c33c88",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_06d03e65bedc38e9ba675cdf",
+          "mention_end": 933,
+          "mention_start": 926,
+          "mention_text": "central",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_3fc6c58c8bdbde3040162000b8c33c88",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3a8c131c31c01fa9542702dc",
+          "mention_end": 1004,
+          "mention_start": 999,
+          "mention_text": "power",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_3fc6c58c8bdbde3040162000b8c33c88",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_7f917f967a2949a39517ba8f",
+          "mention_end": 1119,
+          "mention_start": 1105,
+          "mention_text": "frontal region",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_3fc6c58c8bdbde3040162000b8c33c88",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_9ba61e7f6f5a400a35301da5",
+          "mention_end": 947,
+          "mention_start": 938,
+          "mention_text": "posterior",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_3fc6c58c8bdbde3040162000b8c33c88",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_a18311d8f57a3feddfaf7340",
+          "mention_end": 882,
+          "mention_start": 877,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_3fc6c58c8bdbde3040162000b8c33c88",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_a18311d8f57a3feddfaf7340",
+          "mention_end": 998,
+          "mention_start": 993,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_3fc6c58c8bdbde3040162000b8c33c88",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_a7a6cef94bfa2ca0d080e040",
+          "mention_end": 882,
+          "mention_start": 877,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_3fc6c58c8bdbde3040162000b8c33c88",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_a7a6cef94bfa2ca0d080e040",
+          "mention_end": 998,
+          "mention_start": 993,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_3fc6c58c8bdbde3040162000b8c33c88",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_ea3c80f46dfef801c855aea0",
+          "mention_end": 1112,
+          "mention_start": 1105,
+          "mention_text": "frontal",
+          "role": "brain_region"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "increased",
+      "electrode_or_roi": "central, frontal, frontal cortex, posterior",
+      "entity_ids": [
+        "ent_06d03e65bedc38e9ba675cdf",
+        "ent_3a8c131c31c01fa9542702dc",
+        "ent_7f917f967a2949a39517ba8f",
+        "ent_9ba61e7f6f5a400a35301da5",
+        "ent_a18311d8f57a3feddfaf7340",
+        "ent_a7a6cef94bfa2ca0d080e040",
+        "ent_ea3c80f46dfef801c855aea0"
+      ],
+      "erp_component_or_band": "theta",
+      "evidence_char_end": 1120,
+      "evidence_char_start": 751,
+      "evidence_text": "First, the gradiometers measuring a significant increase are either next to each other or close by, so they probably detect a theta signal from a common source. Secondly, the central and posterior gradiometers show a decrease in the 7–8.5-Hz theta power with memory load, thus constraining the relevant set of gradiometers to be tested to those over the frontal region.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "power",
+      "modality": "EEG",
+      "negated": false,
+      "object": "power",
+      "paradigm": null,
+      "passage_id": "psg_a1a4a72923c0c63bbc5cd1e9ffa14642",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_2eecfbacfd313edc28bd2ada2943",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "theta",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_7159e71d9fe07ab065e2324c176abb08",
+      "bindings": [
+        {
+          "assertion_id": "ast_7159e71d9fe07ab065e2324c176abb08",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_06d03e65bedc38e9ba675cdf",
+          "mention_end": 933,
+          "mention_start": 926,
+          "mention_text": "central",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_7159e71d9fe07ab065e2324c176abb08",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3a8c131c31c01fa9542702dc",
+          "mention_end": 1004,
+          "mention_start": 999,
+          "mention_text": "power",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_7159e71d9fe07ab065e2324c176abb08",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_584f71283334a61a28023bb2",
+          "mention_end": 1134,
+          "mention_start": 1126,
+          "mention_text": "temporal",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_7159e71d9fe07ab065e2324c176abb08",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_7f917f967a2949a39517ba8f",
+          "mention_end": 1165,
+          "mention_start": 1158,
+          "mention_text": "frontal",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_7159e71d9fe07ab065e2324c176abb08",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_7f917f967a2949a39517ba8f",
+          "mention_end": 1119,
+          "mention_start": 1105,
+          "mention_text": "frontal region",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_7159e71d9fe07ab065e2324c176abb08",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_9ba61e7f6f5a400a35301da5",
+          "mention_end": 947,
+          "mention_start": 938,
+          "mention_text": "posterior",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_7159e71d9fe07ab065e2324c176abb08",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_a18311d8f57a3feddfaf7340",
+          "mention_end": 1171,
+          "mention_start": 1166,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_7159e71d9fe07ab065e2324c176abb08",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_a18311d8f57a3feddfaf7340",
+          "mention_end": 882,
+          "mention_start": 877,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_7159e71d9fe07ab065e2324c176abb08",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_a18311d8f57a3feddfaf7340",
+          "mention_end": 998,
+          "mention_start": 993,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_7159e71d9fe07ab065e2324c176abb08",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_a7a6cef94bfa2ca0d080e040",
+          "mention_end": 1171,
+          "mention_start": 1166,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_7159e71d9fe07ab065e2324c176abb08",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_a7a6cef94bfa2ca0d080e040",
+          "mention_end": 882,
+          "mention_start": 877,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_7159e71d9fe07ab065e2324c176abb08",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_a7a6cef94bfa2ca0d080e040",
+          "mention_end": 998,
+          "mention_start": 993,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_7159e71d9fe07ab065e2324c176abb08",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_ea3c80f46dfef801c855aea0",
+          "mention_end": 1112,
+          "mention_start": 1105,
+          "mention_text": "frontal",
+          "role": "brain_region"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "increased",
+      "electrode_or_roi": "central, frontal, frontal cortex, posterior, temporal cortex",
+      "entity_ids": [
+        "ent_06d03e65bedc38e9ba675cdf",
+        "ent_3a8c131c31c01fa9542702dc",
+        "ent_584f71283334a61a28023bb2",
+        "ent_7f917f967a2949a39517ba8f",
+        "ent_9ba61e7f6f5a400a35301da5",
+        "ent_a18311d8f57a3feddfaf7340",
+        "ent_a7a6cef94bfa2ca0d080e040",
+        "ent_ea3c80f46dfef801c855aea0"
+      ],
+      "erp_component_or_band": "theta",
+      "evidence_char_end": 1241,
+      "evidence_char_start": 751,
+      "evidence_text": "First, the gradiometers measuring a significant increase are either next to each other or close by, so they probably detect a theta signal from a common source. Secondly, the central and posterior gradiometers show a decrease in the 7–8.5-Hz theta power with memory load, thus constraining the relevant set of gradiometers to be tested to those over the frontal region.\n\nThe temporal characteristics of the frontal theta activity was investigated by a wavelet-based time–frequency analysis.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "power",
+      "modality": "EEG",
+      "negated": false,
+      "object": "power",
+      "paradigm": null,
+      "passage_id": "psg_a1a4a72923c0c63bbc5cd1e9ffa14642",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_2eecfbacfd313edc28bd2ada2943",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "theta",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_787ea884a28e96125c36a7a586ff6916",
+      "bindings": [
+        {
+          "assertion_id": "ast_787ea884a28e96125c36a7a586ff6916",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_06d03e65bedc38e9ba675cdf",
+          "mention_end": 933,
+          "mention_start": 926,
+          "mention_text": "central",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_787ea884a28e96125c36a7a586ff6916",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3a8c131c31c01fa9542702dc",
+          "mention_end": 1004,
+          "mention_start": 999,
+          "mention_text": "power",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_787ea884a28e96125c36a7a586ff6916",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_7f917f967a2949a39517ba8f",
+          "mention_end": 1119,
+          "mention_start": 1105,
+          "mention_text": "frontal region",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_787ea884a28e96125c36a7a586ff6916",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_9ba61e7f6f5a400a35301da5",
+          "mention_end": 947,
+          "mention_start": 938,
+          "mention_text": "posterior",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_787ea884a28e96125c36a7a586ff6916",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_a18311d8f57a3feddfaf7340",
+          "mention_end": 998,
+          "mention_start": 993,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_787ea884a28e96125c36a7a586ff6916",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_a7a6cef94bfa2ca0d080e040",
+          "mention_end": 998,
+          "mention_start": 993,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_787ea884a28e96125c36a7a586ff6916",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_ea3c80f46dfef801c855aea0",
+          "mention_end": 1112,
+          "mention_start": 1105,
+          "mention_text": "frontal",
+          "role": "brain_region"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "central, frontal, frontal cortex, posterior",
+      "entity_ids": [
+        "ent_06d03e65bedc38e9ba675cdf",
+        "ent_3a8c131c31c01fa9542702dc",
+        "ent_7f917f967a2949a39517ba8f",
+        "ent_9ba61e7f6f5a400a35301da5",
+        "ent_a18311d8f57a3feddfaf7340",
+        "ent_a7a6cef94bfa2ca0d080e040",
+        "ent_ea3c80f46dfef801c855aea0"
+      ],
+      "erp_component_or_band": "theta",
+      "evidence_char_end": 1120,
+      "evidence_char_start": 912,
+      "evidence_text": "Secondly, the central and posterior gradiometers show a decrease in the 7–8.5-Hz theta power with memory load, thus constraining the relevant set of gradiometers to be tested to those over the frontal region.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "power",
+      "modality": "EEG",
+      "negated": false,
+      "object": "central, frontal, frontal cortex, posterior",
+      "paradigm": null,
+      "passage_id": "psg_a1a4a72923c0c63bbc5cd1e9ffa14642",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "localized_to",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_2eecfbacfd313edc28bd2ada2943",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "theta",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_a39959674c2d7bc11567210fc6ac1703",
+      "bindings": [
+        {
+          "assertion_id": "ast_a39959674c2d7bc11567210fc6ac1703",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_06d03e65bedc38e9ba675cdf",
+          "mention_end": 82,
+          "mention_start": 75,
+          "mention_text": "central",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_a39959674c2d7bc11567210fc6ac1703",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3a8c131c31c01fa9542702dc",
+          "mention_end": 187,
+          "mention_start": 182,
+          "mention_text": "power",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_a39959674c2d7bc11567210fc6ac1703",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3a8c131c31c01fa9542702dc",
+          "mention_end": 69,
+          "mention_start": 64,
+          "mention_text": "power",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_a39959674c2d7bc11567210fc6ac1703",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_9ba61e7f6f5a400a35301da5",
+          "mention_end": 96,
+          "mention_start": 87,
+          "mention_text": "posterior",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_a39959674c2d7bc11567210fc6ac1703",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_a18311d8f57a3feddfaf7340",
+          "mention_end": 156,
+          "mention_start": 151,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_a39959674c2d7bc11567210fc6ac1703",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_a18311d8f57a3feddfaf7340",
+          "mention_end": 63,
+          "mention_start": 58,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_a39959674c2d7bc11567210fc6ac1703",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_a7a6cef94bfa2ca0d080e040",
+          "mention_end": 63,
+          "mention_start": 58,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_a39959674c2d7bc11567210fc6ac1703",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_a7a6cef94bfa2ca0d080e040",
+          "mention_end": 161,
+          "mention_start": 151,
+          "mention_text": "theta band",
+          "role": "erp_component_or_band"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "none",
+      "electrode_or_roi": "central, posterior",
+      "entity_ids": [
+        "ent_06d03e65bedc38e9ba675cdf",
+        "ent_3a8c131c31c01fa9542702dc",
+        "ent_9ba61e7f6f5a400a35301da5",
+        "ent_a18311d8f57a3feddfaf7340",
+        "ent_a7a6cef94bfa2ca0d080e040"
+      ],
+      "erp_component_or_band": "theta",
+      "evidence_char_end": 111,
+      "evidence_char_start": 0,
+      "evidence_text": "Interestingly, there appears to be a decrease in 7–8.5-Hz theta power over central and posterior brain regions.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": true,
+      "limitations": null,
+      "measurement": "power",
+      "modality": "EEG",
+      "negated": false,
+      "object": "central, posterior",
+      "paradigm": null,
+      "passage_id": "psg_a1a4a72923c0c63bbc5cd1e9ffa14642",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "localized_to",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_2eecfbacfd313edc28bd2ada2943",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "theta",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_c8320af4fa52d210a189eb96e8678aab",
+      "bindings": [
+        {
+          "assertion_id": "ast_c8320af4fa52d210a189eb96e8678aab",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_06d03e65bedc38e9ba675cdf",
+          "mention_end": 933,
+          "mention_start": 926,
+          "mention_text": "central",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_c8320af4fa52d210a189eb96e8678aab",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3a8c131c31c01fa9542702dc",
+          "mention_end": 1004,
+          "mention_start": 999,
+          "mention_text": "power",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_c8320af4fa52d210a189eb96e8678aab",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_584f71283334a61a28023bb2",
+          "mention_end": 1134,
+          "mention_start": 1126,
+          "mention_text": "temporal",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_c8320af4fa52d210a189eb96e8678aab",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_7f917f967a2949a39517ba8f",
+          "mention_end": 1165,
+          "mention_start": 1158,
+          "mention_text": "frontal",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_c8320af4fa52d210a189eb96e8678aab",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_7f917f967a2949a39517ba8f",
+          "mention_end": 1119,
+          "mention_start": 1105,
+          "mention_text": "frontal region",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_c8320af4fa52d210a189eb96e8678aab",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_9ba61e7f6f5a400a35301da5",
+          "mention_end": 947,
+          "mention_start": 938,
+          "mention_text": "posterior",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_c8320af4fa52d210a189eb96e8678aab",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_a18311d8f57a3feddfaf7340",
+          "mention_end": 1171,
+          "mention_start": 1166,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_c8320af4fa52d210a189eb96e8678aab",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_a18311d8f57a3feddfaf7340",
+          "mention_end": 998,
+          "mention_start": 993,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_c8320af4fa52d210a189eb96e8678aab",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_a7a6cef94bfa2ca0d080e040",
+          "mention_end": 1171,
+          "mention_start": 1166,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_c8320af4fa52d210a189eb96e8678aab",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_a7a6cef94bfa2ca0d080e040",
+          "mention_end": 998,
+          "mention_start": 993,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_c8320af4fa52d210a189eb96e8678aab",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_ea3c80f46dfef801c855aea0",
+          "mention_end": 1112,
+          "mention_start": 1105,
+          "mention_text": "frontal",
+          "role": "brain_region"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "decreased",
+      "electrode_or_roi": "central, frontal, frontal cortex, posterior, temporal cortex",
+      "entity_ids": [
+        "ent_06d03e65bedc38e9ba675cdf",
+        "ent_3a8c131c31c01fa9542702dc",
+        "ent_584f71283334a61a28023bb2",
+        "ent_7f917f967a2949a39517ba8f",
+        "ent_9ba61e7f6f5a400a35301da5",
+        "ent_a18311d8f57a3feddfaf7340",
+        "ent_a7a6cef94bfa2ca0d080e040",
+        "ent_ea3c80f46dfef801c855aea0"
+      ],
+      "erp_component_or_band": "theta",
+      "evidence_char_end": 1241,
+      "evidence_char_start": 912,
+      "evidence_text": "Secondly, the central and posterior gradiometers show a decrease in the 7–8.5-Hz theta power with memory load, thus constraining the relevant set of gradiometers to be tested to those over the frontal region.\n\nThe temporal characteristics of the frontal theta activity was investigated by a wavelet-based time–frequency analysis.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": false,
+      "limitations": null,
+      "measurement": "power",
+      "modality": "EEG",
+      "negated": false,
+      "object": "power",
+      "paradigm": null,
+      "passage_id": "psg_a1a4a72923c0c63bbc5cd1e9ffa14642",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_2eecfbacfd313edc28bd2ada2943",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "theta",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    },
+    {
+      "assertion_id": "ast_c876bfac67f9bede13c5524ff11de133",
+      "bindings": [
+        {
+          "assertion_id": "ast_c876bfac67f9bede13c5524ff11de133",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_06d03e65bedc38e9ba675cdf",
+          "mention_end": 82,
+          "mention_start": 75,
+          "mention_text": "central",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_c876bfac67f9bede13c5524ff11de133",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3a8c131c31c01fa9542702dc",
+          "mention_end": 187,
+          "mention_start": 182,
+          "mention_text": "power",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_c876bfac67f9bede13c5524ff11de133",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_3a8c131c31c01fa9542702dc",
+          "mention_end": 69,
+          "mention_start": 64,
+          "mention_text": "power",
+          "role": "measurement"
+        },
+        {
+          "assertion_id": "ast_c876bfac67f9bede13c5524ff11de133",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_9ba61e7f6f5a400a35301da5",
+          "mention_end": 96,
+          "mention_start": 87,
+          "mention_text": "posterior",
+          "role": "brain_region"
+        },
+        {
+          "assertion_id": "ast_c876bfac67f9bede13c5524ff11de133",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_a18311d8f57a3feddfaf7340",
+          "mention_end": 156,
+          "mention_start": 151,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_c876bfac67f9bede13c5524ff11de133",
+          "binding_confidence": 0.9,
+          "entity_id": "ent_a18311d8f57a3feddfaf7340",
+          "mention_end": 63,
+          "mention_start": 58,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_c876bfac67f9bede13c5524ff11de133",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_a7a6cef94bfa2ca0d080e040",
+          "mention_end": 63,
+          "mention_start": 58,
+          "mention_text": "theta",
+          "role": "erp_component_or_band"
+        },
+        {
+          "assertion_id": "ast_c876bfac67f9bede13c5524ff11de133",
+          "binding_confidence": 1.0,
+          "entity_id": "ent_a7a6cef94bfa2ca0d080e040",
+          "mention_end": 161,
+          "mention_start": 151,
+          "mention_text": "theta band",
+          "role": "erp_component_or_band"
+        }
+      ],
+      "claim_context": "result",
+      "condition_comparison": null,
+      "direction": "decreased",
+      "electrode_or_roi": "central, posterior",
+      "entity_ids": [
+        "ent_06d03e65bedc38e9ba675cdf",
+        "ent_3a8c131c31c01fa9542702dc",
+        "ent_9ba61e7f6f5a400a35301da5",
+        "ent_a18311d8f57a3feddfaf7340",
+        "ent_a7a6cef94bfa2ca0d080e040"
+      ],
+      "erp_component_or_band": "theta",
+      "evidence_char_end": 111,
+      "evidence_char_start": 0,
+      "evidence_text": "Interestingly, there appears to be a decrease in 7–8.5-Hz theta power over central and posterior brain regions.",
+      "evidence_type": "literature",
+      "extraction_backend": "multi-sentence-rule-extractor",
+      "extraction_confidence": 0.6599999999999999,
+      "extraction_method": "rule",
+      "extraction_model": "multi-sentence-rule-extractor",
+      "extraction_model_version": "3",
+      "graph_version": "graph_v20260731_111620_5eb0f4",
+      "hedged": true,
+      "limitations": null,
+      "measurement": "power",
+      "modality": "EEG",
+      "negated": false,
+      "object": "power",
+      "paradigm": null,
+      "passage_id": "psg_a1a4a72923c0c63bbc5cd1e9ffa14642",
+      "polarity_convention": null,
+      "population": null,
+      "predicate": "associated_with",
+      "prompt_version": null,
+      "rule_version": "rules-v3",
+      "source_id": "src_zot_2eecfbacfd313edc28bd2ada2943",
+      "statistical_context": null,
+      "study_design": null,
+      "subject": "theta",
+      "supplement_reason": null,
+      "time_window": null,
+      "validation_status": "accepted",
+      "validation_warnings": []
+    }
+  ],
+  "citations": [
+    {
+      "canonical_url": "https://www.cell.com/trends/cognitive-sciences/abstract/S1364-6613(14)00107-7",
+      "citation_id": "cit_82f6a1eafaeb94073f6132e7",
+      "complete": true,
+      "doi": "10.1016/j.tics.2014.04.012",
+      "locator": "doi:10.1016/j.tics.2014.04.012",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_4596f777512f5bc602cf49aac0beea7f",
+      "section_title": "Frontal midline theta and the realization of the need for control",
+      "source_id": "src_zot_4cb71046b6bfc803f15274a0e898",
+      "title": "Frontal theta as a mechanism for cognitive control",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "https://onlinelibrary.wiley.com/doi/abs/10.1046/j.1460-9568.2002.01975.x",
+      "citation_id": "cit_6d9176845b6f90150455c7aa",
+      "complete": true,
+      "doi": "10.1046/j.1460-9568.2002.01975.x",
+      "locator": "doi:10.1046/j.1460-9568.2002.01975.x",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_a1a4a72923c0c63bbc5cd1e9ffa14642",
+      "section_title": "Results",
+      "source_id": "src_zot_2eecfbacfd313edc28bd2ada2943",
+      "title": "Frontal theta activity in humans increases with memory load in a working memory task",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "https://www.sciencedirect.com/science/article/pii/S092842571400014X",
+      "citation_id": "cit_661ab3bb4f9d5d8a13f3d526",
+      "complete": true,
+      "doi": "10.1016/j.jphysparis.2014.04.003",
+      "locator": "doi:10.1016/j.jphysparis.2014.04.003",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_6003de2ef67accc85f78eec006bb16b3",
+      "section_title": "1.2. FMH reflects signals of the need for control",
+      "source_id": "src_zot_ac112f72f2c1f2298e7a04669eb8",
+      "title": "Frontal midline theta reflects anxiety and cognitive control: Meta-analytic evidence",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": null,
+      "citation_id": "cit_0b23afae698a8a1b6f9c2505",
+      "complete": true,
+      "doi": "10.1007/978-3-642-39454-6_30",
+      "locator": "doi:10.1007/978-3-642-39454-6_30",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_82e2e18ab9323c0d2f559c0681d0189c",
+      "section_title": "Using the EEG Error Potential to Identify Interface Design Flaws",
+      "source_id": "src_zot_77af9cca1f8256a232e5d7d49b0b",
+      "title": "Using the EEG Error Potential to Identify Interface Design Flaws",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    }
+  ],
+  "condition_match": {
+    "conditions": "partial",
+    "details": [
+      "paradigm: literature qualifier unavailable",
+      "conditions: literature qualifier unavailable"
+    ],
+    "electrode_or_roi": "not_assessed",
+    "measurement": "matched",
+    "overall": "partial",
+    "paradigm": "partial",
+    "population": "not_assessed",
+    "time_window": "not_assessed"
+  },
+  "contract_version": "1.1",
+  "corpus_version": "corpus_v20260731_093831_88a9fb",
+  "degraded_components": [],
+  "embedding_version": "text-embedding-v4|dim=1024|format=float",
+  "entity_matches": [
+    {
+      "canonical_name": "alpha",
+      "confidence": 1.0,
+      "entity_id": "ent_10e4daa1bdbd1e4dc95d63dc",
+      "entity_type": "FrequencyBand",
+      "matched_text": "alpha band",
+      "source": "query"
+    },
+    {
+      "canonical_name": "theta",
+      "confidence": 1.0,
+      "entity_id": "ent_a7a6cef94bfa2ca0d080e040",
+      "entity_type": "FrequencyBand",
+      "matched_text": "theta",
+      "source": "query"
+    },
+    {
+      "canonical_name": "power",
+      "confidence": 1.0,
+      "entity_id": "ent_3a8c131c31c01fa9542702dc",
+      "entity_type": "Measurement",
+      "matched_text": "band power",
+      "source": "query"
+    }
+  ],
+  "framework_info": {
+    "framework": "llamaindex",
+    "framework_version": "0.13.6",
+    "graph_schema_version": "4.0",
+    "property_graph_backend": "SimplePropertyGraphStore",
+    "shadow_mode": false
+  },
+  "graph_paths": [],
+  "graph_version": "graph_v20260731_111620_5eb0f4",
+  "index_versions": {
+    "assertion_model": "qwen3.7-plus",
+    "corpus": "corpus_v20260731_093831_88a9fb",
+    "embedding": "text-embedding-v4|dim=1024|format=float",
+    "graph": "graph_v20260731_111620_5eb0f4",
+    "reranker": "qwen3-rerank",
+    "schema": "4.0"
+  },
+  "normalized_query": "theta alpha band power ERSP UI error processing cognitive load error type classification",
+  "operation_id": "run_3c466958ed36421e854dff4bbb831ab0:step_90fee45f82b24399977ca76a3fb9b33a:rag_retrieve",
+  "passages": [
+    {
+      "aspect_hits": [
+        "direct_support",
+        "measurement"
+      ],
+      "bge_sparse_score": null,
+      "dense_score": 0.69702846,
+      "evidence_role": "background",
+      "fts_score": 0.04610258721734981,
+      "fusion_score": 0.03995951079885506,
+      "metadata": {
+        "aspect_coverage": 1.0,
+        "aspect_first_context_aspects": [],
+        "aspect_first_context_coverage": {},
+        "aspect_first_context_hits": [],
+        "aspect_first_critical_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "aspect_first_critical_hits": [
+          "direct_support",
+          "measurement"
+        ],
+        "aspect_first_effective_aspect_hits": [
+          "direct_support",
+          "measurement"
+        ],
+        "aspect_first_full_critical_coverage": true,
+        "aspect_first_full_primary_coverage": true,
+        "aspect_first_primary_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "aspect_first_primary_hits": [
+          "direct_support",
+          "measurement"
+        ],
+        "aspect_first_query_target_match": true,
+        "aspect_first_requested_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "aspect_first_requested_hits": [
+          "direct_support",
+          "measurement"
+        ],
+        "aspect_first_target_alignment_level": "title",
+        "aspect_hits": [
+          "direct_support",
+          "measurement"
+        ],
+        "candidate_signal_targets": [
+          "ERN",
+          "theta"
+        ],
+        "chunk_count": 2,
+        "chunk_index": 2,
+        "claim_context_hint": "background",
+        "directness_abstract_target_match": false,
+        "directness_adjustment": 0.25,
+        "directness_base_score": 0.4182965041015375,
+        "directness_boosts": [
+          "target_entity_in_title",
+          "query_anchor_match",
+          "requested_aspect_match",
+          "primary_focus_matches_query"
+        ],
+        "directness_condition_coverage": 0.0,
+        "directness_condition_coverage_level": "none",
+        "directness_condition_passage_coverage": 0.0,
+        "directness_condition_source_coverage": 0.0,
+        "directness_context_requested_aspects": [],
+        "directness_critical_aspect_coverage": 1.0,
+        "directness_critical_aspect_hits": [
+          "direct_support",
+          "measurement"
+        ],
+        "directness_critical_requested_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "directness_effective_aspect_hits": [
+          "direct_support",
+          "measurement"
+        ],
+        "directness_effective_passage_aspect_hits": [
+          "direct_support",
+          "measurement"
+        ],
+        "directness_effective_source_aspect_hits": [],
+        "directness_evidence_aspect_hits": [
+          "direct_support",
+          "measurement"
+        ],
+        "directness_focus_escape": false,
+        "directness_off_target_entities": [],
+        "directness_off_target_title_focus": false,
+        "directness_passage_aspect_hits": [
+          "direct_support",
+          "measurement"
+        ],
+        "directness_passage_target_match": true,
+        "directness_penalties": [],
+        "directness_policy_version": "generic-eeg-directness-v7",
+        "directness_primary_aspect_coverage": 1.0,
+        "directness_primary_aspect_hits": [
+          "direct_support",
+          "measurement"
+        ],
+        "directness_primary_requested_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "directness_query_anchor_coverage": 0.125,
+        "directness_query_target_match": true,
+        "directness_raw_condition_coverage": 0.0,
+        "directness_raw_condition_passage_coverage": 0.0,
+        "directness_raw_condition_source_coverage": 0.0,
+        "directness_source_aspect_hits": [],
+        "directness_source_focus": [],
+        "directness_source_focus_origins": {},
+        "directness_target_alignment_level": "title",
+        "directness_target_bound_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "condition",
+          "direct_support",
+          "measurement",
+          "paradigm",
+          "single_subject_limitation",
+          "time_window",
+          "topography"
+        ],
+        "directness_target_entities": [
+          "ALPHA",
+          "THETA"
+        ],
+        "directness_title_aspect_hits": [],
+        "directness_title_entities": [
+          "THETA"
+        ],
+        "directness_title_target_match": true,
+        "evidence_quality_multiplier": 0.5459999999999999,
+        "evidence_role": "background",
+        "merged_block_count": 3,
+        "merged_body_blocks": true,
+        "passage_unit_index": 4,
+        "pre_evidence_quality_score": 0.7661108133727794,
+        "query_signal_target_alignment": "match",
+        "query_signal_target_alignment_version": "explicit-eeg-target-alignment-v1",
+        "query_signal_target_hits": [
+          "theta"
+        ],
+        "query_signal_target_names": [
+          "theta",
+          "alpha"
+        ],
+        "query_signal_target_rrf_factor": 1.1,
+        "query_variant_aspect": null,
+        "query_variant_hit_count": 2,
+        "query_variant_hits": [
+          {
+            "aspect": null,
+            "rank": 1,
+            "source": "dense",
+            "variant": "theta alpha band power ERSP UI error processing cognitive load error type classification",
+            "variant_index": 0,
+            "weight": 1.0
+          },
+          {
+            "aspect": null,
+            "rank": 3,
+            "source": "fts",
+            "variant": "theta alpha band power ERSP UI error processing cognitive load error type classification",
+            "variant_index": 0,
+            "weight": 0.65
+          }
+        ],
+        "query_variant_source": "original",
+        "query_variant_weight": 1.0,
+        "requested_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "rerank_pool_reasons": [
+          "variant:original"
+        ],
+        "retrieval_query": "theta alpha band power ERSP UI error processing cognitive load error type classification",
+        "section_quality_weight": 0.7,
+        "source_block_indices": [
+          7,
+          8,
+          9
+        ],
+        "source_title": "Frontal theta as a mechanism for cognitive control"
+      },
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_4596f777512f5bc602cf49aac0beea7f",
+      "rerank_score": 0.6682965041015375,
+      "retrieval_sources": [
+        "dense",
+        "fts"
+      ],
+      "section_title": "Frontal midline theta and the realization of the need for control",
+      "source_id": "src_zot_4cb71046b6bfc803f15274a0e898",
+      "source_location": "section Frontal midline theta and the realization of the need for control; passage psg_4596f777512f5bc602cf49aac0beea7f",
+      "sparse_score": 0.04610258721734981,
+      "text": "Correct-related negativity (CRN): a small, obligatory component evoked by motor responses even when these are correct according to the task, and enhanced by response conflict. Error-related negativity (ERN): a massive ERP component evoked by motor commission errors. Although these ERP components (i.e., peaks and troughs in the signal locked to particular external events and averaged across trials) are related to learning and adaptive control, they represent a small fraction of ongoing neural dynamics. (B) Time-frequency plots show richer spectral dynamics of event-related neuroelectrica activity that allow one to study power following particular events without requiring signals to be phase locked. Here, significant increases in power to novelty, conflict, punishment, and error are outlined in black, revealing a common theta-band feature. (C) Scalp topography of event-related theta activity. The distribution of theta power bursts is consistently maximal over the frontal midline. Data and statistical tests from [9]."
+    },
+    {
+      "aspect_hits": [
+        "measurement"
+      ],
+      "bge_sparse_score": null,
+      "dense_score": 0.62379396,
+      "evidence_role": "limitation",
+      "fts_score": 0.049198290952664155,
+      "fusion_score": 0.030058947368421057,
+      "metadata": {
+        "aspect_coverage": 0.5,
+        "aspect_first_context_aspects": [],
+        "aspect_first_context_coverage": {},
+        "aspect_first_context_hits": [],
+        "aspect_first_critical_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "aspect_first_critical_hits": [
+          "measurement"
+        ],
+        "aspect_first_effective_aspect_hits": [
+          "measurement"
+        ],
+        "aspect_first_full_critical_coverage": false,
+        "aspect_first_full_primary_coverage": false,
+        "aspect_first_primary_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "aspect_first_primary_hits": [
+          "measurement"
+        ],
+        "aspect_first_query_target_match": true,
+        "aspect_first_requested_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "aspect_first_requested_hits": [
+          "measurement"
+        ],
+        "aspect_first_target_alignment_level": "title",
+        "aspect_hits": [
+          "measurement"
+        ],
+        "candidate_signal_targets": [
+          "theta"
+        ],
+        "chunk_count": 2,
+        "chunk_index": 2,
+        "claim_context_hint": "result",
+        "directness_abstract_target_match": true,
+        "directness_adjustment": 0.020000000000000004,
+        "directness_base_score": 0.6996408028700876,
+        "directness_boosts": [
+          "target_entity_in_title",
+          "query_anchor_match",
+          "requested_aspect_match"
+        ],
+        "directness_condition_coverage": 0.0,
+        "directness_condition_coverage_level": "none",
+        "directness_condition_passage_coverage": 0.0,
+        "directness_condition_source_coverage": 0.0,
+        "directness_context_requested_aspects": [],
+        "directness_critical_aspect_coverage": 0.5,
+        "directness_critical_aspect_hits": [
+          "measurement"
+        ],
+        "directness_critical_requested_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "directness_effective_aspect_hits": [
+          "measurement"
+        ],
+        "directness_effective_passage_aspect_hits": [
+          "measurement"
+        ],
+        "directness_effective_source_aspect_hits": [],
+        "directness_evidence_aspect_hits": [
+          "measurement"
+        ],
+        "directness_focus_escape": false,
+        "directness_off_target_entities": [],
+        "directness_off_target_title_focus": false,
+        "directness_passage_aspect_hits": [
+          "measurement"
+        ],
+        "directness_passage_target_match": true,
+        "directness_penalties": [
+          "missing_requested_aspect:direct_support"
+        ],
+        "directness_policy_version": "generic-eeg-directness-v7",
+        "directness_primary_aspect_coverage": 0.5,
+        "directness_primary_aspect_hits": [
+          "measurement"
+        ],
+        "directness_primary_requested_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "directness_query_anchor_coverage": 0.125,
+        "directness_query_target_match": true,
+        "directness_raw_condition_coverage": 0.0,
+        "directness_raw_condition_passage_coverage": 0.0,
+        "directness_raw_condition_source_coverage": 0.0,
+        "directness_source_aspect_hits": [],
+        "directness_source_focus": [],
+        "directness_source_focus_origins": {},
+        "directness_target_alignment_level": "title",
+        "directness_target_bound_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "condition",
+          "direct_support",
+          "measurement",
+          "paradigm",
+          "single_subject_limitation",
+          "time_window",
+          "topography"
+        ],
+        "directness_target_entities": [
+          "ALPHA",
+          "THETA"
+        ],
+        "directness_title_aspect_hits": [],
+        "directness_title_entities": [
+          "THETA"
+        ],
+        "directness_title_target_match": true,
+        "evidence_quality_multiplier": 0.98,
+        "evidence_role": "limitation",
+        "merged_block_count": 4,
+        "merged_body_blocks": true,
+        "passage_unit_index": 7,
+        "pre_evidence_quality_score": 0.7139191866021302,
+        "query_signal_target_alignment": "match",
+        "query_signal_target_alignment_version": "explicit-eeg-target-alignment-v1",
+        "query_signal_target_hits": [
+          "theta"
+        ],
+        "query_signal_target_names": [
+          "theta",
+          "alpha"
+        ],
+        "query_signal_target_rrf_factor": 1.1,
+        "query_variant_aspect": null,
+        "query_variant_hit_count": 2,
+        "query_variant_hits": [
+          {
+            "aspect": null,
+            "rank": 16,
+            "source": "dense",
+            "variant": "theta alpha band power ERSP UI error processing cognitive load error type classification",
+            "variant_index": 0,
+            "weight": 1.0
+          },
+          {
+            "aspect": null,
+            "rank": 5,
+            "source": "fts",
+            "variant": "theta alpha band power ERSP UI error processing cognitive load error type classification",
+            "variant_index": 0,
+            "weight": 0.65
+          }
+        ],
+        "query_variant_source": "original",
+        "query_variant_weight": 1.0,
+        "requested_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "rerank_pool_reasons": [
+          "variant:original"
+        ],
+        "retrieval_query": "theta alpha band power ERSP UI error processing cognitive load error type classification",
+        "section_quality_weight": 1.0,
+        "source_block_indices": [
+          26,
+          27,
+          28,
+          29
+        ],
+        "source_title": "Frontal theta activity in humans increases with memory load in a working memory task"
+      },
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_a1a4a72923c0c63bbc5cd1e9ffa14642",
+      "rerank_score": 0.7196408028700876,
+      "retrieval_sources": [
+        "dense",
+        "fts"
+      ],
+      "section_title": "Results",
+      "source_id": "src_zot_2eecfbacfd313edc28bd2ada2943",
+      "source_location": "section Results; passage psg_a1a4a72923c0c63bbc5cd1e9ffa14642",
+      "sparse_score": 0.049198290952664155,
+      "text": "Interestingly, there appears to be a decrease in 7–8.5-Hz theta power over central and posterior brain regions. However, since no distinct peak in the theta band was detected in the power spectra over these regions we did not subject this observation to further analysis. In Fig. 2B and D there is a small indication of two separate regions showing significant theta band increase with load. Due to the relatively poor signal-to-noise ratio we cannot establish if this separation is real. Note that, even though the increase in theta power is observed in a relative low number of gradiometers (8 and 5 for Fig. 2B and D, respectively), this effect is unlikely to be explained by Type 1 errors when evaluating the significance in the 122 gradiometers. First, the gradiometers measuring a significant increase are either next to each other or close by, so they probably detect a theta signal from a common source. Secondly, the central and posterior gradiometers show a decrease in the 7–8.5-Hz theta power with memory load, thus constraining the relevant set of gradiometers to be tested to those over the frontal region.\n\nThe temporal characteristics of the frontal theta activity was investigated by a wavelet-based time–frequency analysis. The representations were averaged over all memory loads (digits) and all control trials (crosses). Figure 3A shows these time–frequency representations averaged over time. Since the energy decays as a function of frequency, colour-coded time–frequency representations will only reveal lower frequency bands. We have therefore corrected the time–frequency representation with respect to an exponentially decaying function fitted to the energy as a function of frequency (broken line in Fig. 3A). In Fig. 3B, the averaged time–frequency representations for the control and memory task are shown for the signal recorded by sensor MEG0033. In the control task some theta activity is observed in the second half of the retention period. In the memory task theta is observed throughout the retention interval (Fig. 3C). Also a strong patch of theta is observed during recall."
+    },
+    {
+      "aspect_hits": [
+        "measurement"
+      ],
+      "bge_sparse_score": null,
+      "dense_score": 0.6399453,
+      "evidence_role": "background",
+      "fts_score": 0.049686553091424765,
+      "fusion_score": 0.03159492753623189,
+      "metadata": {
+        "aspect_coverage": 0.5,
+        "aspect_first_context_aspects": [],
+        "aspect_first_context_coverage": {},
+        "aspect_first_context_hits": [],
+        "aspect_first_critical_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "aspect_first_critical_hits": [
+          "measurement"
+        ],
+        "aspect_first_effective_aspect_hits": [
+          "measurement"
+        ],
+        "aspect_first_full_critical_coverage": false,
+        "aspect_first_full_primary_coverage": false,
+        "aspect_first_primary_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "aspect_first_primary_hits": [
+          "measurement"
+        ],
+        "aspect_first_query_target_match": true,
+        "aspect_first_requested_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "aspect_first_requested_hits": [
+          "measurement"
+        ],
+        "aspect_first_target_alignment_level": "title",
+        "aspect_hits": [
+          "measurement"
+        ],
+        "candidate_signal_targets": [
+          "theta"
+        ],
+        "chunk_count": 2,
+        "chunk_index": 2,
+        "claim_context_hint": "background",
+        "directness_abstract_target_match": true,
+        "directness_adjustment": 0.020000000000000004,
+        "directness_base_score": 0.3668030893686635,
+        "directness_boosts": [
+          "target_entity_in_title",
+          "query_anchor_match",
+          "requested_aspect_match"
+        ],
+        "directness_condition_coverage": 0.0,
+        "directness_condition_coverage_level": "none",
+        "directness_condition_passage_coverage": 0.0,
+        "directness_condition_source_coverage": 0.0,
+        "directness_context_requested_aspects": [],
+        "directness_critical_aspect_coverage": 0.5,
+        "directness_critical_aspect_hits": [
+          "measurement"
+        ],
+        "directness_critical_requested_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "directness_effective_aspect_hits": [
+          "measurement"
+        ],
+        "directness_effective_passage_aspect_hits": [
+          "measurement"
+        ],
+        "directness_effective_source_aspect_hits": [],
+        "directness_evidence_aspect_hits": [
+          "measurement"
+        ],
+        "directness_focus_escape": false,
+        "directness_off_target_entities": [],
+        "directness_off_target_title_focus": false,
+        "directness_passage_aspect_hits": [
+          "measurement"
+        ],
+        "directness_passage_target_match": true,
+        "directness_penalties": [
+          "missing_requested_aspect:direct_support"
+        ],
+        "directness_policy_version": "generic-eeg-directness-v7",
+        "directness_primary_aspect_coverage": 0.5,
+        "directness_primary_aspect_hits": [
+          "measurement"
+        ],
+        "directness_primary_requested_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "directness_query_anchor_coverage": 0.125,
+        "directness_query_target_match": true,
+        "directness_raw_condition_coverage": 0.0,
+        "directness_raw_condition_passage_coverage": 0.0,
+        "directness_raw_condition_source_coverage": 0.0,
+        "directness_source_aspect_hits": [],
+        "directness_source_focus": [],
+        "directness_source_focus_origins": {},
+        "directness_target_alignment_level": "title",
+        "directness_target_bound_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "condition",
+          "direct_support",
+          "measurement",
+          "paradigm",
+          "single_subject_limitation",
+          "time_window",
+          "topography"
+        ],
+        "directness_target_entities": [
+          "ALPHA",
+          "THETA"
+        ],
+        "directness_title_aspect_hits": [],
+        "directness_title_entities": [
+          "THETA"
+        ],
+        "directness_title_target_match": true,
+        "evidence_quality_multiplier": 0.5459999999999999,
+        "evidence_role": "background",
+        "merged_block_count": 2,
+        "merged_body_blocks": true,
+        "passage_unit_index": 7,
+        "pre_evidence_quality_score": 0.6718005299792373,
+        "query_signal_target_alignment": "match",
+        "query_signal_target_alignment_version": "explicit-eeg-target-alignment-v1",
+        "query_signal_target_hits": [
+          "theta"
+        ],
+        "query_signal_target_names": [
+          "theta",
+          "alpha"
+        ],
+        "query_signal_target_rrf_factor": 1.1,
+        "query_variant_aspect": null,
+        "query_variant_hit_count": 2,
+        "query_variant_hits": [
+          {
+            "aspect": null,
+            "rank": 9,
+            "source": "dense",
+            "variant": "theta alpha band power ERSP UI error processing cognitive load error type classification",
+            "variant_index": 0,
+            "weight": 1.0
+          },
+          {
+            "aspect": null,
+            "rank": 6,
+            "source": "fts",
+            "variant": "theta alpha band power ERSP UI error processing cognitive load error type classification",
+            "variant_index": 0,
+            "weight": 0.65
+          }
+        ],
+        "query_variant_source": "original",
+        "query_variant_weight": 1.0,
+        "requested_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "rerank_pool_reasons": [
+          "variant:original"
+        ],
+        "retrieval_query": "theta alpha band power ERSP UI error processing cognitive load error type classification",
+        "section_quality_weight": 0.7,
+        "source_block_indices": [
+          16,
+          17
+        ],
+        "source_title": "Frontal midline theta reflects anxiety and cognitive control: Meta-analytic evidence"
+      },
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_6003de2ef67accc85f78eec006bb16b3",
+      "rerank_score": 0.38680308936866353,
+      "retrieval_sources": [
+        "dense",
+        "fts"
+      ],
+      "section_title": "1.2. FMH reflects signals of the need for control",
+      "source_id": "src_zot_ac112f72f2c1f2298e7a04669eb8",
+      "source_location": "section 1.2. FMH reflects signals of the need for control; passage psg_6003de2ef67accc85f78eec006bb16b3",
+      "sparse_score": 0.049686553091424765,
+      "text": "2B and C). It was recently proposed that this family of theta signals reflect canonical phaselocked activities that are used for the temporal organization of distributed neuronal ensembles (Cavanagh et al., 2012b). Neural reactions to conflict, punishment, and error manifest as variations of these obligatory theta band phase dynamics, particularly via power increases (Cohen and Donner, 2013). In the context of this common spectral perspective, we refer to this collection of control-sensitive EEG signals as FMH. While these ERP components are partially dissociable, emphasizing their common dominant FMH processes offers an appropriately broad methodological and theoretical perspective."
+    },
+    {
+      "aspect_hits": [
+        "direct_support"
+      ],
+      "bge_sparse_score": null,
+      "dense_score": 0.65167964,
+      "evidence_role": "background",
+      "fts_score": 0.010259618797601318,
+      "fusion_score": 0.11125160332218686,
+      "metadata": {
+        "aspect_coverage": 0.5,
+        "aspect_first_context_aspects": [],
+        "aspect_first_context_coverage": {},
+        "aspect_first_context_hits": [],
+        "aspect_first_critical_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "aspect_first_critical_hits": [],
+        "aspect_first_effective_aspect_hits": [],
+        "aspect_first_full_critical_coverage": false,
+        "aspect_first_full_primary_coverage": false,
+        "aspect_first_primary_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "aspect_first_primary_hits": [],
+        "aspect_first_query_target_match": false,
+        "aspect_first_requested_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "aspect_first_requested_hits": [],
+        "aspect_first_target_alignment_level": "none",
+        "aspect_hits": [
+          "direct_support"
+        ],
+        "candidate_signal_targets": [],
+        "chunk_count": 1,
+        "chunk_index": 1,
+        "claim_context_hint": "background",
+        "directness_abstract_target_match": false,
+        "directness_adjustment": -0.22,
+        "directness_base_score": 0.41323424183589674,
+        "directness_boosts": [],
+        "directness_condition_coverage": 0.0,
+        "directness_condition_coverage_level": "none",
+        "directness_condition_passage_coverage": 0.0,
+        "directness_condition_source_coverage": 0.0,
+        "directness_context_requested_aspects": [],
+        "directness_critical_aspect_coverage": 0.0,
+        "directness_critical_aspect_hits": [],
+        "directness_critical_requested_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "directness_effective_aspect_hits": [],
+        "directness_effective_passage_aspect_hits": [],
+        "directness_effective_source_aspect_hits": [],
+        "directness_evidence_aspect_hits": [
+          "direct_support"
+        ],
+        "directness_focus_escape": false,
+        "directness_off_target_entities": [],
+        "directness_off_target_title_focus": false,
+        "directness_passage_aspect_hits": [
+          "direct_support"
+        ],
+        "directness_passage_target_match": false,
+        "directness_penalties": [
+          "missing_requested_aspect:direct_support,measurement"
+        ],
+        "directness_policy_version": "generic-eeg-directness-v7",
+        "directness_primary_aspect_coverage": 0.0,
+        "directness_primary_aspect_hits": [],
+        "directness_primary_requested_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "directness_query_anchor_coverage": 0.0,
+        "directness_query_target_match": false,
+        "directness_raw_condition_coverage": 0.0,
+        "directness_raw_condition_passage_coverage": 0.0,
+        "directness_raw_condition_source_coverage": 0.0,
+        "directness_source_aspect_hits": [],
+        "directness_source_focus": [],
+        "directness_source_focus_origins": {},
+        "directness_target_alignment_level": "none",
+        "directness_target_bound_aspects": [
+          "cognitive_interpretation",
+          "component",
+          "condition",
+          "direct_support",
+          "measurement",
+          "paradigm",
+          "single_subject_limitation",
+          "time_window",
+          "topography"
+        ],
+        "directness_target_entities": [
+          "ALPHA",
+          "THETA"
+        ],
+        "directness_title_aspect_hits": [],
+        "directness_title_entities": [],
+        "directness_title_target_match": false,
+        "evidence_quality_multiplier": 0.5459999999999999,
+        "evidence_role": "background",
+        "merged_block_count": 5,
+        "merged_body_blocks": true,
+        "passage_unit_index": 1,
+        "pre_evidence_quality_score": 0.7568392707617158,
+        "query_signal_target_alignment": "neutral",
+        "query_signal_target_alignment_version": "explicit-eeg-target-alignment-v1",
+        "query_signal_target_hits": [],
+        "query_signal_target_names": [
+          "theta",
+          "alpha"
+        ],
+        "query_signal_target_rrf_factor": 1.0,
+        "query_variant_aspect": null,
+        "query_variant_hit_count": 6,
+        "query_variant_hits": [
+          {
+            "aspect": null,
+            "rank": 7,
+            "source": "dense",
+            "variant": "theta alpha band power ERSP UI error processing cognitive load error type classification",
+            "variant_index": 0,
+            "weight": 1.0
+          },
+          {
+            "aspect": "direct_support",
+            "rank": 1,
+            "source": "dense",
+            "variant": "alpha theta sub03-ui sub03 ui user interface error experiment user interface graphical user interface human-computer interaction HCI visual interface interface design error interface design flaw user expectation violation interface design interface error user experience error potential ErrP UI correct_ui semantic_error attribute_error structure_error missing_information correct ui correct interface normal interface expected interface control interface congruent interface semantic error semantic violation semantic incongruity semantic mismatch semantically incongruent expectancy violation attribute error attribute violation feature mismatch property mismatch interface attribute inconsistency structure error structural error structural violation layout inconsistency interface structure violation interface layout error missing information information omission missing element incomplete information omission error graphical user interface UI HCI visual semantic error semantic incongruity N400 ERP direct empirical result discussion",
+            "variant_index": 1,
+            "weight": 1.45
+          },
+          {
+            "aspect": "measurement",
+            "rank": 1,
+            "source": "dense",
+            "variant": "alpha theta sub03-ui sub03 ui user interface error experiment user interface graphical user interface human-computer interaction HCI visual interface interface design error interface design flaw user expectation violation interface design interface error user experience error potential ErrP UI correct_ui semantic_error attribute_error structure_error missing_information correct ui correct interface normal interface expected interface control interface congruent interface semantic error semantic violation semantic incongruity semantic mismatch semantically incongruent expectancy violation attribute error attribute violation feature mismatch property mismatch interface attribute inconsistency structure error structural error structural violation layout inconsistency interface structure violation interface layout error missing information information omission missing element incomplete information omission error ERP amplitude latency peak mean amplitude measurement quantification",
+            "variant_index": 2,
+            "weight": 1.15
+          },
+          {
+            "aspect": null,
+            "rank": 12,
+            "source": "fts",
+            "variant": "theta alpha band power ERSP UI error processing cognitive load error type classification",
+            "variant_index": 0,
+            "weight": 0.65
+          },
+          {
+            "aspect": "direct_support",
+            "rank": 1,
+            "source": "fts",
+            "variant": "alpha theta sub03-ui sub03 ui user interface error experiment user interface graphical user interface human-computer interaction HCI visual interface interface design error interface design flaw user expectation violation interface design interface error user experience error potential ErrP UI correct_ui semantic_error attribute_error structure_error missing_information correct ui correct interface normal interface expected interface control interface congruent interface semantic error semantic violation semantic incongruity semantic mismatch semantically incongruent expectancy violation attribute error attribute violation feature mismatch property mismatch interface attribute inconsistency structure error structural error structural violation layout inconsistency interface structure violation interface layout error missing information information omission missing element incomplete information omission error graphical user interface UI HCI visual semantic error semantic incongruity N400 ERP direct empirical result discussion",
+            "variant_index": 1,
+            "weight": 0.9425
+          },
+          {
+            "aspect": "measurement",
+            "rank": 1,
+            "source": "fts",
+            "variant": "alpha theta sub03-ui sub03 ui user interface error experiment user interface graphical user interface human-computer interaction HCI visual interface interface design error interface design flaw user expectation violation interface design interface error user experience error potential ErrP UI correct_ui semantic_error attribute_error structure_error missing_information correct ui correct interface normal interface expected interface control interface congruent interface semantic error semantic violation semantic incongruity semantic mismatch semantically incongruent expectancy violation attribute error attribute violation feature mismatch property mismatch interface attribute inconsistency structure error structural error structural violation layout inconsistency interface structure violation interface layout error missing information information omission missing element incomplete information omission error ERP amplitude latency peak mean amplitude measurement quantification",
+            "variant_index": 2,
+            "weight": 0.7474999999999999
+          }
+        ],
+        "query_variant_source": "original",
+        "query_variant_weight": 1.0,
+        "requested_aspects": [
+          "direct_support",
+          "measurement"
+        ],
+        "rerank_pool_reasons": [
+          "primary_aspect:direct_support"
+        ],
+        "retrieval_query": "theta alpha band power ERSP UI error processing cognitive load error type classification",
+        "section_quality_weight": 0.7,
+        "source_block_indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "source_title": "Using the EEG Error Potential to Identify Interface Design Flaws"
+      },
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_82e2e18ab9323c0d2f559c0681d0189c",
+      "rerank_score": 0.19323424183589674,
+      "retrieval_sources": [
+        "dense",
+        "fts"
+      ],
+      "section_title": "Using the EEG Error Potential to Identify Interface Design Flaws",
+      "source_id": "src_zot_77af9cca1f8256a232e5d7d49b0b",
+      "source_location": "section Using the EEG Error Potential to Identify Interface Design Flaws; passage psg_82e2e18ab9323c0d2f559c0681d0189c",
+      "sparse_score": 0.010259618797601318,
+      "text": "Jeff Escalante<sup>1</sup>, Serena Butcher<sup>1</sup>, Mark R. Costa<sup>2</sup>, and Leanne M. Hirshfield<sup>3</sup>\n\n<sup>1</sup> Hamilton College and\n\n<sup>2</sup> School of Information Studies and\n\nAbstract. There are a number of limitations to existing usability testing methods, including surveys, interviews, talk-alouds, and participant observations. These limitations include subject bias, poor recall, and inability to capture fleeting events, such as when a UI functions or behaves in a manner that contradicts user expectations. One possible solution to these problems is to use electrophysiological indicators to monitor user interaction with the UI. We propose using event related potentials (ERP), and the error potential (ErrP) more specifically, to capture moment-to-moment interactions that lead to violations in user expectations. An ERP is a response generated in the brain to stimuli, while the ErrP is a more specific signal shown to be elicited by subject error. In this experiment we monitored subjects using a 10-channel electroencephalogram (EEG) as they completed a range of simple web browsing tasks. However, roughly 1/3 of the time subjects were confronted with poor UI design features (e.g., broken links). We then used statistical and machine learning techniques to classify the data and found that we were able to accurately identify the presence of error potentials. Furthermore, the ErrP was present when the subjects encountered a UI design flaw, but only during the more ‘overt’ examples of our design flaws. Results support our hypothesis that ERPs and ErrPs, can be used to identify UI design flaws for a variety of systems, from web sites to video games.\n\nKeywords: EEG, usability testing, error potential."
+    }
+  ],
+  "query": "theta alpha band power ERSP UI error processing cognitive load error type classification",
+  "query_plan": {
+    "allowed_predicates": [
+      "associated_with",
+      "characterized_by",
+      "differs_between",
+      "localized_to",
+      "observed_in",
+      "observed_over",
+      "occurs_within",
+      "predicts",
+      "reflects"
+    ],
+    "allowed_roles": [
+      "cognitive_process",
+      "erp_component_or_band",
+      "measurement",
+      "object",
+      "paradigm"
+    ],
+    "compatible_component_contexts": [],
+    "component_names": [],
+    "conditions": [
+      "correct_ui",
+      "semantic_error",
+      "attribute_error",
+      "structure_error",
+      "missing_information"
+    ],
+    "disfavored_component_contexts": [],
+    "electrode_or_roi": null,
+    "frequency_bands": [
+      "theta",
+      "alpha"
+    ],
+    "max_depth": 1,
+    "measurement": "power",
+    "paradigm": "sub03-ui",
+    "planner_version": "llamaindex-eeg-plan-v7",
+    "population": null,
+    "preferred_component_context": null,
+    "query_variants": [
+      {
+        "aspect": null,
+        "source": "original",
+        "text": "theta alpha band power ERSP UI error processing cognitive load error type classification",
+        "weight": 1.0
+      },
+      {
+        "aspect": "direct_support",
+        "source": "aspect",
+        "text": "alpha theta sub03-ui sub03 ui user interface error experiment user interface graphical user interface human-computer interaction HCI visual interface interface design error interface design flaw user expectation violation interface design interface error user experience error potential ErrP UI correct_ui semantic_error attribute_error structure_error missing_information correct ui correct interface normal interface expected interface control interface congruent interface semantic error semantic violation semantic incongruity semantic mismatch semantically incongruent expectancy violation attribute error attribute violation feature mismatch property mismatch interface attribute inconsistency structure error structural error structural violation layout inconsistency interface structure violation interface layout error missing information information omission missing element incomplete information omission error graphical user interface UI HCI visual semantic error semantic incongruity N400 ERP direct empirical result discussion",
+        "weight": 1.45
+      },
+      {
+        "aspect": "measurement",
+        "source": "aspect",
+        "text": "alpha theta sub03-ui sub03 ui user interface error experiment user interface graphical user interface human-computer interaction HCI visual interface interface design error interface design flaw user expectation violation interface design interface error user experience error potential ErrP UI correct_ui semantic_error attribute_error structure_error missing_information correct ui correct interface normal interface expected interface control interface congruent interface semantic error semantic violation semantic incongruity semantic mismatch semantically incongruent expectancy violation attribute error attribute violation feature mismatch property mismatch interface attribute inconsistency structure error structural error structural violation layout inconsistency interface structure violation interface layout error missing information information omission missing element incomplete information omission error ERP amplitude latency peak mean amplitude measurement quantification",
+        "weight": 1.15
+      }
+    ],
+    "relation_signals": [
+      "multiple_entity_types",
+      "signal_to_requested_entity_type"
+    ],
+    "requested_aspects": [
+      "direct_support",
+      "measurement"
+    ],
+    "requested_entity_types": [
+      "CognitiveProcess",
+      "Measurement",
+      "Paradigm"
+    ],
+    "requires_relation_reasoning": true,
+    "route": "scientific_evidence",
+    "seed_entity_ids": [
+      "ent_10e4daa1bdbd1e4dc95d63dc",
+      "ent_a7a6cef94bfa2ca0d080e040",
+      "ent_3a8c131c31c01fa9542702dc"
+    ],
+    "strict_component_context": false,
+    "time_window": null
+  },
+  "query_variants": [
+    {
+      "aspect": null,
+      "source": "original",
+      "text": "theta alpha band power ERSP UI error processing cognitive load error type classification",
+      "weight": 1.0
+    },
+    {
+      "aspect": "direct_support",
+      "source": "aspect",
+      "text": "alpha theta sub03-ui sub03 ui user interface error experiment user interface graphical user interface human-computer interaction HCI visual interface interface design error interface design flaw user expectation violation interface design interface error user experience error potential ErrP UI correct_ui semantic_error attribute_error structure_error missing_information correct ui correct interface normal interface expected interface control interface congruent interface semantic error semantic violation semantic incongruity semantic mismatch semantically incongruent expectancy violation attribute error attribute violation feature mismatch property mismatch interface attribute inconsistency structure error structural error structural violation layout inconsistency interface structure violation interface layout error missing information information omission missing element incomplete information omission error graphical user interface UI HCI visual semantic error semantic incongruity N400 ERP direct empirical result discussion",
+      "weight": 1.45
+    },
+    {
+      "aspect": "measurement",
+      "source": "aspect",
+      "text": "alpha theta sub03-ui sub03 ui user interface error experiment user interface graphical user interface human-computer interaction HCI visual interface interface design error interface design flaw user expectation violation interface design interface error user experience error potential ErrP UI correct_ui semantic_error attribute_error structure_error missing_information correct ui correct interface normal interface expected interface control interface congruent interface semantic error semantic violation semantic incongruity semantic mismatch semantically incongruent expectancy violation attribute error attribute violation feature mismatch property mismatch interface attribute inconsistency structure error structural error structural violation layout inconsistency interface structure violation interface layout error missing information information omission missing element incomplete information omission error ERP amplitude latency peak mean amplitude measurement quantification",
+      "weight": 1.15
+    }
+  ],
+  "requested_aspects": [
+    "direct_support",
+    "measurement"
+  ],
+  "reranker_version": "qwen3-rerank",
+  "retrieval_trace": {
+    "aspect_first_full_coverage_count": 1,
+    "candidate_count": 32,
+    "channel_hits": {
+      "dense": 4,
+      "fts": 4
+    },
+    "condition_passage_coverage_count": 0,
+    "condition_source_coverage_count": 0,
+    "degraded_components": [],
+    "directness_applied_count": 4,
+    "directness_boosted_count": 3,
+    "directness_penalized_count": 1,
+    "directness_penalty_rule_count": 3,
+    "directness_policy_version": "generic-eeg-directness-v7",
+    "final_result_count": 4,
+    "graph_gate": {
+      "candidate_count": 12,
+      "covered_aspects": [
+        "direct_support",
+        "measurement"
+      ],
+      "hybrid_evidence_insufficient": false,
+      "low_relevance": false,
+      "missing_critical_aspects": [],
+      "multi_channel_candidate_count": 9,
+      "reasons": [
+        "strategy_fast_no_graphrag",
+        "relation_query"
+      ],
+      "relation_query": true,
+      "should_run": false,
+      "simple_fast_path": false,
+      "supported_candidate_count": 10,
+      "top_rrf_score": 0.10354534847796457
+    },
+    "max_passages_per_source": 3,
+    "missing_aspects": [],
+    "off_target_final_count": 1,
+    "raw_selected_aspect_coverage": {
+      "direct_support": 1.0,
+      "measurement": 1.0
+    },
+    "rerank_balanced_pool_count": 20,
+    "rerank_input_count": 32,
+    "rerank_pool_trace": {
+      "context_aspects": [],
+      "pool_size": 20,
+      "primary_aspects": [
+        "direct_support",
+        "measurement"
+      ],
+      "reason_counts": {
+        "primary_aspect:direct_support": 6,
+        "primary_aspect:measurement": 6,
+        "query_target:alpha": 1,
+        "query_target:theta": 1,
+        "rrf_fill": 2,
+        "variant:original": 4
+      },
+      "soft_source_cap": 4,
+      "unique_sources": 13
+    },
+    "rerank_requested_pool_size": 20,
+    "reranked_count": 9,
+    "reranked_pool_count": 9,
+    "target_aligned_final_count": 3,
+    "target_aligned_pool_count": 3,
+    "target_alignment_missing_aspects": [],
+    "unique_source_count": 4,
+    "unique_source_target": 1,
+    "weak_aspects": []
+  },
+  "route": "scientific_evidence",
+  "shadow_metrics": {},
+  "status": "partial",
+  "timings": {
+    "fast_candidate_limit": 32.0,
+    "fusion_seconds": 2.393757399986498,
+    "graph_gate_hybrid_insufficient": 0.0,
+    "graph_gate_low_relevance": 0.0,
+    "graph_gate_missing_aspect_count": 0.0,
+    "graph_gate_relation_query": 1.0,
+    "graph_gate_simple_fast_path": 0.0,
+    "graph_gate_top_rrf_score": 0.10354534847796457,
+    "graph_seconds": 0.0,
+    "graph_seed_lookup_seconds": 0.0,
+    "graph_skipped": 1.0,
+    "graph_strategy_fast": 1.0,
+    "graph_strategy_forced": 0.0,
+    "graph_timed_out": 0.0,
+    "graph_timeout_budget_seconds": 10.0,
+    "post_prune_candidate_count": 32.0,
+    "postprocess_seconds": 0.0050675999955274165,
+    "query_analysis_seconds": 0.0072169000050053,
+    "query_variant_count": 3.0,
+    "raw_fused_candidate_count": 51.0,
+    "recall_seconds": 1.5824494000407867,
+    "rerank_seconds": 1.2715762999723665,
+    "retrieval_total_seconds": 4.002946500026155,
+    "total_seconds": 5.2961841999785975
+  },
+  "warnings": [
+    "PAGE_LOCATION_UNAVAILABLE"
+  ]
+}

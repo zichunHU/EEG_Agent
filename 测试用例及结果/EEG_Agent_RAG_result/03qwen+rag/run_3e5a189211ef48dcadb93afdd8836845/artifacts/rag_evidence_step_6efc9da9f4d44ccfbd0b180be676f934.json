@@ -1,0 +1,130 @@
+{
+  "aspect_coverage": {
+    "cognitive_interpretation": 1.0,
+    "component": 1.0,
+    "paradigm": 1.0
+  },
+  "assertions": [],
+  "citations": [
+    {
+      "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7934419/",
+      "citation_id": "cit_6184ddd3accdaec64be34361",
+      "complete": true,
+      "doi": "10.1111/psyp.13351",
+      "locator": "doi:10.1111/psyp.13351",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_639ee0a4d33e95c73ae8892ea4ac21d7",
+      "section_title": "2.1 | Seminal studies: The P300",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "title": "The P3b and P600(s): Positive contributions to language comprehension",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    },
+    {
+      "canonical_url": "https://linkinghub.elsevier.com/retrieve/pii/S1388245707001897",
+      "citation_id": "cit_35821fc2526881214ddaa965",
+      "complete": true,
+      "doi": "10.1016/j.clinph.2007.04.019",
+      "locator": "doi:10.1016/j.clinph.2007.04.019",
+      "page_end": null,
+      "page_start": null,
+      "passage_id": "psg_e480cb842f09421074b23f4eabab1644",
+      "section_title": "2.1. A brief history",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "title": "Updating P300: An integrative theory of P3a and P3b",
+      "warnings": [
+        "PAGE_LOCATION_UNAVAILABLE"
+      ]
+    }
+  ],
+  "condition_match": {
+    "conditions": "partial",
+    "details": [
+      "conditions: literature qualifier unavailable"
+    ],
+    "electrode_or_roi": "not_assessed",
+    "measurement": "not_assessed",
+    "overall": "partial",
+    "paradigm": "matched",
+    "population": "not_assessed",
+    "time_window": "not_assessed"
+  },
+  "contract_version": "1.1",
+  "degraded_components": [],
+  "evidence_excerpts": [
+    {
+      "citation_id": "cit_6184ddd3accdaec64be34361",
+      "evidence_role": "background",
+      "excerpt": "A number of theories have been put forward to explain the functional and/or neural bases of the P3b. Although an exhaustive review of these theories is beyond the scope of this article, we will highlight a few that are most relevant for comparisons with language positivities. One long-standing theory is that of context updating (Donchin, 1981). Context updating proposes that, when processing information, people develop a model of their environment, maintained in working memory. Incoming information that triggers a revision of this model (i.e., an updating of the context) elicits a P3b. Context updating naturally explains the sensitivity of the P3b to probability. In an oddball task, for exa…",
+      "locator": "section 2.1 | Seminal studies: The P300; passage psg_639ee0a4d33e95c73ae8892ea4ac21d7",
+      "passage_id": "psg_639ee0a4d33e95c73ae8892ea4ac21d7",
+      "section_title": "2.1 | Seminal studies: The P300",
+      "source_id": "src_zot_ab22ed03349404412a4f67cd6a9b",
+      "title": "The P3b and P600(s): Positive contributions to language comprehension"
+    },
+    {
+      "citation_id": "cit_35821fc2526881214ddaa965",
+      "evidence_role": "background",
+      "excerpt": "Figure 6 presents a neuropsychological model for P3a and P3b based on these results (Polich, 2003). Discrimination between target and standard stimuli in an oddball paradigm is hypothesized to initiate frontal lobe activity that is sensitive to the attentional demands induced by task performance (Pardo et al., 1991;Posner, 1992;Posner and Petersen, 1990). fMRI and ERP findings have demonstrated frontal lobe activity for the detection of rare or physically alerting stimuli (McCarthy et al., 1997;Potts et al., 1996;Verbaten et al., 1997). P3a may be generated when such stimuli are processed if sufficient attentional focus is engaged. P3b appears to occur when subsequent attentional resources …",
+      "locator": "section 3.4. Neural origins of P3a and P3b; passage psg_fcdd80ecfcdcc1c09491507225f33e40",
+      "passage_id": "psg_fcdd80ecfcdcc1c09491507225f33e40",
+      "section_title": "3.4. Neural origins of P3a and P3b",
+      "source_id": "src_zot_c1d48e2fecee7566b3c492721afd",
+      "title": "Updating P300: An integrative theory of P3a and P3b"
+    }
+  ],
+  "focus_components": [],
+  "focus_conditions": [
+    "target"
+  ],
+  "focus_frequency_bands": [],
+  "graph_paths": [],
+  "index_versions": {
+    "assertion_model": "qwen3.7-plus",
+    "corpus": "corpus_v20260731_093831_88a9fb",
+    "embedding": "text-embedding-v4|dim=1024|format=float",
+    "graph": "graph_v20260731_111620_5eb0f4",
+    "reranker": "qwen3-rerank",
+    "schema": "4.0"
+  },
+  "normalized_query": "P3b context updating and attentional resource allocation mechanisms in two-stimulus auditory oddball tasks",
+  "operation_id": "run_3e5a189211ef48dcadb93afdd8836845:step_6efc9da9f4d44ccfbd0b180be676f934:rag_retrieve",
+  "passages": [],
+  "query": "P3b context updating and attentional resource allocation mechanisms in two-stimulus auditory oddball tasks",
+  "query_tag": "llm-fdb55df789f5",
+  "report_explanation_policy": "bounded_cited_excerpts_and_llm_paraphrase",
+  "retrieval_strategy": "fast",
+  "route": "scientific_evidence",
+  "status": "partial",
+  "timings": {
+    "fast_candidate_limit": 32.0,
+    "fusion_seconds": 2.4202865999541245,
+    "graph_gate_hybrid_insufficient": 0.0,
+    "graph_gate_low_relevance": 0.0,
+    "graph_gate_missing_aspect_count": 0.0,
+    "graph_gate_relation_query": 1.0,
+    "graph_gate_simple_fast_path": 0.0,
+    "graph_gate_top_rrf_score": 0.16607440710382515,
+    "graph_seconds": 0.0,
+    "graph_seed_lookup_seconds": 0.0,
+    "graph_skipped": 1.0,
+    "graph_strategy_fast": 1.0,
+    "graph_strategy_forced": 0.0,
+    "graph_timed_out": 0.0,
+    "graph_timeout_budget_seconds": 10.0,
+    "post_prune_candidate_count": 32.0,
+    "postprocess_seconds": 0.008552799990866333,
+    "query_analysis_seconds": 0.006511299987323582,
+    "query_variant_count": 3.0,
+    "raw_fused_candidate_count": 43.0,
+    "recall_seconds": 1.5403194000246003,
+    "rerank_seconds": 1.776150299992878,
+    "retrieval_total_seconds": 3.9889929999480955,
+    "total_seconds": 5.788371400034521
+  },
+  "warnings": [
+    "PAGE_LOCATION_UNAVAILABLE"
+  ]
+}

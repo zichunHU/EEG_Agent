@@ -1,0 +1,653 @@
+[
+  {
+    "version_id": "version_a0352e916cbf497ba6bc8ae9d151e9a6",
+    "run_id": "run_3c466958ed36421e854dff4bbb831ab0",
+    "stage": "recording",
+    "parent_version_id": null,
+    "profile_name": "recording-v1",
+    "config_hash": "fc72a933e2a82c69b2b1e5586e3316a980d02842f5a773d4a321f49e51a4a43b",
+    "source_hashes": {
+      "sub04.eeg": "4362347d05c72f71d4d743df49d0bbb34963ac74faf4e835c18fada8a822e522",
+      "sub04.vhdr": "1d16ab34e5db48034e4f6221cc1cc3fc1d9bcaba21550d75f915d7e78dc8bfec",
+      "sub04.vmrk": "6846dd4fa96031348a00b237458c4680c190ce0766c2c66f4173aeb09917a764"
+    },
+    "artifacts": [
+      {
+        "relative_path": "artifacts/recording_apply_config.json",
+        "sha256": "4a3bffeaeb316d50def08f96160c26c5d1e9344ac76299fdabf6a014322e19f9",
+        "artifact_type": "json"
+      },
+      {
+        "relative_path": "artifacts/recording_apply_result.json",
+        "sha256": "f0ad70ce04e0442559a3e745c98e0f07def98ed94be797b9e79f7fb652859fba",
+        "artifact_type": "json"
+      },
+      {
+        "relative_path": "artifacts/recording_merged.fdt",
+        "sha256": "c14ec3ef9db83442e2d68ad831306a0702fe6c9d7f2a3501aa6d442ec08c1c85",
+        "artifact_type": "fdt"
+      },
+      {
+        "relative_path": "artifacts/recording_merged.set",
+        "sha256": "bc5c1e37694a84c46a0621b31e136c61073d3c4763ec53d91e935dbab1e33cfc",
+        "artifact_type": "set"
+      }
+    ],
+    "metadata": {
+      "action": "recording_apply",
+      "boundary_count": 3,
+      "channel_count": 35,
+      "crop_end_samples": [
+        0
+      ],
+      "duration_seconds": 2534.32,
+      "eeglab_version": "2026.0.0",
+      "event_count": 962,
+      "matlab_version": "9.14.0.2891782 (R2023a) Update 8",
+      "point_count": 1267160.0,
+      "sampling_rate": 500
+    },
+    "created_by_step": "step_46f1dcdcdad64cb69159b23472f04f38",
+    "created_at": "2026-08-18T15:34:20.625861Z"
+  },
+  {
+    "version_id": "version_d1fc02a2aac049b1bf1f01355e0f4440",
+    "run_id": "run_3c466958ed36421e854dff4bbb831ab0",
+    "stage": "continuous",
+    "parent_version_id": "version_a0352e916cbf497ba6bc8ae9d151e9a6",
+    "profile_name": "continuous-preprocessing-v1",
+    "config_hash": "6f23e1cefc26e25dc47ec4a7c209f70753e4561a2ab932f74ae429d0b2e64e51",
+    "source_hashes": {
+      "sub04.eeg": "4362347d05c72f71d4d743df49d0bbb34963ac74faf4e835c18fada8a822e522",
+      "sub04.vhdr": "1d16ab34e5db48034e4f6221cc1cc3fc1d9bcaba21550d75f915d7e78dc8bfec",
+      "sub04.vmrk": "6846dd4fa96031348a00b237458c4680c190ce0766c2c66f4173aeb09917a764"
+    },
+    "artifacts": [
+      {
+        "relative_path": "artifacts/continuous_apply_config.json",
+        "sha256": "de7eeab8a0f0d948acaaf3b8d85e979d9db5d2806fde56ed22c743c004e0b719",
+        "artifact_type": "json"
+      },
+      {
+        "relative_path": "artifacts/continuous_apply_result.json",
+        "sha256": "28b42dfb8d2a8f23652b88e4cabcb806208943abb69dd0b8764d93ea84f1ebb8",
+        "artifact_type": "json"
+      },
+      {
+        "relative_path": "artifacts/continuous_analysis.fdt",
+        "sha256": "ad7a6235c802abf37e6a644dd1123186d26ac6974e168a6196a39993a0141edc",
+        "artifact_type": "fdt"
+      },
+      {
+        "relative_path": "artifacts/continuous_analysis.set",
+        "sha256": "3d9d69c244b82064be5d0896183db3439f81dd1091c61d3d998348b83aa08114",
+        "artifact_type": "set"
+      },
+      {
+        "relative_path": "artifacts/continuous_analysis_psd.png",
+        "sha256": "9b17599c3976f5ecd6e40dbed7eb72297bfaadff01199e31d792251dad577026",
+        "artifact_type": "png"
+      },
+      {
+        "relative_path": "artifacts/continuous_bad_channels.png",
+        "sha256": "324681aad2aea64886f020444113d435af1787f46ed35da368522992cd1e4a3e",
+        "artifact_type": "png"
+      },
+      {
+        "relative_path": "artifacts/continuous_ica.fdt",
+        "sha256": "42aee7f34f6be715a6ca9d158a0ae9fae78e4642f02de477ebba05f6c1da4129",
+        "artifact_type": "fdt"
+      },
+      {
+        "relative_path": "artifacts/continuous_ica.set",
+        "sha256": "867b2b6fcabdf6f17bd60fc19fcc4fd8f0dd64d41d797070a2af7fcf4dea86c5",
+        "artifact_type": "set"
+      }
+    ],
+    "metadata": {
+      "action": "continuous_apply",
+      "asr_enabled": false,
+      "auxiliary_channels": [
+        "x_dir",
+        "y_dir",
+        "z_dir"
+      ],
+      "channel_count": 32,
+      "eeglab_version": "2026.0.0",
+      "interpolated_channels": [
+        "F7",
+        "FC1",
+        "CP5",
+        "P8",
+        "O2",
+        "Oz",
+        "O1",
+        "Cz"
+      ],
+      "matlab_version": "9.14.0.2891782 (R2023a) Update 8",
+      "numerical_rank": 31,
+      "reference": "channels",
+      "sampling_rate": 500
+    },
+    "created_by_step": "step_70b9e7609e34454a8ca8907cded5a34e",
+    "created_at": "2026-08-18T15:39:44.295923Z"
+  },
+  {
+    "version_id": "version_66dd3b52d0494c00810407734e587934",
+    "run_id": "run_3c466958ed36421e854dff4bbb831ab0",
+    "stage": "ica_fitted",
+    "parent_version_id": "version_d1fc02a2aac049b1bf1f01355e0f4440",
+    "profile_name": "extended-infomax-iclabel-v2",
+    "config_hash": "2395b294a6dee0d4681ef92efb48f901b29f15070783ca9e1799453ec9cfad4c",
+    "source_hashes": {
+      "sub04.eeg": "4362347d05c72f71d4d743df49d0bbb34963ac74faf4e835c18fada8a822e522",
+      "sub04.vhdr": "1d16ab34e5db48034e4f6221cc1cc3fc1d9bcaba21550d75f915d7e78dc8bfec",
+      "sub04.vmrk": "6846dd4fa96031348a00b237458c4680c190ce0766c2c66f4173aeb09917a764"
+    },
+    "artifacts": [
+      {
+        "relative_path": "artifacts/ica_fit_config.json",
+        "sha256": "734ae6912eb4d8688d2bd31c0ca64fb429a408ab2661ca71201fe02cddcee62f",
+        "artifact_type": "json"
+      },
+      {
+        "relative_path": "artifacts/ica_fit_result.json",
+        "sha256": "195ebbbd1cd2b763458f1a49d30aedd5a61c919f63547805103ef378e3c528db",
+        "artifact_type": "json"
+      },
+      {
+        "relative_path": "artifacts/ica_IC02_review.png",
+        "sha256": "5a2af70cfe6c844845e2a6d50e0c869277ef4f20cadd431bf8b9dc4c64dea0cb",
+        "artifact_type": "png"
+      },
+      {
+        "relative_path": "artifacts/ica_IC03_review.png",
+        "sha256": "c2f42dd12691c15fd6aa8cfd055354437177b64048f0b4ab419491b0992d4a99",
+        "artifact_type": "png"
+      },
+      {
+        "relative_path": "artifacts/ica_IC07_review.png",
+        "sha256": "674b5f98fb1e4cf6016dfec90786902b3d42ff2c6d892d7739091263b6fcc60e",
+        "artifact_type": "png"
+      },
+      {
+        "relative_path": "artifacts/ica_candidates.png",
+        "sha256": "01e97c17d4ebc4439acc8f698ca4f5a9eed1e0bd3bae18a3111f91b92b6ef1cd",
+        "artifact_type": "png"
+      },
+      {
+        "relative_path": "artifacts/ica_fitted.fdt",
+        "sha256": "ad7a6235c802abf37e6a644dd1123186d26ac6974e168a6196a39993a0141edc",
+        "artifact_type": "fdt"
+      },
+      {
+        "relative_path": "artifacts/ica_fitted.set",
+        "sha256": "8738ae9acb93efd42b888b2a2ed928d076b16780116aba76c24ca9b8c712c83d",
+        "artifact_type": "set"
+      }
+    ],
+    "metadata": {
+      "action": "ica_fit",
+      "analysis_channel_count": 32,
+      "analysis_sampling_rate": 500,
+      "candidate_components": [
+        2,
+        3,
+        7
+      ],
+      "classes": [
+        "Brain",
+        "Muscle",
+        "Eye",
+        "Heart",
+        "Line Noise",
+        "Channel Noise",
+        "Other"
+      ],
+      "component_count": 31,
+      "eeglab_version": "2026.0.0",
+      "excluded_ica_channels": [],
+      "ica_channel_count": 32,
+      "ica_sampling_rate": 250,
+      "matlab_version": "9.14.0.2891782 (R2023a) Update 8",
+      "numerical_rank": 31,
+      "original_ica_sampling_rate": 500,
+      "probabilities": [
+        [
+          0.036173902451992035,
+          0.12868893146514893,
+          0.009907242842018604,
+          0.03785347566008568,
+          0.007404361851513386,
+          0.001798764569684863,
+          0.7781733274459839
+        ],
+        [
+          0.00034830361255444586,
+          0.00021270323486533016,
+          0.9976118206977844,
+          0.0003263666294515133,
+          1.7221131201949902e-05,
+          5.1458828238537535e-05,
+          0.0014320696936920285
+        ],
+        [
+          0.06309770792722702,
+          0.8292367458343506,
+          0.0022979227360337973,
+          0.010710842907428741,
+          0.0005311468266882002,
+          0.022849278524518013,
+          0.07127630710601807
+        ],
+        [
+          0.24390238523483276,
+          0.06586098670959473,
+          0.018992798402905464,
+          0.02162167802453041,
+          0.0054211304523050785,
+          0.026840541511774063,
+          0.6173604726791382
+        ],
+        [
+          0.44953489303588867,
+          0.022105906158685684,
+          0.005849177949130535,
+          0.0021310769952833652,
+          0.0017388751730322838,
+          0.020696057006716728,
+          0.4979439675807953
+        ],
+        [
+          0.05777342617511749,
+          0.36164847016334534,
+          0.05004210025072098,
+          0.02413707971572876,
+          0.0014159692218527198,
+          0.013239639811217785,
+          0.4917433261871338
+        ],
+        [
+          0.03288881853222847,
+          0.014776616357266903,
+          0.8944845199584961,
+          0.006949731148779392,
+          0.00015209996490739286,
+          0.0020106174051761627,
+          0.048737600445747375
+        ],
+        [
+          0.12004010379314423,
+          0.20248998701572418,
+          0.02095058187842369,
+          0.029657399281859398,
+          0.0013956475304439664,
+          0.013354478403925896,
+          0.6121118068695068
+        ],
+        [
+          0.8259615898132324,
+          0.026544837281107903,
+          0.002812360879033804,
+          0.003196575678884983,
+          0.00362714403308928,
+          0.00020445777045097202,
+          0.13765302300453186
+        ],
+        [
+          0.930148720741272,
+          0.007299935910850763,
+          0.0005152669036760926,
+          0.0013758583227172494,
+          0.0013354294933378696,
+          0.0006540817557834089,
+          0.05867071449756622
+        ],
+        [
+          0.8313514590263367,
+          0.053738661110401154,
+          0.0005574949318543077,
+          0.002738315612077713,
+          0.011781124398112297,
+          0.002652850467711687,
+          0.09718012809753418
+        ],
+        [
+          0.3505447506904602,
+          0.3898569941520691,
+          0.01900159753859043,
+          0.002666375134140253,
+          0.0017426868434995413,
+          0.00859931018203497,
+          0.22758831083774567
+        ],
+        [
+          0.6097936034202576,
+          0.019800972193479538,
+          0.00018456437101121992,
+          0.0015279779909178615,
+          0.001006552716717124,
+          0.006214297842234373,
+          0.3614720404148102
+        ],
+        [
+          0.2030281126499176,
+          0.02294805273413658,
+          0.00343459309078753,
+          0.0006510061793960631,
+          0.009248930029571056,
+          0.005206814035773277,
+          0.7554824352264404
+        ],
+        [
+          0.931251049041748,
+          0.013835025951266289,
+          0.0005121044814586639,
+          0.0023523112758994102,
+          0.014832413755357265,
+          0.0006093565607443452,
+          0.03660769760608673
+        ],
+        [
+          0.12857268750667572,
+          0.2919578552246094,
+          0.00221832562237978,
+          0.014999235048890114,
+          0.015832504257559776,
+          0.00413083378225565,
+          0.5422885417938232
+        ],
+        [
+          0.9620693922042847,
+          0.0021040719002485275,
+          5.250942558632232e-05,
+          0.003162579843774438,
+          0.010855240747332573,
+          4.9612812290433794e-05,
+          0.02170657366514206
+        ],
+        [
+          0.9229553937911987,
+          0.02060694806277752,
+          0.000733040738850832,
+          0.005544576793909073,
+          0.006571237929165363,
+          0.0015679106581956148,
+          0.04202079400420189
+        ],
+        [
+          0.8205623030662537,
+          0.009634477086365223,
+          0.004117283970117569,
+          0.05407465249300003,
+          0.006625180132687092,
+          0.020899923518300056,
+          0.08408621698617935
+        ],
+        [
+          0.2178613841533661,
+          0.0020354674197733402,
+          0.0005269331741146743,
+          0.004998615477234125,
+          0.0009598817559890449,
+          0.0012470459332689643,
+          0.7723706960678101
+        ],
+        [
+          0.7046066522598267,
+          0.012817950919270515,
+          0.009966236539185047,
+          0.006191544700413942,
+          0.05367855727672577,
+          0.026181666180491447,
+          0.18655738234519958
+        ],
+        [
+          0.8846676349639893,
+          0.020321989431977272,
+          0.0010757686104625463,
+          0.01610751263797283,
+          0.013279007747769356,
+          0.0020137892570346594,
+          0.06253424286842346
+        ],
+        [
+          0.007771747186779976,
+          0.07199444621801376,
+          0.0015318222576752305,
+          0.0002597616403363645,
+          0.0012446979526430368,
+          0.0023103507701307535,
+          0.9148871898651123
+        ],
+        [
+          0.3821243345737457,
+          0.16899782419204712,
+          2.164348552469164e-05,
+          0.0007115707849152386,
+          0.0035454286262392998,
+          0.0010034319711849093,
+          0.44359564781188965
+        ],
+        [
+          0.05517667904496193,
+          0.0863565057516098,
+          0.23897391557693481,
+          0.17266488075256348,
+          0.00822344422340393,
+          0.01214370597153902,
+          0.4264608323574066
+        ],
+        [
+          0.595802903175354,
+          0.030432939529418945,
+          0.005562514532357454,
+          0.03904639184474945,
+          0.020480088889598846,
+          0.002870243974030018,
+          0.30580490827560425
+        ],
+        [
+          0.4245052933692932,
+          0.1457809954881668,
+          0.00010868473327718675,
+          0.03818411007523537,
+          0.00983300618827343,
+          0.005548165645450354,
+          0.3760397434234619
+        ],
+        [
+          0.08749881386756897,
+          0.18062908947467804,
+          0.018155274912714958,
+          0.008005300536751747,
+          0.020349150523543358,
+          0.04161359369754791,
+          0.6437487602233887
+        ],
+        [
+          0.07320518046617508,
+          0.08022912591695786,
+          0.0025632469914853573,
+          0.005197830498218536,
+          0.04223735257983208,
+          0.015363875776529312,
+          0.7812033891677856
+        ],
+        [
+          0.834343671798706,
+          0.0470903143286705,
+          0.00010161630052607507,
+          0.030137868598103523,
+          0.005123826675117016,
+          0.0016951541183516383,
+          0.08150755614042282
+        ],
+        [
+          0.0812787339091301,
+          0.40942955017089844,
+          0.003286579856649041,
+          0.01226379070430994,
+          0.007815517485141754,
+          0.01304254774004221,
+          0.47288328409194946
+        ]
+      ],
+      "random_seed": 20260604.0,
+      "requested_ica_sampling_rate": 250
+    },
+    "created_by_step": "step_8e48de6a230b45689b653d1ef31be34b",
+    "created_at": "2026-08-18T16:07:05.089891Z"
+  },
+  {
+    "version_id": "version_7854e3e57ddd4ac4adbfbc8c510ff7e0",
+    "run_id": "run_3c466958ed36421e854dff4bbb831ab0",
+    "stage": "ica_clean",
+    "parent_version_id": "version_66dd3b52d0494c00810407734e587934",
+    "profile_name": "ica-decision-v1",
+    "config_hash": "6ccf3e560504edb0f2ed867b027754b8066666dbfc97756ca396d3507deda37e",
+    "source_hashes": {
+      "sub04.eeg": "4362347d05c72f71d4d743df49d0bbb34963ac74faf4e835c18fada8a822e522",
+      "sub04.vhdr": "1d16ab34e5db48034e4f6221cc1cc3fc1d9bcaba21550d75f915d7e78dc8bfec",
+      "sub04.vmrk": "6846dd4fa96031348a00b237458c4680c190ce0766c2c66f4173aeb09917a764"
+    },
+    "artifacts": [
+      {
+        "relative_path": "artifacts/ica_apply_config.json",
+        "sha256": "138adad79b2c589bdef4bae54589b56aae8d9558b4e33365ef5f7884715bf096",
+        "artifact_type": "json"
+      },
+      {
+        "relative_path": "artifacts/ica_apply_result.json",
+        "sha256": "760a2bb3a4c5e76b64a29cb3eba1f4fabbe1aaab52e520ff465bff493b1154c2",
+        "artifact_type": "json"
+      },
+      {
+        "relative_path": "artifacts/ica_clean.fdt",
+        "sha256": "7a7f5e2cf93bb354b97b9e826ddd5b58bca29fc404071b9c16f06635b8792a38",
+        "artifact_type": "fdt"
+      },
+      {
+        "relative_path": "artifacts/ica_clean.set",
+        "sha256": "022c98295658598839bafac54f1fe13b14472abdbb3575d2c9670b301b68069b",
+        "artifact_type": "set"
+      }
+    ],
+    "metadata": {
+      "action": "ica_apply",
+      "eeglab_version": "2026.0.0",
+      "matlab_version": "9.14.0.2891782 (R2023a) Update 8",
+      "remaining_components": 28,
+      "removed_components": [
+        2,
+        3,
+        7
+      ]
+    },
+    "created_by_step": "step_ab38d35cbaf74b1cb4ebb6a6df827e58",
+    "created_at": "2026-08-18T16:08:16.138423Z"
+  },
+  {
+    "version_id": "version_b4468862de834fa0ab39fb0c7800eeef",
+    "run_id": "run_3c466958ed36421e854dff4bbb831ab0",
+    "stage": "epoched",
+    "parent_version_id": "version_7854e3e57ddd4ac4adbfbc8c510ff7e0",
+    "profile_name": "epoch-decision-v1",
+    "config_hash": "46096278ddae31f58e8c3229912e5dfa5f7d9c9813310e48488b8f0d51d5e63e",
+    "source_hashes": {
+      "sub04.eeg": "4362347d05c72f71d4d743df49d0bbb34963ac74faf4e835c18fada8a822e522",
+      "sub04.vhdr": "1d16ab34e5db48034e4f6221cc1cc3fc1d9bcaba21550d75f915d7e78dc8bfec",
+      "sub04.vmrk": "6846dd4fa96031348a00b237458c4680c190ce0766c2c66f4173aeb09917a764"
+    },
+    "artifacts": [
+      {
+        "relative_path": "artifacts/epoch_apply_config.json",
+        "sha256": "6d40a62c7b1e8412b32727537f03d2d87a62c51da51def05e724a578548ec77c",
+        "artifact_type": "json"
+      },
+      {
+        "relative_path": "artifacts/epoch_apply_result.json",
+        "sha256": "1d58e4aac0f4ea57a63b91da2a5accc0c07649856d069afd24adfcb8f4a988d2",
+        "artifact_type": "json"
+      },
+      {
+        "relative_path": "artifacts/epochs_erp_clean.fdt",
+        "sha256": "d46e82afff2b64dedd56bee46d2b10d909c3e188baf3bf546fce8631632a89c8",
+        "artifact_type": "fdt"
+      },
+      {
+        "relative_path": "artifacts/epochs_erp_clean.set",
+        "sha256": "26ea6b0f66894bb3c8fa3471398ecbc57f75ced9e58522807459f4ca7ccbf7fe",
+        "artifact_type": "set"
+      },
+      {
+        "relative_path": "artifacts/epochs_tfr_clean.fdt",
+        "sha256": "268e6e07fa9ac387f63f971726b09bff886059a7cc39e06d08d6b3b72e30fa25",
+        "artifact_type": "fdt"
+      },
+      {
+        "relative_path": "artifacts/epochs_tfr_clean.set",
+        "sha256": "b9b3ace2783a08c1266fcabe1d20ce6cfeb073e1aa99cccde04ae02d27dca58d",
+        "artifact_type": "set"
+      },
+      {
+        "relative_path": "artifacts/trial_table_67c0230d.csv",
+        "sha256": "0d56bc03cba116153adcee18e6a7d380c7faedbfcf659ef4072aad64236bc020",
+        "artifact_type": "csv"
+      }
+    ],
+    "metadata": {
+      "accepted_epoch_count": 200,
+      "action": "epoch_apply",
+      "eeglab_version": "2026.0.0",
+      "initial_epoch_count": 240,
+      "matlab_version": "9.14.0.2891782 (R2023a) Update 8",
+      "paired_response_count": 240,
+      "removed_epochs": [
+        1,
+        5,
+        18,
+        34,
+        79,
+        117,
+        157,
+        159,
+        160,
+        164,
+        165,
+        167,
+        172,
+        173,
+        177,
+        182,
+        183,
+        187,
+        188,
+        189,
+        197,
+        210,
+        211,
+        212,
+        214,
+        218,
+        219,
+        221,
+        222,
+        223,
+        224,
+        226,
+        227,
+        231,
+        232,
+        233,
+        234,
+        235,
+        237,
+        238
+      ],
+      "tfr_epoch_count": 200
+    },
+    "created_by_step": "step_67c0230dc0a5487a8d2a11625b8bdbbb",
+    "created_at": "2026-08-18T16:16:37.516151Z"
+  }
+]

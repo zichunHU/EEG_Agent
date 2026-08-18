@@ -1,0 +1,13 @@
+{
+  "paths": [
+    "E:\\eeg\\new\\EEG_Agent\\.data\\runs\\run_706c5012998c42bf98adc1122e9fb846\\uploads\\eeglab_data.set"
+  ],
+  "event_types": [
+    "square"
+  ],
+  "response_events": [
+    "rt"
+  ],
+  "crop_after_balanced_block": false,
+  "block_boundary_events": []
+}

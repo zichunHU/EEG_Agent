@@ -1,0 +1,60 @@
+{
+  "path": "E:\\eeg\\new\\EEG_Agent\\.data\\runs\\run_706c5012998c42bf98adc1122e9fb846\\artifacts\\epochs_tfr_clean.set",
+  "channels": [
+    "Fz",
+    "Cz",
+    "Pz"
+  ],
+  "event_types": [
+    "square"
+  ],
+  "frequency_hz": [
+    3.0,
+    30.0
+  ],
+  "time_window_ms": [
+    -796.875,
+    1195.3125
+  ],
+  "requested_time_window_ms": [
+    -800.0,
+    1200.0
+  ],
+  "baseline_ms": [
+    -500.0,
+    -100.0
+  ],
+  "summary_window_ms": [
+    0.0,
+    800.0
+  ],
+  "cycles": [
+    3.0,
+    0.5
+  ],
+  "condition_labels": {
+    "square": "注意位置目标方块"
+  },
+  "bands": {
+    "theta": {
+      "frequency_hz": [
+        4.0,
+        7.0
+      ]
+    },
+    "alpha": {
+      "frequency_hz": [
+        8.0,
+        12.0
+      ]
+    },
+    "beta": {
+      "frequency_hz": [
+        13.0,
+        30.0
+      ]
+    }
+  },
+  "paradigm_id": "selective-visual-attention",
+  "paradigm_hash": "7843b49cd148e525888899e1eded5beb47a0b3f81950cef8911d2bd3091da799"
+}
