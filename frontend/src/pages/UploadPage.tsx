@@ -11,6 +11,7 @@ import { useNavigate } from 'react-router-dom'
 import {
   continueRun,
   createRun,
+  defaultRunPermissionMode,
   EegInfo,
   getEegInfo,
   listParadigms,
@@ -215,7 +216,7 @@ export default function UploadPage() {
         goal: analysisIntent.trim(),
         audience: 'EEG Dashboard',
         constraints: { paradigm_id: paradigmId },
-        permission_mode: 'manual',
+        permission_mode: defaultRunPermissionMode,
       })
 
       setStage('uploading')
@@ -239,7 +240,7 @@ export default function UploadPage() {
       } catch (reason) {
         if (!agentExtensions.has(extension)) throw reason
         setNotice(
-          `原始波形接口暂未能解析该 .${extension}，但文件已完整上传；MATLAB/EEGLAB Agent 将在授权后进行只读检查。`,
+          `原始波形接口暂未能解析该 .${extension}，但文件已完整上传；MATLAB/EEGLAB Agent 将自动进行只读检查。`,
         )
       }
 

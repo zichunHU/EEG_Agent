@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Literal, Self
 
@@ -19,9 +20,8 @@ def normalize_event_code(value: str) -> str:
         if prefix.casefold() in {"stimulus", "response"}:
             text = remainder
     text = text.strip()
-    if len(text) > 1 and text[0].casefold() == "s" and text[1:].strip().isdigit():
-        text = text[1:]
-    return text.strip()
+    match = re.fullmatch(r"s\s*(\d+)", text, flags=re.IGNORECASE)
+    return match.group(1) if match else text
 
 
 def apply_event_mapping(
@@ -77,6 +77,7 @@ class ParadigmResponses(ParadigmModel):
     correct: list[str] = Field(default_factory=list)
     incorrect: list[str] = Field(default_factory=list)
     boundary: list[str] = Field(default_factory=lambda: ["boundary"])
+    attach_to_condition_epochs: bool = False
 
 
 class RecordingConfig(ParadigmModel):
@@ -96,10 +97,10 @@ class ErpComponentConfig(ParadigmModel):
 
 
 class ErpConfig(ParadigmModel):
-    conditions: list[str] = Field(min_length=2)
+    conditions: list[str] = Field(min_length=1)
     epoch_window_seconds: tuple[float, float]
     baseline_window_seconds: tuple[float, float]
-    reference_condition: str
+    reference_condition: str | None = None
     components: dict[str, ErpComponentConfig] = Field(min_length=1)
     aggregates: dict[str, list[str]] = Field(default_factory=dict)
     plot_channels: list[str] = Field(min_length=1)
@@ -179,7 +180,7 @@ class ParadigmConfig(ParadigmModel):
     name: str = Field(min_length=1, max_length=200)
     description: str = Field(min_length=1, max_length=2_000)
     events: dict[str, str] = Field(min_length=1)
-    conditions: dict[str, ParadigmCondition] = Field(min_length=2)
+    conditions: dict[str, ParadigmCondition] = Field(min_length=1)
     responses: ParadigmResponses = Field(default_factory=ParadigmResponses)
     recording: RecordingConfig = Field(default_factory=RecordingConfig)
     erp: ErpConfig
@@ -202,14 +203,24 @@ class ParadigmConfig(ParadigmModel):
             used_events.update(condition.event_codes)
             if condition.role == "reference":
                 reference_roles.append(condition_id)
-        if self.erp.reference_condition not in self.conditions:
+        if (
+            self.erp.reference_condition is not None
+            and self.erp.reference_condition not in self.conditions
+        ):
             raise ValueError("ERP reference condition is not defined")
         unknown_erp = set(self.erp.conditions) - set(self.conditions)
         if unknown_erp:
             raise ValueError(f"ERP references unknown conditions: {sorted(unknown_erp)}")
-        if self.erp.reference_condition not in self.erp.conditions:
+        if (
+            self.erp.reference_condition is not None
+            and self.erp.reference_condition not in self.erp.conditions
+        ):
             raise ValueError("ERP reference condition is not enabled for analysis")
-        if reference_roles and self.erp.reference_condition not in reference_roles:
+        if (
+            reference_roles
+            and self.erp.reference_condition is not None
+            and self.erp.reference_condition not in reference_roles
+        ):
             raise ValueError("ERP reference condition conflicts with condition roles")
         response_events = {
             *self.responses.correct,

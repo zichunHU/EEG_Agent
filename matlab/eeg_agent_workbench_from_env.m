@@ -357,10 +357,14 @@ end
 
 function result = epoch_propose(config, staging)
 EEG = load_continuous(string(config.path));
-[epochs, metrics, candidates] = make_epochs(EEG, config);
+[epochs, metrics, candidates, trials] = make_epochs(EEG, config);
+if response_metadata_enabled(config)
+    save_trial_table(trials, fullfile(staging, 'trial_table.csv'));
+end
 save_epoch_qc(metrics, candidates, fullfile(staging, 'epoch_candidates.png'));
 result = struct( ...
     'epoch_count', double(epochs.trials), ...
+    'paired_response_count', double(sum(strlength(string({trials.response_code})) > 0)), ...
     'candidate_epochs', candidates(:)', ...
     'max_abs_uv', metrics.max_abs_uv(:)', ...
     'joint_probability_z', metrics.joint_z(:)', ...
@@ -369,7 +373,10 @@ end
 
 function result = epoch_apply(config, staging)
 EEG = load_continuous(string(config.path));
-[epochs, metrics, candidates] = make_epochs(EEG, config); %#ok<ASGLU>
+[epochs, metrics, candidates, trials] = make_epochs(EEG, config); %#ok<ASGLU>
+if response_metadata_enabled(config)
+    save_trial_table(trials, fullfile(staging, 'trial_table.csv'));
+end
 selected = unique(double(config.selected_epochs(:)'));
 if any(selected < 1) || any(selected > epochs.trials)
     error('EEGAgent:InvalidEpoch', 'Selected epoch is out of range.');
@@ -386,6 +393,7 @@ epochs.setname = char(erpStem);
 save_pair(epochs, staging, char(erpStem));
 tfr = pop_epoch(EEG, cellstr(string_list(config.event_types)), ...
     double(config.tfr_window_seconds), 'epochinfo', 'yes');
+if response_metadata_enabled(config), tfr = attach_trial_metadata(tfr, trials); end
 tfr = eeg_checkset(tfr);
 if ~isempty(selected)
     rejectTfr = false(1, tfr.trials);
@@ -399,6 +407,7 @@ result = struct( ...
     'initial_epoch_count', double(numel(metrics.max_abs_uv)), ...
     'removed_epochs', selected, ...
     'accepted_epoch_count', double(epochs.trials), ...
+    'paired_response_count', double(sum(strlength(string({trials.response_code})) > 0)), ...
     'tfr_epoch_count', double(tfr.trials));
 end
 
@@ -462,9 +471,14 @@ result = struct('summary', summary, 'channels', {cellstr(channels)}, ...
     'paradigm_id', config.paradigm_id);
 end
 
-function [epochs, metrics, candidates] = make_epochs(EEG, config)
+function [epochs, metrics, candidates, trials] = make_epochs(EEG, config)
+trials = struct('condition_code', {}, 'condition_event_index', {}, ...
+    'condition_latency', {}, 'response_code', {}, 'response_label', {}, ...
+    'response_event_index', {}, 'response_latency', {}, 'rt_ms', {});
+if response_metadata_enabled(config), trials = build_trial_table(EEG, config); end
 epochs = pop_epoch(EEG, cellstr(string_list(config.event_types)), ...
     double(config.epoch_window_seconds), 'epochinfo', 'yes');
+if response_metadata_enabled(config), epochs = attach_trial_metadata(epochs, trials); end
 epochs = pop_rmbase(epochs, double(config.baseline_ms));
 dataUv = double(epochs.data) * unit_scale_uv(epochs);
 maxAbs = squeeze(max(max(abs(dataUv), [], 1), [], 2));
@@ -480,6 +494,153 @@ candidates = find(maxAbs > double(config.amplitude_threshold_uv) | ...
     jointZ > double(config.joint_probability_z) | abnormal > 0.2);
 metrics = struct('max_abs_uv', maxAbs, 'joint_z', jointZ, ...
     'abnormal_fraction', abnormal);
+end
+
+function enabled = response_metadata_enabled(config)
+enabled = isfield(config, 'attach_response_metadata') && ...
+    logical(config.attach_response_metadata);
+if ~enabled
+    return;
+end
+required = {'correct_response_events', 'incorrect_response_events', ...
+    'trial_boundary_events'};
+for index = 1:numel(required)
+    if ~isfield(config, required{index})
+        error('EEGAgent:MissingResponseMetadataConfig', ...
+            'Response metadata requires configuration field %s.', required{index});
+    end
+end
+end
+
+function trials = build_trial_table(EEG, config)
+% Pair each condition marker with its next response marker.  A following
+% condition or trial boundary closes an unanswered trial.
+types = event_types(EEG);
+conditionCodes = string_list(config.event_types);
+correctCodes = string_list(config.correct_response_events);
+incorrectCodes = string_list(config.incorrect_response_events);
+responseCodes = [correctCodes incorrectCodes];
+boundaryCodes = string_list(config.trial_boundary_events);
+latencies = double([EEG.event.latency]);
+emptyTrial = struct('condition_code', '', 'condition_event_index', 0, ...
+    'condition_latency', 0, 'response_code', '', 'response_label', '', ...
+    'response_event_index', 0, 'response_latency', NaN, 'rt_ms', NaN);
+trials = repmat(emptyTrial, 0, 1);
+for index = 1:numel(types)
+    if ~ismember(types(index), conditionCodes)
+        continue;
+    end
+    stopIndex = numel(types) + 1;
+    laterStop = find(ismember(types, [conditionCodes boundaryCodes]) & ...
+        (1:numel(types)) > index, 1);
+    if ~isempty(laterStop), stopIndex = laterStop; end
+    responseIndex = find(ismember(types, responseCodes) & ...
+        (1:numel(types)) > index & (1:numel(types)) < stopIndex, 1);
+    trial = emptyTrial;
+    trial.condition_code = char(types(index));
+    trial.condition_event_index = double(index);
+    trial.condition_latency = latencies(index);
+    if ~isempty(responseIndex)
+        trial.response_code = char(types(responseIndex));
+        if ismember(types(responseIndex), correctCodes)
+            trial.response_label = 'correct_response';
+        else
+            trial.response_label = 'incorrect_response';
+        end
+        trial.response_event_index = double(responseIndex);
+        trial.response_latency = latencies(responseIndex);
+        trial.rt_ms = (latencies(responseIndex) - latencies(index)) / EEG.srate * 1000;
+    end
+    trials(end + 1, 1) = trial; %#ok<AGROW>
+end
+end
+
+function epochs = attach_trial_metadata(epochs, trials)
+% pop_epoch preserves source-event indices in EEG.epoch.eventurevent.  Use
+% that provenance link so response and RT stay attached after epoching.
+for epochIndex = 1:epochs.trials
+    eventTypes = string(epochs.epoch(epochIndex).eventtype);
+    eventLatencies = numeric_event_latencies( ...
+        epochs.epoch(epochIndex).eventlatency, numel(eventTypes));
+    center = find(abs(eventLatencies) < 1e-6, 1);
+    if isempty(center), center = find(ismember(eventTypes, string({trials.condition_code})), 1); end
+    epochs.epoch(epochIndex).condition_code = '';
+    epochs.epoch(epochIndex).response_code = '';
+    epochs.epoch(epochIndex).response = '';
+    epochs.epoch(epochIndex).rt_ms = NaN;
+    if isempty(center), continue; end
+    conditionCode = normalize_event(eventTypes(center));
+    candidates = find(string({trials.condition_code}) == conditionCode);
+    if isempty(candidates), continue; end
+    % Epoch order and trial-table order are stable for a given condition.
+    previous = 0;
+    for priorEpoch = 1:epochIndex - 1
+        if isfield(epochs.epoch(priorEpoch), 'condition_code') && ...
+                strcmp(epochs.epoch(priorEpoch).condition_code, char(conditionCode))
+            previous = previous + 1;
+        end
+    end
+    trialIndex = candidates(min(previous + 1, numel(candidates)));
+    trial = trials(trialIndex);
+    epochs.epoch(epochIndex).condition_code = trial.condition_code;
+    epochs.epoch(epochIndex).response_code = trial.response_code;
+    epochs.epoch(epochIndex).response = trial.response_label;
+    epochs.epoch(epochIndex).rt_ms = trial.rt_ms;
+end
+epochs = eeg_checkset(epochs);
+end
+
+function values = numeric_event_latencies(raw, expectedCount)
+% EEGLAB represents epoch eventlatency as either a numeric array or a cell
+% array of numeric scalars.  Some imported datasets also contain numeric
+% text, so convert each entry explicitly instead of casting the cell array.
+if iscell(raw)
+    values = NaN(size(raw));
+    for index = 1:numel(raw)
+        item = raw{index};
+        if isnumeric(item) || islogical(item)
+            if ~isscalar(item)
+                error('EEGAgent:InvalidEpochEventLatency', ...
+                    'Epoch eventlatency cell entries must be scalar.');
+            end
+            values(index) = double(item);
+        elseif ischar(item) || (isstring(item) && isscalar(item))
+            values(index) = str2double(string(item));
+        else
+            error('EEGAgent:InvalidEpochEventLatency', ...
+                'Epoch eventlatency contains an unsupported cell entry.');
+        end
+    end
+elseif isnumeric(raw) || islogical(raw)
+    values = double(raw);
+elseif ischar(raw) || isstring(raw)
+    values = str2double(string(raw));
+else
+    error('EEGAgent:InvalidEpochEventLatency', ...
+        'Epoch eventlatency must be numeric, text, or a cell array.');
+end
+values = reshape(values, 1, []);
+if numel(values) ~= expectedCount || any(~isfinite(values)) || ~isreal(values)
+    error('EEGAgent:InvalidEpochEventLatency', ...
+        'Epoch eventlatency must contain one finite numeric value per event.');
+end
+end
+
+function save_trial_table(trials, pathValue)
+fileId = fopen(pathValue, 'w');
+if fileId < 0
+    error('EEGAgent:TrialTableWriteFailed', 'Could not create trial table.');
+end
+cleanup = onCleanup(@() fclose(fileId)); %#ok<NASGU>
+fprintf(fileId, ['condition_code,condition_event_index,condition_latency,' ...
+    'response_code,response,response_event_index,response_latency,rt_ms\n']);
+for index = 1:numel(trials)
+    trial = trials(index);
+    fprintf(fileId, '%s,%d,%.10g,%s,%s,%d,%.10g,%.10g\n', ...
+        trial.condition_code, trial.condition_event_index, trial.condition_latency, ...
+        trial.response_code, trial.response_label, trial.response_event_index, ...
+        trial.response_latency, trial.rt_ms);
+end
 end
 
 function EEG = load_continuous(pathValue)
@@ -512,12 +673,7 @@ for index = 1:numel(EEG.event)
     if isnumeric(value)
         continue;
     end
-    text = strtrim(char(string(value)));
-    % pop_loadbv commonly returns "S 21"; some versions include the
-    % BrainVision category prefix as "Stimulus/S 21".
-    text = regexprep(text, '^Stimulus/\s*', '', 'ignorecase');
-    text = regexprep(text, '^S\s*', '', 'ignorecase');
-    EEG.event(index).type = text;
+    EEG.event(index).type = char(normalize_event(string(value)));
 end
 EEG = eeg_checkset(EEG, 'eventconsistency');
 end
@@ -640,8 +796,21 @@ end
 end
 
 function value = normalize_event(raw)
-value = strtrim(string(raw));
-value = regexprep(value, '^S\s*', '');
+% Allocate from the converted string array rather than the raw MATLAB value.
+% A char event such as 'S 21' has size 1x4, while string('S 21') is scalar;
+% allocating from size(raw) therefore made normalize_event return 1x4 and
+% caused event_types to fail when assigning it to one output element.
+rawValues = string(raw);
+value = strings(size(rawValues));
+for index = 1:numel(rawValues)
+    text = strtrim(char(rawValues(index)));
+    text = regexprep(text, '^(Stimulus|Response)/\s*', '', 'ignorecase');
+    % Only BrainVision stimulus markers consisting of S plus digits are
+    % canonicalized. Named events such as square and rt stay unchanged.
+    token = regexp(text, '^S\s*(\d+)$', 'tokens', 'once', 'ignorecase');
+    if ~isempty(token), text = token{1}; end
+    value(index) = string(text);
+end
 end
 
 function match = epoch_event_matches(EEG, condition)

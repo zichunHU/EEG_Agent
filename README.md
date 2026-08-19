@@ -15,15 +15,17 @@
 面向 EEG 实验材料与既有统计结果的受控自主 Web Agent。当前版本专注于
 Agent harness：模型规划、项目内 Skills、工具权限、运行恢复、实时轨迹、
 MATLAB/EEGLAB 分阶段处理、真实多模态 QC、ERP/TFR/统计和证据绑定 Markdown 产物。
-RAG、PDF 与微调保持明确的 unavailable 状态，不提供伪实现。
+RAG 已作为只读文献证据能力接入；PDF 与微调仍保持明确的 unavailable 状态，不提供伪实现。
 
 ## 当前能力
 
 - `Planner → Skill Activation / Permission → Tool → Observation → Verifier` 闭环。
+- 报告解释前由独立 LLM query planner 根据当前真实 ERP/TFR/行为结果自主选择少量 `rag_retrieve`；runtime 不再固定指定“2 个 ERP + 1 个 TFR”或写死关键词。
+- RAG 每 Run 最多 10 次后端调用；普通解释使用 `fast` 跳过 GraphRAG，复杂关系/多跳问题由 Agent 选择 `graphrag`。
 - SQLite 持久化 Run、步骤、事件、授权、用户追问、上传和 Artifact。
 - 通用 OpenAI-compatible Provider：可在网页保存、测试并切换多个 Chat Completions
   配置，也可使用无鉴权的 Ollama、LM Studio 等本地服务。
-- 五个仅位于本项目 `skills/` 的 Web Agent Skill；不会读取全局 Codex/Claude Skills。
+- 六个仅位于本项目 `skills/` 的 Web Agent Skill（含 `literature-evidence`）；不会读取全局 Codex/Claude Skills。
 - CSV、TSV、XLSX、JSON 统计结果标准化，并生成可追溯 JSON Artifact。
 - 通过固定 MATLAB action 入口完成裁剪/合并、FIR、重参考、坏通道、可选 ASR、秩感知
   扩展 Infomax、ICLabel、epoch 和 `newtimef` ERSP/ITC。
@@ -33,6 +35,83 @@ RAG、PDF 与微调保持明确的 unavailable 状态，不提供伪实现。
 - 基于 MNE、SciPy、NumPy 的真实 EEG 浏览链路：读取 CNT、EDF、BrainVision VHDR、
   EEGLAB SET 和 MAT，返回
   通道名、采样率、记录时长以及指定时间窗的 `channels × samples` 原始信号。
+
+
+## RAG 报告解释
+
+启用 RAG：
+
+```dotenv
+EEG_AGENT_RAG_ENABLED=true
+EEG_AGENT_RAG_TRANSPORT=local
+EEG_AGENT_RAG_MAX_CALLS_PER_RUN=10
+EEG_AGENT_RAG_REPORT_QUERY_LIMIT=3
+```
+
+完成行为/ERP/TFR 分析后，报告边界只保留“至少有一次文献检索尝试”的证据门禁。真正的
+检索主题不再由 runtime 的 deterministic 模板生成，而是新增一次结构化 LLM query-planning 调用：
+模型直接查看当前 Run 的真实范式、condition、ERP/TFR/行为结果和已有 RAG 证据，然后决定
+“现在是否还需要检索；如果需要，下一条 query 是什么、`top_k`、`fast/graphrag` 以及可选的
+focus condition/component/band”。`EEG_AGENT_RAG_REPORT_QUERY_LIMIT` 仍可在 1–4 之间配置，
+默认 3，但现在表示 **LLM 报告边界检索的最大次数**，不是必须执行的固定主题数；第一次尝试后，
+LLM 可以在证据已经足够时提前停止。所有 RAG 调用仍与 `verify_claim` 共用每 Run 10 次预算。
+
+runtime 不改写 LLM 生成的 query，只做三件事：阻止重复 query、限制报告边界次数、校验 LLM
+给出的 focus ID 是否真实存在于当前 Run。若 LLM 填了不存在的 condition/component/band，该 focus
+会被丢弃，但 query 文本保持原样。这样既保留模型的语义检索能力，又不会让幻觉 ID 污染
+`RunAnalysisContext`。内部范式/条件 ID 仍会在 RAG context/query-understanding 层获得文献常用 alias
+（例如 `sub03-ui` → UI/HCI/interface design，`semantic_error` → semantic violation/incongruity），
+因此 LLM 可以使用自然科学术语，底层 RAG 仍能结合当前 Run 语义扩展召回。
+
+普通单一证据问题优先 `retrieval_strategy=fast`。Fast 路径保留核心 RAG：查询规范化/少量 query
+variant → Dense + SQLite FTS 并行召回 → RRF 融合 → 小候选池 → reranker → citation/evidence
+bundle；它不会为 GraphRAG 查询 passage→entity seed，也不会执行属性图遍历。候选去重仍使用
+有界 token-shingle 重叠判断。只有当 LLM 判断问题确实需要成分、条件、范式、机制、脑区或方法
+之间的复杂关系/多跳推理时才选择 `retrieval_strategy=graphrag`。多个 LLM-selected query 若命中
+同一论文的不同 passage，原始证据仍完整保留，报告侧 citation 按 source 归一和去重。
+
+RAG 返回原文只作为模型的证据输入。最终报告要求模型自行组织成段解释，不能照搬 passage；
+报告侧的 `rag_evidence_*.json` 会去除 passage/assertion 原文，只保留状态、引用与质量信号，
+完整原始证据另存为 `rag_raw_evidence_*.json`。若 RAG 超时、不可用、返回 `not_ready` 或超过
+10 次预算，报告继续生成并明确标出实际失败原因。失败/跳过的 `verify_claim` 也会写入
+`rag_claim_check_*.json`，因此最终报告不会因为模型遗漏而丢失 RAG 失败原因。后续 RAG
+上下文优先读取当前 Run 的 ERP/TFR/行为/统计/QC 结果，并排除既有 RAG/report artifact，
+避免多次检索后产生自引用漂移。
+
+### HTTP Sidecar（默认 8020）
+
+HTTP 模式使用一份共享 token 连接 Agent 与只读 RAG sidecar：
+
+```dotenv
+EEG_AGENT_RAG_ENABLED=true
+EEG_AGENT_RAG_TRANSPORT=http
+EEG_AGENT_RAG_API_BASE_URL=http://127.0.0.1:8020
+EEG_AGENT_RAG_API_SHARED_TOKEN=replace-with-a-long-random-secret
+EEG_AGENT_RAG_API_HOST=127.0.0.1
+EEG_AGENT_RAG_API_PORT=8020
+EEG_AGENT_RAG_API_AUTHENTICATION_MODE=shared_token
+```
+
+`EEG_AGENT_RAG_API_SHARED_TOKEN` 在 Agent 和 sidecar 中必须完全一致，且 shared-token 模式下
+不能为空。分别启动：
+
+```bash
+uv run eeg-agent-rag
+uv run eeg-agent serve
+```
+
+诊断接口：
+
+```text
+GET  http://127.0.0.1:8020/health/live
+GET  http://127.0.0.1:8020/health/ready
+GET  http://127.0.0.1:8010/api/rag/status
+POST http://127.0.0.1:8010/api/rag/test-retrieve
+```
+
+`/api/rag/test-retrieve` 不是模拟成功接口：它直接调用 Agent 当前配置的 `RagClient`。HTTP
+模式会实际经过 `X-RAG-Token → :8020/v1/retrieve`；local 模式则直接经过
+`LocalRagClient → RagService.retrieve()`，因此同一接口可用于验证两种部署方式。
 
 ## 初始化
 

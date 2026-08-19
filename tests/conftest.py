@@ -25,6 +25,10 @@ def settings(tmp_path: Path) -> Settings:
             "sse_poll_seconds": 0.01,
             "matlab_executable": tmp_path / "missing-matlab",
             "eeglab_root": None,
+            # Keep the generic API fixture isolated from a developer .env.
+            # RAG-specific tests opt in explicitly when they need the integration.
+            "rag_enabled": False,
+            "rag_transport": "local",
         }
     )
 
@@ -39,6 +43,9 @@ def create_run(client: TestClient, **overrides: object) -> dict[str, Any]:
     body: dict[str, object] = {
         "goal": "验证 EEG Agent harness 自主闭环",
         "constraints": {"paradigm_id": "sub03-ui"},
+        # Permission lifecycle tests opt into the legacy/manual UX explicitly.
+        # The public API default is autonomous for normal EEG Runs.
+        "permission_mode": "manual",
     }
     body.update(overrides)
     response = client.post("/api/runs", json=body)

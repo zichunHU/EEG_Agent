@@ -50,6 +50,23 @@ class Settings(BaseSettings):
     model_timeout_seconds: float = Field(default=60.0, gt=0)
     model_retries: int = Field(default=3, ge=1, le=10)
 
+    # RAG is disabled by default and exposed to the Planner as optional read-only
+    # tools. Local mode lazily initializes src/rag only after a tool is selected;
+    # HTTP mode calls the bundled read-only sidecar contract.
+    rag_enabled: bool = False
+    rag_transport: Literal["local", "http"] = "local"
+    rag_api_base_url: str = "http://127.0.0.1:8020"
+    rag_api_shared_token: SecretStr | None = None
+    rag_timeout_seconds: float = Field(default=120.0, gt=0, le=600)
+    rag_max_concurrent_calls: int = Field(default=1, ge=1, le=8)
+    rag_max_calls_per_run: int = Field(default=10, ge=1, le=10)
+    rag_default_top_k: int = Field(default=3, ge=1, le=12)
+    rag_max_top_k: int = Field(default=12, ge=1, le=12)
+    rag_observation_passages: int = Field(default=3, ge=1, le=12)
+    # Maximum number of LLM-selected post-analysis retrievals allowed at the report boundary.
+    # The LLM may stop earlier when the important evidence gaps are already covered.
+    rag_report_query_limit: int = Field(default=3, ge=1, le=6)
+
     data_dir: Path = Path(".data")
     host: Literal["127.0.0.1", "localhost"] = "127.0.0.1"
     port: int = Field(default=8010, ge=1, le=65535)

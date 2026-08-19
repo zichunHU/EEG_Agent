@@ -8,7 +8,7 @@ from typing import Any
 
 from eeg_agent.domain import Observation, PlannerDecision, VerificationDecision
 
-from .base import ModelClient, ModelContext
+from .base import ModelClient, ModelContext, RagRetrievalDecision
 from .mock import MockModelClient
 from .openai_compatible import OpenAICompatibleModelClient
 from .profiles import ModelProfile
@@ -117,6 +117,22 @@ class ModelController:
     async def plan(self, context: ModelContext) -> PlannerDecision:
         async with self._lock:
             return await self._client.plan(context)
+
+    async def plan_rag_retrieval(
+        self,
+        context: ModelContext,
+        *,
+        max_queries_remaining: int,
+        retrieval_required: bool,
+        excluded_queries: list[str] | None = None,
+    ) -> RagRetrievalDecision:
+        async with self._lock:
+            return await self._client.plan_rag_retrieval(
+                context,
+                max_queries_remaining=max_queries_remaining,
+                retrieval_required=retrieval_required,
+                excluded_queries=excluded_queries,
+            )
 
     async def verify(
         self,

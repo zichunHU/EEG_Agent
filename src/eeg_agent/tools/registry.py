@@ -25,6 +25,11 @@ class ToolRegistry:
             raise DuplicateToolError(f"Tool already registered: {name}")
         self._tools[name] = tool
 
+    def unregister(self, name: str) -> HarnessTool | None:
+        """Remove a tool from discovery/execution and return the prior instance."""
+
+        return self._tools.pop(name, None)
+
     def get(self, name: str) -> HarnessTool | None:
         return self._tools.get(name)
 

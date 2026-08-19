@@ -44,10 +44,11 @@
   "responses": {
     "correct": ["201"],
     "incorrect": ["202"],
-    "boundary": ["boundary", "11"]
+    "boundary": ["boundary", "11"],
+    "attach_to_condition_epochs": true
   },
   "recording": {
-    "crop_after_balanced_block": true,
+    "crop_after_balanced_block": false,
     "block_boundary_events": ["11"]
   },
   "erp": {

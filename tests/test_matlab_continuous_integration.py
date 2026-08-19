@@ -23,7 +23,12 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 def configured_matlab_paths() -> tuple[Path, Path, Path] | None:
     executable = Path(os.environ.get("EEG_AGENT_MATLAB_EXECUTABLE", ""))
     eeglab_root = Path(os.environ.get("EEG_AGENT_EEGLAB_ROOT", ""))
-    clean_rawdata_root = Path(os.environ.get("EEG_AGENT_CLEANRAWDATA_ROOT", ""))
+    clean_rawdata_root = Path(
+        os.environ.get(
+            "EEG_AGENT_CLEAN_RAWDATA_ROOT",
+            os.environ.get("EEG_AGENT_CLEANRAWDATA_ROOT", ""),
+        )
+    )
     if not (
         executable.is_file()
         and (eeglab_root / "eeglab.m").is_file()

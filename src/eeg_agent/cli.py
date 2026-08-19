@@ -45,7 +45,7 @@ def preprocessing_runtime_ready(settings: Settings) -> bool:
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             env=environment,
-            timeout=min(settings.matlab_timeout_seconds, 30),
+            timeout=min(settings.matlab_timeout_seconds, 90),
         )
     except (OSError, subprocess.TimeoutExpired):
         return False

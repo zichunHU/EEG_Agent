@@ -1,7 +1,14 @@
 import { AlertCircle, FileText, Play, ShieldCheck, Upload } from 'lucide-react'
 import { ChangeEvent, DragEvent, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { continueRun, createRun, listParadigms, ParadigmConfig, uploadFiles } from '../api'
+import {
+  continueRun,
+  createRun,
+  defaultRunPermissionMode,
+  listParadigms,
+  ParadigmConfig,
+  uploadFiles,
+} from '../api'
 import PageHeader from '../components/PageHeader'
 
 const defaultGoal = `请使用分阶段 EEG 工作台分析上传的 BrainVision 或 EEGLAB 数据集。
@@ -63,7 +70,7 @@ export default function RunCreatePage() {
         goal: goal.trim(),
         audience,
         constraints: { paradigm_id: paradigmId },
-        permission_mode: autoApprove ? 'auto' : 'manual',
+        permission_mode: autoApprove ? defaultRunPermissionMode : 'manual',
       })
       if (files.length) await uploadFiles(detail.run.run_id, files)
       await continueRun(detail.run.run_id)
@@ -105,7 +112,7 @@ export default function RunCreatePage() {
         </label>
         <label className="run-toggle">
           <input type="checkbox" checked={autoApprove} onChange={event => setAutoApprove(event.target.checked)} />
-          <span><ShieldCheck size={17} /><strong>本 Run 自动授权检查与报告写入</strong><small>用于从上传到产物生成连续跑通；仍只会执行项目白名单工具。</small></span>
+          <span><ShieldCheck size={17} /><strong>本 Run 自动执行白名单 Tool</strong><small>普通步骤无需逐项确认；科学 Review、范式冲突和必要参数缺失仍会暂停询问。</small></span>
         </label>
         <div className="run-field">实验材料
           <div className="run-dropzone" onDrop={dropFiles} onDragOver={event => event.preventDefault()} onClick={() => fileRef.current?.click()}>

@@ -20,13 +20,20 @@ class SkillRegistry:
         self._skills = skills
 
     @classmethod
-    def load(cls, root: Path, *, known_tools: set[str]) -> SkillRegistry:
+    def load(
+        cls,
+        root: Path,
+        *,
+        known_tools: set[str],
+        optional_missing_tool_skills: set[str] | None = None,
+    ) -> SkillRegistry:
         if not root.exists():
             return cls({})
         if not root.is_dir() or root.is_symlink():
             raise InvalidSkillError(f"Skills path must be a regular directory: {root}")
 
         loaded: dict[str, ActiveSkill] = {}
+        optional_missing_tool_skills = optional_missing_tool_skills or set()
         for skill_file in sorted(root.glob("*/SKILL.md")):
             if skill_file.is_symlink() or skill_file.parent.is_symlink():
                 raise InvalidSkillError(f"Skill symlinks are not allowed: {skill_file}")
@@ -37,6 +44,12 @@ class SkillRegistry:
                 )
             unknown = sorted(set(active.allowed_tools) - known_tools)
             if unknown:
+                # RAG skills remain discoverable even without a configured backend.
+                # Activation/execution decides whether retrieval is available; loading
+                # the skill preserves the stable skill catalogue contract.
+                if active.name in optional_missing_tool_skills:
+                    loaded[active.name] = active
+                    continue
                 raise InvalidSkillError(
                     f"Skill {active.name!r} references unknown tools: {unknown}"
                 )

@@ -168,7 +168,7 @@ export interface ParadigmConfig {
   erp: {
     epoch_window_seconds: [number, number]
     baseline_window_seconds: [number, number]
-    reference_condition: string
+    reference_condition: string | null
     components: Record<string, {
       time_window_seconds: [number, number]
       roi_channels: string[]
@@ -224,6 +224,13 @@ export interface SkillSpec {
 
 export interface SkillDetail extends SkillSpec {
   instructions: string
+}
+
+export interface RagStatus {
+  enabled: boolean
+  transport: 'local' | 'http'
+  ready: boolean
+  detail: string
 }
 
 export interface Capability {
@@ -338,6 +345,8 @@ export interface RunCreateBody {
   auto_allow_tools?: string[]
   permission_mode?: 'manual' | 'auto'
 }
+
+export const defaultRunPermissionMode = 'auto' as const
 
 async function request<T>(path: string, init: RequestInit = {}, timeoutMs = 60_000): Promise<T> {
   const controller = new AbortController()
@@ -483,6 +492,13 @@ export const listSkills = () => request<SkillSpec[]>('/skills')
 export const getSkill = (name: string) =>
   request<SkillDetail>(`/skills/${encodeURIComponent(name)}`)
 export const listCapabilities = () => request<Capability[]>('/capabilities')
+export const getRagStatus = () => request<RagStatus>('/rag/status')
+export const setRagEnabled = (enabled: boolean) =>
+  request<RagStatus>('/rag/settings', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ enabled }),
+  }, 10 * 60_000)
 export const listModelProfiles = () =>
   request<ModelProfileCatalog>('/model-profiles').then(normalizeModelProfileCatalog)
 export const createModelProfile = (body: ModelProfileWrite) =>

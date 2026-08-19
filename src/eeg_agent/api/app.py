@@ -9,6 +9,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated, Any
+from uuid import uuid4
 
 from fastapi import FastAPI, File, Header, HTTPException, Query, Request, UploadFile, status
 from fastapi.middleware.cors import CORSMiddleware
@@ -46,6 +47,7 @@ from eeg_agent.storage import NotFoundError, StateConflictError
 from eeg_agent.tools.matlab import clean_rawdata_root_is_supported
 from eeg_agent.uploads import UploadLimitError
 from eeg_agent.workspace import WorkspaceError
+from rag.integration.client import RagClientError
 
 from .container import AppContainer, build_container
 from .schemas import (
@@ -61,6 +63,9 @@ from .schemas import (
     ModelProfilePublic,
     ModelProfileWrite,
     PermissionDecisionRequest,
+    RagFeatureToggleRequest,
+    RagRetrieveProbeRequest,
+    RagRetrieveProbeResponse,
     ReviewDecisionRequest,
     RunCreateRequest,
     RunDeleteRequest,
@@ -101,15 +106,17 @@ def create_app(settings: Settings | None = None, model: ModelClient | None = Non
         await container.repository.initialize()
         await container.history.recover_staged_deletions()
         await container.repository.mark_active_runs_interrupted()
+        await container.initialize_rag()
         await container.initialize_model()
         try:
             yield
         finally:
             await container.manager.shutdown()
+            await container.close_rag()
 
     app = FastAPI(
-        title="EEG Agent Harness",
-        version="0.1.0",
+        title="EEG Agent Harness + Conditional RAG",
+        version="0.2.0",
         lifespan=lifespan,
     )
     app.state.container = container
@@ -229,6 +236,12 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
             container.paradigms.get(request.constraints.paradigm_id)
         except KeyError as exc:
             raise HTTPException(422, detail=str(exc)) from exc
+
+        # RAG readiness is intentionally not a Run-start gate.  The report-phase
+        # mandatory retrieval attempt records a not-ready/failure reason and the
+        # analysis/report pipeline continues.  /api/rag/status remains available
+        # for proactive diagnostics without making RAG availability a success gate.
+
         known_tools = {spec.name: spec for spec in container.registry.specs()}
         unknown = request.auto_allow_tools - known_tools.keys()
         if unknown:
@@ -456,7 +469,15 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
 
     @app.get("/api/tools")
     async def list_tools() -> list[dict[str, object]]:
-        return [spec.model_dump(mode="json") for spec in container.registry.specs()]
+        # Keep the public EEG workbench discovery surface stable. RAG tools are
+        # execution capabilities activated by evidence mode, not part of the
+        # base interactive tool catalogue.
+        hidden = {"rag_retrieve", "verify_claim"}
+        return [
+            spec.model_dump(mode="json")
+            for spec in container.registry.specs()
+            if spec.name not in hidden
+        ]
 
     @app.get("/api/tools/{tool_name}")
     async def get_tool(tool_name: str) -> dict[str, object]:
@@ -467,10 +488,16 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
 
     @app.get("/api/skills")
     async def list_skills() -> list[dict[str, object]]:
-        return [spec.model_dump(mode="json") for spec in container.skills.specs()]
+        return [
+            spec.model_dump(mode="json")
+            for spec in container.skills.specs()
+            if container.is_rag_enabled() or spec.name != "literature-evidence"
+        ]
 
     @app.get("/api/skills/{skill_name}")
     async def get_skill(skill_name: str) -> dict[str, object]:
+        if skill_name == "literature-evidence" and not container.is_rag_enabled():
+            raise NotFoundError("Skill not found: literature-evidence")
         try:
             skill = container.skills.activate(skill_name)
         except KeyError as exc:
@@ -549,15 +576,175 @@ def _install_routes(app: FastAPI, container: AppContainer) -> None:
                 ),
             ),
         ]
-        deferred = [
+        rag_ready = False
+        rag_detail = "RAG is disabled by the runtime feature switch."
+        if container.is_rag_enabled() and container.rag_client is not None:
+            try:
+                rag_preflight = await container.rag_client.status()
+                rag_ready = bool(rag_preflight.get("ready"))
+                if rag_ready:
+                    rag_detail = (
+                        "Conditional read-only RAG tools are enabled via "
+                        f"{container.settings.rag_transport}."
+                    )
+                else:
+                    rag_detail = "RAG client exists but the evidence service is not ready."
+            except Exception:
+                rag_detail = "RAG client exists but the evidence service is unavailable."
+        rag_status = (
+            CapabilityAvailability.AVAILABLE if rag_ready else CapabilityAvailability.UNAVAILABLE
+        )
+        optional = [
+            CapabilityStatus(name="rag", status=rag_status, detail=rag_detail),
             CapabilityStatus(
-                name=name,
+                name="model_fine_tuning",
                 status=CapabilityAvailability.UNAVAILABLE,
                 detail="Deferred by the v0.1 harness scope.",
-            )
-            for name in ("rag", "model_fine_tuning", "pdf_export")
+            ),
+            CapabilityStatus(
+                name="pdf_export",
+                status=CapabilityAvailability.UNAVAILABLE,
+                detail="Deferred by the v0.1 harness scope.",
+            ),
         ]
-        return [*available, *deferred]
+        return [*available, *optional]
+
+    async def current_rag_status() -> dict[str, object]:
+        if not container.is_rag_enabled() or container.rag_client is None:
+            return {
+                "enabled": False,
+                "transport": container.settings.rag_transport,
+                "ready": False,
+                "detail": "RAG is disabled in Harness settings.",
+            }
+        try:
+            status_payload = await container.rag_client.status()
+        except RuntimeError as exc:
+            return {
+                "enabled": True,
+                "transport": container.settings.rag_transport,
+                "ready": False,
+                "detail": str(exc),
+            }
+        return {
+            "enabled": True,
+            "transport": container.settings.rag_transport,
+            **status_payload,
+        }
+
+    @app.get("/api/rag/status")
+    async def rag_status() -> dict[str, object]:
+        return await current_rag_status()
+
+    @app.put("/api/rag/settings")
+    async def update_rag_settings(request: RagFeatureToggleRequest) -> dict[str, object]:
+        try:
+            await container.configure_rag(request.enabled)
+        except RuntimeError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+        return await current_rag_status()
+
+    @app.post("/api/rag/test-retrieve", response_model=RagRetrieveProbeResponse)
+    async def rag_test_retrieve(
+        request: RagRetrieveProbeRequest,
+    ) -> RagRetrieveProbeResponse:
+        """Exercise the exact configured RAG client used by ``rag_retrieve``.
+
+        The endpoint is diagnostics-only and read-only. In HTTP mode it tests
+        Agent -> sidecar authentication, /v1/retrieve and EvidenceBundle contract
+        validation. In local mode it tests LocalRagClient -> RagService directly.
+        """
+
+        settings = container.settings
+        upstream = (
+            f"{settings.rag_api_base_url.rstrip('/')}/v1/retrieve"
+            if settings.rag_transport == "http"
+            else "local://RagService.retrieve"
+        )
+        if not container.is_rag_enabled() or container.rag_client is None:
+            return RagRetrieveProbeResponse(
+                ok=False,
+                reachable=False,
+                enabled=False,
+                transport=settings.rag_transport,
+                upstream=upstream,
+                latency_ms=0,
+                detail="RAG is disabled in Harness settings.",
+            )
+
+        operation_id = f"probe:{uuid4().hex}"
+        started = time.perf_counter()
+        try:
+            bundle = await container.rag_client.retrieve(
+                query=request.query,
+                top_k=min(request.top_k, settings.rag_max_top_k),
+                filters=(
+                    request.filters.model_dump(mode="json") if request.filters is not None else None
+                ),
+                run_context=(
+                    request.run_context.model_dump(mode="json")
+                    if request.run_context is not None
+                    else None
+                ),
+                operation_id=operation_id,
+                retrieval_strategy=request.retrieval_strategy,
+            )
+        except RagClientError as exc:
+            latency_ms = round((time.perf_counter() - started) * 1000)
+            reachable = settings.rag_transport == "local" or exc.status_code is not None
+            return RagRetrieveProbeResponse(
+                ok=False,
+                reachable=reachable,
+                enabled=True,
+                transport=settings.rag_transport,
+                upstream=upstream,
+                operation_id=operation_id,
+                latency_ms=latency_ms,
+                detail=str(exc)[:1_000],
+                error_code=exc.code,
+                http_status=exc.status_code,
+                retryable=exc.retryable,
+            )
+        except Exception as exc:
+            latency_ms = round((time.perf_counter() - started) * 1000)
+            return RagRetrieveProbeResponse(
+                ok=False,
+                reachable=settings.rag_transport == "local",
+                enabled=True,
+                transport=settings.rag_transport,
+                upstream=upstream,
+                operation_id=operation_id,
+                latency_ms=latency_ms,
+                detail=f"RAG diagnostic retrieve failed: {type(exc).__name__}: {exc}"[:1_000],
+            )
+
+        latency_ms = round((time.perf_counter() - started) * 1000)
+        raw_warnings = bundle.get("warnings", [])
+        warnings = (
+            [str(item)[:1_000] for item in raw_warnings] if isinstance(raw_warnings, list) else []
+        )
+        passages = bundle.get("passages", [])
+        citations = bundle.get("citations", [])
+        retrieve_status = bundle.get("status")
+        return RagRetrieveProbeResponse(
+            ok=True,
+            reachable=True,
+            enabled=True,
+            transport=settings.rag_transport,
+            upstream=upstream,
+            operation_id=operation_id,
+            latency_ms=latency_ms,
+            retrieve_status=retrieve_status,
+            passage_count=len(passages) if isinstance(passages, list) else 0,
+            citation_count=len(citations) if isinstance(citations, list) else 0,
+            warnings=warnings,
+            detail=(
+                "RAG retrieve round-trip succeeded and the response contract was accepted."
+                if retrieve_status != "not_ready"
+                else "RAG endpoint is reachable, but the evidence service reported not_ready."
+            ),
+            bundle=bundle if request.include_bundle else None,
+        )
 
     @app.get("/api/runs/{run_id}/model-usage")
     async def model_usage(run_id: str) -> list[dict[str, object]]:

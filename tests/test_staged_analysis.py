@@ -328,6 +328,11 @@ async def test_all_mutating_stages_require_reviews_and_create_version_chain(
         context,
     )
     assert epoch_proposal.review is not None
+    proposal_config = next(config for action, config in runner.calls if action == "epoch_propose")
+    assert proposal_config["attach_response_metadata"] is True
+    assert proposal_config["correct_response_events"] == ["201"]
+    assert proposal_config["incorrect_response_events"] == ["202"]
+    assert proposal_config["trial_boundary_events"] == ["boundary", "11"]
     approved_epoch = await _approve(repository, epoch_proposal.review, ["epoch:2"])
     epoched = await ApplyEpochDecisionTool(runner).execute(  # type: ignore[arg-type]
         ApplyEpochInput(
@@ -339,6 +344,9 @@ async def test_all_mutating_stages_require_reviews_and_create_version_chain(
         context,
     )
     assert epoched.dataset_version is not None
+    apply_config = next(config for action, config in runner.calls if action == "epoch_apply")
+    assert apply_config["correct_response_events"] == ["201"]
+    assert apply_config["incorrect_response_events"] == ["202"]
     assert [item.stage for item in await repository.list_dataset_versions(context.run_id)] == [
         DatasetStage.RECORDING,
         DatasetStage.CONTINUOUS,
@@ -435,6 +443,7 @@ async def test_reviewed_event_mapping_flows_into_epoch_and_tfr_tools(
     assert epoch.review is not None
     assert epoch.review.candidate_ids == ["epoch:2"]
     assert epoch.review.proposal["event_types"] == ["square"]
+    assert epoch.review.proposal["attach_response_metadata"] is False
     base_hash = default_paradigm_registry().get("p300-oddball").config_hash
     assert epoch.review.proposal["paradigm_hash"] != base_hash
 

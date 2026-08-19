@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Literal, Protocol
+from typing import Literal, Protocol, Self
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from eeg_agent.domain import (
     ActiveSkill,
@@ -48,9 +48,51 @@ class ModelContext(BaseModel):
     paradigm: ParadigmConfig | None = None
 
 
+class RagQueryRequest(BaseModel):
+    """One LLM-selected literature retrieval request grounded in the current Run."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    query: str = Field(min_length=1, max_length=10_000)
+    purpose: str = Field(min_length=1, max_length=1_000)
+    retrieval_strategy: Literal["fast", "graphrag"] = "fast"
+    top_k: int = Field(default=6, ge=1, le=12)
+    focus_conditions: list[str] = Field(default_factory=list, max_length=6)
+    focus_components: list[str] = Field(default_factory=list, max_length=6)
+    focus_frequency_bands: list[str] = Field(default_factory=list, max_length=6)
+
+
+class RagRetrievalDecision(BaseModel):
+    """Structured decision from the dedicated LLM RAG query planner."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    reasoning_summary: str = Field(min_length=1, max_length=2_000)
+    should_retrieve: bool
+    request: RagQueryRequest | None = None
+
+    @model_validator(mode="after")
+    def validate_request(self) -> Self:
+        if self.should_retrieve and self.request is None:
+            raise ValueError("request is required when should_retrieve=true")
+        if not self.should_retrieve and self.request is not None:
+            raise ValueError("request must be null when should_retrieve=false")
+        return self
+
+
 class ModelClient(Protocol):
     async def plan(self, context: ModelContext) -> PlannerDecision:
         """Choose the next controlled action."""
+
+    async def plan_rag_retrieval(
+        self,
+        context: ModelContext,
+        *,
+        max_queries_remaining: int,
+        retrieval_required: bool,
+        excluded_queries: list[str] | None = None,
+    ) -> RagRetrievalDecision:
+        """Decide whether another literature lookup is useful and, if so, compose it."""
 
     async def verify(
         self,

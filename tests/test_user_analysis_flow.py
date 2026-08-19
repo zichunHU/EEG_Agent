@@ -111,6 +111,21 @@ def test_user_analysis_auto_approves_set_and_brainvision(
         assert "permission granted automatically" in events.text
 
 
+def test_user_facing_run_defaults_to_autonomous_tool_execution(tmp_path: Path) -> None:
+    app = _app_with_fake_inspection(tmp_path)
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/runs",
+            json={
+                "goal": "只读检查上传的 EEG 数据并生成报告",
+                "constraints": {"paradigm_id": "sub03-ui"},
+            },
+        )
+        assert response.status_code == 201, response.text
+        detail = response.json()
+        assert detail["run"]["goal"]["constraints"]["permission_mode"] == "auto"
+
+
 def test_user_analysis_failure_is_terminal_without_permission_wait(tmp_path: Path) -> None:
     app = _app_with_fake_inspection(tmp_path)
     tool = app.state.container.registry.get("inspect_eeg_bundle")

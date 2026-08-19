@@ -26,6 +26,7 @@ from eeg_agent.domain import (
     VisualEvidenceRef,
 )
 from eeg_agent.paradigms import ParadigmConfig
+from rag.models import RetrievalFilters, RunAnalysisContext
 
 
 class ApiModel(BaseModel):
@@ -36,9 +37,9 @@ class RunCreateRequest(ApiModel):
     goal: str = Field(min_length=1, max_length=10_000)
     audience: str | None = Field(default=None, max_length=500)
     constraints: RunConstraints = Field(default_factory=RunConstraints)
-    max_turns: int = Field(default=20, ge=1, le=100)
+    max_turns: int = Field(default=30, ge=1, le=100)
     auto_allow_tools: set[str] = Field(default_factory=set)
-    permission_mode: Literal["manual", "auto"] = "manual"
+    permission_mode: Literal["manual", "auto"] = "auto"
 
     def to_goal(self) -> RunGoal:
         # Keep the execution policy in the persisted run goal rather than in browser state.
@@ -141,6 +142,46 @@ class HealthResponse(ApiModel):
     database_schema: int
     model_provider: str
     model_configured: bool
+
+
+class RagFeatureToggleRequest(ApiModel):
+    enabled: bool
+
+
+class RagRetrieveProbeRequest(ApiModel):
+    """Read-only diagnostic request using the same client path as the Agent tool."""
+
+    query: str = Field(
+        default="EEG ERP component interpretation connectivity probe",
+        min_length=1,
+        max_length=2_000,
+    )
+    top_k: int = Field(default=1, ge=1, le=12)
+    retrieval_strategy: Literal["fast", "graphrag"] = "fast"
+    filters: RetrievalFilters | None = None
+    run_context: RunAnalysisContext | None = None
+    include_bundle: bool = False
+
+
+class RagRetrieveProbeResponse(ApiModel):
+    """Connectivity/retrieval result for local or HTTP RAG diagnostics."""
+
+    ok: bool
+    reachable: bool
+    enabled: bool
+    transport: Literal["local", "http"]
+    upstream: str
+    operation_id: str | None = None
+    latency_ms: int = Field(ge=0)
+    retrieve_status: Literal["ready", "partial", "not_ready"] | None = None
+    passage_count: int = Field(default=0, ge=0)
+    citation_count: int = Field(default=0, ge=0)
+    warnings: list[str] = Field(default_factory=list)
+    detail: str
+    error_code: str | None = None
+    http_status: int | None = None
+    retryable: bool = False
+    bundle: dict[str, Any] | None = None
 
 
 class RunDeleteRequest(ApiModel):

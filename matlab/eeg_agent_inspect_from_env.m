@@ -50,7 +50,7 @@ for index = 1:numel(EEG.event)
     if isnumeric(value)
         eventTypes(index) = string(value);
     else
-        eventTypes(index) = string(value);
+        eventTypes(index) = normalize_event_type(value);
     end
 end
 eventTypes = unique(eventTypes, 'stable');
@@ -97,6 +97,14 @@ if fileId < 0
 end
 cleanup = onCleanup(@() fclose(fileId)); %#ok<NASGU>
 fwrite(fileId, encoded, 'char');
+end
+
+function value = normalize_event_type(raw)
+text = strtrim(char(string(raw)));
+text = regexprep(text, '^(Stimulus|Response)/\s*', '', 'ignorecase');
+token = regexp(text, '^S\s*(\d+)$', 'tokens', 'once', 'ignorecase');
+if ~isempty(token), text = token{1}; end
+value = string(text);
 end
 
 function ensure_brainvision_loader(eeglabRoot)

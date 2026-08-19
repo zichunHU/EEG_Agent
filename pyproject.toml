@@ -1,7 +1,7 @@
 [project]
 name = "eeg-agent"
-version = "0.1.0"
-description = "A controlled web-agent harness for EEG experiment analysis"
+version = "0.2.0"
+description = "A controlled EEG Agent Harness with conditional, traceable RAG evidence tools"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
@@ -9,6 +9,7 @@ dependencies = [
     "fastapi>=0.116.0",
     "h5py>=3.12.0",
     "httpx>=0.28.0",
+    "llama-index-core>=0.12.0,<0.14.0",
     "mne>=1.9.0",
     "numpy>=2.1.0",
     "openpyxl>=3.1.0",
@@ -21,8 +22,16 @@ dependencies = [
     "uvicorn[standard]>=0.35.0",
 ]
 
+[project.optional-dependencies]
+rag-local-models = [
+    "FlagEmbedding>=1.3.5,<1.4.0",
+    "torch>=2.7.0,<2.9.0",
+    "transformers>=4.52.0,<5.0.0",
+]
+
 [dependency-groups]
 dev = [
+    "httpx2>=2.10.0",
     "mypy>=1.16.0",
     "pandas-stubs>=3.0.3.260530",
     "pre-commit>=4.2.0",
@@ -35,18 +44,52 @@ dev = [
 
 [project.scripts]
 eeg-agent = "eeg_agent.cli:main"
+rag = "rag.cli:main"
+eeg-agent-rag = "rag.api.__main__:main"
+rag-api = "rag.api.__main__:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/eeg_agent"]
+packages = ["src/eeg_agent", "src/rag"]
 
 [tool.ruff]
 target-version = "py312"
 line-length = 100
 src = ["src", "tests"]
+exclude = [
+    ".data",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".venv",
+    "frontend/dist",
+    "frontend/node_modules",
+    "src/rag/agent_settings_compat.py",
+    "src/rag/assertion_sanity.py",
+    "src/rag/backends.py",
+    "src/rag/build",
+    "src/rag/checkpoint.py",
+    "src/rag/cli.py",
+    "src/rag/component_context.py",
+    "src/rag/config.py",
+    "src/rag/directness_policy.py",
+    "src/rag/embedding",
+    "src/rag/evidence_policy.py",
+    "src/rag/extraction.py",
+    "src/rag/extractor.py",
+    "src/rag/llamaindex",
+    "src/rag/models.py",
+    "src/rag/output_projection.py",
+    "src/rag/query",
+    "src/rag/repository.py",
+    "src/rag/reranker",
+    "src/rag/retrieval.py",
+    "src/rag/service.py",
+    "src/rag/verifier.py",
+]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "ASYNC", "S", "RUF"]
@@ -61,6 +104,12 @@ strict = true
 plugins = ["pydantic.mypy"]
 files = ["src", "tests"]
 mypy_path = "src"
+exclude = "^src/rag/(?!integration/)"
+
+[[tool.mypy.overrides]]
+module = ["rag.*"]
+follow_imports = "skip"
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
@@ -81,4 +130,3 @@ source = ["eeg_agent"]
 [tool.coverage.report]
 show_missing = true
 skip_covered = true
-

@@ -163,6 +163,12 @@ def test_event_code_normalization_handles_common_eeg_labels_without_guessing() -
     assert normalize_event_code(" Stimulus/S 21 ") == "21"
     assert normalize_event_code("Response/201") == "201"
     assert normalize_event_code("s 2") == "2"
+    assert normalize_event_code("S201") == "201"
+    assert normalize_event_code("S 202") == "202"
+    assert normalize_event_code("square") == "square"
+    assert normalize_event_code("rt") == "rt"
+    assert normalize_event_code("status") == "status"
+    assert normalize_event_code("S response") == "S response"
     assert normalize_event_code("Marker/custom") == "Marker/custom"
 
 
@@ -245,8 +251,8 @@ def test_paradigm_catalog_and_run_selection_api(client: TestClient) -> None:
     assert {item["paradigm_id"] for item in catalog.json()} >= {
         "p300-oddball",
         "sub03-ui",
+        "selective-visual-attention",
     }
-
     created = client.post(
         "/api/runs",
         json={
@@ -257,6 +263,17 @@ def test_paradigm_catalog_and_run_selection_api(client: TestClient) -> None:
     assert created.status_code == 201, created.text
     assert created.json()["paradigm"]["name"] == "P300 Oddball"
     assert created.json()["run"]["goal"]["constraints"]["paradigm_id"] == "p300-oddball"
+
+    attention = client.post(
+        "/api/runs",
+        json={
+            "goal": "分析选择性视觉注意 EEG 数据",
+            "constraints": {"paradigm_id": "selective-visual-attention"},
+        },
+    )
+    assert attention.status_code == 201, attention.text
+    assert attention.json()["paradigm"]["paradigm_id"] == "selective-visual-attention"
+    assert attention.json()["paradigm"]["erp"]["reference_condition"] is None
 
     missing = client.post("/api/runs", json={"goal": "必须显式选择范式"})
     assert missing.status_code == 422
@@ -281,6 +298,14 @@ def test_paradigm_catalog_and_run_selection_api(client: TestClient) -> None:
     )
     assert invalid.status_code == 422
     assert "Unknown EEG paradigm" in invalid.text
+
+
+def test_response_epoch_metadata_is_enabled_for_response_bearing_paradigms() -> None:
+    registry = default_paradigm_registry()
+    enabled = {
+        item.paradigm_id for item in registry.list() if item.responses.attach_to_condition_epochs
+    }
+    assert enabled == {"selective-visual-attention", "sub03-ui"}
 
 
 def test_p300_user_can_upload_and_parse_non_sub03_data(client: TestClient) -> None:

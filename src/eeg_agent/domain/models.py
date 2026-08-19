@@ -162,6 +162,8 @@ class RunConstraints(DomainModel):
     report_format: ReportFormat = ReportFormat.MARKDOWN
     evidence_mode: EvidenceMode = EvidenceMode.AUTO
     avoid_overclaiming: bool = True
+    # Internal Harness callers remain conservative. The user-facing API chooses
+    # autonomous execution by default when it creates an EEG Run.
     permission_mode: Literal["manual", "auto"] = "manual"
     experiment_description: str | None = Field(default=None, max_length=20_000)
     event_mapping: dict[str, str] = Field(default_factory=dict)

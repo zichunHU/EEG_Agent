@@ -8,10 +8,32 @@ from eeg_agent.domain import PermissionLevel, PlanAction, PlannerDecision, RunGo
 from eeg_agent.storage import Repository
 from eeg_agent.tools import InspectEegDatasetTool, MatlabRunner, ToolContext
 from eeg_agent.tools.matlab import (
+    _posix_shell_environment,
     clean_rawdata_root_is_supported,
     clean_rawdata_version_at_least,
+    matlab_process_argv,
 )
 from eeg_agent.workspace import WorkspaceManager
+
+
+def test_matlab_version_and_argv_helpers_cover_boundaries(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    assert clean_rawdata_version_at_least("2.9.1")
+    assert clean_rawdata_version_at_least("2.9") is False
+    assert clean_rawdata_version_at_least("unknown") is False
+    exe = tmp_path / "matlab.exe"
+    exe.write_bytes(b"#!/bin/sh\n")
+    monkeypatch.setattr("eeg_agent.tools.matlab.shutil.which", lambda _: None)
+    assert matlab_process_argv(exe, "disp(1)")[-2:] == ["-batch", "disp(1)"]
+    plain = tmp_path / "plain.exe"
+    plain.write_bytes(b"MZ")
+    assert matlab_process_argv(plain, "disp(2)") == [str(plain), "-batch", "disp(2)"]
+    converted = _posix_shell_environment(
+        {"PATH": "x", "EEG_AGENT_SAMPLE": "C:\\data\\file"},
+        shell_executable="C:/Program Files/Git/usr/bin/sh.exe",
+    )
+    assert converted["EEG_AGENT_SAMPLE"].startswith("/c/")
 
 
 def test_clean_rawdata_version_check_accepts_maintenance_and_newer_labels() -> None:
@@ -242,3 +264,40 @@ async def test_matlab_runner_streams_stdout_before_process_exit(tmp_path: Path) 
     assert not running.done()
     await running
     assert streamed[0].startswith("[ICA] input channels=64")
+
+
+def test_workbench_event_normalizer_allocates_from_converted_string_shape() -> None:
+    """Keep multi-character EEGLAB event labels scalar after string conversion."""
+
+    script = (
+        Path(__file__).resolve().parents[1] / "matlab" / "eeg_agent_workbench_from_env.m"
+    ).read_text(encoding="utf-8")
+    start = script.index("function value = normalize_event(raw)")
+    end = script.index("function match = epoch_event_matches", start)
+    normalize_event = script[start:end]
+
+    conversion = normalize_event.index("rawValues = string(raw);")
+    allocation = normalize_event.index("value = strings(size(rawValues));")
+    assert conversion < allocation
+    assert "value = strings(size(raw));" not in normalize_event
+
+
+def test_workbench_epoch_latency_normalizer_handles_eeglab_cell_arrays() -> None:
+    """Keep EEGLAB's cell-valued epoch event latencies usable for response metadata."""
+
+    script = (
+        Path(__file__).resolve().parents[1] / "matlab" / "eeg_agent_workbench_from_env.m"
+    ).read_text(encoding="utf-8")
+    attach_start = script.index("function epochs = attach_trial_metadata")
+    helper_start = script.index("function values = numeric_event_latencies", attach_start)
+    helper_end = script.index("function save_trial_table", helper_start)
+    attach = script[attach_start:helper_start]
+    helper = script[helper_start:helper_end]
+
+    assert "numeric_event_latencies(" in attach
+    assert "double(epochs.epoch(epochIndex).eventlatency)" not in attach
+    assert "if iscell(raw)" in helper
+    assert "item = raw{index};" in helper
+    assert "values(index) = double(item);" in helper
+    assert "numel(values) ~= expectedCount" in helper
+    assert "any(~isfinite(values))" in helper

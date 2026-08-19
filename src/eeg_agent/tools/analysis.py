@@ -5,8 +5,10 @@ from __future__ import annotations
 import asyncio
 import csv
 import hashlib
+import html
 import json
 from collections import defaultdict
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -15,9 +17,11 @@ import matplotlib
 import mne as mne  # type: ignore[import-untyped]
 import numpy as np
 from pydantic import BaseModel, Field
+from scipy.io import loadmat  # type: ignore[import-untyped]
+from scipy.io.matlab import MatReadError  # type: ignore[import-untyped]
 
 from eeg_agent.artifacts import ArtifactPublication, ArtifactPublisher
-from eeg_agent.domain import ArtifactReference, PermissionLevel, ToolSpec
+from eeg_agent.domain import ArtifactReference, ObservationStatus, PermissionLevel, ToolSpec
 from eeg_agent.paradigms import (
     ParadigmConfig,
     ParadigmRegistry,
@@ -67,7 +71,11 @@ class AnalyzeBehaviorTool:
     output_model = AnalysisArtifactsOutput
     spec = ToolSpec(
         name="analyze_behavior",
-        description="Pair UI events with the first subsequent correctness response and analyze RT.",
+        description=(
+            "Analyze behavior from a continuous SET/VHDR event stream, or from an epoched SET "
+            "that carries audited condition/response/RT metadata. Pair each condition event with "
+            "the first subsequent configured response before the next condition or boundary."
+        ),
         input_schema=BehaviorInput.model_json_schema(),
         output_schema=AnalysisArtifactsOutput.model_json_schema(),
         permission_level=PermissionLevel.CONFIRM,
@@ -247,8 +255,14 @@ class AssembleAnalysisBundleTool:
         timeout_seconds=600,
     )
 
-    def __init__(self, paradigms: ParadigmRegistry | None = None) -> None:
+    def __init__(
+        self,
+        paradigms: ParadigmRegistry | None = None,
+        *,
+        rag_enabled: Callable[[], bool] | None = None,
+    ) -> None:
         self.paradigms = paradigms or default_paradigm_registry()
+        self._rag_enabled = rag_enabled or (lambda: True)
 
     async def execute(self, tool_input: BaseModel, context: ToolContext) -> AnalysisArtifactsOutput:
         request = AssembleBundleInput.model_validate(tool_input)
@@ -256,13 +270,19 @@ class AssembleAnalysisBundleTool:
         version = await context.repository.get_dataset_version(request.dataset_version_id)
         if version.run_id != context.run_id:
             raise WorkspaceError("Dataset version does not belong to this run")
-        artifacts = await context.repository.list_artifacts(context.run_id)
-        artifact_paths = {item.relative_path for item in artifacts}
+        all_artifacts = await context.repository.list_artifacts(context.run_id)
+        artifact_paths = {item.relative_path for item in all_artifacts}
         unknown_superseded = set(request.superseded_artifact_paths) - artifact_paths
         if unknown_superseded:
             raise WorkspaceError(
                 f"Superseded artifacts are not in the current run: {sorted(unknown_superseded)}"
             )
+        rag_enabled = bool(self._rag_enabled())
+        artifacts = (
+            all_artifacts
+            if rag_enabled
+            else [item for item in all_artifacts if not _is_rag_artifact(item)]
+        )
         reviews = await context.repository.list_reviews(context.run_id)
         versions = await context.repository.list_dataset_versions(context.run_id)
         provenance = await build_provenance(
@@ -286,8 +306,16 @@ class AssembleAnalysisBundleTool:
             }
             for item in artifacts
         ]
-        claims = [*_structured_claims(context, artifacts), *narrative_claims]
-        bindings = _report_bindings(artifacts, claims)
+        claims = [
+            *_structured_claims(context, artifacts),
+            *narrative_claims,
+            *(_rag_literature_claims(context, artifacts) if rag_enabled else []),
+        ]
+        bindings = _report_bindings(artifacts, claims, include_rag=rag_enabled)
+        rag_steps = await context.repository.list_steps(context.run_id) if rag_enabled else []
+        literature_section = (
+            _literature_report_section(context, artifacts, steps=rag_steps) if rag_enabled else ""
+        )
         report = _markdown_report(
             request.title,
             paradigm,
@@ -298,6 +326,7 @@ class AssembleAnalysisBundleTool:
             bindings,
             claims,
             narrative,
+            literature_section,
             request.superseded_artifact_paths,
         )
         staging = context.workspace.staging_path(context.run_id, f"bundle-{uuid4().hex[:12]}")
@@ -445,24 +474,29 @@ def _behavior_rows(
 ) -> list[dict[str, Any]]:
     resolved_paradigm = paradigm or _LEGACY_PARADIGM
     if source.suffix.lower() == ".set":
+        metadata_rows = _behavior_rows_from_epoch_metadata(source, request, resolved_paradigm)
+        if metadata_rows is not None:
+            return metadata_rows
+        if _eeglab_set_is_epoched(source):
+            raise WorkspaceError(
+                "Behavior analysis cannot use an epoched EEGLAB SET without audited response "
+                "metadata. Use the parent continuous ICA-clean Dataset Version, or recreate "
+                "epochs with attach_response_metadata enabled for the selected paradigm."
+            )
         try:
             raw = _read_raw(source)
         except TypeError as exc:
-            # MNE rejects epoched EEGLAB SET files in read_raw_eeglab.  The
-            # staged epoch artifact still carries its event id table, so use
-            # read_epochs_eeglab for this valid input shape.
             if "number of trials" not in str(exc):
                 raise
-            epochs = mne.read_epochs_eeglab(source, verbose="ERROR")
-            labels = {value: key for key, value in epochs.event_id.items()}
-            events = sorted(
-                (
-                    float(event[0]) / float(epochs.info["sfreq"]),
-                    _normalize_event(labels.get(int(event[2]), str(int(event[2])))),
-                )
-                for event in epochs.events
-            )
-            epochs.close()
+            # Flattened EEGLAB/MNE epoch labels such as ``square/rt`` do not
+            # preserve a reliable response latency.  Treating only the exact
+            # ``square`` label as a trial silently selects the unanswered
+            # epochs and produces a scientifically inverted result.
+            raise WorkspaceError(
+                "Behavior analysis cannot reconstruct responses from flattened epoched SET "
+                "event labels. Use the parent continuous ICA-clean Dataset Version, or recreate "
+                "epochs with audited response metadata."
+            ) from exc
         else:
             events = sorted(
                 (
@@ -519,6 +553,86 @@ def _behavior_rows(
     return rows
 
 
+def _eeglab_set_is_epoched(source: Path) -> bool:
+    """Detect ordinary EEGLAB epoched SET files without loading signal data."""
+
+    try:
+        payload = loadmat(
+            source,
+            squeeze_me=True,
+            struct_as_record=False,
+            variable_names=["trials"],
+        )
+    except (OSError, ValueError, NotImplementedError, MatReadError):
+        return False
+    raw_trials = payload.get("trials")
+    if raw_trials is None:
+        return False
+    try:
+        return int(np.asarray(raw_trials).reshape(-1)[0]) > 1
+    except (TypeError, ValueError, IndexError):
+        return False
+
+
+def _behavior_rows_from_epoch_metadata(
+    source: Path,
+    request: BehaviorInput,
+    paradigm: ParadigmConfig,
+) -> list[dict[str, Any]] | None:
+    """Read response metadata attached by the audited MATLAB epoch action.
+
+    Stimulus-locked EEGLAB epochs do not retain response events in MNE's flattened event table.
+    The workbench therefore stores their immutable provenance on each EEG.epoch entry.
+    """
+
+    try:
+        payload = loadmat(
+            source,
+            squeeze_me=True,
+            struct_as_record=False,
+            variable_names=["epoch"],
+        )
+    except (OSError, ValueError, NotImplementedError, MatReadError):
+        return None
+    epochs = payload.get("epoch")
+    if epochs is None:
+        return None
+    entries = np.atleast_1d(epochs).reshape(-1)
+    required = {"condition_code", "response_code", "rt_ms"}
+    if not entries.size or not required <= set(getattr(entries[0], "_fieldnames", [])):
+        return None
+    event_types, correct_responses, incorrect_responses, _boundaries = _behavior_settings(
+        request, paradigm
+    )
+    ui = set(event_types)
+    responses = correct_responses | incorrect_responses
+    rows: list[dict[str, Any]] = []
+    for entry in entries:
+        code = _normalize_event(str(entry.condition_code))
+        if code not in ui:
+            continue
+        raw_response = str(entry.response_code).strip()
+        response = _normalize_event(raw_response) if raw_response else None
+        if response not in responses:
+            response = None
+        raw_rt = float(entry.rt_ms)
+        rt_ms = raw_rt if response is not None and np.isfinite(raw_rt) else None
+        rows.append(
+            {
+                "condition_code": code,
+                "condition": paradigm.event_to_condition.get(code, f"event_{code}"),
+                "latency_s": None,
+                "response": response,
+                "correct": bool(response and response in correct_responses),
+                "rt_ms": rt_ms,
+                "exclusion_reason": (
+                    None if response is not None else "missing_response_before_next_ui_or_boundary"
+                ),
+            }
+        )
+    return rows
+
+
 def _behavior_summary(
     rows: list[dict[str, Any]],
     request: BehaviorInput,
@@ -564,6 +678,12 @@ def _behavior_summary(
                 )
             },
             "accuracy": float(np.mean([item["correct"] for item in items])),
+            "response_rate": float(np.mean([item["response"] is not None for item in items])),
+            "accuracy_interpretation": (
+                "correct_response_proportion"
+                if incorrect_responses
+                else "response_proportion_no_incorrect_marker_configured"
+            ),
             "rt_mean_ms": float(np.mean(rt)) if len(rt) else None,
             "rt_median_ms": float(np.median(rt)) if len(rt) else None,
             "rt_sd_ms": float(np.std(rt, ddof=1)) if len(rt) > 1 else None,
@@ -603,6 +723,7 @@ def _analyze_erp(
     comparison_available = reference_name in condition_epochs and any(
         name != reference_name for name in condition_epochs
     )
+    comparison_reference: str | None = reference_name if comparison_available else None
     rows: list[dict[str, Any]] = []
     rng = np.random.default_rng(resolved_paradigm.erp.random_seed)
     p_values: list[float] = []
@@ -645,9 +766,11 @@ def _analyze_erp(
                     }
                 )
             continue
-        reference = trial_values[reference_name]
+        if comparison_reference is None:
+            continue
+        reference = trial_values[comparison_reference]
         for condition_name, values in trial_values.items():
-            if condition_name == reference_name:
+            if condition_name == comparison_reference:
                 continue
             diff = float(np.mean(values) - np.mean(reference))
             pooled = np.sqrt(
@@ -676,7 +799,7 @@ def _analyze_erp(
             row: dict[str, Any] = {
                 "component": component,
                 "condition": condition_name,
-                "reference": reference_name,
+                "reference": comparison_reference,
                 "n_condition": len(values),
                 "n_reference": len(reference),
                 "condition_mean_uv": float(np.mean(values)),
@@ -698,16 +821,17 @@ def _analyze_erp(
         resolved_paradigm.erp.plot_channels,
     )
     if comparison_available:
+        assert comparison_reference is not None
         _plot_difference(
             condition_epochs,
             staging / "erp_differences.png",
-            reference_name,
+            comparison_reference,
             resolved_paradigm.erp.difference_channel,
         )
         _plot_topographies(
             condition_epochs,
             staging / "erp_topographies.png",
-            reference_name,
+            comparison_reference,
             resolved_paradigm.erp.topography_times_seconds,
         )
     return {
@@ -979,9 +1103,81 @@ def _structured_claims(context: ToolContext, artifacts: list[Any]) -> list[dict[
     return claims
 
 
+def _rag_literature_claims(
+    context: ToolContext,
+    artifacts: list[Any],
+) -> list[dict[str, Any]]:
+    """Create conservative, automatically bound literature claims.
+
+    These claims describe the existence and intended use of retrieved literature.
+    They never convert literature into an observed fact about the current subject.
+    This gives ``report_bindings.json`` a deterministic RAG anchor even when the
+    report-writing model omits citation fields from its own narrative-claims JSON.
+    """
+
+    claims: list[dict[str, Any]] = []
+    for artifact in artifacts:
+        name = Path(artifact.relative_path).name
+        if not name.startswith("rag_evidence_") or not name.endswith(".json"):
+            continue
+        path = context.workspace.resolve_relative(context.run_id, artifact.relative_path)
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError):
+            continue
+        if not isinstance(payload, dict):
+            continue
+        citations = payload.get("citations", [])
+        if not isinstance(citations, list):
+            citations = []
+        citation_ids = [
+            item["citation_id"]
+            for item in citations
+            if isinstance(item, dict)
+            and isinstance(item.get("citation_id"), str)
+            and item["citation_id"]
+        ]
+        if not citation_ids:
+            continue
+        status = str(payload.get("status") or "unknown")
+        condition_match = payload.get("condition_match", {})
+        overall = (
+            str(condition_match.get("overall") or "not_assessed")
+            if isinstance(condition_match, dict)
+            else "not_assessed"
+        )
+        claims.append(
+            {
+                "claim_id": f"literature_claim_{len(claims) + 1}",
+                "text": (
+                    f"RAG 检索形成 {len(citation_ids)} 条可追溯引用"
+                    f"（status={status}, condition_match={overall}），"
+                    "用于当前报告的专业背景、机制与方法学解释；"
+                    "这些文献证据不替代当前 Run 的 ERP/TFR 数值事实。"
+                ),
+                "structured_evidence_paths": [],
+                "visual_evidence_paths": [],
+                "literature_evidence_paths": [artifact.relative_path],
+                "citation_ids": list(dict.fromkeys(citation_ids)),
+            }
+        )
+    return claims
+
+
+def _is_rag_artifact(item: Any) -> bool:
+    name = Path(item.relative_path).name
+    return item.artifact_type in {
+        "rag_evidence",
+        "rag_raw_evidence",
+        "rag_claim_check",
+    } or name.startswith(("rag_evidence_", "rag_raw_evidence_", "rag_claim_check_"))
+
+
 def _report_bindings(
     artifacts: list[Any],
     claims: list[dict[str, Any]] | None = None,
+    *,
+    include_rag: bool = True,
 ) -> dict[str, Any]:
     structured = [
         {
@@ -1001,10 +1197,25 @@ def _report_bindings(
         for item in artifacts
         if item.artifact_type in {"png", "jpg", "jpeg"}
     ]
+    literature = [
+        {
+            "artifact_id": item.artifact_id,
+            "path": item.relative_path,
+            "sha256": item.sha256,
+        }
+        for item in artifacts
+        if include_rag
+        and (
+            item.artifact_type == "rag_evidence"
+            or Path(item.relative_path).name.startswith(("rag_evidence_", "rag_claim_check_"))
+        )
+    ]
     bound_claims = []
     for claim in claims or []:
         evidence_paths = set(claim.get("structured_evidence_paths", []))
         visual_paths = set(claim.get("visual_evidence_paths", []))
+        literature_paths = set(claim.get("literature_evidence_paths", []))
+        citation_ids = list(dict.fromkeys(claim.get("citation_ids", [])))
         artifact_id = claim.get("artifact_id")
         evidence = [
             item
@@ -1014,12 +1225,15 @@ def _report_bindings(
         visual_evidence = (
             [item for item in visual if item["path"] in visual_paths] if visual_paths else visual
         )
+        literature_evidence = [item for item in literature if item["path"] in literature_paths]
         bound_claims.append(
             {
                 "claim_id": claim["claim_id"],
                 "claim_text": claim["text"],
                 "structured_evidence": evidence,
                 "visual_evidence": visual_evidence,
+                "literature_evidence": literature_evidence,
+                "citation_ids": citation_ids,
             }
         )
     if not bound_claims:
@@ -1029,6 +1243,8 @@ def _report_bindings(
                 "claim_text": "当前 Run 的处理与分析产物具有 SHA-256 可追溯性。",
                 "structured_evidence": structured,
                 "visual_evidence": visual,
+                "literature_evidence": [],
+                "citation_ids": [],
             }
         )
     return {"claims": bound_claims}
@@ -1044,6 +1260,7 @@ def _markdown_report(
     bindings: dict[str, Any],
     claims: list[dict[str, Any]] | None = None,
     narrative: str | None = None,
+    literature_section: str | None = None,
     superseded_artifacts: list[str] | None = None,
 ) -> str:
     approved = sum(item.status == "approved" for item in reviews)
@@ -1057,11 +1274,27 @@ def _markdown_report(
         if narrative
         else ""
     )
+    # This deterministic section is a bounded evidence and audit channel. It is
+    # always appended when RAG artifacts exist so
+    # a model-written section cannot accidentally hide timeout/not-ready/budget
+    # failure reasons. Only report-safe, cited excerpts are rendered here.
+    literature_evidence_section = (
+        "\n## RAG 文献证据与检索审计\n\n" + literature_section.strip() + "\n"
+        if literature_section
+        else ""
+    )
     superseded_section = (
         "\n## 已取代的中间产物\n\n"
         + "\n".join(f"- `{path}`" for path in superseded_artifacts)
         + "\n"
         if superseded_artifacts
+        else ""
+    )
+    rag_addition = (
+        "\n> 本报告额外包含确定性的 RAG 文献证据与检索审计部分；"
+        "文献证据仅用于专业背景、机制与方法学解释，不替代当前 Run 的 ERP/TFR 数值事实。"
+        "其中只展示限长且带 citation 的报告安全摘录，并保留状态与限制。\n"
+        if literature_section
         else ""
     )
     return f"""# {title}
@@ -1080,17 +1313,290 @@ def _markdown_report(
 
 本报告只引用当前 Run 的结构化结果、派生 SET/FDT 和视觉证据。详细数值见 JSON/CSV，
 处理参数与审阅决定见版本链和 Review 记录，图片见 PNG 产物。
+{rag_addition}
 
 ## 结构化结果摘要
 
 {result_lines}
 {narrative_section}
+{literature_evidence_section}
 {superseded_section}
 
 ## 证据绑定
 
 `report_bindings.json` 共绑定 {len(bindings["claims"])} 组结论。PDF 不可用。
 """
+
+
+def _literature_report_section(
+    context: ToolContext,
+    artifacts: list[Any],
+    *,
+    steps: list[Any] | None = None,
+) -> str:
+    """Render bounded RAG excerpts and deterministic audit into ``report.md``.
+
+    Only explicitly projected, cited excerpts are eligible. Raw passages and
+    assertion wording remain excluded, preserving the raw/report-safe boundary.
+    """
+
+    retrieval_artifacts = [
+        item
+        for item in artifacts
+        if Path(item.relative_path).name.startswith("rag_evidence_")
+        and item.relative_path.endswith(".json")
+    ]
+    claim_check_artifacts = [
+        item
+        for item in artifacts
+        if Path(item.relative_path).name.startswith("rag_claim_check_")
+        and item.relative_path.endswith(".json")
+    ]
+    has_unpersisted_rag_failure = any(
+        getattr(getattr(step, "plan", None), "tool_name", None) in {"rag_retrieve", "verify_claim"}
+        and getattr(step, "observation", None) is not None
+        and getattr(step.observation, "status", None) is not ObservationStatus.SUCCESS
+        for step in steps or []
+    )
+    if not retrieval_artifacts and not claim_check_artifacts and not has_unpersisted_rag_failure:
+        return ""
+
+    status_rows: list[str] = []
+    evidence_rows: list[str] = []
+    citation_rows: list[str] = []
+    verification_rows: list[str] = []
+    warning_rows: list[str] = []
+    seen_citations: set[str] = set()
+    seen_evidence_citations: set[str] = set()
+    artifact_step_ids = {
+        str(item.created_by_step)
+        for item in [*retrieval_artifacts, *claim_check_artifacts]
+        if getattr(item, "created_by_step", None)
+    }
+
+    # Outer executor failures can happen before a RAG adapter has a chance to
+    # publish its normal failure artifact. Keep those failures report-visible
+    # from the persisted Agent step itself.
+    for step in steps or []:
+        tool_name = getattr(getattr(step, "plan", None), "tool_name", None)
+        observation = getattr(step, "observation", None)
+        step_id = str(getattr(step, "step_id", ""))
+        if (
+            tool_name not in {"rag_retrieve", "verify_claim"}
+            or observation is None
+            or getattr(observation, "status", None) is ObservationStatus.SUCCESS
+            or step_id in artifact_step_ids
+        ):
+            continue
+        error_code = str(getattr(observation, "error_code", None) or "rag_tool_error")
+        message = str(getattr(observation, "message", None) or "RAG tool execution failed")
+        status_rows.append(
+            f"- `{step_id}`：tool={tool_name}，status=executor_error，error_code={error_code}"
+        )
+
+        warning_rows.append(f"- {tool_name} executor failure: {message}")
+
+    for artifact in retrieval_artifacts:
+        path = context.workspace.resolve_relative(context.run_id, artifact.relative_path)
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError):
+            continue
+        if not isinstance(payload, dict):
+            continue
+
+        status = str(payload.get("status") or "unknown")
+        route = str(payload.get("route") or "unknown")
+        query = str(payload.get("query") or "").strip().replace("\n", " ")
+        query = query if len(query) <= 300 else query[:299] + "…"
+        citations = payload.get("citations", [])
+        condition_match = payload.get("condition_match", {})
+        overall = (
+            str(condition_match.get("overall") or "not_assessed")
+            if isinstance(condition_match, dict)
+            else "not_assessed"
+        )
+        status_rows.append(
+            f"- `{Path(artifact.relative_path).name}`：status={status}，route={route}，"
+            f"condition_match={overall}，query={query or '未记录'}"
+        )
+
+        valid_citation_ids = (
+            {
+                str(item.get("citation_id"))
+                for item in citations
+                if isinstance(item, dict) and item.get("citation_id")
+            }
+            if isinstance(citations, list)
+            else set()
+        )
+        excerpts = payload.get("evidence_excerpts", [])
+        if isinstance(excerpts, list):
+            for excerpt in excerpts:
+                if len(evidence_rows) == 3:
+                    break
+                if not isinstance(excerpt, dict):
+                    continue
+                raw_citation_id = str(excerpt.get("citation_id") or "").strip()
+                safe_citation_id = _report_safe_text(raw_citation_id, limit=100)
+                text = _report_safe_text(excerpt.get("excerpt"), limit=700)
+                if (
+                    not raw_citation_id
+                    or raw_citation_id not in valid_citation_ids
+                    or raw_citation_id in seen_evidence_citations
+                    or not text
+                ):
+                    continue
+                seen_evidence_citations.add(raw_citation_id)
+                title = _report_safe_text(excerpt.get("title"), limit=300) or "未命名文献"
+                section_title = _report_safe_text(excerpt.get("section_title"), limit=200)
+                locator = _report_safe_text(excerpt.get("locator"), limit=200)
+                role = _report_safe_text(excerpt.get("evidence_role"), limit=80)
+                location_bits = []
+                if section_title:
+                    location_bits.append(f"章节：{section_title}")
+                if locator:
+                    location_bits.append(f"位置：{locator}")
+                if role:
+                    location_bits.append(f"证据角色：{role}")
+                row = f"**{len(evidence_rows) + 1}. {title}** `[{safe_citation_id}]`\n\n> {text}"
+                if location_bits:
+                    row += "\n\n来源位置：" + "；".join(location_bits)
+                evidence_rows.append(row)
+
+        if isinstance(citations, list):
+            for citation in citations:
+                if not isinstance(citation, dict):
+                    continue
+                citation_id = citation.get("citation_id")
+                if not isinstance(citation_id, str) or not citation_id:
+                    continue
+                if citation_id in seen_citations:
+                    continue
+                seen_citations.add(citation_id)
+                title = str(citation.get("title") or "Untitled source").strip()
+                locator = str(citation.get("locator") or "").strip()
+                doi = str(citation.get("doi") or "").strip()
+                source_bits = [locator, f"DOI: {doi}" if doi else ""]
+                suffix = (
+                    " — " + "; ".join(bit for bit in source_bits if bit) if any(source_bits) else ""
+                )
+                citation_rows.append(f"- [{citation_id}] {title}{suffix}")
+
+        warnings = payload.get("warnings", [])
+        degraded = payload.get("degraded_components", [])
+        if isinstance(warnings, list):
+            warning_rows.extend(f"- {item!s}" for item in warnings if str(item).strip())
+        if isinstance(degraded, list) and degraded:
+            warning_rows.append("- degraded components: " + ", ".join(map(str, degraded)))
+        if isinstance(condition_match, dict):
+            details = condition_match.get("details", [])
+            if isinstance(details, list):
+                warning_rows.extend(
+                    f"- condition match: {item!s}" for item in details if str(item).strip()
+                )
+
+    for artifact in claim_check_artifacts:
+        path = context.workspace.resolve_relative(context.run_id, artifact.relative_path)
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError):
+            continue
+        if not isinstance(payload, dict):
+            continue
+        claim = str(payload.get("claim") or "").strip()
+        status = str(payload.get("status") or "unknown")
+        revision = str(payload.get("recommended_revision") or "").strip()
+        row = f"- claim={claim or '未记录'}；status={status}"
+        if revision:
+            row += f"；建议修订：{revision}"
+        verification_rows.append(row)
+        claim_warnings = payload.get("warnings", [])
+        if isinstance(claim_warnings, list):
+            warning_rows.extend(
+                f"- claim verification: {item!s}" for item in claim_warnings if str(item).strip()
+            )
+        guardrail = str(payload.get("guardrail") or "").strip()
+        if guardrail in {"call_budget_exhausted", "rag_failure_non_blocking"}:
+            warning_rows.append(f"- claim verification guardrail: {guardrail}")
+        citations = payload.get("citations", [])
+        if isinstance(citations, list):
+            for citation in citations:
+                if not isinstance(citation, dict):
+                    continue
+                citation_id = citation.get("citation_id")
+                if (
+                    not isinstance(citation_id, str)
+                    or not citation_id
+                    or citation_id in seen_citations
+                ):
+                    continue
+                seen_citations.add(citation_id)
+                title = str(citation.get("title") or "Untitled source").strip()
+                locator = str(citation.get("locator") or "").strip()
+                doi = str(citation.get("doi") or "").strip()
+                source_bits = [locator, f"DOI: {doi}" if doi else ""]
+                suffix = (
+                    " — " + "; ".join(bit for bit in source_bits if bit) if any(source_bits) else ""
+                )
+                citation_rows.append(f"- [{citation_id}] {title}{suffix}")
+
+    if not any((status_rows, evidence_rows, citation_rows, verification_rows, warning_rows)):
+        return ""
+
+    lines = [
+        "以下内容为限长、可追溯的文献证据摘录，用于背景、机制和方法学解释；"
+        "不替代当前 Run 的行为、ERP 或 TFR 数值结果。",
+        "",
+        "- RAG 失败、超时、not_ready 或调用预算耗尽不会使报告生成失败，但必须在此保留原因。",
+        "- ERP/TFR 的数值、显著性和方向仍以当前 Run 的结构化 artifact 为准。",
+        "",
+    ]
+    if evidence_rows:
+        lines.extend(["### 文献证据摘要", "", *evidence_rows, ""])
+    if status_rows:
+        lines.extend(["### RAG 检索状态", "", *status_rows, ""])
+    if verification_rows:
+        lines.extend(["### 关键解释校验", "", *verification_rows, ""])
+    if warning_rows:
+        lines.extend(["### RAG 失败、降级与限制", "", *list(dict.fromkeys(warning_rows)), ""])
+    if citation_rows:
+        lines.extend(["### 可追溯引用", "", *citation_rows])
+    return "\n".join(lines).strip()
+
+
+def _report_safe_text(value: Any, *, limit: int) -> str:
+    """Normalize and escape untrusted RAG text before Markdown rendering."""
+
+    text = " ".join(str(value or "").split())
+    if len(text) > limit:
+        text = text[: limit - 1] + "…"
+    text = html.escape(text, quote=False)
+    for marker in ("\\", "`", "*", "_", "[", "]"):
+        text = text.replace(marker, "\\" + marker)
+    return text
+
+
+def _citation_ids_from_artifacts(
+    context: ToolContext,
+    relative_paths: list[str],
+) -> set[str]:
+    citation_ids: set[str] = set()
+    for relative_path in relative_paths:
+        path = context.workspace.resolve_relative(context.run_id, relative_path)
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError):
+            continue
+        if not isinstance(payload, dict):
+            continue
+        citations = payload.get("citations", [])
+        if not isinstance(citations, list):
+            continue
+        for citation in citations:
+            if isinstance(citation, dict) and isinstance(citation.get("citation_id"), str):
+                citation_ids.add(citation["citation_id"])
+    return citation_ids
 
 
 def _load_narrative_evidence(
@@ -1122,14 +1628,30 @@ def _load_narrative_evidence(
         raise WorkspaceError("Narrative claim bindings must be a list")
     claims: list[dict[str, Any]] = []
     known_paths = set(artifact_by_path)
+    known_literature_paths = {
+        item.relative_path
+        for item in artifacts
+        if item.artifact_type == "rag_evidence"
+        or Path(item.relative_path).name.startswith(("rag_evidence_", "rag_claim_check_"))
+    }
     for index, raw in enumerate(raw_claims, start=1):
         if not isinstance(raw, dict) or not isinstance(raw.get("text"), str):
             raise WorkspaceError("Narrative claim is malformed")
         structured_paths = raw.get("structured_evidence_paths", [])
         visual_paths = raw.get("visual_evidence_paths", [])
-        if not isinstance(structured_paths, list) or not isinstance(visual_paths, list):
+        literature_paths = raw.get("literature_evidence_paths", [])
+        citation_ids = raw.get("citation_ids", [])
+        if not all(
+            isinstance(value, list)
+            for value in (structured_paths, visual_paths, literature_paths, citation_ids)
+        ):
             raise WorkspaceError("Narrative evidence paths must be lists")
-        referenced = {*structured_paths, *visual_paths}
+        if not all(
+            isinstance(value, str)
+            for value in [*structured_paths, *visual_paths, *literature_paths, *citation_ids]
+        ):
+            raise WorkspaceError("Narrative evidence paths and citation IDs must be strings")
+        referenced = {*structured_paths, *visual_paths, *literature_paths}
         if not referenced:
             # A limitation claim such as “ERP was not executed” still needs a
             # run-local audit anchor.  Bind it to the epoch execution result,
@@ -1145,12 +1667,25 @@ def _load_narrative_evidence(
             referenced = {fallback}
         if not referenced <= known_paths:
             raise WorkspaceError("Narrative claim references missing or cross-run evidence")
+        if not set(literature_paths) <= known_literature_paths:
+            raise WorkspaceError(
+                "Literature evidence must reference current-Run RAG evidence artifacts"
+            )
+        if citation_ids and not literature_paths:
+            raise WorkspaceError("Citation IDs require a current-Run RAG evidence artifact")
+        available_citation_ids = _citation_ids_from_artifacts(context, literature_paths)
+        if not set(citation_ids) <= available_citation_ids:
+            raise WorkspaceError(
+                "Narrative claim contains citation IDs absent from referenced RAG artifacts"
+            )
         claims.append(
             {
                 "claim_id": f"narrative_claim_{index}",
                 "text": raw["text"],
                 "structured_evidence_paths": structured_paths,
                 "visual_evidence_paths": visual_paths,
+                "literature_evidence_paths": literature_paths,
+                "citation_ids": list(dict.fromkeys(citation_ids)),
             }
         )
     return narrative, claims

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any, ClassVar, Literal
 from uuid import uuid4
@@ -587,6 +588,7 @@ def build_workbench_tools(
     paradigms: ParadigmRegistry | None = None,
     *,
     ica_resample_rate: float = 250.0,
+    rag_enabled: Callable[[], bool] | None = None,
 ) -> list[Any]:
     resolved_paradigms = paradigms or default_paradigm_registry()
     from .analysis import (
@@ -617,6 +619,6 @@ def build_workbench_tools(
         AnalyzeBehaviorTool(resolved_paradigms),
         AnalyzeErpWorkbenchTool(resolved_paradigms),
         AnalyzeTfrTool(runner, resolved_paradigms),
-        AssembleAnalysisBundleTool(resolved_paradigms),
+        AssembleAnalysisBundleTool(resolved_paradigms, rag_enabled=rag_enabled),
     ]
     return tools

@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest'
+import { defaultRunPermissionMode } from '../api'
 import { defaultAnalysisIntent } from './UploadPage'
 
 describe('upload analysis intent', () => {
+  it('uses autonomous Tool execution while retaining scientific Review gates', () => {
+    expect(defaultRunPermissionMode).toBe('auto')
+  })
+
   it('prefills the review-gated data-driven EEG workflow', () => {
     const intent = defaultAnalysisIntent(
       'new_oddball.vhdr',

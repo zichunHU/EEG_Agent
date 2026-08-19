@@ -112,6 +112,10 @@ if ~isfile(fullfile(stagingPath, 'continuous_preprocessed.set')) || ...
     error('EEGAgent:MissingDerivedDataset', 'Expected SET/FDT output pair was not produced.');
 end
 
+% Flush EEGLAB output handles before hashing files for the immutable manifest.
+fclose('all');
+pause(0.1);
+
 result = struct( ...
     'source_format', erase(lower(extension), '.'), ...
     'sampling_rate', double(EEG.srate), ...
@@ -200,17 +204,17 @@ end
 end
 
 function digest = sha256_file(pathValue)
-stream = java.io.FileInputStream(java.io.File(pathValue));
-cleanup = onCleanup(@() stream.close()); %#ok<NASGU>
 algorithm = java.security.MessageDigest.getInstance('SHA-256');
-buffer = zeros(8192, 1, 'int8');
-while true
-    count = stream.read(buffer);
-    if count == -1
-        break;
-    end
-    algorithm.update(buffer(1:count));
+% Read exact file bytes through MATLAB's binary I/O, then pass an int8 vector
+% to the Java MessageDigest overload. This avoids Java-array construction and
+% MATLAB overload ambiguity across MATLAB releases.
+handle = fopen(pathValue, 'rb');
+if handle < 0
+    error('EEGAgent:ManifestRead', 'Unable to read manifest file: %s', pathValue);
 end
+cleanup = onCleanup(@() fclose(handle)); %#ok<NASGU>
+raw = fread(handle, Inf, '*int8');
+algorithm.update(raw);
 bytes = typecast(algorithm.digest(), 'uint8');
 digest = lower(reshape(dec2hex(bytes, 2).', 1, []));
 end

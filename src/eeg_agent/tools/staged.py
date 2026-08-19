@@ -608,12 +608,21 @@ class ProposeEpochsTool:
         config.update(
             {
                 "event_types": event_types,
+                "attach_response_metadata": paradigm.responses.attach_to_condition_epochs,
                 "epoch_window_seconds": epoch_window_seconds,
                 "baseline_ms": baseline_ms,
                 "paradigm_id": paradigm.paradigm_id,
                 "paradigm_hash": paradigm.config_hash,
             }
         )
+        if paradigm.responses.attach_to_condition_epochs:
+            config.update(
+                {
+                    "correct_response_events": paradigm.responses.correct,
+                    "incorrect_response_events": paradigm.responses.incorrect,
+                    "trial_boundary_events": paradigm.responses.boundary,
+                }
+            )
         config["path"] = str(context.workspace.resolve_relative(context.run_id, request.path))
         artifacts, result = await _run_action_publish_evidence(
             context, self.runner, "epoch_propose", config, timeout_seconds=900
@@ -718,6 +727,9 @@ class ApplyEpochDecisionTool:
         config = {
             "path": str(context.workspace.resolve_relative(context.run_id, request.path)),
             "event_types": validated.event_types,
+            "attach_response_metadata": proposal.get(
+                "attach_response_metadata", paradigm.responses.attach_to_condition_epochs
+            ),
             "epoch_window_seconds": validated.epoch_window_seconds,
             "baseline_ms": validated.baseline_ms,
             "amplitude_threshold_uv": validated.amplitude_threshold_uv,
@@ -728,6 +740,14 @@ class ApplyEpochDecisionTool:
             "paradigm_hash": paradigm.config_hash,
             "output_suffix": output_suffix,
         }
+        if config["attach_response_metadata"]:
+            config.update(
+                {
+                    "correct_response_events": paradigm.responses.correct,
+                    "incorrect_response_events": paradigm.responses.incorrect,
+                    "trial_boundary_events": paradigm.responses.boundary,
+                }
+            )
         return await _run_and_publish(
             context,
             self.runner,

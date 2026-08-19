@@ -42,6 +42,7 @@ describe('Tool and Skill details', () => {
         profiles: [],
       })
       if (url === '/api/system/matlab') return response({})
+      if (url === '/api/rag/status') return response({ enabled: false, transport: 'local', ready: false, detail: 'disabled' })
       throw new Error(`unexpected request: ${url}`)
     }))
 
@@ -96,6 +97,7 @@ describe('Tool and Skill details', () => {
         }],
       })
       if (url === '/api/system/matlab') return response({})
+      if (url === '/api/rag/status') return response({ enabled: false, transport: 'local', ready: false, detail: 'disabled' })
       throw new Error(`unexpected request: ${url}`)
     }))
 

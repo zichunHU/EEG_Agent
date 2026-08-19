@@ -1,6 +1,6 @@
 """Model client implementations."""
 
-from .base import ModelClient, ModelContext
+from .base import ModelClient, ModelContext, RagQueryRequest, RagRetrievalDecision
 from .controller import ModelController, RuntimeModelStatus
 from .mock import MockModelClient
 from .openai_compatible import ModelClientError, OpenAICompatibleModelClient
@@ -16,5 +16,7 @@ __all__ = [
     "ModelProfile",
     "ModelProfileStore",
     "OpenAICompatibleModelClient",
+    "RagQueryRequest",
+    "RagRetrievalDecision",
     "RuntimeModelStatus",
 ]

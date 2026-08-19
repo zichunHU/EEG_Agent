@@ -20,7 +20,7 @@ from eeg_agent.domain import (
     VerificationStatus,
 )
 
-from .base import ModelContext
+from .base import ModelContext, RagQueryRequest, RagRetrievalDecision
 
 
 class MockModelClient:
@@ -401,6 +401,107 @@ class MockModelClient:
             action=PlanAction.FINISH,
             final_response="Harness 演示已完成，产物 summary.md 已生成。",
             risk_level=RiskLevel.LOW,
+        )
+
+    async def plan_rag_retrieval(
+        self,
+        context: ModelContext,
+        *,
+        max_queries_remaining: int,
+        retrieval_required: bool,
+        excluded_queries: list[str] | None = None,
+    ) -> RagRetrievalDecision:
+        excluded = {
+            " ".join(str(query).split()).casefold()
+            for query in (excluded_queries or [])
+            if str(query).strip()
+        }
+        if max_queries_remaining <= 0:
+            return RagRetrievalDecision(
+                reasoning_summary="The report-boundary RAG query budget is exhausted.",
+                should_retrieve=False,
+                request=None,
+            )
+
+        latest_analysis_index = max(
+            (
+                index
+                for index, step in enumerate(context.steps)
+                if step.plan.tool_name in {"analyze_behavior", "analyze_erp", "analyze_tfr"}
+                and step.observation is not None
+                and step.observation is not None
+            ),
+            default=-1,
+        )
+        if latest_analysis_index < 0:
+            return RagRetrievalDecision(
+                reasoning_summary="No ended scientific-analysis phase requires a literature lookup.",
+                should_retrieve=False,
+                request=None,
+            )
+        if any(
+            step.plan.tool_name == "rag_retrieve"
+            for step in context.steps[latest_analysis_index + 1 :]
+        ):
+            return RagRetrievalDecision(
+                reasoning_summary="The mock planner treats the existing post-analysis retrieval as sufficient.",
+                should_retrieve=False,
+                request=None,
+            )
+
+        for step in reversed(context.steps[: latest_analysis_index + 1]):
+            if (
+                step.plan.tool_name != "analyze_erp"
+                or step.observation is None
+                or step.observation.status is not ObservationStatus.SUCCESS
+                or not isinstance(step.observation.content, dict)
+            ):
+                continue
+            result = step.observation.content.get("result", step.observation.content)
+            components = result.get("components", []) if isinstance(result, dict) else []
+            row = next((item for item in components if isinstance(item, dict)), None)
+            if row is not None:
+                component = str(row.get("component") or "ERP")
+                condition = str(row.get("condition") or "experimental condition")
+                reference = str(
+                    row.get("reference")
+                    or result.get("reference_condition")
+                    or "reference condition"
+                )
+                query = (
+                    f"{component} EEG ERP {condition} versus {reference} direct empirical "
+                    "evidence cognitive interpretation limitations"
+                )
+                if " ".join(query.split()).casefold() not in excluded:
+                    return RagRetrievalDecision(
+                        reasoning_summary="Search the first observed ERP contrast for direct empirical interpretation evidence.",
+                        should_retrieve=True,
+                        request=RagQueryRequest(
+                            query=query,
+                            purpose="Ground the observed ERP contrast in traceable empirical literature.",
+                            retrieval_strategy="fast",
+                            top_k=6,
+                            focus_conditions=[value for value in (condition, reference) if value],
+                            focus_components=[component],
+                        ),
+                    )
+
+        query = f"{context.run.goal.goal} EEG empirical literature interpretation limitations"
+        if " ".join(query.split()).casefold() in excluded:
+            return RagRetrievalDecision(
+                reasoning_summary="The remaining mock query would duplicate an earlier retrieval.",
+                should_retrieve=False,
+                request=None,
+            )
+        return RagRetrievalDecision(
+            reasoning_summary="Search literature relevant to the completed EEG analysis goal.",
+            should_retrieve=True,
+            request=RagQueryRequest(
+                query=query,
+                purpose="Provide literature context for the completed analysis.",
+                retrieval_strategy="fast",
+                top_k=6,
+            ),
         )
 
     async def verify(

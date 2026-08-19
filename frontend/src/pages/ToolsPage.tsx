@@ -7,9 +7,9 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import {
   activateModelProfile, Capability, createModelProfile, deleteModelProfile,
-  fetchProfileModels, getSkill, listCapabilities, listModelProfiles, listSkills, listTools,
-  matlabStatus, ModelProfile, ModelProfileCatalog, ModelProfileWrite, SkillDetail, SkillSpec,
-  testModelProfile, ToolSpec, updateModelProfile,
+  fetchProfileModels, getRagStatus, getSkill, listCapabilities, listModelProfiles, listSkills, listTools,
+  matlabStatus, ModelProfile, ModelProfileCatalog, ModelProfileWrite, RagStatus, setRagEnabled,
+  SkillDetail, SkillSpec, testModelProfile, ToolSpec, updateModelProfile,
 } from '../api'
 import PageHeader from '../components/PageHeader'
 
@@ -103,6 +103,7 @@ export default function ToolsPage() {
   const [capabilities, setCapabilities] = useState<Capability[]>([])
   const [catalog, setCatalog] = useState<ModelProfileCatalog | null>(null)
   const [matlab, setMatlab] = useState<Record<string, unknown>>({})
+  const [ragStatus, setRagStatus] = useState<RagStatus | null>(null)
   const [editing, setEditing] = useState<ModelProfile | 'new' | null>(null)
   const [form, setForm] = useState<ModelProfileWrite>(emptyForm)
   const [apiKey, setApiKey] = useState('')
@@ -118,14 +119,15 @@ export default function ToolsPage() {
   const load = useCallback(async () => {
     setError('')
     try {
-      const [nextTools, nextSkills, nextCapabilities, nextCatalog, nextMatlab] = await Promise.all([
-        listTools(), listSkills(), listCapabilities(), listModelProfiles(), matlabStatus(),
+      const [nextTools, nextSkills, nextCapabilities, nextCatalog, nextMatlab, nextRag] = await Promise.all([
+        listTools(), listSkills(), listCapabilities(), listModelProfiles(), matlabStatus(), getRagStatus(),
       ])
       setTools(nextTools)
       setSkills(nextSkills)
       setCapabilities(nextCapabilities)
       setCatalog(nextCatalog)
       setMatlab(nextMatlab)
+      setRagStatus(nextRag)
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : '系统状态加载失败')
     }
@@ -261,6 +263,26 @@ export default function ToolsPage() {
     }
   }
 
+  const toggleRag = async (enabled: boolean) => {
+    setBusy('rag-toggle')
+    setError('')
+    setMessage('')
+    try {
+      const next = await setRagEnabled(enabled)
+      setRagStatus(next)
+      await load()
+      setMessage(
+        enabled
+          ? 'RAG 已开启：文献 Skill、检索 Tool 与报告证据链已恢复运行。'
+          : 'RAG 已关闭：Planner、Tool、Skill、诊断检索与报告 RAG 证据链均已屏蔽。',
+      )
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'RAG 开关切换失败')
+    } finally {
+      setBusy('')
+    }
+  }
+
   const setField = <Key extends keyof ModelProfileWrite>(
     key: Key,
     value: ModelProfileWrite[Key],
@@ -290,6 +312,29 @@ export default function ToolsPage() {
       <div className="model-connection-copy"><span className="icon-tile inverse"><Sparkles size={20} /></span><div><span className="eyebrow">Active model</span><h2>{runtime?.provider === 'mock' ? '本地 Mock 模型' : activeProfile?.name ?? '正在读取配置'}</h2><p>{runtime?.provider === 'mock' ? '当前使用确定性的本地演示模型，不会发出外部 API 请求。' : 'Planner、Verifier 与报告生成将使用此 OpenAI-compatible Chat Completions 连接。'}</p></div></div>
       <div className={`model-status-pill ${runtime?.configured ? 'connected' : 'warning'}`}><span className="status-dot" />{runtime?.configured ? '运行时已就绪' : '需要配置'}</div>
       <div className="model-connection-grid"><div><span>Provider</span><strong>{runtime?.provider === 'openai_compatible' ? 'OpenAI compatible' : 'Mock'}</strong></div><div><span>Model</span><strong>{runtime?.model ?? '正在读取'}</strong></div><div><span>API Key</span><strong>{runtime?.provider === 'mock' ? '不需要' : runtime?.has_api_key ? '已保存到本地配置' : '无鉴权连接'}</strong></div></div>
+    </section>
+
+    <section className={`card rag-feature-card ${ragStatus?.enabled ? 'enabled' : 'disabled'}`} data-od-id="rag-feature-toggle">
+      <div className="rag-feature-copy">
+        <span className="icon-tile"><FileSearch size={19} /></span>
+        <div>
+          <span className="eyebrow">Retrieval augmented generation</span>
+          <h2>RAG 文献证据功能</h2>
+          <p>{ragStatus?.enabled ? '已允许 Agent 在分析完成后按需进入文献证据阶段。' : '已全局关闭；Agent 不会看到、激活或执行任何 RAG 文献能力。'}</p>
+        </div>
+      </div>
+      <div className="rag-feature-state">
+        <span className={`badge ${ragStatus?.enabled && ragStatus.ready ? 'badge-success' : ragStatus?.enabled ? 'badge-warning' : 'capability-unavailable'}`}>
+          {ragStatus?.enabled ? (ragStatus.ready ? '已开启 · 就绪' : '已开启 · 服务未就绪') : '已关闭'}
+        </span>
+        <label className="rag-feature-switch" aria-label="RAG 功能开关">
+          <input type="checkbox" checked={Boolean(ragStatus?.enabled)} disabled={!ragStatus || Boolean(busy)} onChange={event => void toggleRag(event.target.checked)} />
+          <i aria-hidden="true" />
+          <strong>{busy === 'rag-toggle' ? '切换中…' : ragStatus?.enabled ? '关闭 RAG' : '开启 RAG'}</strong>
+        </label>
+      </div>
+      <p className="rag-feature-detail">{ragStatus?.detail ?? '正在读取 RAG 运行时状态…'} · transport={ragStatus?.transport ?? '—'}</p>
+      <p className="rag-feature-note">关闭时后端会先切断运行时门控，再卸载 <code>rag_retrieve</code>/<code>verify_claim</code>、隐藏 <code>literature-evidence</code> Skill 并关闭 RAG 客户端；开启后才重新注册并允许调用。状态会保存在本机运行时配置中。</p>
     </section>
 
     <section className="model-profile-section">

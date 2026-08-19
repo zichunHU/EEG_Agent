@@ -80,6 +80,12 @@ def test_health_and_tool_discovery(client: TestClient) -> None:
     assert model_catalog.status_code == 200
     assert model_catalog.json()["runtime"]["provider"] == "mock"
     assert client.get("/api/system/matlab").json()["configured"] is False
+    assert client.get("/api/rag/status").json() == {
+        "enabled": False,
+        "transport": "local",
+        "ready": False,
+        "detail": "RAG is disabled in Harness settings.",
+    }
 
 
 def test_web_can_manage_persistent_model_profiles_without_echoing_secret(
