@@ -1,0 +1,66 @@
+{
+  "paradigm_id": "p300-oddball",
+  "name": "P300 Oddball",
+  "description": "支持标准刺激与目标刺激、可替换事件编号、P300 时间窗和 ROI 的通用 oddball 配置。",
+  "events": {
+    "1": "standard",
+    "2": "target",
+    "10": "correct_response",
+    "11": "incorrect_response",
+    "boundary": "boundary"
+  },
+  "conditions": {
+    "standard": {
+      "label": "标准刺激",
+      "event_codes": ["1"],
+      "role": "reference"
+    },
+    "target": {
+      "label": "目标刺激",
+      "event_codes": ["2"],
+      "role": "target"
+    }
+  },
+  "responses": {
+    "correct": ["10"],
+    "incorrect": ["11"],
+    "boundary": ["boundary"]
+  },
+  "recording": {
+    "crop_after_balanced_block": false,
+    "block_boundary_events": []
+  },
+  "erp": {
+    "conditions": ["standard", "target"],
+    "epoch_window_seconds": [-0.2, 0.8],
+    "baseline_window_seconds": [-0.2, 0.0],
+    "reference_condition": "standard",
+    "components": {
+      "P300": {
+        "time_window_seconds": [0.3, 0.6],
+        "roi_channels": ["Pz", "Cz", "CPz"]
+      }
+    },
+    "aggregates": {},
+    "plot_channels": ["Fz", "Cz", "Pz"],
+    "difference_channel": "Pz",
+    "topography_times_seconds": [0.3, 0.4, 0.5, 0.6],
+    "bootstrap_iterations": 2000,
+    "permutation_iterations": 5000,
+    "random_seed": 20260604
+  },
+  "tfr": {
+    "conditions": ["standard", "target"],
+    "channels": ["Fz", "Cz", "Pz"],
+    "frequency_hz": [3.0, 30.0],
+    "epoch_window_seconds": [-0.8, 1.2],
+    "baseline_window_seconds": [-0.5, -0.1],
+    "summary_window_seconds": [0.0, 0.8],
+    "cycles": [3.0, 0.5],
+    "bands": {
+      "theta": {"frequency_hz": [4.0, 7.0]},
+      "alpha": {"frequency_hz": [8.0, 12.0]},
+      "beta": {"frequency_hz": [13.0, 30.0]}
+    }
+  }
+}

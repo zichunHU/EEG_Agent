@@ -1,0 +1,91 @@
+{
+  "paradigm_id": "sub03-ui",
+  "name": "UI 错误类型实验（原 sub03）",
+  "description": "保留原有 sub03 事件语义、ERP 成分和 ROI，作为可选范式而非全局硬编码。",
+  "events": {
+    "11": "prompt",
+    "12": "fixation",
+    "21": "correct_ui",
+    "22": "semantic_error",
+    "23": "attribute_error",
+    "24": "structure_error",
+    "25": "missing_information",
+    "201": "correct_response",
+    "202": "incorrect_response",
+    "boundary": "boundary"
+  },
+  "conditions": {
+    "correct_ui": {
+      "label": "正确界面",
+      "event_codes": ["21"],
+      "role": "reference"
+    },
+    "semantic_error": {
+      "label": "语义错误",
+      "event_codes": ["22"],
+      "role": "comparison"
+    },
+    "attribute_error": {
+      "label": "属性错误",
+      "event_codes": ["23"],
+      "role": "comparison"
+    },
+    "structure_error": {
+      "label": "结构错误",
+      "event_codes": ["24"],
+      "role": "comparison"
+    },
+    "missing_information": {
+      "label": "信息缺失",
+      "event_codes": ["25"],
+      "role": "comparison"
+    }
+  },
+  "responses": {
+    "correct": ["201"],
+    "incorrect": ["202"],
+    "boundary": ["boundary", "11"],
+    "attach_to_condition_epochs": true
+  },
+  "recording": {
+    "crop_after_balanced_block": false,
+    "block_boundary_events": ["11"]
+  },
+  "erp": {
+    "conditions": ["correct_ui", "semantic_error", "attribute_error", "structure_error", "missing_information"],
+    "epoch_window_seconds": [-0.2, 1.0],
+    "baseline_window_seconds": [-0.2, 0.0],
+    "reference_condition": "correct_ui",
+    "components": {
+      "P1": {"time_window_seconds": [0.09, 0.13], "roi_channels": ["O1", "Oz", "O2"]},
+      "N1": {"time_window_seconds": [0.15, 0.2], "roi_channels": ["O1", "Oz", "O2", "P7", "P8"]},
+      "P2": {"time_window_seconds": [0.18, 0.25], "roi_channels": ["Fz", "FC1", "FC2", "Cz"]},
+      "N2": {"time_window_seconds": [0.25, 0.35], "roi_channels": ["Fz", "FC1", "FC2", "Cz"]},
+      "N400": {"time_window_seconds": [0.35, 0.5], "roi_channels": ["Cz", "CP1", "CP2", "Pz"]},
+      "P3b_LPC": {"time_window_seconds": [0.5, 0.8], "roi_channels": ["Pz", "CP1", "CP2", "Cz", "P3", "P4"]},
+      "late_occipital": {"time_window_seconds": [0.3, 0.6], "roi_channels": ["O1", "Oz", "O2"]}
+    },
+    "aggregates": {
+      "all_errors": ["semantic_error", "attribute_error", "structure_error", "missing_information"]
+    },
+    "plot_channels": ["Fz", "Pz", "Oz"],
+    "difference_channel": "Pz",
+    "topography_times_seconds": [0.11, 0.175, 0.3, 0.425, 0.65],
+    "bootstrap_iterations": 2000,
+    "permutation_iterations": 5000,
+    "random_seed": 20260604
+  },
+  "tfr": {
+    "conditions": ["correct_ui", "semantic_error", "attribute_error", "structure_error", "missing_information"],
+    "channels": ["Fz", "Pz", "Oz"],
+    "frequency_hz": [3.0, 30.0],
+    "epoch_window_seconds": [-1.0, 1.5],
+    "baseline_window_seconds": [-0.5, -0.1],
+    "summary_window_seconds": [0.0, 0.8],
+    "cycles": [3.0, 0.5],
+    "bands": {
+      "theta": {"frequency_hz": [4.0, 7.0]},
+      "alpha": {"frequency_hz": [8.0, 12.0]}
+    }
+  }
+}

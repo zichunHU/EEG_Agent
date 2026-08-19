@@ -1,0 +1,76 @@
+relations:
+  occurs_within:
+    allowed_subject_types: [ERPComponent, FrequencyBand, SignalFeature]
+    required: [time_window]
+    required_any: [erp_component_or_band]
+    required_roles: [time_window]
+    optional_roles: [subject, paradigm, condition, erp_component_or_band, measurement, electrode_or_roi, brain_region, population, statistical_method, supporting_entity]
+    allowed_directions: [none]
+    retrieval_weight: 1.2
+  localized_to:
+    allowed_subject_types: [ERPComponent, FrequencyBand, SignalFeature]
+    required_any: [electrode_or_roi, brain_region]
+    required_roles_any: [electrode_or_roi, brain_region]
+    optional_roles: [subject, erp_component_or_band, paradigm, condition, time_window, supporting_entity]
+    allowed_directions: [none, positive, negative]
+    retrieval_weight: 1.2
+  observed_over:
+    allowed_subject_types: [ERPComponent, FrequencyBand, SignalFeature, Measurement]
+    required: [electrode_or_roi]
+    required_roles: [electrode_or_roi]
+    optional_roles: [subject, erp_component_or_band, paradigm, condition, time_window, measurement, supporting_entity]
+    allowed_directions: [none, positive, negative]
+    retrieval_weight: 1.1
+  observed_in:
+    allowed_subject_types: [ERPComponent, FrequencyBand, SignalFeature, Measurement]
+    required: [paradigm]
+    required_any: [erp_component_or_band, measurement]
+    required_roles: [paradigm]
+    optional_roles: [subject, object, condition, erp_component_or_band, measurement, time_window, electrode_or_roi, brain_region, population, supporting_entity]
+    allowed_directions: [none, increased, decreased, earlier, later, stronger, weaker, positive, negative]
+    retrieval_weight: 1.1
+  differs_between:
+    allowed_subject_types: [ERPComponent, FrequencyBand, Measurement, SignalFeature]
+    required: [condition_comparison]
+    required_any: [erp_component_or_band, measurement]
+    required_roles: [condition]
+    optional_roles: [subject, object, paradigm, erp_component_or_band, measurement, time_window, electrode_or_roi, brain_region, population, statistical_method, supporting_entity]
+    allowed_directions: [increased, decreased, earlier, later, stronger, weaker, positive, negative, none]
+    retrieval_weight: 1.1
+  associated_with:
+    allowed_subject_types: [ERPComponent, FrequencyBand, Measurement, CognitiveProcess, ToolFunction, SignalFeature]
+    required_any: [erp_component_or_band, measurement, cognitive_process, tool_function]
+    optional_roles: [subject, object, paradigm, condition, erp_component_or_band, measurement, time_window, electrode_or_roi, brain_region, population, statistical_method, cognitive_process, tool_function, operation, parameter, supporting_entity]
+    allowed_directions: [increased, decreased, earlier, later, stronger, weaker, positive, negative, none]
+    retrieval_weight: 0.75
+  predicts:
+    allowed_subject_types: [ERPComponent, FrequencyBand, Measurement, SignalFeature]
+    required_any: [measurement, erp_component_or_band]
+    optional_roles: [subject, object, paradigm, condition, erp_component_or_band, measurement, time_window, electrode_or_roi, brain_region, population, cognitive_process, supporting_entity]
+    allowed_directions: [positive, negative, increased, decreased, none]
+    retrieval_weight: 0.95
+  reflects:
+    allowed_subject_types: [ERPComponent, FrequencyBand, SignalFeature]
+    required_any: [erp_component_or_band]
+    optional_roles: [subject, object, paradigm, condition, erp_component_or_band, measurement, time_window, electrode_or_roi, brain_region, population, cognitive_process, supporting_entity]
+    allowed_directions: [none, positive, negative]
+    retrieval_weight: 0.9
+  has_step:
+    allowed_subject_types: [Procedure, ToolFunction]
+    required_any: [tool_function]
+    required_roles: [procedure_step]
+    optional_roles: [procedure, procedure_step, tool_function, operation, parameter, parameter_setting, supporting_entity]
+    allowed_directions: [none]
+    retrieval_weight: 1.0
+  has_parameter:
+    allowed_subject_types: [Procedure, ProcedureStep, ToolFunction]
+    required_any: [tool_function]
+    required_roles: [parameter_setting]
+    optional_roles: [procedure, procedure_step, tool_function, operation, parameter, parameter_setting, supporting_entity]
+    allowed_directions: [none]
+    retrieval_weight: 1.0
+measurements: [amplitude, latency, power, connectivity, phase, coherence, slope, area, peak]
+directions: [increased, decreased, earlier, later, stronger, weaker, positive, negative, none]
+roles: [subject, object, paradigm, condition, erp_component_or_band, measurement, time_window, electrode_or_roi, brain_region, population, statistical_method, cognitive_process, tool_function, operation, parameter, procedure, procedure_step, parameter_setting, signal_feature, supporting_entity]
+claim_contexts: [result, background, method, recommendation, limitation, hypothesis]
+minimum_confidence: 0.55

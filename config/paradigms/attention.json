@@ -1,0 +1,59 @@
+{
+  "paradigm_id": "selective-visual-attention",
+  "name": "EEGLAB Selective Visual Attention",
+  "description": "EEGLAB Tutorial 选择性视觉注意数据配置。square 表示出现在被注意位置的目标方块，rt 表示随后发生的右拇指按键反应。该连续数据包含 square 刺激和 rt 反应，但刺激条件仅有 target，没有可用的 standard/non-target 参考条件。",
+  "events": {
+    "square": "target",
+    "rt": "correct_response"
+  },
+  "conditions": {
+    "target": {
+      "label": "注意位置目标方块",
+      "event_codes": ["square"],
+      "role": "target"
+    }
+  },
+  "responses": {
+    "correct": ["rt"],
+    "incorrect": [],
+    "boundary": [],
+    "attach_to_condition_epochs": true
+  },
+  "recording": {
+    "crop_after_balanced_block": false,
+    "block_boundary_events": []
+  },
+  "erp": {
+    "conditions": ["target"],
+    "epoch_window_seconds": [-0.2, 0.8],
+    "baseline_window_seconds": [-0.2, 0.0],
+    "reference_condition": null,
+    "components": {
+      "P300": {
+        "time_window_seconds": [0.3, 0.6],
+        "roi_channels": ["Pz", "Cz", "CP1", "CP2"]
+      }
+    },
+    "aggregates": {},
+    "plot_channels": ["Fz", "Cz", "Pz"],
+    "difference_channel": null,
+    "topography_times_seconds": [0.3, 0.4, 0.5, 0.6],
+    "bootstrap_iterations": 2000,
+    "permutation_iterations": 5000,
+    "random_seed": 20260604
+  },
+  "tfr": {
+    "conditions": ["target"],
+    "channels": ["Fz", "Cz", "Pz"],
+    "frequency_hz": [3.0, 30.0],
+    "epoch_window_seconds": [-0.8, 1.2],
+    "baseline_window_seconds": [-0.5, -0.1],
+    "summary_window_seconds": [0.0, 0.8],
+    "cycles": [3.0, 0.5],
+    "bands": {
+      "theta": {"frequency_hz": [4.0, 7.0]},
+      "alpha": {"frequency_hz": [8.0, 12.0]},
+      "beta": {"frequency_hz": [13.0, 30.0]}
+    }
+  }
+}

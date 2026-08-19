@@ -1,0 +1,35 @@
+.DS_Store
+.env
+.coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+**/__pycache__/
+**pycache**/
+*.py[cod]
+node_modules/
+.pnpm-store/
+frontend/dist/
+.data/
+
+# Local raw EEG and generated indexes are intentionally not versioned.
+data/
+*.eeg
+*.fdt
+*.edf
+*.bdf
+*.fif
+
+# Original implementations remain available locally as read-only references.
+references/
+
+# Source archives are retained locally, not duplicated into Git.
+*.zip
+
+# Local logs, browser helpers, and acceptance-test scratch files.
+*.log
+*.cjs
+.pytest-run-final/
+.test-tmp*/
+acceptance-*.png
