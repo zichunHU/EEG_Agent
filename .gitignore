@@ -14,7 +14,6 @@ htmlcov/
 node_modules/
 .pnpm-store/
 frontend/dist/
-.data/
 
 # Local raw EEG and generated indexes are intentionally not versioned.
 data/
