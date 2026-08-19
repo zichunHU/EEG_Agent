@@ -1,6 +1,9 @@
 .DS_Store
 .env
 .coverage
+.coverage.*
+coverage.xml
+htmlcov/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
@@ -33,3 +36,9 @@ references/
 .pytest-run-final/
 .test-tmp*/
 acceptance-*.png
+/tmp/
+
+# Local course handouts, slide decks, and generated project deliverables.
+/docs/course-materials/week*/
+/docs/course-materials/demo-materials/week1/
+/docs/project/*.pdf
